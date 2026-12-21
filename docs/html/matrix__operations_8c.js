@@ -9,7 +9,7 @@ var matrix__operations_8c =
     [ "matrix_eigenvalues", "matrix__operations_8c.html#a9e19bec82ef96c9822e633d00f04390c", null ],
     [ "matrix_inverse", "matrix__operations_8c.html#af58754ea4dd0244686944ac88defac7f", null ],
     [ "matrix_norm", "matrix__operations_8c.html#ae79612b979605ceec60dee127c450fc9", null ],
-    [ "matrix_scalar_multiplication", "matrix__operations_8c.html#a070f48f4af8927e832635ff7175b6f48", null ],
+    [ "matrix_scalar_multiplication", "matrix__operations_8c.html#a98629fba3248d9f0553c14f28335a2ce", null ],
     [ "matrix_trace", "matrix__operations_8c.html#a1870a542d753a4e8fc5fa4a769e3a5bd", null ],
     [ "matrix_transpose", "matrix__operations_8c.html#a6d20788b9a3764d23bc14360d66b669b", null ],
     [ "solve_LU_system", "matrix__operations_8c.html#a1ffd72a697959b35a429a46ca13bc97f", null ]
