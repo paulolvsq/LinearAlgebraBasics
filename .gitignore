@@ -50,3 +50,15 @@ modules.order
 Module.symvers
 Mkfile.old
 dkms.conf
+
+# Test outputs (references live in tests/expected/)
+tests/results/
+
+# Build products copied or generated inside the source tree
+/LinearAlgebraBasics.h
+/tests/LinearAlgebraBasics.h
+/performances/LinearAlgebraBasics.h
+/tests/TEST_*
+!/tests/TEST_*.c
+/performances/PERF_*
+!/performances/PERF_*.c
