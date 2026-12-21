@@ -62,3 +62,6 @@ tests/results/
 !/tests/TEST_*.c
 /performances/PERF_*
 !/performances/PERF_*.c
+
+# Build-mode stamp (normal or DEBUG=1), see functions/Makefile
+.build-*
