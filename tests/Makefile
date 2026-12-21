@@ -15,17 +15,30 @@ TESTS := TEST_generate_matrix \
          TEST_Cholesky \
          TEST_LDLT
 
-.PHONY: all clean
+# Tests with random output: only their exit code is checked.
+NO_REFERENCE := TEST_generate_matrix
 
-# Compile puis exécute chaque test dans l'ordre ; on s'arrête au premier échec.
+export NO_REFERENCE
+
+.PHONY: all references clean
+
+# Build, run each test and compare its output with expected/TEST_xxx.txt.
 all: $(TESTS)
-	@for test in $(TESTS); do \
-		echo "./$$test"; \
-		./$$test || exit 1; \
-	done
+	@./run_tests.sh $(TESTS)
+
+# Record the current outputs as references (run this only once a new
+# output has been checked and is correct).
+references: $(TESTS)
+	@./run_tests.sh --update $(TESTS)
 
 TEST_%: TEST_%.c $(LIB) $(HEADER)
 	$(CC) $(CFLAGS) -o $@ $< ./$(LIB) $(LDLIBS)
 
+# The library and header are copied here by functions/Makefile.
+$(LIB) $(HEADER):
+	@echo "Error: $@ not found. Build the library first: make -C ../functions" >&2
+	@exit 1
+
 clean:
 	rm -f *.o *~ $(LIB) $(HEADER) $(TESTS)
+	rm -rf results

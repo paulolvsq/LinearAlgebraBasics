@@ -1,13 +1,13 @@
 SUBDIRS := functions tests performances
 
-# Compilation parallèle par défaut ; « make JOBS= » pour la désactiver.
+# Parallel build by default; use "make JOBS=" to build serially.
 JOBS ?= -j
 
 .PHONY: all install clean
 
 all: install
 
-# L'ordre compte : functions/ fournit la bibliothèque aux deux autres dossiers.
+# Order matters: functions/ provides the library to the other two directories.
 install:
 	@for dir in $(SUBDIRS); do \
 		$(MAKE) $(JOBS) -C $$dir || exit 1; \

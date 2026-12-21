@@ -14,7 +14,7 @@ OBJECTS := generate_matrix.o \
            Cholesky_decomposition.o \
            LDLT_decomposition.o
 
-# Dossiers qui reçoivent une copie de la bibliothèque et de l'en-tête.
+# Directories that receive a copy of the library and the header.
 DESTINATIONS := .. ../tests ../performances
 
 .PHONY: all clean

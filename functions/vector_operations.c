@@ -66,7 +66,7 @@ double *scalar_product(double *X, double *Y, int dimension) {
         return NULL;
     }
 
-    double *vector = malloc(dimension * sizeof(dimension));
+    double *vector = malloc(dimension * sizeof(double));
 
     if (!vector) {
         fprintf(stderr, "Error: Memory allocation failed for scalar_product (dimension=%d).\n", dimension);

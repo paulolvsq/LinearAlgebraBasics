@@ -7,7 +7,7 @@ PERFS := PERF_LU_decomposition \
 
 .PHONY: all clean
 
-# Compile puis exécute chaque mesure de performance dans l'ordre.
+# Build, then run each benchmark in order.
 all: $(PERFS)
 	@for perf in $(PERFS); do \
 		echo "./$$perf"; \
@@ -16,6 +16,11 @@ all: $(PERFS)
 
 PERF_%: PERF_%.c $(LIB) $(HEADER)
 	$(CC) $(CFLAGS) -o $@ $< ./$(LIB) $(LDLIBS)
+
+# The library and header are copied here by functions/Makefile.
+$(LIB) $(HEADER):
+	@echo "Error: $@ not found. Build the library first: make -C ../functions" >&2
+	@exit 1
 
 clean:
 	rm -f *.o *~ $(LIB) $(HEADER) $(PERFS)
