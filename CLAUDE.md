@@ -1,0 +1,37 @@
+# CLAUDE.md
+
+This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
+
+## Overview
+
+A C shared library (`LinearAlgebraBasics.so`) of basic linear algebra routines: matrix/vector operations, sequential and OpenMP-parallel products, and LU, QR, Cholesky, and LDLᵀ decompositions. The public API is a single header, `functions/LinearAlgebraBasics.h`.
+
+## Build, test, benchmark
+
+```sh
+make            # builds functions/ → runs tests/ → runs performances/ (in that order)
+make clean
+```
+
+- `functions/Makefile` builds `LinearAlgebraBasics.so` and **copies the `.so` and the header into the repo root, `tests/`, and `performances/`**. The tests and benchmarks link against these local copies (`./LinearAlgebraBasics.so`), so after changing library code you have to rebuild `functions/` before you rebuild or rerun the tests.
+- Run a single test: `cd functions && make && cd ../tests && make TEST_LU_decomposition && ./TEST_LU_decomposition`
+- `cd tests && make` builds and runs every `TEST_*` binary; `cd performances && make` does the same for the `PERF_*` timing programs (these are slow).
+- Tests have **no assertions**. Each one prints its results (matrices, vectors) to stdout for a person to check, so a test "passes" if it runs without crashing. To check correctness, read the output.
+- `functions/` and `tests/` compile with `-Wall -Werror`, so any warning breaks the build.
+- Compiler and flags are set once in the root `config.mk`, which each sub-Makefile includes. On macOS it picks the newest Homebrew `gcc-N` from `/opt/homebrew/bin` (Apple clang has no `-fopenmp`) and passes `-isysroot $(xcrun --show-sdk-path)`. The top-level make passes `-j` to sub-makes; use `make JOBS=` to build serially. A known, unresolved problem with running the binaries on macOS 26 exists (see commit 96a6b38).
+- Docs: `doxygen Doxyfile` regenerates `docs/html/` from `functions/`. The generated HTML is committed.
+
+## Architecture and conventions
+
+- **Matrices are flat row-major `double*` arrays**: element (i, j) is `A[i * columns + j]`. Dimensions are always passed alongside the array as separate `int` arguments (`rows, columns`, or `dimension`/`size`/`n`/`d` for square matrices and vectors).
+- **Functions return newly `malloc`'d results**, and the caller owns and frees them (see the README: freeing memory is the library user's responsibility). On invalid input or a failed allocation, functions print `Error: ...` to `stderr` and return `NULL`.
+- **Decompositions follow one pattern**: a struct in the header (`LU`, `QR`, `Cholesky`, `LDLT`) that holds a copy of `A` and the factor matrices, plus three functions: `create_X` (allocates and validates), `X_decomposition` (computes), and a free function. The free functions are named inconsistently: `LU_free`/`QR_free` versus `free_Cholesky`/`free_LDLT`. LU and QR also have `*_parallel` variants.
+- Parallel code uses OpenMP pragmas (`#pragma omp parallel for`, reductions). It lives in `parallel_*.c` and in the LU and QR decomposition files, which is why those object files get `$(OMPFLAGS)`.
+- `matrix_operations.c` also holds the solvers and higher-level routines: forward and backward substitution, `solve_LU_system`, `matrix_inverse`, determinant, and eigenvalues (iterative, with `has_converged`).
+- Every public function has a Doxygen comment (`@brief`, `@param`, `@return`) in both the header and the `.c` file. Keep both up to date.
+
+## Adding a new source file or test
+
+The Makefiles use pattern rules but list files explicitly:
+- A new library file: add its `.o` to `OBJECTS` in `functions/Makefile` and its prototypes to `LinearAlgebraBasics.h`.
+- A new test: add `TEST_name` to `TESTS` in `tests/Makefile` (it's built and run in list order). Benchmarks: add to `PERFS` in `performances/Makefile`.

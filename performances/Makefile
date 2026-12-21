@@ -1,42 +1,21 @@
-OS := $(shell uname -s)
+include ../config.mk
 
-ifeq ($(OS), Darwin)
-    GCC_VERSIONS := $(shell ls /opt/homebrew/bin/gcc-* 2>/dev/null | grep -E 'gcc-[0-9]+' || which gcc)
-    GCC := $(shell echo $(GCC_VERSIONS) | tr ' ' '\n' | grep -E 'gcc-[0-9]+' | sort -V | tail -n 1)
-    ifeq ($(GCC),)
-        GCC := gcc
-    endif
-    SDK_PATH := $(shell xcrun --show-sdk-path)
-    CC = $(GCC)
-    CFLAGS = -isysroot $(SDK_PATH) -fopenmp
-    LDFLAGS = -lm -lgomp
-else
-    CC = gcc
-    CFLAGS = -fopenmp
-    LDFLAGS = -lm
-endif
+PERFS := PERF_LU_decomposition \
+         PERF_QR_decomposition \
+         PERF_vector_matrix_product \
+         PERF_matrix_product
 
-LIB = LinearAlgebraBasics.so
+.PHONY: all clean
 
-all : PERF_LU_decomposition PERF_QR_decomposition PERF_vector_matrix_product PERF_matrix_product
-	./PERF_LU_decomposition
-	./PERF_QR_decomposition
-	./PERF_vector_matrix_product
-	./PERF_matrix_product
+# Compile puis exécute chaque mesure de performance dans l'ordre.
+all: $(PERFS)
+	@for perf in $(PERFS); do \
+		echo "./$$perf"; \
+		./$$perf || exit 1; \
+	done
 
-PERF_LU_decomposition : PERF_LU_decomposition.c
-	$(CC) $(CFLAGS) -o $@ $^ ./$(LIB) $(LDFLAGS)
+PERF_%: PERF_%.c $(LIB) $(HEADER)
+	$(CC) $(CFLAGS) -o $@ $< ./$(LIB) $(LDLIBS)
 
-PERF_QR_decomposition : PERF_QR_decomposition.c
-	$(CC) $(CFLAGS) -o $@ $^ ./$(LIB) $(LDFLAGS)
-
-PERF_vector_matrix_product : PERF_vector_matrix_product.c 
-	$(CC) $(CFLAGS) -o $@ $^ ./$(LIB) $(LDFLAGS)
-
-PERF_matrix_product : PERF_matrix_product.c
-	$(CC) $(CFLAGS) -o $@ $^ ./$(LIB) $(LDFLAGS)
-
-clean :
-	rm -f *.o *~
-	rm -f LinearAlgebraBasics.so LinearAlgebraBasics.h
-	rm -f PERF_LU_decomposition PERF_QR_decomposition PERF_vector_matrix_product PERF_matrix_product
+clean:
+	rm -f *.o *~ $(LIB) $(HEADER) $(PERFS)

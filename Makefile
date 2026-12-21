@@ -1,16 +1,20 @@
-MAKE = make -j
+SUBDIRS := functions tests performances
 
-all : install
+# Compilation parallèle par défaut ; « make JOBS= » pour la désactiver.
+JOBS ?= -j
 
-install :
-	cd functions && $(MAKE)
-	cd tests && $(MAKE)
-	cd performances && $(MAKE)
+.PHONY: all install clean
 
-clean :
-	rm -f *.o *~ *.so LinearAlgebraBasics.so LinearAlgebraBasics.h
-	cd functions && $(MAKE) clean
-	cd tests && $(MAKE) clean
-	cd performances && $(MAKE) clean
+all: install
 
-.PHONY : all install clean
+# L'ordre compte : functions/ fournit la bibliothèque aux deux autres dossiers.
+install:
+	@for dir in $(SUBDIRS); do \
+		$(MAKE) $(JOBS) -C $$dir || exit 1; \
+	done
+
+clean:
+	rm -f *.o *~ *.so LinearAlgebraBasics.h
+	@for dir in $(SUBDIRS); do \
+		$(MAKE) -C $$dir clean || exit 1; \
+	done
