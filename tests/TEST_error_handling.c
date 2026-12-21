@@ -1,0 +1,127 @@
+#include "LinearAlgebraBasics.h"
+
+/*
+ * Checks how the library reports errors: NULL pointers, invalid sizes,
+ * singular or non-symmetric matrices, zero pivots, no convergence.
+ * Each check prints "ok" or "FAIL"; the exit code is the number of failures.
+ * The library's own error messages (stderr) are part of the expected output.
+ */
+
+static int failures = 0;
+
+static void check(int condition, const char *description) {
+    printf("%s - %s\n", condition ? "ok  " : "FAIL", description);
+    if (!condition) failures++;
+}
+
+int main(void) {
+
+    /* Unbuffered stdout keeps the library's stderr messages next to the check that caused them. */
+    setvbuf(stdout, NULL, _IONBF, 0);
+
+    double A[] = {1.0, 2.0, 3.0, 4.0};
+    double B[] = {5.0, 6.0, 7.0, 8.0};
+    double singular[] = {1.0, 2.0, 2.0, 4.0};
+    double needs_pivoting[] = {0.0, 1.0, 1.0, 0.0};
+    double not_symmetric[] = {4.0, 2.0, 1.0, 3.0};
+    double rotation[] = {0.0, -1.0, 1.0, 0.0};
+    double b[] = {1.0, 2.0};
+
+    printf("##################################### MATRIX OPERATIONS #####################################\n");
+
+    check(matrices_addition(NULL, B, 2, 2) == NULL, "matrices_addition: NULL matrix -> NULL");
+    check(matrices_addition(A, B, 0, 2) == NULL, "matrices_addition: zero rows -> NULL");
+    check(matrix_scalar_multiplication(NULL, 2, 2, 1.0) == NULL, "matrix_scalar_multiplication: NULL matrix -> NULL");
+    check(matrix_transpose(A, -1, 2) == NULL, "matrix_transpose: negative rows -> NULL");
+    check(isnan(matrix_trace(NULL, 2)), "matrix_trace: NULL matrix -> NAN");
+    check(isnan(matrix_trace(A, 0)), "matrix_trace: zero dimension -> NAN");
+    check(matrix_norm(NULL, 2, 2) == -1.0, "matrix_norm: NULL matrix -> -1");
+    check(frobenius_norm(A, 0, 2) == -1.0, "frobenius_norm: zero rows -> -1");
+    check(isnan(matrix_determinant(A, 2, 3)), "matrix_determinant: non-square -> NAN");
+    check(isnan(matrix_determinant(NULL, 2, 2)), "matrix_determinant: NULL matrix -> NAN");
+    check(matrix_determinant(singular, 2, 2) == 0.0, "matrix_determinant: singular matrix -> 0");
+    check(isnan(matrix_determinant(needs_pivoting, 2, 2)), "matrix_determinant: zero pivot (no pivoting) -> NAN");
+
+    printf("##################################### CONVERGENCE AND EIGENVALUES #####################################\n");
+
+    double upper[] = {1.0, 2.0, 0.0, 3.0};
+    check(has_converged(NULL, 2, 1e-9) == -1, "has_converged: NULL matrix -> -1");
+    check(has_converged(upper, 2, 0.0) == -1, "has_converged: zero tolerance -> -1");
+    check(has_converged(upper, 2, 1e-9) == 1, "has_converged: upper triangular -> 1");
+    check(has_converged(A, 2, 1e-9) == 0, "has_converged: full matrix -> 0");
+    check(matrix_eigenvalues(A, 2, 3, 100, 1e-9) == NULL, "matrix_eigenvalues: non-square -> NULL");
+    check(matrix_eigenvalues(A, 2, 2, 100, 0.0) == NULL, "matrix_eigenvalues: zero tolerance -> NULL");
+    check(matrix_eigenvalues(rotation, 2, 2, 100, 1e-9) == NULL, "matrix_eigenvalues: complex eigenvalues, no convergence -> NULL");
+
+    printf("##################################### SUBSTITUTIONS AND SOLVERS #####################################\n");
+
+    double zero_diagonal[] = {0.0, 0.0, 1.0, 1.0};
+    check(forward_substitution(zero_diagonal, 2, b) == NULL, "forward_substitution: zero on the diagonal -> NULL");
+    check(forward_substitution(A, 0, b) == NULL, "forward_substitution: zero dimension -> NULL");
+    check(backward_substitution(zero_diagonal, 2, b) == NULL, "backward_substitution: zero on the diagonal -> NULL");
+    check(backward_substitution(A, 2, NULL) == NULL, "backward_substitution: NULL vector -> NULL");
+    check(solve_LU_system(needs_pivoting, b, 2) == NULL, "solve_LU_system: zero pivot -> NULL");
+    check(solve_LU_system(singular, b, 2) == NULL, "solve_LU_system: singular matrix -> NULL");
+    check(matrix_inverse(singular, 2) == NULL, "matrix_inverse: singular matrix -> NULL");
+    check(matrix_inverse(NULL, 2) == NULL, "matrix_inverse: NULL matrix -> NULL");
+
+    printf("##################################### PRODUCTS AND VECTORS #####################################\n");
+
+    double M23[] = {1.0, 2.0, 3.0, 4.0, 5.0, 6.0};
+    check(sequential_matrix_product(M23, 2, 3, A, 2, 2) == NULL, "sequential_matrix_product: size mismatch -> NULL");
+    check(parallel_matrix_product(M23, 2, 3, A, 2, 2) == NULL, "parallel_matrix_product: size mismatch -> NULL");
+    check(sequential_vector_matrix_product(M23, 2, 3, b, 2) == NULL, "sequential_vector_matrix_product: size mismatch -> NULL");
+    check(parallel_vector_matrix_product(M23, 2, 3, b, 2) == NULL, "parallel_vector_matrix_product: size mismatch -> NULL");
+    check(vectors_addition(A, B, 0) == NULL, "vectors_addition: zero dimension -> NULL");
+    check(scalar_product(NULL, B, 2) == NULL, "scalar_product: NULL vector -> NULL");
+    check(vector_product(A, NULL) == NULL, "vector_product: NULL vector -> NULL");
+    check(vector_norm(NULL, 2) == -1.0, "vector_norm: NULL vector -> -1");
+    check(generate_matrix_double(0, 3) == NULL, "generate_matrix_double: zero rows -> NULL");
+    check(generate_identity_matrix(-2) == NULL, "generate_identity_matrix: negative dimension -> NULL");
+
+    printf("##################################### DECOMPOSITIONS #####################################\n");
+
+    check(create_LU(M23, 2, 3) == NULL, "create_LU: non-square -> NULL");
+    check(create_LU(NULL, 2, 2) == NULL, "create_LU: NULL matrix -> NULL");
+    LU *LU_valid = create_LU(A, 2, 2);
+    check(LU_valid && LU_valid->A[3] == A[3], "create_LU: valid matrix -> structure holding a copy of A");
+    LU_free(LU_valid);
+    check(LU_decomposition(needs_pivoting, 2, 2) == NULL, "LU_decomposition: zero pivot -> NULL");
+    check(LU_decomposition_parallel(needs_pivoting, 2, 2) == NULL, "LU_decomposition_parallel: zero pivot -> NULL");
+
+    double zero_column[] = {0.0, 1.0, 0.0, 1.0};
+    check(create_QR(A, 0, 2) == NULL, "create_QR: zero rows -> NULL");
+    QR *QR_valid = create_QR(A, 2, 2);
+    check(QR_valid && QR_valid->A[3] == A[3], "create_QR: valid matrix -> structure holding a copy of A");
+    QR_free(QR_valid);
+    check(QR_decomposition(zero_column, 2, 2) == NULL, "QR_decomposition: zero column -> NULL");
+    check(QR_decomposition_parallel(zero_column, 2, 2) == NULL, "QR_decomposition_parallel: zero column -> NULL");
+
+    double not_positive_definite[] = {1.0, 2.0, 2.0, 1.0};
+    check(create_Cholesky(NULL, 2) == NULL, "create_Cholesky: NULL matrix -> NULL");
+    Cholesky *Cholesky_valid = create_Cholesky(A, 2);
+    check(Cholesky_valid && Cholesky_valid->A[3] == A[3], "create_Cholesky: valid matrix -> structure holding a copy of A");
+    free_Cholesky(Cholesky_valid);
+    check(Cholesky_decomposition(not_symmetric, 2) == NULL, "Cholesky_decomposition: not symmetric -> NULL");
+    check(Cholesky_decomposition(not_positive_definite, 2) == NULL, "Cholesky_decomposition: not positive definite -> NULL");
+
+    double ones[] = {1.0, 1.0, 1.0, 1.0};
+    check(create_LDLT(A, 0) == NULL, "create_LDLT: zero size -> NULL");
+    LDLT *LDLT_valid = create_LDLT(A, 2);
+    check(LDLT_valid && LDLT_valid->A[3] == A[3], "create_LDLT: valid matrix -> structure holding a copy of A");
+    free_LDLT(LDLT_valid);
+    check(LDLT_decomposition(not_symmetric, 2) == NULL, "LDLT_decomposition: not symmetric -> NULL");
+    check(LDLT_decomposition(ones, 2) == NULL, "LDLT_decomposition: singular (zero in D) -> NULL");
+
+    LU_free(NULL);
+    QR_free(NULL);
+    free_Cholesky(NULL);
+    free_LDLT(NULL);
+    check(1, "LU_free, QR_free, free_Cholesky, free_LDLT: NULL is accepted");
+
+    printf("##################################### SUMMARY #####################################\n");
+    printf("%d check(s) failed.\n", failures);
+
+    return failures;
+
+}

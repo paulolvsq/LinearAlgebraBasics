@@ -162,28 +162,24 @@ QR *QR_decomposition_parallel(double *A, int rows, int columns) {
 	
         QR_decomposition->R[k * columns + k] = sqrt(s);
 
+	/* R[k][k] >= sqrt(LAB_EPSILON) here, so the division is safe. */
 #pragma omp parallel for schedule(static)
         for (int j = 0; j < rows; j++) {
-
-	    if (QR_decomposition->R[k * columns + k] > LAB_EPSILON) {
-                QR_decomposition->Q[j * columns + k] = QR_decomposition->A[j * columns + k] / QR_decomposition->R[k * columns + k];
-            }
-	    else {
-                QR_decomposition->Q[j * columns + k] = 0.0;
-            }
-
+            QR_decomposition->Q[j * columns + k] = QR_decomposition->A[j * columns + k] / QR_decomposition->R[k * columns + k];
 	}
-	
-        for (int i = k + 1; i < columns; i++) {
-	    s = 0.0;
-#pragma omp parallel for reduction(+:s) schedule(static)
-            for (int j = 0; j < rows; j++) {
-                s += QR_decomposition->A[j * columns + i] * QR_decomposition->Q[j * columns + k];
-            }
-	    QR_decomposition->R[k * columns + i] = s;
+
+	/* Once Q[:, k] is known, the columns i > k are updated independently: the
+	   threads share out the columns (one parallel region per k), and each thread
+	   runs over the rows of its columns sequentially. */
 #pragma omp parallel for schedule(static)
+        for (int i = k + 1; i < columns; i++) {
+	    double dot = 0.0;
+            for (int j = 0; j < rows; j++) {
+                dot += QR_decomposition->A[j * columns + i] * QR_decomposition->Q[j * columns + k];
+            }
+	    QR_decomposition->R[k * columns + i] = dot;
 	    for (int j = 0; j < rows; j++) {
-                QR_decomposition->A[j * columns + i] -= QR_decomposition->R[k * columns + i] * QR_decomposition->Q[j * columns + k];
+                QR_decomposition->A[j * columns + i] -= dot * QR_decomposition->Q[j * columns + k];
             }
         }
 	

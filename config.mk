@@ -5,6 +5,8 @@ HEADER := LinearAlgebraBasics.h
 
 WARNINGS := -Wall -Wextra -Werror
 
+# No optimisation flag on purpose: the benchmarks measure the unoptimised code.
+
 UNAME_S := $(shell uname -s)
 
 ifeq ($(UNAME_S),Darwin)
@@ -17,8 +19,29 @@ ifeq ($(UNAME_S),Darwin)
     CFLAGS   := -isysroot $(SDK_PATH) -fopenmp
     # No -lgomp: -fopenmp already links libgomp.
     LDLIBS   := -lm
+    # Executables look for the library in their own directory, wherever they are run from.
+    LIB_LDFLAGS := -Wl,-install_name,@rpath/$(LIB)
+    # Homebrew gcc already adds -rpath @loader_path (ld would warn about a duplicate).
+    ifeq ($(shell $(CC) -dumpspecs 2>/dev/null | grep -c @loader_path),0)
+        EXE_LDFLAGS := -Wl,-rpath,@loader_path
+    endif
 else
     CC     := gcc
     CFLAGS := -fopenmp
     LDLIBS := -lm
+    LIB_LDFLAGS := -Wl,-soname,$(LIB)
+    EXE_LDFLAGS := -Wl,-rpath,'$$ORIGIN'
 endif
+
+# make DEBUG=1 (or "make debug" at the top level): debug symbols and sanitizers.
+# Undefined behaviour aborts instead of only printing a message, so a test fails.
+ifdef DEBUG
+    CFLAGS += -g -fno-omit-frame-pointer -fsanitize=address,undefined -fno-sanitize-recover=all
+    ifeq ($(UNAME_S),Darwin)
+        # LeakSanitizer hangs at exit on macOS.
+        export ASAN_OPTIONS := detect_leaks=0
+    endif
+endif
+
+# Switching between a normal and a DEBUG=1 build rebuilds the library (see functions/Makefile).
+BUILD_MODE := $(if $(DEBUG),debug,normal)

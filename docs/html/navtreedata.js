@@ -47,7 +47,7 @@ var NAVTREE =
 
 var NAVTREEINDEX =
 [
-"_cholesky__decomposition_8c.html"
+"Cholesky__decomposition_8c.html"
 ];
 
 const SYNCONMSG = 'click to disable panel synchronization';

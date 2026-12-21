@@ -1,14 +1,62 @@
 # LinearAlgebraBasics
-Basic functions for linear algebra applications
+
+A small C library of linear algebra routines, with OpenMP-parallel variants:
+
+- vector and matrix operations: addition, scaling, transpose, trace, norms, determinant;
+- sequential and parallel matrix-matrix and matrix-vector products;
+- decompositions: LU, QR (modified Gram-Schmidt), Cholesky, LDLᵀ;
+- solvers: forward and backward substitution, `Ax = b` through LU, matrix inverse;
+- eigenvalues of a square matrix (unshifted QR algorithm).
+
+The whole API is declared in `functions/LinearAlgebraBasics.h`.
+
+## Requirements
+
+- `make` and a gcc with OpenMP support. On macOS, Apple clang has no `-fopenmp`: install gcc with Homebrew (`brew install gcc`); the newest `gcc-N` in `/opt/homebrew/bin` is picked automatically.
+- For the documentation only: `doxygen` and `graphviz`.
+
+## Build and test
+
+| Command | What it does |
+|---|---|
+| `make` | Builds the library, then builds and runs the tests. |
+| `make perf` | Builds and runs the benchmarks (slow; the vector benchmark needs about 3.2 GB of RAM). |
+| `make debug` | Same as `make`, with debug symbols, AddressSanitizer and UBSan. A later `make` rebuilds without them. |
+| `make docs` | Regenerates the HTML documentation in `docs/html`. |
+| `make clean` | Removes everything that was built. |
+
+Builds run in parallel by default; `make JOBS=` builds serially.
+
+The build produces `LinearAlgebraBasics.so` and copies it, with `LinearAlgebraBasics.h`, to the repository root. To use it in a program:
+
+```sh
+gcc -fopenmp main.c -I/path/to/LinearAlgebraBasics /path/to/LinearAlgebraBasics/LinearAlgebraBasics.so -lm \
+    -Wl,-rpath,/path/to/LinearAlgebraBasics
+```
+
+The library is compiled without optimisation flags on purpose, so that the benchmarks measure the code as written.
+
+### Tests
+
+Each test prints its results; `make` compares every output (stdout and stderr) with its reference in `tests/expected/` and prints one line per test and a final report such as `14/14 tests run, 14/14 passed`. On a mismatch it shows the differing lines and the full output is kept in `tests/results/`.
+
+- `TEST_error_handling` checks how every function reports invalid input, and `TEST_properties` checks mathematical identities (A = LU, QᵀQ = I, A·A⁻¹ = I, parallel = sequential…) on random matrices with a fixed seed. Both also fail on their own if a check fails.
+- After a change that legitimately alters an output, check the new output, then record it with `make -C tests references`.
+- A test is stopped after 60 seconds; set `TEST_TIMEOUT` to change this.
+
+### Benchmarks
+
+Each benchmark times the sequential and parallel versions with `omp_get_wtime()`, prints the speedup and fails if the two results disagree (for LU, if either factorisation does not reproduce A).
+
+## Conventions
+
+- Matrices are flat row-major `double` arrays: element (i, j) of a `rows x columns` matrix is `A[i * columns + j]`.
+- Functions return newly allocated results: freeing them is the caller's responsibility (`LU_free`, `QR_free`, `free_Cholesky`, `free_LDLT` for the decomposition structures).
+- On invalid input, functions print an `Error: ...` message on stderr and return `NULL`. Functions returning a number return `NAN` when `-1` would be a valid result (`matrix_trace`, `matrix_determinant`; test with `isnan()`) and `-1` for norms. The determinant of a singular matrix is `0`.
+- LU works on square matrices only and does not pivot: it fails on a zero pivot before the last row, even for some invertible matrices such as `[[0, 1], [1, 0]]`.
+- `LAB_EPSILON` (default `1e-10`) is the tolerance below which a pivot or a diagonal entry counts as zero; rebuild the library with `-DLAB_EPSILON=...` to change it.
+- `generate_matrix_double` draws from `rand()`, seeded once from the time, or from the `LAB_SEED` environment variable for reproducible runs (`LAB_SEED=42 ./program`).
 
 ## Documentation
-- The documentation is generated in the docs directory
-- You can open with your navigator the docs/html/index.html file
-- Go to : Linear Algebra Basics / Files / functions 
 
-## How to build ? 
-- Clone the repo
-- Make
-- Wait a few minutes for the tests to pass 
-- You'll get the LinearAlgebraBasics.so and the LinearAlgebraBasics.h
-- The responsibility of allocating and freeing memory by calling a function is left to the user of the library
+Open `docs/html/index.html` in a browser (regenerate it with `make docs`).

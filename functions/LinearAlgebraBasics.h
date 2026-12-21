@@ -127,7 +127,7 @@ typedef struct Cholesky {
  * - D is the diagonal matrix containing the diagonal elements of the decomposition,
  * - Lᵀ is the transpose of the lower triangular matrix.
  *
- * The decomposition satisfies \( A = L \cdot D \cdot L^T \).
+ * The decomposition satisfies A = L * D * Lᵀ.
  *
  * @struct LDLT
  * @var LDLT::size
@@ -179,7 +179,7 @@ LDLT *create_LDLT(double *A, int size);
  * - D: a diagonal matrix,
  * - Lᵀ: the transpose of the lower triangular matrix.
  *
- * The decomposition satisfies \( A = L \cdot D \cdot L^T \).
+ * The decomposition satisfies A = L * D * Lᵀ.
  *
  * The function checks if the input matrix is symmetric (up to LAB_NOT_EQUAL) before performing the decomposition.
  *
@@ -226,7 +226,7 @@ Cholesky *create_Cholesky(double *A, int size);
  * @brief Performs Cholesky decomposition on a symmetric positive-definite matrix.
  *
  * This function decomposes a symmetric positive-definite matrix A into a lower triangular matrix L
- * such that \( A = L \cdot L^T \). The resulting matrices L and Lᵀ are stored in the Cholesky structure.
+ * such that A = L * Lᵀ. The resulting matrices L and Lᵀ are stored in the Cholesky structure.
  *
  * The function checks if the input matrix is symmetric (up to LAB_NOT_EQUAL) and positive definite before performing the decomposition.
  *
@@ -628,7 +628,7 @@ double *solve_LU_system(double *A, double *b, int d);
  *         null pointers, LU decomposition failure, or memory allocation errors.
  */
 
-double *matrix_inverse(double *A, int n);
+double *matrix_inverse(double *A, int d);
 
 /**
  * @brief Checks if a square matrix H has converged based on a given tolerance.
@@ -674,12 +674,13 @@ LU *create_LU(double *A, int rows, int columns);
  * No pivoting is done: if a pivot U[i][i] with i < rows - 1 is below LAB_EPSILON,
  * the decomposition stops (e.g. [[0, 1], [1, 0]], although invertible). A zero
  * last pivot is kept, since it is not used as a divisor (singular matrix).
+ * A NaN or infinite pivot (overflow) also stops the decomposition.
  *
  * @param rows Number of rows in the matrix (must be positive and equal to columns).
  * @param columns Number of columns in the matrix (must be positive and equal to rows).
  *
  * @return Pointer to the LU structure containing L and U matrices on success,
- *         or NULL on failure due to invalid or non-square dimensions, a zero pivot,
+ *         or NULL on failure due to invalid or non-square dimensions, a zero or non-finite pivot,
  *         or memory allocation errors.
  */
 
@@ -696,12 +697,13 @@ LU *LU_decomposition(double *A, int rows, int columns);
  * No pivoting is done: if a pivot U[i][i] with i < rows - 1 is below LAB_EPSILON,
  * the decomposition stops (e.g. [[0, 1], [1, 0]], although invertible). A zero
  * last pivot is kept, since it is not used as a divisor (singular matrix).
+ * A NaN or infinite pivot (overflow) also stops the decomposition.
  *
  * @param rows Number of rows in the matrix (must be positive and equal to columns).
  * @param columns Number of columns in the matrix (must be positive and equal to rows).
  *
  * @return Pointer to the LU structure containing L and U matrices on success,
- *         or NULL on failure due to invalid or non-square dimensions, a zero pivot,
+ *         or NULL on failure due to invalid or non-square dimensions, a zero or non-finite pivot,
  *         or memory allocation errors.
  */
 

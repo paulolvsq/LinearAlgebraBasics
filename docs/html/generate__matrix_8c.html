@@ -112,23 +112,23 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('generate__matr
   <div class="headertitle"><div class="title">generate_matrix.c File Reference</div></div>
 </div><!--header-->
 <div class="contents">
-<div class="textblock"><code>#include &quot;<a class="el" href="_linear_algebra_basics_8h_source.html">LinearAlgebraBasics.h</a>&quot;</code><br />
+<div class="textblock"><code>#include &quot;<a class="el" href="LinearAlgebraBasics_8h_source.html">LinearAlgebraBasics.h</a>&quot;</code><br />
 </div><div class="textblock"><div class="dynheader">
 Include dependency graph for generate_matrix.c:</div>
 <div class="dyncontent">
 <div class="center"><img src="generate__matrix_8c__incl.png" border="0" usemap="#afunctions_2generate__matrix_8c" loading="lazy" alt=""/></div>
 <map name="afunctions_2generate__matrix_8c" id="afunctions_2generate__matrix_8c">
 <area shape="rect" title=" " alt="" coords="98,5,226,46"/>
-<area shape="rect" href="_linear_algebra_basics_8h.html" title=" " alt="" coords="86,94,238,120"/>
-<area shape="poly" title=" " alt="" coords="165,46,165,78,160,78,160,46"/>
+<area shape="rect" href="LinearAlgebraBasics_8h.html" title=" " alt="" coords="86,94,238,120"/>
+<area shape="poly" title=" " alt="" coords="164,44,165,79,160,77,161,49"/>
 <area shape="rect" title=" " alt="" coords="5,168,66,193"/>
-<area shape="poly" title=" " alt="" coords="142,123,71,162,69,157,139,118"/>
+<area shape="poly" title=" " alt="" coords="142,122,71,162,69,157,139,118"/>
 <area shape="rect" title=" " alt="" coords="89,168,152,193"/>
-<area shape="poly" title=" " alt="" coords="158,121,138,156,133,153,153,119"/>
+<area shape="poly" title=" " alt="" coords="158,119,137,156,133,152,153,121"/>
 <area shape="rect" title=" " alt="" coords="176,168,234,193"/>
-<area shape="poly" title=" " alt="" coords="171,119,192,153,188,156,167,121"/>
+<area shape="poly" title=" " alt="" coords="170,118,192,155,187,154,168,122"/>
 <area shape="rect" title=" " alt="" coords="258,168,320,193"/>
-<area shape="poly" title=" " alt="" coords="185,118,255,157,253,162,182,123"/>
+<area shape="poly" title=" " alt="" coords="184,118,257,159,252,160,183,123"/>
 </map>
 </div>
 </div>
@@ -188,31 +188,31 @@ Functions</h2></td></tr>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>Pointer to the generated identity matrix on success, or NULL on failure due to invalid dimension or memory allocation errors. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="generate__matrix_8c_source.html#l00054">54</a> of file <a class="el" href="generate__matrix_8c_source.html">generate_matrix.c</a>.</p>
-<div class="fragment"><div class="line"><span class="lineno">   54</span>                                                 {</div>
-<div class="line"><span class="lineno">   55</span> </div>
-<div class="line"><span class="lineno">   56</span>    <span class="keywordflow">if</span> (dimension &lt;= 0) {</div>
-<div class="line"><span class="lineno">   57</span>        fprintf(stderr, <span class="stringliteral">&quot;Error: Invalid dimension (%d). Must be strictly positive.\n&quot;</span>, dimension);</div>
-<div class="line"><span class="lineno">   58</span>        <span class="keywordflow">return</span> NULL;</div>
-<div class="line"><span class="lineno">   59</span>    }</div>
-<div class="line"><span class="lineno">   60</span> </div>
-<div class="line"><span class="lineno">   61</span>    <span class="keywordtype">double</span> *matrix = malloc((<span class="keywordtype">size_t</span>)dimension * dimension * <span class="keyword">sizeof</span>(<span class="keywordtype">double</span>));</div>
-<div class="line"><span class="lineno">   62</span> </div>
-<div class="line"><span class="lineno">   63</span>    <span class="keywordflow">if</span> (!matrix) {</div>
-<div class="line"><span class="lineno">   64</span>        fprintf(stderr, <span class="stringliteral">&quot;Error: Memory allocation failed for identity matrix of size %dx%d.\n&quot;</span>, dimension, dimension);</div>
-<div class="line"><span class="lineno">   65</span>        <span class="keywordflow">return</span> NULL;</div>
-<div class="line"><span class="lineno">   66</span>    }</div>
-<div class="line"><span class="lineno">   67</span> </div>
-<div class="line"><span class="lineno">   68</span>    <span class="keywordflow">for</span> (<span class="keywordtype">int</span> i = 0; i &lt; dimension; i++) {</div>
-<div class="line"><span class="lineno">   69</span>    <span class="keywordflow">for</span> (<span class="keywordtype">int</span> j = 0; j &lt; dimension; j++) {</div>
-<div class="line"><span class="lineno">   70</span>        <span class="keywordflow">if</span> (i == j) matrix[i * dimension + j] = 1.0;</div>
-<div class="line"><span class="lineno">   71</span>        <span class="keywordflow">else</span> matrix[i * dimension + j] = 0.0;</div>
-<div class="line"><span class="lineno">   72</span>    }</div>
-<div class="line"><span class="lineno">   73</span>    }</div>
-<div class="line"><span class="lineno">   74</span>    </div>
-<div class="line"><span class="lineno">   75</span>    <span class="keywordflow">return</span> matrix;</div>
-<div class="line"><span class="lineno">   76</span>    </div>
-<div class="line"><span class="lineno">   77</span>}</div>
+<p class="definition">Definition at line <a class="el" href="generate__matrix_8c_source.html#l00065">65</a> of file <a class="el" href="generate__matrix_8c_source.html">generate_matrix.c</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">   65</span>                                                 {</div>
+<div class="line"><span class="lineno">   66</span> </div>
+<div class="line"><span class="lineno">   67</span>    <span class="keywordflow">if</span> (dimension &lt;= 0) {</div>
+<div class="line"><span class="lineno">   68</span>        fprintf(stderr, <span class="stringliteral">&quot;Error: Invalid dimension (%d). Must be strictly positive.\n&quot;</span>, dimension);</div>
+<div class="line"><span class="lineno">   69</span>        <span class="keywordflow">return</span> NULL;</div>
+<div class="line"><span class="lineno">   70</span>    }</div>
+<div class="line"><span class="lineno">   71</span> </div>
+<div class="line"><span class="lineno">   72</span>    <span class="keywordtype">double</span> *matrix = malloc((<span class="keywordtype">size_t</span>)dimension * dimension * <span class="keyword">sizeof</span>(<span class="keywordtype">double</span>));</div>
+<div class="line"><span class="lineno">   73</span> </div>
+<div class="line"><span class="lineno">   74</span>    <span class="keywordflow">if</span> (!matrix) {</div>
+<div class="line"><span class="lineno">   75</span>        fprintf(stderr, <span class="stringliteral">&quot;Error: Memory allocation failed for identity matrix of size %dx%d.\n&quot;</span>, dimension, dimension);</div>
+<div class="line"><span class="lineno">   76</span>        <span class="keywordflow">return</span> NULL;</div>
+<div class="line"><span class="lineno">   77</span>    }</div>
+<div class="line"><span class="lineno">   78</span> </div>
+<div class="line"><span class="lineno">   79</span>    <span class="keywordflow">for</span> (<span class="keywordtype">int</span> i = 0; i &lt; dimension; i++) {</div>
+<div class="line"><span class="lineno">   80</span>    <span class="keywordflow">for</span> (<span class="keywordtype">int</span> j = 0; j &lt; dimension; j++) {</div>
+<div class="line"><span class="lineno">   81</span>        <span class="keywordflow">if</span> (i == j) matrix[i * dimension + j] = 1.0;</div>
+<div class="line"><span class="lineno">   82</span>        <span class="keywordflow">else</span> matrix[i * dimension + j] = 0.0;</div>
+<div class="line"><span class="lineno">   83</span>    }</div>
+<div class="line"><span class="lineno">   84</span>    }</div>
+<div class="line"><span class="lineno">   85</span>    </div>
+<div class="line"><span class="lineno">   86</span>    <span class="keywordflow">return</span> matrix;</div>
+<div class="line"><span class="lineno">   87</span>    </div>
+<div class="line"><span class="lineno">   88</span>}</div>
 </div><!-- fragment -->
 </div>
 </div>
@@ -237,6 +237,7 @@ Functions</h2></td></tr>
 
 <p>Generates a matrix with random double values between 0 and DOUBLE. </p>
 <p>This function creates a matrix of size rows x columns, where each element is a random double value in the range [0, DOUBLE].</p>
+<p>The generator is seeded once, on the first call: with the LAB_SEED environment variable if it is set (reproducible runs, e.g. LAB_SEED=42 ./program), otherwise with the current time. Later calls continue the same sequence, so two matrices generated in a row are different.</p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramname">rows</td><td>Number of rows in the matrix (must be positive). </td></tr>
@@ -246,30 +247,36 @@ Functions</h2></td></tr>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>Pointer to the generated matrix on success, or NULL on failure due to invalid dimensions or memory allocation errors. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="generate__matrix_8c_source.html#l00018">18</a> of file <a class="el" href="generate__matrix_8c_source.html">generate_matrix.c</a>.</p>
-<div class="fragment"><div class="line"><span class="lineno">   18</span>                                                       {</div>
-<div class="line"><span class="lineno">   19</span> </div>
-<div class="line"><span class="lineno">   20</span>    <span class="keywordflow">if</span> (rows &lt;= 0 || columns &lt;= 0) {</div>
-<div class="line"><span class="lineno">   21</span>        fprintf(stderr, <span class="stringliteral">&quot;Error: invalid dimensions (rows=%d, columns=%d). Both must be positive..\n&quot;</span>, rows, columns);</div>
-<div class="line"><span class="lineno">   22</span>        <span class="keywordflow">return</span> NULL;</div>
-<div class="line"><span class="lineno">   23</span>    }</div>
+<p class="definition">Definition at line <a class="el" href="generate__matrix_8c_source.html#l00023">23</a> of file <a class="el" href="generate__matrix_8c_source.html">generate_matrix.c</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">   23</span>                                                       {</div>
 <div class="line"><span class="lineno">   24</span> </div>
-<div class="line"><span class="lineno">   25</span>    <span class="keywordtype">double</span> *matrix = malloc((<span class="keywordtype">size_t</span>)rows * columns * <span class="keyword">sizeof</span>(<span class="keywordtype">double</span>));</div>
-<div class="line"><span class="lineno">   26</span> </div>
-<div class="line"><span class="lineno">   27</span>    <span class="keywordflow">if</span> (!matrix) {</div>
-<div class="line"><span class="lineno">   28</span>        fprintf(stderr, <span class="stringliteral">&quot;Error: memory allocation failed for a matrix of size %dx%d.\n&quot;</span>, rows, columns);</div>
-<div class="line"><span class="lineno">   29</span>        <span class="keywordflow">return</span> NULL;</div>
-<div class="line"><span class="lineno">   30</span>    }</div>
-<div class="line"><span class="lineno">   31</span>    </div>
-<div class="line"><span class="lineno">   32</span>    srand(time(NULL));</div>
-<div class="line"><span class="lineno">   33</span> </div>
-<div class="line"><span class="lineno">   34</span>    <span class="keywordflow">for</span> (<span class="keywordtype">int</span> i = 0; i &lt; rows; i++) </div>
-<div class="line"><span class="lineno">   35</span>    <span class="keywordflow">for</span> (<span class="keywordtype">int</span> j = 0; j &lt; columns; j++) </div>
-<div class="line"><span class="lineno">   36</span>        matrix[i * columns + j] = (<span class="keywordtype">double</span>) (rand()) / RAND_MAX * <a class="code hl_define" href="#a8747af38b86aa2bbcda2f1b1aa0888c2">DOUBLE</a>;    </div>
-<div class="line"><span class="lineno">   37</span> </div>
-<div class="line"><span class="lineno">   38</span>     <span class="keywordflow">return</span> matrix;</div>
-<div class="line"><span class="lineno">   39</span> </div>
-<div class="line"><span class="lineno">   40</span>}</div>
+<div class="line"><span class="lineno">   25</span>    <span class="keywordflow">if</span> (rows &lt;= 0 || columns &lt;= 0) {</div>
+<div class="line"><span class="lineno">   26</span>        fprintf(stderr, <span class="stringliteral">&quot;Error: invalid dimensions (rows=%d, columns=%d). Both must be positive..\n&quot;</span>, rows, columns);</div>
+<div class="line"><span class="lineno">   27</span>        <span class="keywordflow">return</span> NULL;</div>
+<div class="line"><span class="lineno">   28</span>    }</div>
+<div class="line"><span class="lineno">   29</span> </div>
+<div class="line"><span class="lineno">   30</span>    <span class="keywordtype">double</span> *matrix = malloc((<span class="keywordtype">size_t</span>)rows * columns * <span class="keyword">sizeof</span>(<span class="keywordtype">double</span>));</div>
+<div class="line"><span class="lineno">   31</span> </div>
+<div class="line"><span class="lineno">   32</span>    <span class="keywordflow">if</span> (!matrix) {</div>
+<div class="line"><span class="lineno">   33</span>        fprintf(stderr, <span class="stringliteral">&quot;Error: memory allocation failed for a matrix of size %dx%d.\n&quot;</span>, rows, columns);</div>
+<div class="line"><span class="lineno">   34</span>        <span class="keywordflow">return</span> NULL;</div>
+<div class="line"><span class="lineno">   35</span>    }</div>
+<div class="line"><span class="lineno">   36</span>    </div>
+<div class="line"><span class="lineno">   37</span>    <span class="keyword">static</span> <span class="keywordtype">int</span> seeded = 0;</div>
+<div class="line"><span class="lineno">   38</span> </div>
+<div class="line"><span class="lineno">   39</span>    <span class="keywordflow">if</span> (!seeded) {</div>
+<div class="line"><span class="lineno">   40</span>        <span class="keyword">const</span> <span class="keywordtype">char</span> *seed = getenv(<span class="stringliteral">&quot;LAB_SEED&quot;</span>);</div>
+<div class="line"><span class="lineno">   41</span>        srand(seed ? (<span class="keywordtype">unsigned</span> <span class="keywordtype">int</span>) strtoul(seed, NULL, 10) : (<span class="keywordtype">unsigned</span> <span class="keywordtype">int</span>) time(NULL));</div>
+<div class="line"><span class="lineno">   42</span>        seeded = 1;</div>
+<div class="line"><span class="lineno">   43</span>    }</div>
+<div class="line"><span class="lineno">   44</span> </div>
+<div class="line"><span class="lineno">   45</span>    <span class="keywordflow">for</span> (<span class="keywordtype">int</span> i = 0; i &lt; rows; i++) </div>
+<div class="line"><span class="lineno">   46</span>    <span class="keywordflow">for</span> (<span class="keywordtype">int</span> j = 0; j &lt; columns; j++) </div>
+<div class="line"><span class="lineno">   47</span>        matrix[i * columns + j] = (<span class="keywordtype">double</span>) (rand()) / RAND_MAX * <a class="code hl_define" href="#a8747af38b86aa2bbcda2f1b1aa0888c2">DOUBLE</a>;    </div>
+<div class="line"><span class="lineno">   48</span> </div>
+<div class="line"><span class="lineno">   49</span>     <span class="keywordflow">return</span> matrix;</div>
+<div class="line"><span class="lineno">   50</span> </div>
+<div class="line"><span class="lineno">   51</span>}</div>
 <div class="ttc" id="agenerate__matrix_8c_html_a8747af38b86aa2bbcda2f1b1aa0888c2"><div class="ttname"><a href="#a8747af38b86aa2bbcda2f1b1aa0888c2">DOUBLE</a></div><div class="ttdeci">#define DOUBLE</div><div class="ttdef"><b>Definition</b> <a href="generate__matrix_8c_source.html#l00002">generate_matrix.c:2</a></div></div>
 </div><!-- fragment -->
 </div>

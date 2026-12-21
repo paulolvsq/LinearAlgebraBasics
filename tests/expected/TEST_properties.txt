@@ -1,0 +1,25 @@
+##################################### LU #####################################
+ok   - LU_decomposition: L * U = A
+ok   - LU_decomposition_parallel: L * U = A
+##################################### SOLVERS #####################################
+ok   - solve_LU_system: A * x = b
+ok   - forward_substitution: L * y = b
+ok   - backward_substitution: U * z = b
+ok   - matrix_inverse: A * A^-1 = I
+##################################### QR #####################################
+ok   - QR_decomposition: Q * R = A (40 x 25)
+ok   - QR_decomposition: Q^T * Q = I
+ok   - QR_decomposition_parallel: Q * R = A (40 x 25)
+ok   - QR_decomposition_parallel: Q^T * Q = I
+##################################### CHOLESKY AND LDLT #####################################
+ok   - Cholesky_decomposition: L * L^T = A
+ok   - LDLT_decomposition: L * D * L^T = A
+##################################### PARALLEL PRODUCTS #####################################
+ok   - parallel_matrix_product: identical to sequential_matrix_product (300 x 300)
+ok   - parallel_vector_matrix_product: identical to sequential_vector_matrix_product
+##################################### EIGENVALUES #####################################
+Info: matrix_eigenvalues converged in 70 iteration(s).
+ok   - matrix_eigenvalues: sum = trace
+ok   - matrix_eigenvalues: product = determinant
+##################################### SUMMARY #####################################
+0 check(s) failed.

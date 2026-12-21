@@ -17,7 +17,7 @@ all: $(PERFS)
 	done
 
 PERF_%: PERF_%.c $(LIB) $(HEADER)
-	$(CC) $(CFLAGS) -o $@ $< ./$(LIB) $(LDLIBS)
+	$(CC) $(CFLAGS) $(EXE_LDFLAGS) -o $@ $< ./$(LIB) $(LDLIBS)
 
 # The library and header are copied here by functions/Makefile.
 $(LIB) $(HEADER):

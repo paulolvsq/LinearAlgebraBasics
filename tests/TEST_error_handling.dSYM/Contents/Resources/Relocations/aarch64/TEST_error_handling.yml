@@ -1,0 +1,9 @@
+---
+triple:          'arm64-apple-darwin'
+binary-path:     TEST_error_handling
+relocations:
+  - { offset: 0x19, size: 0x8, addend: 0x0, symName: _check, symObjAddr: 0x0, symBinAddr: 0x100003FC0, symSize: 0xA0 }
+  - { offset: 0x1FD, size: 0x8, addend: 0x0, symName: _failures, symObjAddr: 0x7940, symBinAddr: 0x10000DC60, symSize: 0x0 }
+  - { offset: 0x229, size: 0x8, addend: 0x0, symName: _main, symObjAddr: 0xA0, symBinAddr: 0x100004060, symSize: 0x1B30 }
+  - { offset: 0x427, size: 0x8, addend: 0x0, symName: _check, symObjAddr: 0x0, symBinAddr: 0x100003FC0, symSize: 0xA0 }
+...

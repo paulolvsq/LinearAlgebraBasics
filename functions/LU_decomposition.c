@@ -71,12 +71,13 @@ LU *create_LU(double *A, int rows, int columns) {
  * No pivoting is done: if a pivot U[i][i] with i < rows - 1 is below LAB_EPSILON,
  * the decomposition stops (e.g. [[0, 1], [1, 0]], although invertible). A zero
  * last pivot is kept, since it is not used as a divisor (singular matrix).
+ * A NaN or infinite pivot (overflow) also stops the decomposition.
  *
  * @param rows Number of rows in the matrix (must be positive and equal to columns).
  * @param columns Number of columns in the matrix (must be positive and equal to rows).
  *
  * @return Pointer to the LU structure containing L and U matrices on success,
- *         or NULL on failure due to invalid or non-square dimensions, a zero pivot,
+ *         or NULL on failure due to invalid or non-square dimensions, a zero or non-finite pivot,
  *         or memory allocation errors.
  */
 
@@ -109,6 +110,12 @@ LU *LU_decomposition(double *A, int rows, int columns) {
             }
         }
 
+        if (!isfinite(LU_decomposition->U[i * columns + i])) {
+            fprintf(stderr, "Error: Non-finite pivot at row %d in %s (overflow).\n", i, __func__);
+            LU_free(LU_decomposition);
+            return NULL;
+        }
+
         if (i < rows - 1 && fabs(LU_decomposition->U[i * columns + i]) < LAB_EPSILON) {
             fprintf(stderr, "Error: Zero pivot at row %d in %s (no pivoting is implemented).\n", i, __func__);
             LU_free(LU_decomposition);
@@ -139,12 +146,13 @@ LU *LU_decomposition(double *A, int rows, int columns) {
  * No pivoting is done: if a pivot U[i][i] with i < rows - 1 is below LAB_EPSILON,
  * the decomposition stops (e.g. [[0, 1], [1, 0]], although invertible). A zero
  * last pivot is kept, since it is not used as a divisor (singular matrix).
+ * A NaN or infinite pivot (overflow) also stops the decomposition.
  *
  * @param rows Number of rows in the matrix (must be positive and equal to columns).
  * @param columns Number of columns in the matrix (must be positive and equal to rows).
  *
  * @return Pointer to the LU structure containing L and U matrices on success,
- *         or NULL on failure due to invalid or non-square dimensions, a zero pivot,
+ *         or NULL on failure due to invalid or non-square dimensions, a zero or non-finite pivot,
  *         or memory allocation errors.
  */
 
@@ -180,6 +188,12 @@ LU *LU_decomposition_parallel(double *A, int rows, int columns) {
                 sum += LU_decomposition->L[i * columns + k] * LU_decomposition->U[k * columns + j];
             }
             LU_decomposition->U[i * columns + j] = A[i * columns + j] - sum;
+        }
+
+        if (!isfinite(LU_decomposition->U[i * columns + i])) {
+            fprintf(stderr, "Error: Non-finite pivot at row %d in %s (overflow).\n", i, __func__);
+            LU_free(LU_decomposition);
+            return NULL;
         }
 
         if (i < rows - 1 && fabs(LU_decomposition->U[i * columns + i]) < LAB_EPSILON) {

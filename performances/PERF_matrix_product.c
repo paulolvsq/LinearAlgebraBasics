@@ -5,10 +5,12 @@
    relative to the largest absolute value of the sequential result. */
 #define TOLERANCE 1e-8
 
-/* max |X - Y| / max |X| over n values (absolute difference if X is all zeros). */
+/* max |X - Y| / max |X| over n values (absolute difference if X is all zeros);
+   INFINITY if a value is NaN or infinite (fmax would silently ignore a NaN). */
 static double relative_difference(const double *X, const double *Y, size_t n) {
     double difference = 0.0, scale = 0.0;
     for (size_t i = 0; i < n; i++) {
+        if (!isfinite(X[i]) || !isfinite(Y[i])) return INFINITY;
         difference = fmax(difference, fabs(X[i] - Y[i]));
         scale = fmax(scale, fabs(X[i]));
     }

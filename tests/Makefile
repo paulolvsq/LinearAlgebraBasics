@@ -13,7 +13,9 @@ TESTS := TEST_generate_matrix \
          TEST_parallel_vector_matrix_product \
          TEST_parallel_matrix_product \
          TEST_Cholesky \
-         TEST_LDLT
+         TEST_LDLT \
+         TEST_error_handling \
+         TEST_properties
 
 # Tests with random output: only their exit code is checked.
 NO_REFERENCE := TEST_generate_matrix
@@ -32,7 +34,7 @@ references: $(TESTS)
 	@./run_tests.sh --update $(TESTS)
 
 TEST_%: TEST_%.c $(LIB) $(HEADER)
-	$(CC) $(CFLAGS) -o $@ $< ./$(LIB) $(LDLIBS)
+	$(CC) $(CFLAGS) $(EXE_LDFLAGS) -o $@ $< ./$(LIB) $(LDLIBS)
 
 # The library and header are copied here by functions/Makefile.
 $(LIB) $(HEADER):

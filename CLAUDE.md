@@ -9,20 +9,25 @@ A C shared library (`LinearAlgebraBasics.so`) of basic linear algebra routines: 
 ## Build, test, benchmark
 
 ```sh
-make            # builds functions/ → runs tests/ → runs performances/ (in that order)
+make            # builds functions/, then builds and runs tests/
+make perf       # builds functions/, then builds and runs performances/ (slow)
+make debug      # like make, with -g and AddressSanitizer/UBSan (DEBUG=1)
+make docs       # regenerates docs/html from scratch with doxygen
 make clean
 ```
 
-- `functions/Makefile` builds `LinearAlgebraBasics.so` and **copies the `.so` and the header into the repo root, `tests/`, and `performances/`**. The tests and benchmarks link against these local copies (`./LinearAlgebraBasics.so`), so after changing library code you have to rebuild `functions/` before you rebuild or rerun the tests.
+- `functions/Makefile` builds `LinearAlgebraBasics.so` and **copies the `.so` and the header into the repo root, `tests/`, and `performances/`**. The tests and benchmarks link against these local copies, so after changing library code you have to rebuild `functions/` before you rebuild or rerun the tests. The library's install name is `@rpath/LinearAlgebraBasics.so` (`-soname` on Linux) and executables carry an rpath to their own directory, so they run from any working directory.
 - Run a single test: `make -C functions && make -C tests TEST_LU_decomposition && (cd tests && ./TEST_LU_decomposition)` (raw output), or `cd tests && ./run_tests.sh TEST_LU_decomposition` (compared to its reference).
 - `cd tests && make` builds and runs every `TEST_*` binary; `cd performances && make` does the same for the `PERF_*` timing programs (these are slow; the vector benchmark needs about 3.2 GB of RAM). Each benchmark times with `omp_get_wtime()`, prints the speedup, and exits non-zero if the parallel result differs from the sequential one by more than `TOLERANCE` (relative).
-- Tests have no assertions; they print results. `tests/run_tests.sh` (called by `make` in `tests/`) runs each test, captures stdout+stderr into `tests/results/TEST_x.out`, and compares it byte-for-byte with the reference `tests/expected/TEST_x.txt`. It prints one status line per test, a final report (`N/N tests run, M/N passed`) and a diff for each mismatch, and exits non-zero on any failure, which stops the top-level build.
+- `TEST_error_handling` (every error path) and `TEST_properties` (LU/QR/Cholesky/LDLT/inverse identities and parallel = sequential, on seeded random matrices) check their own results and exit with the number of failed checks; the other tests have no assertions and only print results. Comparison helpers must treat NaN/infinity as a failure: `fmax` silently ignores NaN, which once hid a broken LU. `tests/run_tests.sh` (called by `make` in `tests/`) runs each test, captures stdout+stderr into `tests/results/TEST_x.out`, and compares it byte-for-byte with the reference `tests/expected/TEST_x.txt`. It prints one status line per test, a final report (`N/N tests run, M/N passed`) and a diff for each mismatch, and exits non-zero on any failure, which stops the top-level build.
 - `make -C tests references` re-records the references from the current outputs. Only do this when the new output has been verified as correct, since it redefines what "correct" means.
 - Each test is killed after `TEST_TIMEOUT` seconds (default 60) and reported as timed out.
 - Tests listed in `NO_REFERENCE` (`tests/Makefile`, currently `TEST_generate_matrix`, whose output is random) are checked on exit code only.
 - `functions/`, `tests/` and `performances/` compile with `-Wall -Wextra -Werror`, so any warning breaks the build.
 - Compiler and flags are set once in the root `config.mk`, which each sub-Makefile includes. On macOS it picks the newest Homebrew `gcc-N` from `/opt/homebrew/bin` (Apple clang has no `-fopenmp`) and passes `-isysroot $(xcrun --show-sdk-path)`. The top-level make passes `-j` to sub-makes; use `make JOBS=` to build serially.
-- Docs: `doxygen Doxyfile` regenerates `docs/html/` from `functions/`. The generated HTML is committed.
+- No optimisation flag on purpose (the user wants the benchmarks to measure unoptimised code): don't add `-O2`.
+- `make DEBUG=1` / `make debug`: `functions/Makefile` keeps a `.build-normal` or `.build-debug` stamp, so switching modes rebuilds the library. On macOS, `ASAN_OPTIONS=detect_leaks=0` is exported (LeakSanitizer hangs at exit).
+- Docs: `make docs` regenerates `docs/html/` from `functions/` (Doxygen must report no warnings). The generated HTML is committed.
 
 ## Architecture and conventions
 
@@ -32,8 +37,8 @@ make clean
 - Zero tests (pivots, diagonals, squared column norms) all use `LAB_EPSILON` from the header (default `1e-10`, absolute). Don't hard-code a new epsilon. Symmetry checks (Cholesky, LDLT) use `LAB_NOT_EQUAL(a, b)`, which is relative to the values' magnitude.
 - `generate_matrix_double` seeds `rand()` once, on its first call: from the `LAB_SEED` environment variable if set (reproducible runs, e.g. `LAB_SEED=42 ./PERF_LU_decomposition`), otherwise from the time.
 - Library functions must not print to stdout, which is the caller's output (and the tests' compared output); diagnostics go to stderr.
-- LU (`create_LU`) accepts only square matrices and does **no pivoting**: it returns `NULL` on a zero pivot before the last row (e.g. `[[0,1],[1,0]]`), so `matrix_determinant`, `solve_LU_system` and `matrix_inverse` fail on such matrices too.
-- Parallel code uses OpenMP pragmas (`#pragma omp parallel for`, reductions). Accumulators must be declared inside the parallel loop (a shared `value` declared outside once caused a data race in the parallel products). It lives in `parallel_*.c` and in the LU and QR decomposition files (compiled with `-fopenmp`, like everything else).
+- LU (`create_LU`) accepts only square matrices and does **no pivoting**: it returns `NULL` on a zero pivot before the last row (e.g. `[[0,1],[1,0]]`), so `matrix_determinant`, `solve_LU_system` and `matrix_inverse` fail on such matrices too. A NaN/infinite pivot (overflow) also returns `NULL`.
+- Parallel code uses OpenMP pragmas (`#pragma omp parallel for`, reductions). Accumulators must be declared inside the parallel loop (a shared `value` declared outside once caused a data race in the parallel products). Put the parallel loop as far out as possible: parallel QR used to open a region per column pair and was 4.6x slower than sequential; it now parallelises over the columns `i > k` once per `k`. It lives in `parallel_*.c` and in the LU and QR decomposition files (compiled with `-fopenmp`, like everything else).
 - `matrix_operations.c` also holds the solvers and higher-level routines: forward and backward substitution, `solve_LU_system`, `matrix_inverse`, determinant, and eigenvalues (iterative, with `has_converged`).
 - Every public function has a Doxygen comment (`@brief`, `@param`, `@return`) in both the header and the `.c` file. Keep both up to date.
 

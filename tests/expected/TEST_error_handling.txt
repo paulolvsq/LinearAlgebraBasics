@@ -1,0 +1,113 @@
+##################################### MATRIX OPERATIONS #####################################
+Error: Null pointer detected for input matrices in matrices_addition.
+ok   - matrices_addition: NULL matrix -> NULL
+Error: Invalid dimensions for matrix addition (rows=0, columns=2). Both must be strictly positive.
+ok   - matrices_addition: zero rows -> NULL
+Error: Null pointer detected for input matrix in matrix_scalar_multiplication.
+ok   - matrix_scalar_multiplication: NULL matrix -> NULL
+Error: Invalid dimensions for transpose (rows=-1, columns=2). Both must be strictly positive.
+ok   - matrix_transpose: negative rows -> NULL
+Error: Null pointer detected for input square matrix in matrix_trace.
+ok   - matrix_trace: NULL matrix -> NAN
+Error: Invalid dimension (0). Must be strictly positive.
+ok   - matrix_trace: zero dimension -> NAN
+Error: Null pointer detected for input matrix in matrix_norm.
+ok   - matrix_norm: NULL matrix -> -1
+Error: Invalid dimensions for Frobenius norm computation (rows=0, columns=2). Both must be strictly positive.
+ok   - frobenius_norm: zero rows -> -1
+Error: Invalid dimensions for determinant computation (rows=2, columns=3). Must be a square matrix.
+ok   - matrix_determinant: non-square -> NAN
+Error: Null pointer detected for input square matrix in determinant computation.
+ok   - matrix_determinant: NULL matrix -> NAN
+ok   - matrix_determinant: singular matrix -> 0
+Error: Zero pivot at row 0 in LU_decomposition (no pivoting is implemented).
+Error: LU decomposition failed during determinant computation.
+ok   - matrix_determinant: zero pivot (no pivoting) -> NAN
+##################################### CONVERGENCE AND EIGENVALUES #####################################
+Error: Null pointer detected for input matrix in has_converged.
+ok   - has_converged: NULL matrix -> -1
+Error: Invalid tolerance (0.000000). Must be strictly positive.
+ok   - has_converged: zero tolerance -> -1
+ok   - has_converged: upper triangular -> 1
+ok   - has_converged: full matrix -> 0
+Error: Matrix must be square for eigenvalue computation.
+ok   - matrix_eigenvalues: non-square -> NULL
+Error: Invalid tolerance (0.000000). Must be strictly positive.
+ok   - matrix_eigenvalues: zero tolerance -> NULL
+Error: No convergence after 100 iteration(s) in matrix_eigenvalues.
+ok   - matrix_eigenvalues: complex eigenvalues, no convergence -> NULL
+##################################### SUBSTITUTIONS AND SOLVERS #####################################
+Error: Singular matrix detected in forward_substitution at row 0.
+ok   - forward_substitution: zero on the diagonal -> NULL
+Error: Invalid dimension (0). Must be strictly positive.
+ok   - forward_substitution: zero dimension -> NULL
+Error: Singular matrix detected in backward_substitution at row 0.
+ok   - backward_substitution: zero on the diagonal -> NULL
+Error: Null pointer detected in backward_substitution.
+ok   - backward_substitution: NULL vector -> NULL
+Error: Zero pivot at row 0 in LU_decomposition (no pivoting is implemented).
+Error: LU decomposition failed in solve_LU_system.
+ok   - solve_LU_system: zero pivot -> NULL
+Error: Singular matrix detected in backward_substitution at row 1.
+Error: Backward substitution failed in solve_LU_system.
+ok   - solve_LU_system: singular matrix -> NULL
+Error: Singular matrix detected in backward_substitution at row 1.
+Error: Backward substitution failed in matrix_inverse.
+ok   - matrix_inverse: singular matrix -> NULL
+Error: Null pointer detected for input matrix in matrix_inverse.
+ok   - matrix_inverse: NULL matrix -> NULL
+##################################### PRODUCTS AND VECTORS #####################################
+Error: Dimension mismatch. Columns of first matrix (3) must equal rows of second matrix (2).
+ok   - sequential_matrix_product: size mismatch -> NULL
+Error: Dimension mismatch. Columns of first matrix (3) must equal rows of second matrix (2).
+ok   - parallel_matrix_product: size mismatch -> NULL
+Error: Dimension mismatch. Matrix columns (3) must equal vector size (2).
+ok   - sequential_vector_matrix_product: size mismatch -> NULL
+Error: Dimension mismatch. Columns of matrix (3) must equal size of vector (2).
+ok   - parallel_vector_matrix_product: size mismatch -> NULL
+Error: Invalid dimension (0). Must be strictly positive.
+ok   - vectors_addition: zero dimension -> NULL
+Error: Null pointer detected in scalar_product.
+ok   - scalar_product: NULL vector -> NULL
+Error: Null pointer detected in vector_product.
+ok   - vector_product: NULL vector -> NULL
+Error: Null pointer detected in vector_norm.
+ok   - vector_norm: NULL vector -> -1
+Error: invalid dimensions (rows=0, columns=3). Both must be positive..
+ok   - generate_matrix_double: zero rows -> NULL
+Error: Invalid dimension (-2). Must be strictly positive.
+ok   - generate_identity_matrix: negative dimension -> NULL
+##################################### DECOMPOSITIONS #####################################
+Error: LU decomposition needs a square matrix (rows=2, columns=3).
+ok   - create_LU: non-square -> NULL
+Error: Null pointer detected for input matrix in create_LU.
+ok   - create_LU: NULL matrix -> NULL
+ok   - create_LU: valid matrix -> structure holding a copy of A
+Error: Zero pivot at row 0 in LU_decomposition (no pivoting is implemented).
+ok   - LU_decomposition: zero pivot -> NULL
+Error: Zero pivot at row 0 in LU_decomposition_parallel (no pivoting is implemented).
+ok   - LU_decomposition_parallel: zero pivot -> NULL
+Error: Invalid dimensions for QR decomposition (rows=0, columns=2). Both must be strictly positive.
+ok   - create_QR: zero rows -> NULL
+ok   - create_QR: valid matrix -> structure holding a copy of A
+Error: Column 0 is singular or zero during QR decomposition and s = 0.000000.
+ok   - QR_decomposition: zero column -> NULL
+Error: Singular column detected at column 0 during QR decomposition.
+ok   - QR_decomposition_parallel: zero column -> NULL
+Error: Null pointer detected for input matrix A in create_Cholesky.
+ok   - create_Cholesky: NULL matrix -> NULL
+ok   - create_Cholesky: valid matrix -> structure holding a copy of A
+Error: Matrix is not symmetric in Cholesky_decomposition (A[0][1]=2, A[1][0]=1).
+ok   - Cholesky_decomposition: not symmetric -> NULL
+Matrix is not positive definite at row 1.
+ok   - Cholesky_decomposition: not positive definite -> NULL
+Error: Invalid size (0). Must be strictly positive.
+ok   - create_LDLT: zero size -> NULL
+ok   - create_LDLT: valid matrix -> structure holding a copy of A
+Error: Matrix is not symmetric in LDLT_decomposition (A[0][1]=2, A[1][0]=1).
+ok   - LDLT_decomposition: not symmetric -> NULL
+Matrix is nearly singular.
+ok   - LDLT_decomposition: singular (zero in D) -> NULL
+ok   - LU_free, QR_free, free_Cholesky, free_LDLT: NULL is accepted
+##################################### SUMMARY #####################################
+0 check(s) failed.

@@ -26,10 +26,18 @@ all: $(LIB) $(HEADER)
 	done
 
 $(LIB): $(OBJECTS)
-	$(CC) $(CFLAGS) -shared $^ -o $@ $(LDLIBS)
+	$(CC) $(CFLAGS) -shared $(LIB_LDFLAGS) $^ -o $@ $(LDLIBS)
 
-%.o: %.c $(HEADER)
+# Empty file naming the current build mode: when the mode changes, it is
+# recreated, which makes every object out of date.
+MODE_STAMP := .build-$(BUILD_MODE)
+
+$(MODE_STAMP):
+	@rm -f .build-*
+	@touch $@
+
+%.o: %.c $(HEADER) $(MODE_STAMP)
 	$(CC) $(CFLAGS) -c $< -o $@
 
 clean:
-	rm -f *.o *~ $(LIB)
+	rm -f *.o *~ $(LIB) .build-*

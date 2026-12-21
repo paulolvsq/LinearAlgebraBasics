@@ -1,0 +1,176 @@
+#include "LinearAlgebraBasics.h"
+
+/*
+ * Checks mathematical properties on random matrices generated with a fixed
+ * seed: A = LU, A = QR with Q orthonormal, A * A^-1 = I, Ax = b, A = LL^T,
+ * A = LDL^T, parallel products equal to sequential ones, trace and determinant
+ * against the eigenvalues. Only "ok"/"FAIL" is printed (the exact errors
+ * depend on the platform and the number of threads); the exit code is the
+ * number of failures.
+ */
+
+/* Largest accepted relative error for the well-conditioned matrices below. */
+#define TOLERANCE 1e-9
+
+static int failures = 0;
+
+static void check(int condition, const char *description) {
+    printf("%s - %s\n", condition ? "ok  " : "FAIL", description);
+    if (!condition) failures++;
+}
+
+/* max |X - Y| / max |X| over n values; INFINITY if either pointer is NULL or a value
+   is NaN or infinite (fmax would silently ignore a NaN). */
+static double relative_difference(const double *X, const double *Y, size_t n) {
+    if (!X || !Y) return INFINITY;
+    double difference = 0.0, scale = 0.0;
+    for (size_t i = 0; i < n; i++) {
+        if (!isfinite(X[i]) || !isfinite(Y[i])) return INFINITY;
+        difference = fmax(difference, fabs(X[i] - Y[i]));
+        scale = fmax(scale, fabs(X[i]));
+    }
+    return scale > 0.0 ? difference / scale : difference;
+}
+
+/* Random n x n matrix made strictly diagonally dominant: invertible, LU needs no pivoting. */
+static double *dominant_matrix(int n) {
+    double *M = generate_matrix_double(n, n);
+    if (M)
+        for (int i = 0; i < n; i++) M[i * n + i] += 100.0 * n;
+    return M;
+}
+
+/* Random symmetric positive definite n x n matrix: B^T B + n I. */
+static double *spd_matrix(int n) {
+    double *B = generate_matrix_double(n, n);
+    double *Bt = matrix_transpose(B, n, n);
+    double *S = sequential_matrix_product(Bt, n, n, B, n, n);
+    if (S)
+        for (int i = 0; i < n; i++) S[i * n + i] += n;
+    free(B);
+    free(Bt);
+    return S;
+}
+
+int main(void) {
+
+    /* Unbuffered stdout keeps the library's stderr messages next to the check that caused them. */
+    setvbuf(stdout, NULL, _IONBF, 0);
+
+    /* Fixed seed: the same matrices on every run (must precede the first generate_matrix_double). */
+    setenv("LAB_SEED", "2026", 1);
+
+    int n = 30;
+    size_t nn = (size_t)n * n;
+    double *I = generate_identity_matrix(n);
+
+    printf("##################################### LU #####################################\n");
+
+    double *A = dominant_matrix(n);
+    LU *factors = LU_decomposition(A, n, n);
+    LU *factors_parallel = LU_decomposition_parallel(A, n, n);
+    double *LU_product = factors ? sequential_matrix_product(factors->L, n, n, factors->U, n, n) : NULL;
+    double *LU_product_parallel = factors_parallel ? sequential_matrix_product(factors_parallel->L, n, n, factors_parallel->U, n, n) : NULL;
+    check(relative_difference(A, LU_product, nn) < TOLERANCE, "LU_decomposition: L * U = A");
+    check(relative_difference(A, LU_product_parallel, nn) < TOLERANCE, "LU_decomposition_parallel: L * U = A");
+
+    printf("##################################### SOLVERS #####################################\n");
+
+    double *b = generate_matrix_double(n, 1);
+    double *x = solve_LU_system(A, b, n);
+    double *Ax = x ? sequential_vector_matrix_product(A, n, n, x, n) : NULL;
+    check(relative_difference(b, Ax, n) < TOLERANCE, "solve_LU_system: A * x = b");
+
+    double *y = factors ? forward_substitution(factors->L, n, b) : NULL;
+    double *Ly = y ? sequential_vector_matrix_product(factors->L, n, n, y, n) : NULL;
+    check(relative_difference(b, Ly, n) < TOLERANCE, "forward_substitution: L * y = b");
+
+    double *z = factors ? backward_substitution(factors->U, n, b) : NULL;
+    double *Uz = z ? sequential_vector_matrix_product(factors->U, n, n, z, n) : NULL;
+    check(relative_difference(b, Uz, n) < TOLERANCE, "backward_substitution: U * z = b");
+
+    double *inverse = matrix_inverse(A, n);
+    double *A_inverse = inverse ? sequential_matrix_product(A, n, n, inverse, n, n) : NULL;
+    check(relative_difference(I, A_inverse, nn) < TOLERANCE, "matrix_inverse: A * A^-1 = I");
+
+    printf("##################################### QR #####################################\n");
+
+    int rows = 40, columns = 25;
+    double *T = generate_matrix_double(rows, columns);
+    QR *qr[2] = {QR_decomposition(T, rows, columns), QR_decomposition_parallel(T, rows, columns)};
+    const char *qr_name[2] = {"QR_decomposition", "QR_decomposition_parallel"};
+    double *I_columns = generate_identity_matrix(columns);
+    char description[128];
+    for (int v = 0; v < 2; v++) {
+        double *QR_product = qr[v] ? sequential_matrix_product(qr[v]->Q, rows, columns, qr[v]->R, columns, columns) : NULL;
+        double *Qt = qr[v] ? matrix_transpose(qr[v]->Q, rows, columns) : NULL;
+        double *QtQ = Qt ? sequential_matrix_product(Qt, columns, rows, qr[v]->Q, rows, columns) : NULL;
+        snprintf(description, sizeof description, "%s: Q * R = A (40 x 25)", qr_name[v]);
+        check(relative_difference(T, QR_product, (size_t)rows * columns) < TOLERANCE, description);
+        snprintf(description, sizeof description, "%s: Q^T * Q = I", qr_name[v]);
+        check(relative_difference(I_columns, QtQ, (size_t)columns * columns) < TOLERANCE, description);
+        free(QR_product);
+        free(Qt);
+        free(QtQ);
+        QR_free(qr[v]);
+    }
+
+    printf("##################################### CHOLESKY AND LDLT #####################################\n");
+
+    double *S = spd_matrix(n);
+    Cholesky *cholesky = Cholesky_decomposition(S, n);
+    double *LLt = cholesky ? sequential_matrix_product(cholesky->L, n, n, cholesky->L_t, n, n) : NULL;
+    check(relative_difference(S, LLt, nn) < TOLERANCE, "Cholesky_decomposition: L * L^T = A");
+
+    LDLT *ldlt = LDLT_decomposition(S, n);
+    double *LD = ldlt ? sequential_matrix_product(ldlt->L, n, n, ldlt->D, n, n) : NULL;
+    double *LDLt = LD ? sequential_matrix_product(LD, n, n, ldlt->L_t, n, n) : NULL;
+    check(relative_difference(S, LDLt, nn) < TOLERANCE, "LDLT_decomposition: L * D * L^T = A");
+
+    printf("##################################### PARALLEL PRODUCTS #####################################\n");
+
+    /* Large enough for several threads to work at once (the race fixed earlier only showed at this size). */
+    int big = 300;
+    double *P = generate_matrix_double(big, big);
+    double *Q = generate_matrix_double(big, big);
+    double *v = generate_matrix_double(big, 1);
+    double *PQ = sequential_matrix_product(P, big, big, Q, big, big);
+    double *PQ_parallel = parallel_matrix_product(P, big, big, Q, big, big);
+    double *Pv = sequential_vector_matrix_product(P, big, big, v, big);
+    double *Pv_parallel = parallel_vector_matrix_product(P, big, big, v, big);
+    check(PQ && PQ_parallel && relative_difference(PQ, PQ_parallel, (size_t)big * big) == 0.0,
+          "parallel_matrix_product: identical to sequential_matrix_product (300 x 300)");
+    check(Pv && Pv_parallel && relative_difference(Pv, Pv_parallel, (size_t)big) == 0.0,
+          "parallel_vector_matrix_product: identical to sequential_vector_matrix_product");
+
+    printf("##################################### EIGENVALUES #####################################\n");
+
+    /* Fixed symmetric matrix with distinct eigenvalues, so the iteration count printed on stderr is the same everywhere. */
+    double E[] = {4.0, 1.0, 0.0, 0.0,
+                  1.0, 3.0, 1.0, 0.0,
+                  0.0, 1.0, 2.0, 1.0,
+                  0.0, 0.0, 1.0, 1.0};
+    double *eigenvalues = matrix_eigenvalues(E, 4, 4, 100000, 1e-12);
+    double sum = 0.0, product = 1.0;
+    for (int i = 0; eigenvalues && i < 4; i++) {
+        sum += eigenvalues[i];
+        product *= eigenvalues[i];
+    }
+    double determinant = matrix_determinant(E, 4, 4);
+    check(eigenvalues && fabs(sum - matrix_trace(E, 4)) < TOLERANCE * fabs(sum), "matrix_eigenvalues: sum = trace");
+    check(eigenvalues && fabs(product - determinant) < TOLERANCE * fabs(determinant), "matrix_eigenvalues: product = determinant");
+
+    printf("##################################### SUMMARY #####################################\n");
+    printf("%d check(s) failed.\n", failures);
+
+    double *to_free[] = {I, A, LU_product, LU_product_parallel, b, x, Ax, y, Ly, z, Uz, inverse, A_inverse,
+                         T, I_columns, S, LLt, LD, LDLt, P, Q, v, PQ, PQ_parallel, Pv, Pv_parallel, eigenvalues};
+    for (size_t i = 0; i < sizeof to_free / sizeof to_free[0]; i++) free(to_free[i]);
+    LU_free(factors);
+    LU_free(factors_parallel);
+    free_Cholesky(cholesky);
+    free_LDLT(ldlt);
+
+    return failures;
+
+}

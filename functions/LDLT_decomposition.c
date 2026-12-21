@@ -61,7 +61,7 @@ LDLT *create_LDLT(double *A, int size) {
  * - D: a diagonal matrix,
  * - Lᵀ: the transpose of the lower triangular matrix.
  *
- * The decomposition satisfies \( A = L \cdot D \cdot L^T \).
+ * The decomposition satisfies A = L * D * Lᵀ.
  *
  * The function checks if the input matrix is symmetric (up to LAB_NOT_EQUAL) before performing the decomposition.
  *

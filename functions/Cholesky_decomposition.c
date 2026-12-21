@@ -56,7 +56,7 @@ Cholesky *create_Cholesky(double *A, int size) {
  * @brief Performs Cholesky decomposition on a symmetric positive-definite matrix.
  *
  * This function decomposes a symmetric positive-definite matrix A into a lower triangular matrix L
- * such that \( A = L \cdot L^T \). The resulting matrices L and Lᵀ are stored in the Cholesky structure.
+ * such that A = L * Lᵀ. The resulting matrices L and Lᵀ are stored in the Cholesky structure.
  *
  * The function checks if the input matrix is symmetric (up to LAB_NOT_EQUAL) and positive definite before performing the decomposition.
  *

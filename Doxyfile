@@ -8,8 +8,12 @@ GENERATE_LATEX         = NO
 
 EXTRACT_ALL            = YES
 
+# Same file names on every system (the default depends on the file system).
+CASE_SENSE_NAMES       = YES
+
 HAVE_DOT               = YES
-DOT_PATH               = /usr/bin/dot
+# Empty: dot is looked up in the PATH (Homebrew, Linux packages...).
+DOT_PATH               =
 
 QUIET                  = NO
 WARNINGS               = YES
