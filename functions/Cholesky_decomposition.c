@@ -58,7 +58,7 @@ Cholesky *create_Cholesky(double *A, int size) {
  * This function decomposes a symmetric positive-definite matrix A into a lower triangular matrix L
  * such that \( A = L \cdot L^T \). The resulting matrices L and Lᵀ are stored in the Cholesky structure.
  *
- * The function checks if the input matrix is symmetric and positive definite before performing the decomposition.
+ * The function checks if the input matrix is symmetric (up to LAB_NOT_EQUAL) and positive definite before performing the decomposition.
  *
  * @param A Pointer to the input square matrix (size: size x size).
  * @param size Dimension of the square matrix A (must be positive).
@@ -82,8 +82,9 @@ Cholesky *Cholesky_decomposition(double *A, int size) {
 
     for (int i = 0; i < size; i++) {
         for (int j = i + 1; j < size; j++) {
-            if (A[i * size + j] != A[j * size + i]) {
-                fprintf(stderr, "Matrix is not symmetric.\n");
+            if (LAB_NOT_EQUAL(A[i * size + j], A[j * size + i])) {
+                fprintf(stderr, "Error: Matrix is not symmetric in Cholesky_decomposition (A[%d][%d]=%g, A[%d][%d]=%g).\n",
+                        i, j, A[i * size + j], j, i, A[j * size + i]);
                 return NULL;
             }
         }

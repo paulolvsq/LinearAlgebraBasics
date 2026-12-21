@@ -1,43 +1,83 @@
 #include "LinearAlgebraBasics.h"
+#include <omp.h>
 
-int main() {
+/* Largest accepted difference between the sequential and parallel results,
+   relative to the largest absolute value of the sequential result. */
+#define TOLERANCE 1e-8
+
+/* max |X - Y| / max |X| over n values (absolute difference if X is all zeros). */
+static double relative_difference(const double *X, const double *Y, size_t n) {
+    double difference = 0.0, scale = 0.0;
+    for (size_t i = 0; i < n; i++) {
+        difference = fmax(difference, fabs(X[i] - Y[i]));
+        scale = fmax(scale, fabs(X[i]));
+    }
+    return scale > 0.0 ? difference / scale : difference;
+}
+
+/* ||L * U - A|| / ||A|| with max norms: how well a factorisation reproduces A.
+   Without pivoting, L and U amplify rounding differences (U can grow far larger
+   than A), so the sequential and parallel factors are compared through this
+   residual rather than entry by entry. Returns INFINITY if the product fails. */
+static double residual(const LU *factors, const double *A, int n) {
+    double *product = parallel_matrix_product(factors->L, n, n, factors->U, n, n);
+    if (!product) return INFINITY;
+    double value = relative_difference(A, product, (size_t)n * n);
+    free(product);
+    return value;
+}
+
+/* Prints the timing summary and the check; returns 0 if difference <= TOLERANCE. */
+static int report(double sequential, double parallel, const char *label, double difference) {
+    printf("Speedup : %.2fx with %d thread(s).\n", sequential / parallel, omp_get_max_threads());
+    printf("%s : %.3e -> %s\n", label, difference, difference <= TOLERANCE ? "OK" : "MISMATCH");
+    return difference <= TOLERANCE ? 0 : 1;
+}
+
+int main(void) {
 
     int rows = 3000;
     int columns = 3000;
 
     double *A = generate_matrix_double(rows, columns);
-    
+
+    if (!A) return 1;
+
     printf("##################################### TEST LU DECOMPOSITION SEQUENTIAL #####################################\n");
 
-    time_t begin = time(NULL);
-    
+    double begin = omp_get_wtime();
     LU *LU_sequential = LU_decomposition(A, rows, columns);
-    
-    time_t end = time(NULL);
+    double sequential = omp_get_wtime() - begin;
 
-    printf("Elapsed time : %ld seconds.\n", (end - begin));
-
-    free(LU_sequential->L);
-    free(LU_sequential->U);
-    free(LU_sequential);
+    printf("Elapsed time : %.3f s.\n", sequential);
 
     printf("##################################### TEST LU DECOMPOSITION PARALLEL #####################################\n");
 
-    begin = time(NULL);
-    
+    begin = omp_get_wtime();
     LU *LU_parallel = LU_decomposition_parallel(A, rows, columns);
+    double parallel = omp_get_wtime() - begin;
 
-    end = time(NULL);
+    printf("Elapsed time : %.3f s.\n", parallel);
 
-    printf("Elapsed time : %ld seconds.\n", (end - begin));
-    
-    free(LU_parallel->L);
-    free(LU_parallel->U);
-    free(LU_parallel);  
-    
-    return 0;
+    if (!LU_sequential || !LU_parallel) {
+        fprintf(stderr, "Error: LU decomposition failed in the benchmark.\n");
+        LU_free(LU_sequential);
+        LU_free(LU_parallel);
+        free(A);
+        return 1;
+    }
+
+    double residual_sequential = residual(LU_sequential, A, rows);
+    double residual_parallel = residual(LU_parallel, A, rows);
+
+    printf("Residual ||LU - A|| / ||A|| : sequential %.3e, parallel %.3e\n", residual_sequential, residual_parallel);
+
+    int status = report(sequential, parallel, "Largest residual", fmax(residual_sequential, residual_parallel));
+
+    LU_free(LU_sequential);
+    LU_free(LU_parallel);
+    free(A);
+
+    return status;
 
 }
-    
-
-    

@@ -436,7 +436,7 @@ double *matrix_eigenvalues(double *A, int rows, int columns, int max_iter, doubl
         eigenvalues[i] = H[i * rows + i];
     }
     
-    printf("Converged in %d iteration(s).\n", iter);
+    fprintf(stderr, "Info: matrix_eigenvalues converged in %d iteration(s).\n", iter);
 
     free(H);
     

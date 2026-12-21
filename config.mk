@@ -3,7 +3,7 @@
 LIB    := LinearAlgebraBasics.so
 HEADER := LinearAlgebraBasics.h
 
-WARNINGS := -Wall -Werror
+WARNINGS := -Wall -Wextra -Werror
 
 UNAME_S := $(shell uname -s)
 

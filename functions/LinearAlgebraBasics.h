@@ -10,6 +10,7 @@
 /**
  * @brief Absolute tolerance below which a pivot, a diagonal entry or a squared
  * column norm is treated as zero (LU, QR, LDLT, substitutions, determinant).
+ * Also the relative tolerance of the symmetry check in Cholesky and LDLT.
  *
  * The library must be rebuilt for a new value to take effect, e.g.
  * make CFLAGS+=-DLAB_EPSILON=1e-12
@@ -18,6 +19,13 @@
 #ifndef LAB_EPSILON
 #define LAB_EPSILON 1e-10
 #endif
+
+/**
+ * @brief Non-zero when a and b differ by more than LAB_EPSILON relative to their
+ * magnitude (absolute below 1), so that rounding errors do not break a symmetry check.
+ */
+
+#define LAB_NOT_EQUAL(a, b) (fabs((a) - (b)) > LAB_EPSILON * fmax(1.0, fmax(fabs(a), fabs(b))))
 
 /**
  * @brief Represents the LU decomposition of a matrix.
@@ -173,7 +181,7 @@ LDLT *create_LDLT(double *A, int size);
  *
  * The decomposition satisfies \( A = L \cdot D \cdot L^T \).
  *
- * The function checks if the input matrix is symmetric before performing the decomposition.
+ * The function checks if the input matrix is symmetric (up to LAB_NOT_EQUAL) before performing the decomposition.
  *
  * @param A Pointer to the input square matrix (size: size x size).
  * @param size Dimension of the square matrix A (must be positive).
@@ -220,7 +228,7 @@ Cholesky *create_Cholesky(double *A, int size);
  * This function decomposes a symmetric positive-definite matrix A into a lower triangular matrix L
  * such that \( A = L \cdot L^T \). The resulting matrices L and Lᵀ are stored in the Cholesky structure.
  *
- * The function checks if the input matrix is symmetric and positive definite before performing the decomposition.
+ * The function checks if the input matrix is symmetric (up to LAB_NOT_EQUAL) and positive definite before performing the decomposition.
  *
  * @param A Pointer to the input square matrix (size: size x size).
  * @param size Dimension of the square matrix A (must be positive).
@@ -250,6 +258,11 @@ void free_Cholesky(Cholesky *Cholesky_decomposition);
  *
  * This function creates a matrix of size rows x columns, where each element
  * is a random double value in the range [0, DOUBLE].
+ *
+ * The generator is seeded once, on the first call: with the LAB_SEED environment
+ * variable if it is set (reproducible runs, e.g. LAB_SEED=42 ./program), otherwise
+ * with the current time. Later calls continue the same sequence, so two matrices
+ * generated in a row are different.
  *
  * @param rows Number of rows in the matrix (must be positive).
  * @param columns Number of columns in the matrix (must be positive).

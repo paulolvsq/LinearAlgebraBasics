@@ -63,7 +63,7 @@ LDLT *create_LDLT(double *A, int size) {
  *
  * The decomposition satisfies \( A = L \cdot D \cdot L^T \).
  *
- * The function checks if the input matrix is symmetric before performing the decomposition.
+ * The function checks if the input matrix is symmetric (up to LAB_NOT_EQUAL) before performing the decomposition.
  *
  * @param A Pointer to the input square matrix (size: size x size).
  * @param size Dimension of the square matrix A (must be positive).
@@ -87,8 +87,9 @@ LDLT *LDLT_decomposition(double *A, int size) {
 
     for (int i = 0; i < size; i++) {
 	for (int j = i + 1; j < size; j++) {
-	    if (A[i * size + j] != A[j * size + i]) {
-		fprintf(stderr, "Matrix is not symmetric.\n");
+	    if (LAB_NOT_EQUAL(A[i * size + j], A[j * size + i])) {
+		fprintf(stderr, "Error: Matrix is not symmetric in LDLT_decomposition (A[%d][%d]=%g, A[%d][%d]=%g).\n",
+			i, j, A[i * size + j], j, i, A[j * size + i]);
 		return NULL;
 	    }
 	}
@@ -124,13 +125,13 @@ LDLT *LDLT_decomposition(double *A, int size) {
 
 	for (int j = i + 1; j < size; j++) {
 
-	    double sum = 0.0;
+	    double sum_j = 0.0;
 
 	    for (int k = 0; k < i; k++) {
-		sum += LDLT_decomp->L[j * size + k] * LDLT_decomp->L[i * size + k] * LDLT_decomp->D[k * size + k];
+		sum_j += LDLT_decomp->L[j * size + k] * LDLT_decomp->L[i * size + k] * LDLT_decomp->D[k * size + k];
 	    }
 
-	    LDLT_decomp->L[j * size + i] = (LDLT_decomp->A[j * size + i] - sum) / LDLT_decomp->D[i * size + i];
+	    LDLT_decomp->L[j * size + i] = (LDLT_decomp->A[j * size + i] - sum_j) / LDLT_decomp->D[i * size + i];
 
 	}
 

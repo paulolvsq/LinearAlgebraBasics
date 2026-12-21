@@ -7,9 +7,11 @@
 #
 # NO_REFERENCE: list of tests whose output is not reproducible
 # (random values); only their exit code is checked.
+# TEST_TIMEOUT: seconds a test may run before it is killed (default 60).
 
 EXPECTED_DIR=expected
 RESULTS_DIR=results
+TIMEOUT=${TEST_TIMEOUT:-60}
 
 UPDATE=0
 if [ "$1" = "--update" ]; then
@@ -42,7 +44,9 @@ is_unchecked() {
 
 # Describes a non-zero exit code.
 describe_exit() {
-    if [ "$1" -gt 128 ]; then
+    if [ "$1" -eq 142 ]; then
+        echo "timed out after ${TIMEOUT} s"
+    elif [ "$1" -gt 128 ]; then
         echo "crashed, signal $(( $1 - 128 ))"
     else
         echo "exit code $1"
@@ -63,7 +67,8 @@ for test in "$@"; do
     [ -t 1 ] && printf "%s %s ..." "$prefix" "$test"
 
     # The redirected group stops bash from printing "Trace/BPT trap" on a crash.
-    { ./"$test" > "$actual" 2>&1; } 2>/dev/null
+    # perl's alarm kills a test that hangs (SIGALRM, exit code 142); macOS has no timeout(1).
+    { perl -e 'alarm shift; exec @ARGV' "$TIMEOUT" ./"$test" > "$actual" 2>&1; } 2>/dev/null
     rc=$?
 
     if [ "$UPDATE" -eq 1 ]; then

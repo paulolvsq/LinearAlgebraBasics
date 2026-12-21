@@ -7,6 +7,11 @@
  * This function creates a matrix of size rows x columns, where each element
  * is a random double value in the range [0, DOUBLE].
  *
+ * The generator is seeded once, on the first call: with the LAB_SEED environment
+ * variable if it is set (reproducible runs, e.g. LAB_SEED=42 ./program), otherwise
+ * with the current time. Later calls continue the same sequence, so two matrices
+ * generated in a row are different.
+ *
  * @param rows Number of rows in the matrix (must be positive).
  * @param columns Number of columns in the matrix (must be positive).
  *
@@ -29,7 +34,13 @@ double *generate_matrix_double (int rows, int columns) {
         return NULL;
     }
     
-    srand(time(NULL));
+    static int seeded = 0;
+
+    if (!seeded) {
+        const char *seed = getenv("LAB_SEED");
+        srand(seed ? (unsigned int) strtoul(seed, NULL, 10) : (unsigned int) time(NULL));
+        seeded = 1;
+    }
 
     for (int i = 0; i < rows; i++) 
 	for (int j = 0; j < columns; j++) 

@@ -1,5 +1,7 @@
 include ../config.mk
 
+CFLAGS += $(WARNINGS)
+
 PERFS := PERF_LU_decomposition \
          PERF_QR_decomposition \
          PERF_vector_matrix_product \

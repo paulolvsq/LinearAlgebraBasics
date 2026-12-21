@@ -1,50 +1,71 @@
 #include "LinearAlgebraBasics.h"
-#define DOUBLE 100.0
+#include <omp.h>
 
-int main() {
+/* Largest accepted difference between the sequential and parallel results,
+   relative to the largest absolute value of the sequential result. */
+#define TOLERANCE 1e-8
 
-    int A_rows = 40000;
-    int A_columns = 40000;
-    int dimension = 40000;
+/* max |X - Y| / max |X| over n values (absolute difference if X is all zeros). */
+static double relative_difference(const double *X, const double *Y, size_t n) {
+    double difference = 0.0, scale = 0.0;
+    for (size_t i = 0; i < n; i++) {
+        difference = fmax(difference, fabs(X[i] - Y[i]));
+        scale = fmax(scale, fabs(X[i]));
+    }
+    return scale > 0.0 ? difference / scale : difference;
+}
 
-    /* I can't test with more, otherwise I exceed the memory size of an integer when I allocate the 
-       matrix with a (rows x columns) size */
-    
+/* Prints the timing summary and the check; returns 0 if difference <= TOLERANCE. */
+static int report(double sequential, double parallel, const char *label, double difference) {
+    printf("Speedup : %.2fx with %d thread(s).\n", sequential / parallel, omp_get_max_threads());
+    printf("%s : %.3e -> %s\n", label, difference, difference <= TOLERANCE ? "OK" : "MISMATCH");
+    return difference <= TOLERANCE ? 0 : 1;
+}
+
+int main(void) {
+
+    /* 20000 x 20000 doubles = 3.2 GB. Indexes are int, so rows * columns must stay below 2^31. */
+    int A_rows = 20000;
+    int A_columns = 20000;
+    int dimension = 20000;
+
     double *A = generate_matrix_double(A_rows, A_columns);
-    double *X = malloc(dimension * sizeof(double));
+    double *X = generate_matrix_double(dimension, 1);
 
-    srand(time(NULL));
-
-    for (int i = 0; i < dimension; i++)
-	X[i] = (double) (rand()) / RAND_MAX * DOUBLE;
+    if (!A || !X) {
+        free(A);
+        free(X);
+        return 1;
+    }
 
     printf("##################################### TEST SEQUENTIAL VECTOR MATRIX PRODUCT #####################################\n");
-    
-    time_t begin = time(NULL);
-    
+
+    double begin = omp_get_wtime();
     double *vector_sequential = sequential_vector_matrix_product(A, A_rows, A_columns, X, dimension);
+    double sequential = omp_get_wtime() - begin;
 
-    time_t end = time(NULL);
+    printf("Elapsed time : %.3f s.\n", sequential);
 
-    printf("Elapsed time : %ld seconds.\n", (end - begin));
-    
-    free(vector_sequential);
-    
     printf("##################################### TEST PARALLEL VECTOR MATRIX PRODUCT #####################################\n");
 
-    begin = time(NULL);
-    
+    begin = omp_get_wtime();
     double *vector_parallel = parallel_vector_matrix_product(A, A_rows, A_columns, X, dimension);
+    double parallel = omp_get_wtime() - begin;
 
-    end = time(NULL);
+    printf("Elapsed time : %.3f s.\n", parallel);
 
-    printf("Elapsed time : %ld seconds.\n", (end - begin));
-    
+    int status = 1;
+
+    if (vector_sequential && vector_parallel)
+        status = report(sequential, parallel, "Relative difference (parallel vs sequential)", relative_difference(vector_sequential, vector_parallel, (size_t)A_rows));
+    else
+        fprintf(stderr, "Error: vector-matrix product failed in the benchmark.\n");
+
+    free(vector_sequential);
     free(vector_parallel);
-
     free(X);
     free(A);
-    
-    return 0;
+
+    return status;
 
 }
