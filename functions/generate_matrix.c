@@ -22,7 +22,7 @@ double *generate_matrix_double (int rows, int columns) {
         return NULL;
     }
 
-    double *matrix = malloc((rows * columns) * sizeof(double));
+    double *matrix = malloc((size_t)rows * columns * sizeof(double));
 
     if (!matrix) {
         fprintf(stderr, "Error: memory allocation failed for a matrix of size %dx%d.\n", rows, columns);
@@ -58,7 +58,7 @@ double *generate_identity_matrix (int dimension) {
         return NULL;
     }
 
-    double *matrix = malloc((dimension * dimension) * sizeof(double));
+    double *matrix = malloc((size_t)dimension * dimension * sizeof(double));
 
     if (!matrix) {
         fprintf(stderr, "Error: Memory allocation failed for identity matrix of size %dx%d.\n", dimension, dimension);

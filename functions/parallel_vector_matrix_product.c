@@ -42,11 +42,10 @@ double *parallel_vector_matrix_product(double *A, int A_rows, int A_columns, dou
         return NULL;
     }
 
-    double value = 0.0;
+    // value is declared inside the loop so that each thread has its own accumulator.
 #pragma omp parallel for
     for (int i = 0; i < A_rows; i++) {
-	value = 0.0;
-#pragma omp parallel for reduction(+:value)
+	double value = 0.0;
 	for (int j = 0; j < A_columns; j++) {
 	    value += A[i * A_columns + j] * X[j];
 	}

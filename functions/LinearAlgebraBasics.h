@@ -8,6 +8,18 @@
 #include <math.h>
 
 /**
+ * @brief Absolute tolerance below which a pivot, a diagonal entry or a squared
+ * column norm is treated as zero (LU, QR, LDLT, substitutions, determinant).
+ *
+ * The library must be rebuilt for a new value to take effect, e.g.
+ * make CFLAGS+=-DLAB_EPSILON=1e-12
+ */
+
+#ifndef LAB_EPSILON
+#define LAB_EPSILON 1e-10
+#endif
+
+/**
  * @brief Represents the LU decomposition of a matrix.
  *
  * This structure stores the components of an LU decomposition, where:
@@ -445,7 +457,7 @@ double *matrices_addition(double *A, double *B, int rows, int columns);
  *         null pointers, or memory allocation errors.
  */
 
-double *matrix_scalar_multiplication(double *A, int rows, int columns, int scalar);
+double *matrix_scalar_multiplication(double *A, int rows, int columns, double scalar);
 
 /**
  * @brief Computes the transpose of a given matrix A.
@@ -470,8 +482,8 @@ double *matrix_transpose(double *A, int rows, int columns);
  * @param A Pointer to the input square matrix (size: dimension x dimension).
  * @param dimension Dimension of the square matrix (must be positive).
  *
- * @return The trace of the matrix on success, or -1.0 on failure due to invalid dimensions
- *         or null pointers.
+ * @return The trace of the matrix on success, or NAN on failure due to invalid dimensions
+ *         or null pointers (test with isnan(): -1.0 is a valid trace).
  */
 
 double matrix_trace(double *A, int dimension);
@@ -485,8 +497,8 @@ double matrix_trace(double *A, int dimension);
  * @param rows Number of rows in the input matrix (must be positive).
  * @param columns Number of columns in the input matrix (must be positive).
  *
- * @return The 1-norm of the matrix on success, or -1.0 on failure due to invalid dimensions,
- *         null pointers, or memory allocation errors during transposition.
+ * @return The 1-norm of the matrix on success, or -1.0 on failure due to invalid dimensions
+ *         or null pointers.
  */
 
 double matrix_norm(double *A, int rows, int columns);
@@ -511,14 +523,16 @@ double frobenius_norm(double *A, int rows, int columns);
  * @brief Computes the determinant of a square matrix A using LU decomposition.
  *
  * This function calculates the determinant by performing LU decomposition
- * and multiplying diagonal elements from L and U matrices. It checks for singularity during computation.
+ * and multiplying the diagonal elements of U (the diagonal of L is all ones).
  *
  * @param A Pointer to the input square matrix (size: rows x rows).
  * @param rows Number of rows in the square matrix (must equal columns and be positive).
  * @param columns Number of columns in the square matrix (must equal rows and be positive).
  *
- * @return The determinant of the matrix on success, or -1.0 on failure due to invalid dimensions,
- *         null pointers, singularity detection, or LU decomposition failure.
+ * @return The determinant of the matrix on success, 0.0 if a diagonal entry of U is below
+ *         LAB_EPSILON (singular matrix), or NAN on failure due to invalid dimensions, null pointers,
+ *         or LU decomposition failure (a zero pivot before the last row: this LU does not pivot,
+ *         so it also fails on some invalid-looking but invertible matrices). Test with isnan().
  */
 
 double matrix_determinant(double *A, int rows, int columns);
@@ -624,15 +638,15 @@ int has_converged(double *H, int n, double tol);
 /**
  * @brief Allocates and initializes an LU decomposition structure.
  *
- * This function creates an LU decomposition structure for a given matrix A
+ * This function creates an LU decomposition structure for a given square matrix A
  * and initializes its components (L, U, and A).
  *
  * @param A Pointer to the input matrix (size: rows x columns).
- * @param rows Number of rows in the matrix (must be positive).
- * @param columns Number of columns in the matrix (must be positive).
+ * @param rows Number of rows in the matrix (must be positive and equal to columns).
+ * @param columns Number of columns in the matrix (must be positive and equal to rows).
  *
  * @return Pointer to the LU structure containing L, U, and A matrices on success,
- *         or NULL on failure due to invalid dimensions or memory allocation errors.
+ *         or NULL on failure due to invalid or non-square dimensions or memory allocation errors.
  */
 
 LU *create_LU(double *A, int rows, int columns);
@@ -644,11 +658,16 @@ LU *create_LU(double *A, int rows, int columns);
  * and an upper triangular matrix U such that A = L * U.
  *
  * @param A Pointer to the input matrix (size: rows x columns).
- * @param rows Number of rows in the matrix (must be positive).
- * @param columns Number of columns in the matrix (must be positive).
+ * No pivoting is done: if a pivot U[i][i] with i < rows - 1 is below LAB_EPSILON,
+ * the decomposition stops (e.g. [[0, 1], [1, 0]], although invertible). A zero
+ * last pivot is kept, since it is not used as a divisor (singular matrix).
+ *
+ * @param rows Number of rows in the matrix (must be positive and equal to columns).
+ * @param columns Number of columns in the matrix (must be positive and equal to rows).
  *
  * @return Pointer to the LU structure containing L and U matrices on success,
- *         or NULL on failure due to invalid dimensions or memory allocation errors.
+ *         or NULL on failure due to invalid or non-square dimensions, a zero pivot,
+ *         or memory allocation errors.
  */
 
 LU *LU_decomposition(double *A, int rows, int columns);
@@ -661,11 +680,16 @@ LU *LU_decomposition(double *A, int rows, int columns);
  * parallelized using OpenMP for improved performance on large matrices.
  *
  * @param A Pointer to the input matrix (size: rows x columns).
- * @param rows Number of rows in the matrix (must be positive).
- * @param columns Number of columns in the matrix (must be positive).
+ * No pivoting is done: if a pivot U[i][i] with i < rows - 1 is below LAB_EPSILON,
+ * the decomposition stops (e.g. [[0, 1], [1, 0]], although invertible). A zero
+ * last pivot is kept, since it is not used as a divisor (singular matrix).
+ *
+ * @param rows Number of rows in the matrix (must be positive and equal to columns).
+ * @param columns Number of columns in the matrix (must be positive and equal to rows).
  *
  * @return Pointer to the LU structure containing L and U matrices on success,
- *         or NULL on failure due to invalid dimensions or memory allocation errors.
+ *         or NULL on failure due to invalid or non-square dimensions, a zero pivot,
+ *         or memory allocation errors.
  */
 
 LU *LU_decomposition_parallel(double *A, int rows, int columns);

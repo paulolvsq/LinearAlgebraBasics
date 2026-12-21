@@ -37,9 +37,9 @@ QR *create_QR(double *A, int rows, int columns) {
     QR_decomposition->rows = rows;
     QR_decomposition->columns = columns;
 
-    QR_decomposition->A = malloc(rows * columns * sizeof(double));
-    QR_decomposition->Q = malloc(rows * columns * sizeof(double));
-    QR_decomposition->R = calloc(columns * columns, sizeof(double));
+    QR_decomposition->A = malloc((size_t)rows * columns * sizeof(double));
+    QR_decomposition->Q = malloc((size_t)rows * columns * sizeof(double));
+    QR_decomposition->R = calloc((size_t)columns * columns, sizeof(double));
 
     if (!QR_decomposition->A || !QR_decomposition->Q || !QR_decomposition->R) {
         fprintf(stderr, "Error: Memory allocation failed for matrices in create_QR.\n");
@@ -50,7 +50,7 @@ QR *create_QR(double *A, int rows, int columns) {
         return NULL;
     }
 
-    memcpy(QR_decomposition->A, A, rows * columns * sizeof(double));
+    memcpy(QR_decomposition->A, A, (size_t)rows * columns * sizeof(double));
     
     return QR_decomposition;
 
@@ -80,7 +80,6 @@ QR *QR_decomposition(double *A, int rows, int columns) {
     }
 
     double val;
-    double epsilon = 1e-10;
     
     for (int k = 0; k < columns; k++) {
 
@@ -91,7 +90,7 @@ QR *QR_decomposition(double *A, int rows, int columns) {
 	    s += val * val;
 	}
 	
-	if (s < epsilon) { 
+	if (s < LAB_EPSILON) { 
             fprintf(stderr, "Error: Column %d is singular or zero during QR decomposition and s = %lf.\n", k, s);
             QR_free(QR_decomposition);
             return NULL;
@@ -144,7 +143,6 @@ QR *QR_decomposition_parallel(double *A, int rows, int columns) {
         return NULL;
     }
     
-    double epsilon = 1e-10; 
 
     for (int k = 0; k < columns; k++) {
 
@@ -156,7 +154,7 @@ QR *QR_decomposition_parallel(double *A, int rows, int columns) {
             s += val * val;
         }
 	
-	if (s < epsilon) {
+	if (s < LAB_EPSILON) {
             fprintf(stderr, "Error: Singular column detected at column %d during QR decomposition.\n", k);
             QR_free(QR_decomposition);
             return NULL;
@@ -167,7 +165,7 @@ QR *QR_decomposition_parallel(double *A, int rows, int columns) {
 #pragma omp parallel for schedule(static)
         for (int j = 0; j < rows; j++) {
 
-	    if (QR_decomposition->R[k * columns + k] > epsilon) {
+	    if (QR_decomposition->R[k * columns + k] > LAB_EPSILON) {
                 QR_decomposition->Q[j * columns + k] = QR_decomposition->A[j * columns + k] / QR_decomposition->R[k * columns + k];
             }
 	    else {

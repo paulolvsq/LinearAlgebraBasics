@@ -37,19 +37,18 @@ double *parallel_matrix_product(double *P, int P_rows, int P_columns, double *Q,
         return NULL;
     }
 
-    double *matrix = malloc(sizeof(double) * (P_rows * Q_columns));
+    double *matrix = malloc((size_t)P_rows * Q_columns * sizeof(double));
 
     if (!matrix) {
         fprintf(stderr, "Error: Memory allocation failed for result matrix in parallel_matrix_product.\n");
         return NULL;
     }
 
-    double value;
+    // value is declared inside the loop so that each thread has its own accumulator.
 #pragma omp parallel for
     for (int i = 0; i < P_rows; i++) {
 	for (int j = 0; j < Q_columns; j++) {
-	    value = 0;
-#pragma omp parallel for reduction(+:value)
+	    double value = 0.0;
 	    for (int k = 0; k < P_columns; k++) {
 		value += P[i * P_columns + k] * Q[k * Q_columns + j];
 	    }

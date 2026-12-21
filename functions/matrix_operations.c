@@ -30,7 +30,7 @@ double *matrices_addition(double *A, double *B, int rows, int columns) {
         return NULL;
     }
 
-    double *matrix = malloc(rows * columns * sizeof(double));
+    double *matrix = malloc((size_t)rows * columns * sizeof(double));
 
     if (!matrix) {
         fprintf(stderr, "Error: Memory allocation failed for result matrix in matrices_addition.\n");
@@ -60,19 +60,19 @@ double *matrices_addition(double *A, double *B, int rows, int columns) {
  *         null pointers, or memory allocation errors.
  */
 
-double *matrix_scalar_multiplication(double *A, int rows, int columns, int scalar) {
+double *matrix_scalar_multiplication(double *A, int rows, int columns, double scalar) {
 
     if (rows <= 0 || columns <= 0) {
         fprintf(stderr, "Error: Invalid dimensions for scalar multiplication (rows=%d, columns=%d). Both must be strictly positive.\n", rows, columns);
         return NULL;
     }
 
-    double *matrix = malloc(rows * columns * sizeof(double));
-
     if (!A) {
         fprintf(stderr, "Error: Null pointer detected for input matrix in matrix_scalar_multiplication.\n");
         return NULL;
     }
+
+    double *matrix = malloc((size_t)rows * columns * sizeof(double));
 
     if (!matrix) {
         fprintf(stderr, "Error: Memory allocation failed for result matrix in matrix_scalar_multiplication.\n");
@@ -112,7 +112,7 @@ double *matrix_transpose(double *A, int rows, int columns) {
         return NULL;
     }
 
-    double *matrix = malloc(rows * columns * sizeof(double));
+    double *matrix = malloc((size_t)rows * columns * sizeof(double));
 
     if (!matrix) {
         fprintf(stderr, "Error: Memory allocation failed for transposed matrix.\n");
@@ -135,20 +135,20 @@ double *matrix_transpose(double *A, int rows, int columns) {
  * @param A Pointer to the input square matrix (size: dimension x dimension).
  * @param dimension Dimension of the square matrix (must be positive).
  *
- * @return The trace of the matrix on success, or -1.0 on failure due to invalid dimensions
- *         or null pointers.
+ * @return The trace of the matrix on success, or NAN on failure due to invalid dimensions
+ *         or null pointers (test with isnan(): -1.0 is a valid trace).
  */
 
 double matrix_trace(double *A, int dimension) {
 
     if (dimension <= 0) {
         fprintf(stderr, "Error: Invalid dimension (%d). Must be strictly positive.\n", dimension);
-        return -1.0;
+        return NAN;
     }
 
     if (!A) {
         fprintf(stderr, "Error: Null pointer detected for input square matrix in matrix_trace.\n");
-        return -1.0;
+        return NAN;
     }
 
     double trace = 0.0;
@@ -169,8 +169,8 @@ double matrix_trace(double *A, int dimension) {
  * @param rows Number of rows in the input matrix (must be positive).
  * @param columns Number of columns in the input matrix (must be positive).
  *
- * @return The 1-norm of the matrix on success, or -1.0 on failure due to invalid dimensions,
- *         null pointers, or memory allocation errors during transposition.
+ * @return The 1-norm of the matrix on success, or -1.0 on failure due to invalid dimensions
+ *         or null pointers.
  */
 
 double matrix_norm(double *A, int rows, int columns) {
@@ -187,26 +187,16 @@ double matrix_norm(double *A, int rows, int columns) {
         return -1.0;
     }
 
-    double max = -INFINITY;
-    double sum = 0.0;
+    double max = 0.0;
 
-    double *TMP = matrix_transpose(A, rows, columns);
-
-    if (!TMP) {
-        fprintf(stderr, "Error: Failed to transpose matrix in matrix_norm.\n");
-        return -1.0;
-    }
-    
-    for (int i = 0; i < columns; i++) {
-	for (int j = 0; j < rows; j++) {
-	    sum += TMP[i * rows + j];
+    for (int j = 0; j < columns; j++) {
+	double sum = 0.0;
+	for (int i = 0; i < rows; i++) {
+	    sum += fabs(A[i * columns + j]);
 	}
-	if (max < sum) max = sum;
-	sum = 0.0;
+	if (sum > max) max = sum;
     }
 
-    free(TMP);
-    
     return max;
     
 }
@@ -251,48 +241,49 @@ double frobenius_norm(double *A, int rows, int columns) {
  * @brief Computes the determinant of a square matrix A using LU decomposition.
  *
  * This function calculates the determinant by performing LU decomposition
- * and multiplying diagonal elements from L and U matrices. It checks for singularity during computation.
+ * and multiplying the diagonal elements of U (the diagonal of L is all ones).
  *
  * @param A Pointer to the input square matrix (size: rows x rows).
  * @param rows Number of rows in the square matrix (must equal columns and be positive).
  * @param columns Number of columns in the square matrix (must equal rows and be positive).
  *
- * @return The determinant of the matrix on success, or -1.0 on failure due to invalid dimensions,
- *         null pointers, singularity detection, or LU decomposition failure.
+ * @return The determinant of the matrix on success, 0.0 if a diagonal entry of U is below
+ *         LAB_EPSILON (singular matrix), or NAN on failure due to invalid dimensions, null pointers,
+ *         or LU decomposition failure (a zero pivot before the last row: this LU does not pivot,
+ *         so it also fails on some invalid-looking but invertible matrices). Test with isnan().
  */
 
 double matrix_determinant(double *A, int rows, int columns) {
 
     if (rows <= 0 || columns <= 0 || rows != columns) {
         fprintf(stderr, "Error: Invalid dimensions for determinant computation (rows=%d, columns=%d). Must be a square matrix.\n", rows, columns);
-        return -1.0; 
+        return NAN;
     }
 
     if (!A) {
         fprintf(stderr, "Error: Null pointer detected for input square matrix in determinant computation.\n");
-        return -1.0; 
+        return NAN;
     }
     
     LU *LU_matrices = LU_decomposition(A, rows, columns);
 
     if (!LU_matrices) {
         fprintf(stderr, "Error: LU decomposition failed during determinant computation.\n");
-        return -1.0; 
+        return NAN;
     }
 
     double determinant = 1.0;
-    double epsilon = 1e-10;
     
     for (int i = 0; i < rows; i++) {
-	
-        determinant *= LU_matrices->L[i * columns + i];
-        determinant *= LU_matrices->U[i * columns + i];
-	
-        if (fabs(LU_matrices->L[i * columns + i]) < epsilon || fabs(LU_matrices->U[i * columns + i]) < epsilon) {
-            fprintf(stderr, "Error: Singular matrix detected during determinant computation.\n");
+
+        double pivot = LU_matrices->U[i * columns + i];
+
+        if (fabs(pivot) < LAB_EPSILON) {
             LU_free(LU_matrices);
-            return -1.0;
+            return 0.0;
         }
+
+        determinant *= pivot;
 	
     }
     
@@ -390,14 +381,14 @@ double *matrix_eigenvalues(double *A, int rows, int columns, int max_iter, doubl
         return NULL;
     }
     
-    double *H = malloc(rows * columns * sizeof(double));
+    double *H = malloc((size_t)rows * columns * sizeof(double));
 
     if (!H) {
         fprintf(stderr, "Error: Memory allocation failed for intermediate matrix H.\n");
         return NULL;
     }
     
-    memcpy(H, A, rows * columns * sizeof(double));
+    memcpy(H, A, (size_t)rows * columns * sizeof(double));
 
     int iter = 0;
     
@@ -424,13 +415,13 @@ double *matrix_eigenvalues(double *A, int rows, int columns, int max_iter, doubl
 	QR_free(QR_H);
 	
 	iter++;
-
-	if (iter >= max_iter) {
-	    fprintf(stderr, "Maximum iteration reached without convergence.\n");
-	    free(H);
-	    return NULL;
-	}
 	
+    }
+
+    if (has_converged(H, rows, tol) != 1) {
+        fprintf(stderr, "Error: No convergence after %d iteration(s) in matrix_eigenvalues.\n", max_iter);
+        free(H);
+        return NULL;
     }
     
     double *eigenvalues = malloc(rows * sizeof(double));
@@ -485,13 +476,11 @@ double *forward_substitution(double *L, int d, double *b) {
         return NULL;
     }
 
-    double epsilon = 1e-10;
-
     for (int i = 0; i < d; i++)
 	c[i] = 0.0;
 
     for (int i = 0; i < d; i++) {
-	if (fabs(L[i * d + i]) < epsilon) { 
+	if (fabs(L[i * d + i]) < LAB_EPSILON) { 
             fprintf(stderr, "Error: Singular matrix detected in forward_substitution at row %d.\n", i);
             free(c);
             return NULL;
@@ -543,7 +532,7 @@ double *backward_substitution(double *U, int d, double *c) {
 	x[i] = 0.0;
 
     for (int i = d - 1; i >= 0; i--) {
-	if (fabs(U[i * d + i]) < 1e-10) { 
+	if (fabs(U[i * d + i]) < LAB_EPSILON) { 
             fprintf(stderr, "Error: Singular matrix detected in backward_substitution at row %d.\n", i);
             free(x);
             return NULL;
@@ -659,8 +648,8 @@ double *matrix_inverse(double *A, int d) {
         return NULL;
     }
 
-    double *C = malloc(d * d * sizeof(double));
-    double *inverse = malloc(d * d * sizeof(double));
+    double *C = malloc((size_t)d * d * sizeof(double));
+    double *inverse = malloc((size_t)d * d * sizeof(double));
     double *b_i = malloc(d * sizeof(double));
 
     if (!C || !inverse || !b_i) {
@@ -713,9 +702,10 @@ double *matrix_inverse(double *A, int d) {
 	x_i = backward_substitution(LU_matrix->U, d, b_i);
 
 	if (!x_i) {
-	    fprintf(stderr,"Backward substitution failed\n");
+	    fprintf(stderr, "Error: Backward substitution failed in matrix_inverse.\n");
 	    free(I);
 	    free(C);
+	    free(inverse);
 	    free(b_i);
 	    LU_free(LU_matrix);
 	    return NULL;

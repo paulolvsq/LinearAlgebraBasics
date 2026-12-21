@@ -36,9 +36,9 @@ Cholesky *create_Cholesky(double *A, int size) {
 
     Cholesky_decomposition->size = size;
 
-    Cholesky_decomposition->A = malloc(size * size * sizeof(double));
-    Cholesky_decomposition->L = calloc(size * size, sizeof(double));
-    Cholesky_decomposition->L_t = calloc(size * size, sizeof(double));
+    Cholesky_decomposition->A = malloc((size_t)size * size * sizeof(double));
+    Cholesky_decomposition->L = calloc((size_t)size * size, sizeof(double));
+    Cholesky_decomposition->L_t = calloc((size_t)size * size, sizeof(double));
 
     if (!Cholesky_decomposition->A || !Cholesky_decomposition->L || !Cholesky_decomposition->L_t) {
         fprintf(stderr, "Memory allocation failed for matrices in Cholesky structure.\n");
@@ -46,7 +46,7 @@ Cholesky *create_Cholesky(double *A, int size) {
         return NULL;
     }
 
-    memcpy(Cholesky_decomposition->A, A, size * size * sizeof(double));
+    memcpy(Cholesky_decomposition->A, A, (size_t)size * size * sizeof(double));
 
     return Cholesky_decomposition;
 

@@ -20,15 +20,17 @@ make clean
 - `make -C tests references` re-records the references from the current outputs. Only do this when the new output has been verified as correct, since it redefines what "correct" means.
 - Tests listed in `NO_REFERENCE` (`tests/Makefile`, currently `TEST_generate_matrix`, whose output is random) are checked on exit code only.
 - `functions/` and `tests/` compile with `-Wall -Werror`, so any warning breaks the build.
-- Compiler and flags are set once in the root `config.mk`, which each sub-Makefile includes. On macOS it picks the newest Homebrew `gcc-N` from `/opt/homebrew/bin` (Apple clang has no `-fopenmp`) and passes `-isysroot $(xcrun --show-sdk-path)`. The top-level make passes `-j` to sub-makes; use `make JOBS=` to build serially. A known, unresolved problem with running the binaries on macOS 26 exists (see commit 96a6b38).
+- Compiler and flags are set once in the root `config.mk`, which each sub-Makefile includes. On macOS it picks the newest Homebrew `gcc-N` from `/opt/homebrew/bin` (Apple clang has no `-fopenmp`) and passes `-isysroot $(xcrun --show-sdk-path)`. The top-level make passes `-j` to sub-makes; use `make JOBS=` to build serially.
 - Docs: `doxygen Doxyfile` regenerates `docs/html/` from `functions/`. The generated HTML is committed.
 
 ## Architecture and conventions
 
 - **Matrices are flat row-major `double*` arrays**: element (i, j) is `A[i * columns + j]`. Dimensions are always passed alongside the array as separate `int` arguments (`rows, columns`, or `dimension`/`size`/`n`/`d` for square matrices and vectors).
-- **Functions return newly `malloc`'d results**, and the caller owns and frees them (see the README: freeing memory is the library user's responsibility). On invalid input or a failed allocation, functions print `Error: ...` to `stderr` and return `NULL`.
+- **Functions return newly `malloc`'d results**, and the caller owns and frees them (see the README: freeing memory is the library user's responsibility). On invalid input or a failed allocation, functions print `Error: ...` to `stderr` and return `NULL`. Functions returning a `double` signal errors with `NAN` when `-1.0` is a valid result (`matrix_trace`, `matrix_determinant`; callers test with `isnan()`), and with `-1.0` for norms, which are never negative. A singular matrix gives a determinant of `0.0`, not an error.
 - **Decompositions follow one pattern**: a struct in the header (`LU`, `QR`, `Cholesky`, `LDLT`) that holds a copy of `A` and the factor matrices, plus three functions: `create_X` (allocates and validates), `X_decomposition` (computes), and a free function. The free functions are named inconsistently: `LU_free`/`QR_free` versus `free_Cholesky`/`free_LDLT`. LU and QR also have `*_parallel` variants.
-- Parallel code uses OpenMP pragmas (`#pragma omp parallel for`, reductions). It lives in `parallel_*.c` and in the LU and QR decomposition files (compiled with `-fopenmp`, like everything else).
+- Zero tests (pivots, diagonals, squared column norms) all use `LAB_EPSILON` from the header (default `1e-10`, absolute). Don't hard-code a new epsilon.
+- LU (`create_LU`) accepts only square matrices and does **no pivoting**: it returns `NULL` on a zero pivot before the last row (e.g. `[[0,1],[1,0]]`), so `matrix_determinant`, `solve_LU_system` and `matrix_inverse` fail on such matrices too.
+- Parallel code uses OpenMP pragmas (`#pragma omp parallel for`, reductions). Accumulators must be declared inside the parallel loop (a shared `value` declared outside once caused a data race in the parallel products). It lives in `parallel_*.c` and in the LU and QR decomposition files (compiled with `-fopenmp`, like everything else).
 - `matrix_operations.c` also holds the solvers and higher-level routines: forward and backward substitution, `solve_LU_system`, `matrix_inverse`, determinant, and eigenvalues (iterative, with `has_converged`).
 - Every public function has a Doxygen comment (`@brief`, `@param`, `@return`) in both the header and the `.c` file. Keep both up to date.
 

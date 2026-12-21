@@ -36,10 +36,10 @@ LDLT *create_LDLT(double *A, int size) {
 
     LDLT_decomposition->size = size;
 
-    LDLT_decomposition->A = malloc(size * size * sizeof(double));
-    LDLT_decomposition->L = calloc(size * size, sizeof(double));
-    LDLT_decomposition->D = calloc(size * size, sizeof(double));
-    LDLT_decomposition->L_t = calloc(size * size, sizeof(double));
+    LDLT_decomposition->A = malloc((size_t)size * size * sizeof(double));
+    LDLT_decomposition->L = calloc((size_t)size * size, sizeof(double));
+    LDLT_decomposition->D = calloc((size_t)size * size, sizeof(double));
+    LDLT_decomposition->L_t = calloc((size_t)size * size, sizeof(double));
 
     if (!LDLT_decomposition->A || !LDLT_decomposition->L || !LDLT_decomposition->D || !LDLT_decomposition->L_t) {
         fprintf(stderr, "Memory allocation failed for matrices in LDLT structure.\n");
@@ -47,7 +47,7 @@ LDLT *create_LDLT(double *A, int size) {
         return NULL;
     }
 
-    memcpy(LDLT_decomposition->A, A, size * size * sizeof(double));
+    memcpy(LDLT_decomposition->A, A, (size_t)size * size * sizeof(double));
 
     return LDLT_decomposition;
 
@@ -105,7 +105,6 @@ LDLT *LDLT_decomposition(double *A, int size) {
 	LDLT_decomp->L[i * size + i] = 1.0;
     }
 
-    double epsilon = 1e-12;
     
     for (int i = 0; i < size; i++) {
 	
@@ -117,7 +116,7 @@ LDLT *LDLT_decomposition(double *A, int size) {
 
 	LDLT_decomp->D[i * size + i] = LDLT_decomp->A[i * size + i] - sum;
 
-	if (fabs(LDLT_decomp->D[i * size + i]) < epsilon) {
+	if (fabs(LDLT_decomp->D[i * size + i]) < LAB_EPSILON) {
 	    fprintf(stderr, "Matrix is nearly singular.\n");
 	    free_LDLT(LDLT_decomp);
 	    return NULL;

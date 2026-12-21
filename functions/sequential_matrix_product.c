@@ -38,7 +38,7 @@ double *sequential_matrix_product(double *P, int P_rows, int P_columns, double *
         return NULL;
     }
 
-    double *matrix = malloc(sizeof(double) * (P_rows * Q_columns));
+    double *matrix = malloc((size_t)P_rows * Q_columns * sizeof(double));
 
     if (!matrix) {
         fprintf(stderr, "Error: Memory allocation failed for result matrix of size %dx%d.\n", 
