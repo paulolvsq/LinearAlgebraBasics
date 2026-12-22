@@ -3,8 +3,8 @@
 /*
  * Checks matrix_eigenvalues on matrices whose eigenvalues are known: singular
  * matrices, eigenvalues of opposite signs, non-symmetric matrices, repeated
- * eigenvalues, and larger matrices built as Q D Q^T or S D S^-1 from a chosen
- * diagonal D. The eigenvalues are sorted before being compared. Prints
+ * eigenvalues, block-diagonal matrices, and larger matrices (up to 200 x 200)
+ * built as Q D Q^T or S D S^-1 from a chosen diagonal D. The eigenvalues are sorted before being compared. Prints
  * "ok"/"FAIL" for each check; the exit code is the number of failures.
  */
 
@@ -181,6 +181,39 @@ int main(void) {
     double zero[9] = {0.0};
     double zero_expected[3] = {0.0, 0.0, 0.0};
     check(same_eigenvalues(zero, 3, zero_expected), "all-zero 3 x 3 matrix -> {0, 0, 0}");
+
+    printf("##################################### HESSENBERG FORM #####################################\n");
+
+    /* Block diagonal: the subdiagonal entry between the blocks is zero, so the Hessenberg
+       matrix splits in two; each block must still converge. */
+    double blocks[] = {0.0, 1.0, 0.0, 0.0,
+                       1.0, 0.0, 0.0, 0.0,
+                       0.0, 0.0, 4.0, 1.0,
+                       0.0, 0.0, 2.0, 3.0};
+    double blocks_expected[] = {-1.0, 1.0, 2.0, 5.0};
+    check(same_eigenvalues(blocks, 4, blocks_expected), "block diagonal [[0, 1], [1, 0]] + [[4, 1], [2, 3]] -> {-1, 1, 2, 5}");
+
+    /* 200 x 200 Q D Q^T: before the Hessenberg reduction, each QR step cost O(n^3) and a
+       matrix of this size took seconds (400 x 400: 22 s); now O(n^2) per step. */
+    int big = 200;
+    double *d_big = malloc(big * sizeof(double));
+    double *d_big_sorted = malloc(big * sizeof(double));
+    for (int i = 0; d_big && i < big; i++) d_big[i] = (double)((i * 37) % big) - 60.0;   /* -60 .. 139, all distinct */
+    double *B_big = generate_matrix_double(big, big);
+    QR *qr_big = QR_decomposition(B_big, big, big);
+    double *Qt_big = qr_big ? matrix_transpose(qr_big->Q, big, big) : NULL;
+    double *D_big = d_big ? diagonal_matrix(d_big, big) : NULL;
+    double *symmetric_big = triple_product(qr_big ? qr_big->Q : NULL, D_big, Qt_big, big);
+    for (int i = 0; d_big && d_big_sorted && i < big; i++) d_big_sorted[i] = d_big[i];
+    if (d_big_sorted) qsort(d_big_sorted, big, sizeof(double), compare_doubles);
+    check(symmetric_big && d_big_sorted && same_eigenvalues(symmetric_big, big, d_big_sorted), "200 x 200 Q D Q^T: eigenvalues -60 .. 139 recovered");
+    free(d_big);
+    free(d_big_sorted);
+    free(B_big);
+    QR_free(qr_big);
+    free(Qt_big);
+    free(D_big);
+    free(symmetric_big);
 
     printf("%d check(s) failed.\n", failures);
 

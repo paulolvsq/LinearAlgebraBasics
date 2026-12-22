@@ -268,22 +268,26 @@ void Cholesky_free(Cholesky *Cholesky_decomposition);
 /* generate_matrix.c */
 
 /**
- * @brief Generates a matrix with random double values between 0 and DOUBLE.
+ * @brief Generates a matrix with random double values in [0, 100).
  *
  * This function creates a matrix of size rows x columns, where each element
- * is a random double value in the range [0, DOUBLE].
+ * is a uniformly distributed random double value in the range [0, 100).
  *
- * The generator is seeded once, on the first call: with the LAB_SEED environment
- * variable if it is set (reproducible runs, e.g. LAB_SEED=42 ./program), otherwise
- * with the current time. Later calls continue the same sequence, so two matrices
- * generated in a row are different.
+ * The values come from a generator private to the library (SplitMix64): the C
+ * library's rand() is neither seeded nor consumed, so a program that uses
+ * srand()/rand() itself keeps its own random sequence. The generator is seeded
+ * once, on the first call: with the LAB_SEED environment variable if it is set
+ * (reproducible runs, e.g. LAB_SEED=42 ./program; the same seed gives the same
+ * matrices on every platform), otherwise with the current time. Later calls
+ * continue the same sequence, so two matrices generated in a row are different.
+ * The generator state is shared: do not call this function from several threads
+ * at once.
  *
  * @param rows Number of rows in the matrix (must be positive).
  * @param columns Number of columns in the matrix (must be positive).
  *
  * @return Pointer to the generated matrix on success, or NULL on failure due to invalid dimensions
  *         or memory allocation errors.
- *
  */
 
 double *generate_matrix_double (int rows, int columns);
@@ -585,8 +589,11 @@ double matrix_determinant(double *A, int rows, int columns);
 /**
  * @brief Computes the eigenvalues of a square matrix with the shifted QR algorithm.
  *
- * The matrix is copied, then repeatedly replaced by Q^T H Q (one QR step, with
- * Householder reflections and a Wilkinson shift), which keeps its eigenvalues.
+ * The matrix is copied and first reduced to upper Hessenberg form (zeros below the
+ * first subdiagonal; tridiagonal if A is symmetric) by Householder reflections,
+ * once, in O(n^3). It is then repeatedly replaced by Q^T H Q (one QR step with a
+ * Wilkinson shift), which keeps its eigenvalues and its Hessenberg form, so each
+ * step costs O(n^2) and the whole computation O(n^3).
  * Each time every entry left of the diagonal in the last active row is at most
  * tol times the largest |A[i][j]| in absolute value, that diagonal entry is an
  * eigenvalue and the row is set aside (deflation). The tolerance is relative, so

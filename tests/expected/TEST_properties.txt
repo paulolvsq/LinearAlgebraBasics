@@ -40,5 +40,8 @@ ok   - rank-3 6 x 6 B^T B * 1e+06: Cholesky and LDLT -> NULL (singular)
 Error: Matrix is not symmetric in Cholesky_decomposition (A[0][1]=1e-12, A[1][0]=2e-12).
 Error: Matrix is not symmetric in LDLT_decomposition (A[0][1]=1e-12, A[1][0]=2e-12).
 ok   - [[4, 1], [2, 3]] * 1e-12 (not symmetric): Cholesky and LDLT -> NULL
+##################################### RANDOM GENERATION #####################################
+ok   - generate_matrix_double: rand() is neither reseeded nor consumed
+ok   - generate_matrix_double: 10000 values in [0, 100), mean close to 50
 ##################################### SUMMARY #####################################
 0 check(s) failed.

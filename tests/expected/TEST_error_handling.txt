@@ -84,7 +84,7 @@ Error: Null pointer detected in vector_product.
 ok   - vector_product: NULL vector -> NULL
 Error: Null pointer detected in vector_norm.
 ok   - vector_norm: NULL vector -> -1
-Error: invalid dimensions (rows=0, columns=3). Both must be positive..
+Error: Invalid dimensions (rows=0, columns=3) in generate_matrix_double. Both must be strictly positive.
 ok   - generate_matrix_double: zero rows -> NULL
 Error: Invalid dimension (-2). Must be strictly positive.
 ok   - generate_identity_matrix: negative dimension -> NULL

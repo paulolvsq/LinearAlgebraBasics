@@ -6,7 +6,7 @@ A small C library of linear algebra routines, with OpenMP-parallel variants:
 - sequential and parallel matrix-matrix and matrix-vector products;
 - decompositions: LU with partial pivoting, QR (Householder reflections), Cholesky, LDLᵀ;
 - solvers: forward and backward substitution, `Ax = b` through LU, matrix inverse;
-- real eigenvalues of a square matrix (QR algorithm with Householder reflections, Wilkinson shift and deflation).
+- real eigenvalues of a square matrix (Hessenberg reduction, then the QR algorithm with Wilkinson shift and deflation, O(n³)); `TEST_eigenvalues` goes up to 200 x 200.
 
 The whole API is declared in `functions/LinearAlgebraBasics.h`.
 
@@ -57,7 +57,7 @@ Each benchmark times the sequential and parallel versions with `omp_get_wtime()`
 - QR needs `rows >= columns` and computes the thin decomposition `A = Q * R` (`Q` is `rows x columns` with orthonormal columns, `R` is `columns x columns` upper triangular with a non-negative diagonal). It uses Householder reflections, so `Q` stays orthonormal to machine precision even for ill-conditioned matrices. A rank-deficient matrix is not an error: the matching diagonal entries of `R` are zero (or close to it).
 - `matrix_eigenvalues` finds real eigenvalues only: a matrix with complex eigenvalues (a rotation, for instance) does not converge and gives `NULL`. The eigenvalues are returned in diagonal order, not sorted. Its `tol` argument is relative too: an entry counts as zero when it is at most `tol` times the largest absolute value of the matrix (e.g. `1e-12`).
 - `LAB_EPSILON` (default `1e-10`) is a relative tolerance: a pivot or a diagonal entry counts as zero when its absolute value is at most `LAB_EPSILON` times the largest absolute value of the matrix, and Cholesky/LDLT consider a matrix symmetric when `A[i][j]` and `A[j][i]` differ by at most that much. So multiplying a matrix by any nonzero factor (changing its units) does not change whether it is singular, symmetric or decomposable. Rebuild the library with `-DLAB_EPSILON=...` to change it.
-- `generate_matrix_double` draws from `rand()`, seeded once from the time, or from the `LAB_SEED` environment variable for reproducible runs (`LAB_SEED=42 ./program`).
+- `generate_matrix_double` draws values in `[0, 100)` from a generator private to the library (SplitMix64), so it never touches your program's `rand()`. It is seeded once from the time, or from the `LAB_SEED` environment variable for reproducible runs (`LAB_SEED=42 ./program`; the same seed gives the same matrices on every platform). Do not call it from several threads at once.
 
 ## Documentation
 

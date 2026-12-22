@@ -344,13 +344,61 @@ int has_converged(double *H, int n, double tol) {
 }
 
 /*
- * One shifted QR step on the leading k x k block B of H (row stride n):
+ * Reduces H (n x n, row-major) to upper Hessenberg form by a similarity
+ * transform, which keeps the eigenvalues: H <- Q^T H Q with Q orthogonal, and
+ * afterwards H[i][j] = 0 for every i > j + 1 (only one diagonal below the main
+ * one is nonzero; a symmetric matrix becomes tridiagonal).
+ *
+ * Step k (k = 0 .. n-3) builds the Householder reflection (see lab_internal.h)
+ * that zeroes column k below the subdiagonal, i.e. rows k+2 .. n-1, from the
+ * vector H[k+1 .. n-1][k]. It is applied from the left (rows k+1 .. n-1) and
+ * from the right (columns k+1 .. n-1): the right product leaves columns 0 .. k
+ * alone, so the zeros already made are kept.
+ *
+ * Done once, in O(n^3). It is what makes each QR step O(n^2) instead of O(n^3):
+ * a QR step maps a Hessenberg matrix to a Hessenberg matrix (see shifted_QR_step).
+ * v needs n values, w needs n values.
+ */
+
+static void hessenberg_reduction(double *H, int n, double *v, double *w) {
+
+    for (int k = 0; k < n - 2; k++) {
+
+        int length = n - k - 1;                     /* rows k+1 .. n-1 */
+
+        for (int i = 0; i < length; i++)
+            v[i] = H[(k + 1 + i) * n + k];
+
+        lab_householder_vector(v, length);       /* v = 0 if the column is already zero */
+        lab_reflect_rows(H, n, k + 1, n, k, n, v, w, 0);
+        lab_reflect_columns(H, n, 0, n, k + 1, n, v, 0);
+
+        /* What the reflection made zero up to rounding is set to exactly zero. */
+        for (int i = k + 2; i < n; i++)
+            H[i * n + k] = 0.0;
+
+    }
+
+}
+
+/*
+ * One shifted QR step on the leading k x k block B of H (row stride n), where B
+ * is upper Hessenberg:
  *     B - mu I = Q R,  then  B <- R Q + mu I.
  * Since R Q = Q^T (B - mu I) Q, the new B equals Q^T B Q: same eigenvalues.
- * Q is the product of k - 1 Householder reflections (see lab_internal.h), the
- * same ones as in QR_decomposition: they keep Q orthogonal even when B - mu I is
- * singular, which is exactly what happens when mu is an eigenvalue.
- * V is a workspace of at least k x k values (reflection vectors), w of k values.
+ *
+ * Because B is Hessenberg, column j has a single entry below the diagonal,
+ * B[j+1][j]. Reflection j therefore only mixes rows j and j+1 (a vector of 2
+ * values), so each reflection costs O(k) and the whole step O(k^2):
+ *   - from the left, it changes rows j, j+1 in columns j .. k-1 (columns < j
+ *     are already zero there);
+ *   - from the right, it changes columns j, j+1 in rows 0 .. j+1 (the rows
+ *     below are zero in those columns, R being upper triangular).
+ * The result R Q is again upper Hessenberg. These are the same Householder
+ * reflections as in QR_decomposition (see lab_internal.h): they keep Q
+ * orthogonal even when B - mu I is singular, which is exactly what happens
+ * when mu is an eigenvalue.
+ * V needs 2 (k - 1) values (the k - 1 vectors of length 2), w needs k values.
  */
 
 static void shifted_QR_step(double *H, int n, int k, double mu, double *V, double *w) {
@@ -358,22 +406,25 @@ static void shifted_QR_step(double *H, int n, int k, double mu, double *V, doubl
     for (int i = 0; i < k; i++)
         H[i * n + i] -= mu;
 
-    /* B <- H_{k-2} ... H_0 B = R: reflection j zeroes column j below the diagonal. */
+    /* B <- H_{k-2} ... H_0 B = R: reflection j zeroes B[j+1][j]. */
     for (int j = 0; j < k - 1; j++) {
 
-        double *v = V + (size_t)j * k;
+        double *v = V + 2 * j;
 
-        for (int i = j; i < k; i++)
-            v[i - j] = H[i * n + j];
+        v[0] = H[j * n + j];
+        v[1] = H[(j + 1) * n + j];
 
-        lab_householder_vector(v, k - j);
-        lab_reflect_rows(H, n, j, k, j, k, v, w, 0);
+        lab_householder_vector(v, 2);
+        lab_reflect_rows(H, n, j, j + 2, j, k, v, w, 0);
+        H[(j + 1) * n + j] = 0.0;                   /* zero up to rounding: made exact */
 
     }
 
     /* B <- R H_0 ... H_{k-2} = R Q: the same reflections, from the right. */
-    for (int j = 0; j < k - 1; j++)
-        lab_reflect_columns(H, n, 0, k, j, k, V + (size_t)j * k, 0);
+    for (int j = 0; j < k - 1; j++) {
+        int last_row = (j + 2 < k) ? j + 2 : k;     /* rows 0 .. j+1 */
+        lab_reflect_columns(H, n, 0, last_row, j, j + 2, V + 2 * j, 0);
+    }
 
     for (int i = 0; i < k; i++)
         H[i * n + i] += mu;
@@ -406,8 +457,11 @@ static double wilkinson_shift(const double *H, int n, int m) {
 /**
  * @brief Computes the eigenvalues of a square matrix with the shifted QR algorithm.
  *
- * The matrix is copied, then repeatedly replaced by Q^T H Q (one QR step, with
- * Householder reflections and a Wilkinson shift), which keeps its eigenvalues.
+ * The matrix is copied and first reduced to upper Hessenberg form (zeros below the
+ * first subdiagonal; tridiagonal if A is symmetric) by Householder reflections,
+ * once, in O(n^3). It is then repeatedly replaced by Q^T H Q (one QR step with a
+ * Wilkinson shift), which keeps its eigenvalues and its Hessenberg form, so each
+ * step costs O(n^2) and the whole computation O(n^3).
  * Each time every entry left of the diagonal in the last active row is at most
  * tol times the largest |A[i][j]| in absolute value, that diagonal entry is an
  * eigenvalue and the row is set aside (deflation). The tolerance is relative, so
@@ -466,7 +520,7 @@ double *matrix_eigenvalues(double *A, int rows, int columns, int max_iter, doubl
         return NULL;
 
     double *H = malloc(size * sizeof(double));
-    double *V = malloc(size * sizeof(double));
+    double *V = malloc(2 * (size_t)n * sizeof(double));   /* reflection vectors */
     double *w = malloc(n * sizeof(double));
     double *eigenvalues = malloc(n * sizeof(double));
 
@@ -481,6 +535,9 @@ double *matrix_eigenvalues(double *A, int rows, int columns, int max_iter, doubl
 
     memcpy(H, A, size * sizeof(double));
 
+    /* Once, O(n^3): H becomes upper Hessenberg, with the same eigenvalues as A. */
+    hessenberg_reduction(H, n, V, w);
+
     /* tol is relative to the scale of A (see lab_max_abs in lab_internal.h). For an
        all-zero matrix the threshold is 0 and every row deflates at once ("<="). */
     double deflation_threshold = tol * lab_max_abs(A, size);
@@ -490,10 +547,8 @@ double *matrix_eigenvalues(double *A, int rows, int columns, int max_iter, doubl
 
     while (m > 0) {
 
-        double largest = 0.0;       /* largest |H[m][j]|, j < m */
-
-        for (int j = 0; j < m; j++)
-            largest = fmax(largest, fabs(H[m * n + j]));
+        /* H is Hessenberg: the only entry left of the diagonal in row m is H[m][m-1]. */
+        double largest = fabs(H[m * n + (m - 1)]);
 
         if (largest <= deflation_threshold) {
             m--;                    /* H[m][m] is an eigenvalue */

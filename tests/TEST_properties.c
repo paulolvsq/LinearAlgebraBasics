@@ -5,7 +5,8 @@
  * seed: PA = LU, A = QR with Q orthonormal, A * A^-1 = I, Ax = b, A = LL^T,
  * A = LDL^T, parallel products equal to sequential ones, trace and determinant
  * against the eigenvalues, every decomposition keeps an unchanged copy of A, and
- * the zero tests do not depend on the scale of the matrix. Only "ok"/"FAIL" is printed (the exact errors
+ * the zero tests do not depend on the scale of the matrix, and generate_matrix_double
+ * leaves the C library's rand() alone. Only "ok"/"FAIL" is printed (the exact errors
  * depend on the platform and the number of threads); the exit code is the
  * number of failures.
  */
@@ -234,6 +235,26 @@ int main(void) {
     double not_symmetric[] = {4e-12, 1e-12, 2e-12, 3e-12};
     check(Cholesky_decomposition(not_symmetric, 2) == NULL && LDLT_decomposition(not_symmetric, 2) == NULL,
           "[[4, 1], [2, 3]] * 1e-12 (not symmetric): Cholesky and LDLT -> NULL");
+
+    printf("##################################### RANDOM GENERATION #####################################\n");
+
+    /* The library has its own generator: a program that seeds rand() itself must get the
+       same sequence whether or not it calls generate_matrix_double in between. */
+    srand(42);
+    int expected_rand = rand();
+    srand(42);
+    double *R = generate_matrix_double(100, 100);
+    check(rand() == expected_rand, "generate_matrix_double: rand() is neither reseeded nor consumed");
+
+    double minimum = INFINITY, maximum = -INFINITY, mean = 0.0;
+    for (int i = 0; R && i < 100 * 100; i++) {
+        minimum = fmin(minimum, R[i]);
+        maximum = fmax(maximum, R[i]);
+        mean += R[i] / (100 * 100);
+    }
+    check(R && minimum >= 0.0 && maximum < 100.0 && fabs(mean - 50.0) < 2.0,
+          "generate_matrix_double: 10000 values in [0, 100), mean close to 50");
+    free(R);
 
     printf("##################################### SUMMARY #####################################\n");
     printf("%d check(s) failed.\n", failures);
