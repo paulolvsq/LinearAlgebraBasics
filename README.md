@@ -4,7 +4,7 @@ A small C library of linear algebra routines, with OpenMP-parallel variants:
 
 - vector and matrix operations: addition, dot product, element-wise (Hadamard) product, cross product, scaling, transpose, trace, norms, determinant;
 - sequential and parallel matrix-matrix and matrix-vector products;
-- decompositions: LU with partial pivoting, QR (modified Gram-Schmidt), Cholesky, LDLᵀ;
+- decompositions: LU with partial pivoting, QR (Householder reflections), Cholesky, LDLᵀ;
 - solvers: forward and backward substitution, `Ax = b` through LU, matrix inverse;
 - real eigenvalues of a square matrix (QR algorithm with Householder reflections, Wilkinson shift and deflation).
 
@@ -38,9 +38,9 @@ The library is compiled without optimisation flags on purpose, so that the bench
 
 ### Tests
 
-Each test prints its results; `make` compares every output (stdout and stderr) with its reference in `tests/expected/` and prints one line per test and a final report such as `16/16 tests run, 16/16 passed`. On a mismatch it shows the differing lines and the full output is kept in `tests/results/`.
+Each test prints its results; `make` compares every output (stdout and stderr) with its reference in `tests/expected/` and prints one line per test and a final report such as `17/17 tests run, 17/17 passed`. On a mismatch it shows the differing lines and the full output is kept in `tests/results/`.
 
-- `TEST_error_handling` checks how every function reports invalid input, and `TEST_properties` checks mathematical identities (PA = LU, QᵀQ = I, A·A⁻¹ = I, parallel = sequential…) on random matrices with a fixed seed. `TEST_LU_pivoting` and `TEST_eigenvalues` check LU pivoting and eigenvalues on matrices with known results (row swaps, singular matrices, eigenvalues of opposite signs…). These four tests also fail on their own if a check fails.
+- `TEST_error_handling` checks how every function reports invalid input, and `TEST_properties` checks mathematical identities (PA = LU, QᵀQ = I, A·A⁻¹ = I, parallel = sequential…) on random matrices with a fixed seed. `TEST_LU_pivoting`, `TEST_QR_householder` and `TEST_eigenvalues` check LU pivoting, QR and eigenvalues on matrices with known results (row swaps, singular and rank-deficient matrices, an ill-conditioned matrix, eigenvalues of opposite signs…). These five tests also fail on their own if a check fails.
 - After a change that legitimately alters an output, check the new output, then record it with `make -C tests references`.
 - A test is stopped after 60 seconds; set `TEST_TIMEOUT` to change this.
 
@@ -54,6 +54,7 @@ Each benchmark times the sequential and parallel versions with `omp_get_wtime()`
 - Functions return newly allocated results: freeing them is the caller's responsibility (`LU_free`, `QR_free`, `Cholesky_free`, `LDLT_free` for the decomposition structures). Each decomposition structure keeps an unchanged copy of the input matrix in its `A` field.
 - On invalid input, functions print an `Error: ...` message on stderr and return `NULL`. Functions returning a number return `NAN` when `-1` would be a valid result (`dot_product`, `matrix_trace`, `matrix_determinant`; test with `isnan()`) and `-1` for norms. The determinant of a singular matrix is `0`. A NaN or infinite entry in the input of a decomposition or of `matrix_eigenvalues` is an error (`NULL`).
 - LU works on square matrices only and uses partial pivoting: it computes `P * A = L * U`, where `P` is stored as an array of row indexes (row `i` of `P * A` is row `P[i]` of `A`) and `sign` is its determinant (±1). Every invertible matrix can be decomposed; a singular matrix is decomposed too, with a zero on the diagonal of `U` (determinant 0, and `solve_LU_system`/`matrix_inverse` return `NULL`). `TEST_LU_pivoting` checks this on matrices that need row swaps.
+- QR needs `rows >= columns` and computes the thin decomposition `A = Q * R` (`Q` is `rows x columns` with orthonormal columns, `R` is `columns x columns` upper triangular with a non-negative diagonal). It uses Householder reflections, so `Q` stays orthonormal to machine precision even for ill-conditioned matrices. A rank-deficient matrix is not an error: the matching diagonal entries of `R` are zero (or close to it).
 - `matrix_eigenvalues` finds real eigenvalues only: a matrix with complex eigenvalues (a rotation, for instance) does not converge and gives `NULL`. The eigenvalues are returned in diagonal order, not sorted.
 - `LAB_EPSILON` (default `1e-10`) is the tolerance below which a pivot or a diagonal entry counts as zero; rebuild the library with `-DLAB_EPSILON=...` to change it.
 - `generate_matrix_double` draws from `rand()`, seeded once from the time, or from the `LAB_SEED` environment variable for reproducible runs (`LAB_SEED=42 ./program`).

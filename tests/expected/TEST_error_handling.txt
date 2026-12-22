@@ -101,10 +101,14 @@ ok   - LU_decomposition_parallel: NaN entry -> NULL
 Error: Invalid dimensions for QR decomposition (rows=0, columns=2). Both must be strictly positive.
 ok   - create_QR: zero rows -> NULL
 ok   - create_QR: valid matrix -> structure holding a copy of A
-Error: Column 0 is singular or zero during QR decomposition and s = 0.000000.
-ok   - QR_decomposition: zero column -> NULL
-Error: Singular column detected at column 0 during QR decomposition.
-ok   - QR_decomposition_parallel: zero column -> NULL
+Error: QR decomposition needs rows >= columns (rows=2, columns=3).
+ok   - create_QR: rows < columns -> NULL
+Error: QR decomposition needs rows >= columns (rows=2, columns=3).
+Error: Failed to create QR decomposition structure in QR_decomposition.
+ok   - QR_decomposition: rows < columns -> NULL
+Error: QR decomposition needs rows >= columns (rows=2, columns=3).
+Error: Failed to create QR decomposition structure in QR_decomposition_parallel.
+ok   - QR_decomposition_parallel: rows < columns -> NULL
 Error: Non-finite entry A[0][1] in QR_decomposition.
 ok   - QR_decomposition: NaN entry -> NULL
 Error: Non-finite entry A[0][1] in QR_decomposition_parallel.

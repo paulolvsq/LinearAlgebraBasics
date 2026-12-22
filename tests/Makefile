@@ -11,6 +11,7 @@ TESTS := TEST_generate_matrix \
          TEST_LU_pivoting \
          TEST_eigenvalues \
          TEST_QR_decomposition \
+         TEST_QR_householder \
          TEST_matrix_inverse \
          TEST_parallel_vector_matrix_product \
          TEST_parallel_matrix_product \

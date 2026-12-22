@@ -113,7 +113,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('structQR.html'
 </div><!--header-->
 <div class="contents">
 
-<p>Represents the <a class="el" href="structQR.html" title="Represents the QR decomposition of a matrix.">QR</a> decomposition of a matrix.  
+<p>Represents the (thin) <a class="el" href="structQR.html" title="Represents the (thin) QR decomposition of a matrix: A = Q * R.">QR</a> decomposition of a matrix: A = Q * R.  
  <a href="#details">More...</a></p>
 
 <p><code>#include &lt;<a class="el" href="LinearAlgebraBasics_8h_source.html">LinearAlgebraBasics.h</a>&gt;</code></p>
@@ -127,11 +127,11 @@ Public Attributes</h2></td></tr>
 <tr class="memitem:a799246360ab329021c325148e3f049cc" id="r_a799246360ab329021c325148e3f049cc"><td class="memItemLeft">double *&#160;</td><td class="memItemRight"><a class="el" href="#a799246360ab329021c325148e3f049cc">R</a></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
-<div class="textblock"><p>Represents the <a class="el" href="structQR.html" title="Represents the QR decomposition of a matrix.">QR</a> decomposition of a matrix. </p>
-<p>This structure stores the components of a <a class="el" href="structQR.html" title="Represents the QR decomposition of a matrix.">QR</a> decomposition, where:</p><ul>
-<li>A is the original matrix,</li>
-<li>Q is the orthogonal matrix,</li>
-<li>R is the upper triangular matrix. </li>
+<div class="textblock"><p>Represents the (thin) <a class="el" href="structQR.html" title="Represents the (thin) QR decomposition of a matrix: A = Q * R.">QR</a> decomposition of a matrix: A = Q * R. </p>
+<p>This structure stores the components of a <a class="el" href="structQR.html" title="Represents the (thin) QR decomposition of a matrix: A = Q * R.">QR</a> decomposition, where:</p><ul>
+<li>A is the original matrix (rows &gt;= columns),</li>
+<li>Q has orthonormal columns (Q^T * Q = I),</li>
+<li>R is upper triangular with a non-negative diagonal. </li>
 </ul>
 
 <p class="definition">Definition at line <a class="el" href="LinearAlgebraBasics_8h_source.html#l00089">89</a> of file <a class="el" href="LinearAlgebraBasics_8h_source.html">LinearAlgebraBasics.h</a>.</p>
@@ -181,7 +181,7 @@ Public Attributes</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
-<p>Pointer to the orthogonal matrix (size: rows x columns). </p>
+<p>Pointer to the matrix with orthonormal columns (size: rows x columns). </p>
 
 <p class="definition">Definition at line <a class="el" href="LinearAlgebraBasics_8h_source.html#l00094">94</a> of file <a class="el" href="LinearAlgebraBasics_8h_source.html">LinearAlgebraBasics.h</a>.</p>
 

@@ -8,17 +8,23 @@
  * and initializes its components (Q, R, and A).
  *
  * @param A Pointer to the input matrix (size: rows x columns).
- * @param rows Number of rows in the matrix (must be positive).
+ * @param rows Number of rows in the matrix (must be positive and at least columns).
  * @param columns Number of columns in the matrix (must be positive).
  *
  * @return Pointer to the QR structure containing Q, R, and A matrices on success,
- *         or NULL on failure due to invalid dimensions or memory allocation errors.
+ *         or NULL on failure due to invalid dimensions (including rows < columns)
+ *         or memory allocation errors.
  */
 
 QR *create_QR(double *A, int rows, int columns) {
 
     if (rows <= 0 || columns <= 0) {
         fprintf(stderr, "Error: Invalid dimensions for QR decomposition (rows=%d, columns=%d). Both must be strictly positive.\n", rows, columns);
+        return NULL;
+    }
+
+    if (rows < columns) {
+        fprintf(stderr, "Error: QR decomposition needs rows >= columns (rows=%d, columns=%d).\n", rows, columns);
         return NULL;
     }
 
@@ -56,161 +62,160 @@ QR *create_QR(double *A, int rows, int columns) {
 
 }
 
-/**
- * @brief Performs QR decomposition on a given matrix using the Modified Gram-Schmidt method.
+/*
+ * Householder QR, shared by QR_decomposition (parallel = 0) and
+ * QR_decomposition_parallel (parallel = 1). See lab_internal.h for what a
+ * Householder reflection is and how it is applied.
  *
- * This function decomposes a matrix A into an orthogonal matrix Q
- * and an upper triangular matrix R such that A = Q * R.
- * The orthogonalisation runs in place in Q, which starts as a copy of A,
- * so QR->A keeps the original matrix.
+ * With m = rows and n = columns (m >= n):
  *
- * @param A Pointer to the input matrix (size: rows x columns).
- * @param rows Number of rows in the matrix (must be positive).
- * @param columns Number of columns in the matrix (must be positive).
+ *   1. R: W starts as a copy of A. For k = 0 .. n-1, reflection H_k is built
+ *      from column k of W, rows k .. m-1, and applied to columns k .. n-1 of W:
+ *      it zeroes column k below the diagonal. Then W = H_{n-1} ... H_0 A, upper
+ *      triangular in its first n rows: that is R.
  *
- * @return Pointer to the QR structure containing Q and R matrices on success,
- *         or NULL on failure due to invalid dimensions, a NaN or infinite entry, singular columns,
- *         or memory allocation errors.
+ *   2. Q: since every H_k is its own inverse, A = H_0 H_1 ... H_{n-1} W. Only
+ *      the first n columns of that product are needed (thin QR), so Q is built
+ *      as H_0 (H_1 (... (H_{n-1} [I_n; 0]))): start from the first n columns of
+ *      the identity and apply the reflections from the last to the first.
+ *      When H_k is applied, columns 0 .. k-1 are still e_0 .. e_{k-1}, which are
+ *      zero in rows k .. m-1, so only columns k .. n-1 need updating.
+ *
+ *   3. Signs: a QR decomposition is unique only up to the signs of the
+ *      diagonal of R. Making that diagonal non-negative (flip row k of R and
+ *      column k of Q together, which leaves Q * R unchanged) gives the same
+ *      convention as the Gram-Schmidt QR this library used before.
+ *
+ * A column that depends on the previous ones (rank-deficient A) is not an
+ * error: its reflection has nothing to zero, R[k][k] is (close to) 0, and Q is
+ * still orthonormal. The caller can read the rank from the diagonal of R.
  */
 
-QR *QR_decomposition(double *A, int rows, int columns) {
-    
+static QR *QR_factorise(double *A, int rows, int columns, int parallel, const char *caller) {
+
     QR *QR_decomposition = create_QR(A, rows, columns);
 
     if (!QR_decomposition) {
-        fprintf(stderr, "Error: Failed to create QR decomposition structure.\n");
+        fprintf(stderr, "Error: Failed to create QR decomposition structure in %s.\n", caller);
         return NULL;
     }
 
-    if (!lab_all_finite(A, (size_t)rows * columns, columns, __func__)) {
+    if (!lab_all_finite(A, (size_t)rows * columns, columns, caller)) {
         QR_free(QR_decomposition);
         return NULL;
     }
 
-    /* Modified Gram-Schmidt in place in Q, which starts as a copy of A: column k of Q
-       is normalised, then removed from the columns i > k. QR->A is left untouched. */
+    int m = rows, n = columns;
     double *Q = QR_decomposition->Q;
-    memcpy(Q, QR_decomposition->A, (size_t)rows * columns * sizeof(double));
+    double *R = QR_decomposition->R;
 
-    double val;
-    
-    for (int k = 0; k < columns; k++) {
+    double *W = malloc((size_t)m * n * sizeof(double));   /* working copy of A, becomes R */
+    double *V = malloc((size_t)n * m * sizeof(double));   /* v_k (m - k values) stored at V + k * m */
+    double *w = malloc(n * sizeof(double));               /* workspace of lab_reflect_rows */
 
-	double s = 0.0;
-
-	for (int j = 0; j < rows; j++) {
-	    val = Q[j * columns + k];
-	    s += val * val;
-	}
-	
-	if (s < LAB_EPSILON) { 
-            fprintf(stderr, "Error: Column %d is singular or zero during QR decomposition and s = %lf.\n", k, s);
-            QR_free(QR_decomposition);
-            return NULL;
-        }
-	
-	QR_decomposition->R[k * columns + k] = sqrt(s);
-	
-	for (int j = 0; j < rows; j++) {
-	    Q[j * columns + k] = Q[j * columns + k] / QR_decomposition->R[k * columns + k];
-	}
-	
-	for (int i = k + 1; i < columns; i++) {
-	    s = 0.0;
-	    for (int j = 0; j < rows; j++) {
-		s += Q[j * columns + i] * Q[j * columns + k];
-	    }
-	    QR_decomposition->R[k * columns + i] = s;
-	    for (int j = 0; j < rows; j++) {
-		Q[j * columns + i] = Q[j * columns + i] - QR_decomposition->R[k * columns + i] * Q[j * columns + k];
-	    }
-	}
-	
+    if (!W || !V || !w) {
+        fprintf(stderr, "Error: Memory allocation failed in %s.\n", caller);
+        free(W);
+        free(V);
+        free(w);
+        QR_free(QR_decomposition);
+        return NULL;
     }
 
+    memcpy(W, A, (size_t)m * n * sizeof(double));
+
+    /* 1. R = H_{n-1} ... H_0 A */
+    for (int k = 0; k < n; k++) {
+
+        double *v = V + (size_t)k * m;
+
+        for (int i = k; i < m; i++)
+            v[i - k] = W[(size_t)i * n + k];
+
+        lab_householder_vector(v, m - k);              /* v = 0 if the column is already zero */
+        lab_reflect_rows(W, n, k, m, k, n, v, w, parallel);
+
+    }
+
+    /* 2. Q = H_0 H_1 ... H_{n-1} [I_n; 0] */
+    memset(Q, 0, (size_t)m * n * sizeof(double));
+
+    for (int i = 0; i < n; i++)
+        Q[(size_t)i * n + i] = 1.0;
+
+    for (int k = n - 1; k >= 0; k--)
+        lab_reflect_rows(Q, n, k, m, k, n, V + (size_t)k * m, w, parallel);
+
+    /* 3. R = upper triangle of W, with a non-negative diagonal */
+    for (int k = 0; k < n; k++) {
+
+        double sign = (W[(size_t)k * n + k] < 0.0) ? -1.0 : 1.0;
+
+        for (int j = 0; j < n; j++)
+            R[(size_t)k * n + j] = (j < k) ? 0.0 : sign * W[(size_t)k * n + j];
+
+        if (sign < 0.0)
+            for (int i = 0; i < m; i++)
+                Q[(size_t)i * n + k] = -Q[(size_t)i * n + k];
+
+    }
+
+    free(W);
+    free(V);
+    free(w);
+
     return QR_decomposition;
-    
+
 }
 
 /**
- * @brief Performs parallelized QR decomposition on a given matrix using OpenMP.
+ * @brief Performs QR decomposition on a given matrix using Householder reflections.
  *
- * This function decomposes a matrix A into an orthogonal matrix Q
- * and an upper triangular matrix R such that A = Q * R. The computation is
- * parallelized using OpenMP for improved performance on large matrices.
- * The orthogonalisation runs in place in Q, which starts as a copy of A,
- * so QR->A keeps the original matrix.
+ * This function decomposes a matrix A (rows >= columns) into a matrix Q with
+ * orthonormal columns and an upper triangular matrix R such that A = Q * R
+ * (thin QR). Householder reflections keep Q orthonormal to machine precision
+ * even when A is ill-conditioned. The diagonal of R is non-negative.
+ *
+ * A rank-deficient matrix (a column that depends on the previous ones, or a
+ * zero column) is decomposed too: the matching diagonal entry of R is then
+ * zero or close to it, and Q is still orthonormal. QR->A keeps the original matrix.
  *
  * @param A Pointer to the input matrix (size: rows x columns).
- * @param rows Number of rows in the matrix (must be positive).
+ * @param rows Number of rows in the matrix (must be positive and at least columns).
  * @param columns Number of columns in the matrix (must be positive).
  *
  * @return Pointer to the QR structure containing Q and R matrices on success,
- *         or NULL on failure due to invalid dimensions, a NaN or infinite entry, singular columns,
- *         or memory allocation errors.
+ *         or NULL on failure due to invalid dimensions (including rows < columns),
+ *         a NaN or infinite entry, or memory allocation errors.
+ */
+
+QR *QR_decomposition(double *A, int rows, int columns) {
+
+    return QR_factorise(A, rows, columns, 0, __func__);
+
+}
+
+/**
+ * @brief Performs QR decomposition with Householder reflections using OpenMP.
+ *
+ * Same decomposition as QR_decomposition (A = Q * R, thin QR, non-negative
+ * diagonal of R, rank-deficient matrices accepted), with each reflection
+ * applied to blocks of columns shared between threads. The result is
+ * bit-identical to QR_decomposition.
+ *
+ * @param A Pointer to the input matrix (size: rows x columns).
+ * @param rows Number of rows in the matrix (must be positive and at least columns).
+ * @param columns Number of columns in the matrix (must be positive).
+ *
+ * @return Pointer to the QR structure containing Q and R matrices on success,
+ *         or NULL on failure due to invalid dimensions (including rows < columns),
+ *         a NaN or infinite entry, or memory allocation errors.
  */
 
 QR *QR_decomposition_parallel(double *A, int rows, int columns) {
-    
-    QR *QR_decomposition = create_QR(A, rows, columns);
 
-    if (!QR_decomposition) {
-        fprintf(stderr, "Error: Failed to create parallelized QR decomposition structure.\n");
-        return NULL;
-    }
+    return QR_factorise(A, rows, columns, 1, __func__);
 
-    if (!lab_all_finite(A, (size_t)rows * columns, columns, __func__)) {
-        QR_free(QR_decomposition);
-        return NULL;
-    }
-
-    /* Same in-place Modified Gram-Schmidt as QR_decomposition: Q starts as a copy of A,
-       and QR->A is left untouched. */
-    double *Q = QR_decomposition->Q;
-    memcpy(Q, QR_decomposition->A, (size_t)rows * columns * sizeof(double));
-
-    for (int k = 0; k < columns; k++) {
-
-	double s = 0.0;
-
-#pragma omp parallel for reduction(+:s) schedule(static)
-        for (int j = 0; j < rows; j++) {
-	    double val = Q[j * columns + k];
-            s += val * val;
-        }
-	
-	if (s < LAB_EPSILON) {
-            fprintf(stderr, "Error: Singular column detected at column %d during QR decomposition.\n", k);
-            QR_free(QR_decomposition);
-            return NULL;
-        }
-	
-        QR_decomposition->R[k * columns + k] = sqrt(s);
-
-	/* R[k][k] >= sqrt(LAB_EPSILON) here, so the division is safe. */
-#pragma omp parallel for schedule(static)
-        for (int j = 0; j < rows; j++) {
-            Q[j * columns + k] = Q[j * columns + k] / QR_decomposition->R[k * columns + k];
-	}
-
-	/* Once Q[:, k] is known, the columns i > k are updated independently: the
-	   threads share out the columns (one parallel region per k), and each thread
-	   runs over the rows of its columns sequentially. */
-#pragma omp parallel for schedule(static)
-        for (int i = k + 1; i < columns; i++) {
-	    double dot = 0.0;
-            for (int j = 0; j < rows; j++) {
-                dot += Q[j * columns + i] * Q[j * columns + k];
-            }
-	    QR_decomposition->R[k * columns + i] = dot;
-	    for (int j = 0; j < rows; j++) {
-                Q[j * columns + i] -= dot * Q[j * columns + k];
-            }
-        }
-	
-    }
-
-    return QR_decomposition;
 }
 
 /**

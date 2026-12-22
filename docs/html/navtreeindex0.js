@@ -85,6 +85,7 @@ var NAVTREEINDEX0 =
 "globals_type.html":[1,1,2],
 "index.html":[],
 "lab__internal_8h.html":[1,0,0,2],
+"lab__internal_8h.html#af2f1ae5ff79e5c6b626481889f73de71":[1,0,0,2,0],
 "lab__internal_8h_source.html":[1,0,0,2],
 "matrix__operations_8c.html":[1,0,0,6],
 "matrix__operations_8c.html#a0c2ac7dd4bb64505df6e81cb8cfd0b8b":[1,0,0,6,5],

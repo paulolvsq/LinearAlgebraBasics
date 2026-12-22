@@ -96,13 +96,13 @@ int main(void) {
     check(LU_decomposition(with_nan, 2, 2) == NULL, "LU_decomposition: NaN entry -> NULL");
     check(LU_decomposition_parallel(with_nan, 2, 2) == NULL, "LU_decomposition_parallel: NaN entry -> NULL");
 
-    double zero_column[] = {0.0, 1.0, 0.0, 1.0};
     check(create_QR(A, 0, 2) == NULL, "create_QR: zero rows -> NULL");
     QR *QR_valid = create_QR(A, 2, 2);
     check(QR_valid && QR_valid->A[3] == A[3], "create_QR: valid matrix -> structure holding a copy of A");
     QR_free(QR_valid);
-    check(QR_decomposition(zero_column, 2, 2) == NULL, "QR_decomposition: zero column -> NULL");
-    check(QR_decomposition_parallel(zero_column, 2, 2) == NULL, "QR_decomposition_parallel: zero column -> NULL");
+    check(create_QR(M23, 2, 3) == NULL, "create_QR: rows < columns -> NULL");
+    check(QR_decomposition(M23, 2, 3) == NULL, "QR_decomposition: rows < columns -> NULL");
+    check(QR_decomposition_parallel(M23, 2, 3) == NULL, "QR_decomposition_parallel: rows < columns -> NULL");
     check(QR_decomposition(with_nan, 2, 2) == NULL, "QR_decomposition: NaN entry -> NULL");
     check(QR_decomposition_parallel(with_nan, 2, 2) == NULL, "QR_decomposition_parallel: NaN entry -> NULL");
 

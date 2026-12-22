@@ -340,68 +340,35 @@ int has_converged(double *H, int n, double tol) {
 
 /*
  * One shifted QR step on the leading k x k block B of H (row stride n):
- * B - mu I = Q R with Householder reflections, then B <- R Q + mu I = Q^T B Q.
- * Unlike Gram-Schmidt, Householder reflections keep Q orthogonal when B - mu I
- * is singular, which is exactly what happens when mu is an eigenvalue.
- * V is a workspace of at least k x k values for the reflection vectors.
+ *     B - mu I = Q R,  then  B <- R Q + mu I.
+ * Since R Q = Q^T (B - mu I) Q, the new B equals Q^T B Q: same eigenvalues.
+ * Q is the product of k - 1 Householder reflections (see lab_internal.h), the
+ * same ones as in QR_decomposition: they keep Q orthogonal even when B - mu I is
+ * singular, which is exactly what happens when mu is an eigenvalue.
+ * V is a workspace of at least k x k values (reflection vectors), w of k values.
  */
 
-static void shifted_QR_step(double *H, int n, int k, double mu, double *V) {
+static void shifted_QR_step(double *H, int n, int k, double mu, double *V, double *w) {
 
     for (int i = 0; i < k; i++)
         H[i * n + i] -= mu;
 
-    /* B <- Q^T B = R: reflection j zeroes column j below the diagonal. */
-    for (int j = 0; j < k - 1; j++) {
-
-        double *v = V + (size_t)j * k;
-        double norm = 0.0;
-
-        for (int i = j; i < k; i++) {
-            v[i] = H[i * n + j];
-            norm += v[i] * v[i];
-        }
-
-        norm = sqrt(norm);
-        v[j] += (v[j] > 0.0) ? norm : -norm;   /* sign chosen to avoid cancellation */
-
-        double v_norm = 0.0;
-
-        for (int i = j; i < k; i++)
-            v_norm += v[i] * v[i];
-
-        if (v_norm == 0.0)
-            continue;                          /* column already zero: v = 0, no reflection */
-
-        v_norm = sqrt(v_norm);
-
-        for (int i = j; i < k; i++)
-            v[i] /= v_norm;
-
-        for (int c = j; c < k; c++) {
-            double dot = 0.0;
-            for (int i = j; i < k; i++)
-                dot += v[i] * H[i * n + c];
-            for (int i = j; i < k; i++)
-                H[i * n + c] -= 2.0 * dot * v[i];
-        }
-
-    }
-
-    /* B <- R Q, applying the same reflections from the right. */
+    /* B <- H_{k-2} ... H_0 B = R: reflection j zeroes column j below the diagonal. */
     for (int j = 0; j < k - 1; j++) {
 
         double *v = V + (size_t)j * k;
 
-        for (int r = 0; r < k; r++) {
-            double dot = 0.0;
-            for (int i = j; i < k; i++)
-                dot += H[r * n + i] * v[i];
-            for (int i = j; i < k; i++)
-                H[r * n + i] -= 2.0 * dot * v[i];
-        }
+        for (int i = j; i < k; i++)
+            v[i - j] = H[i * n + j];
+
+        lab_householder_vector(v, k - j);
+        lab_reflect_rows(H, n, j, k, j, k, v, w, 0);
 
     }
+
+    /* B <- R H_0 ... H_{k-2} = R Q: the same reflections, from the right. */
+    for (int j = 0; j < k - 1; j++)
+        lab_reflect_columns(H, n, 0, k, j, k, V + (size_t)j * k, 0);
 
     for (int i = 0; i < k; i++)
         H[i * n + i] += mu;
@@ -491,12 +458,14 @@ double *matrix_eigenvalues(double *A, int rows, int columns, int max_iter, doubl
 
     double *H = malloc(size * sizeof(double));
     double *V = malloc(size * sizeof(double));
+    double *w = malloc(n * sizeof(double));
     double *eigenvalues = malloc(n * sizeof(double));
 
-    if (!H || !V || !eigenvalues) {
+    if (!H || !V || !w || !eigenvalues) {
         fprintf(stderr, "Error: Memory allocation failed in matrix_eigenvalues.\n");
         free(H);
         free(V);
+        free(w);
         free(eigenvalues);
         return NULL;
     }
@@ -523,6 +492,7 @@ double *matrix_eigenvalues(double *A, int rows, int columns, int max_iter, doubl
             fprintf(stderr, "Error: No convergence after %d iteration(s) in matrix_eigenvalues (complex eigenvalues?).\n", max_iter);
             free(H);
             free(V);
+            free(w);
             free(eigenvalues);
             return NULL;
         }
@@ -532,7 +502,7 @@ double *matrix_eigenvalues(double *A, int rows, int columns, int max_iter, doubl
             ? H[m * n + m] + 0.75 * largest
             : wilkinson_shift(H, n, m);
 
-        shifted_QR_step(H, n, m + 1, mu, V);
+        shifted_QR_step(H, n, m + 1, mu, V, w);
         iter++;
         since_deflation++;
 
@@ -543,6 +513,7 @@ double *matrix_eigenvalues(double *A, int rows, int columns, int max_iter, doubl
 
     free(H);
     free(V);
+    free(w);
 
     return eigenvalues;
 

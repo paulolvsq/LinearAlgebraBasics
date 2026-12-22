@@ -66,12 +66,12 @@ typedef struct LU {
 } LU;
 
 /**
- * @brief Represents the QR decomposition of a matrix.
+ * @brief Represents the (thin) QR decomposition of a matrix: A = Q * R.
  *
  * This structure stores the components of a QR decomposition, where:
- * - A is the original matrix,
- * - Q is the orthogonal matrix,
- * - R is the upper triangular matrix.
+ * - A is the original matrix (rows >= columns),
+ * - Q has orthonormal columns (Q^T * Q = I),
+ * - R is upper triangular with a non-negative diagonal.
  *
  * @struct QR
  * @var QR::rows
@@ -81,7 +81,7 @@ typedef struct LU {
  * @var QR::A
  * Pointer to a copy of the original matrix, unchanged by the decomposition (size: rows x columns).
  * @var QR::Q
- * Pointer to the orthogonal matrix (size: rows x columns).
+ * Pointer to the matrix with orthonormal columns (size: rows x columns).
  * @var QR::R
  * Pointer to the upper triangular matrix (size: columns x columns).
  */
@@ -757,50 +757,54 @@ void LU_free(LU *LU_decomposition);
  * and initializes its components (Q, R, and A).
  *
  * @param A Pointer to the input matrix (size: rows x columns).
- * @param rows Number of rows in the matrix (must be positive).
+ * @param rows Number of rows in the matrix (must be positive and at least columns).
  * @param columns Number of columns in the matrix (must be positive).
  *
  * @return Pointer to the QR structure containing Q, R, and A matrices on success,
- *         or NULL on failure due to invalid dimensions or memory allocation errors.
+ *         or NULL on failure due to invalid dimensions (including rows < columns)
+ *         or memory allocation errors.
  */
 
 QR *create_QR(double *A, int rows, int columns);
 
 /**
- * @brief Performs QR decomposition on a given matrix using the Modified Gram-Schmidt method.
+ * @brief Performs QR decomposition on a given matrix using Householder reflections.
  *
- * This function decomposes a matrix A into an orthogonal matrix Q
- * and an upper triangular matrix R such that A = Q * R.
- * The orthogonalisation runs in place in Q, which starts as a copy of A,
- * so QR->A keeps the original matrix.
+ * This function decomposes a matrix A (rows >= columns) into a matrix Q with
+ * orthonormal columns and an upper triangular matrix R such that A = Q * R
+ * (thin QR). Householder reflections keep Q orthonormal to machine precision
+ * even when A is ill-conditioned. The diagonal of R is non-negative.
+ *
+ * A rank-deficient matrix (a column that depends on the previous ones, or a
+ * zero column) is decomposed too: the matching diagonal entry of R is then
+ * zero or close to it, and Q is still orthonormal. QR->A keeps the original matrix.
  *
  * @param A Pointer to the input matrix (size: rows x columns).
- * @param rows Number of rows in the matrix (must be positive).
+ * @param rows Number of rows in the matrix (must be positive and at least columns).
  * @param columns Number of columns in the matrix (must be positive).
  *
  * @return Pointer to the QR structure containing Q and R matrices on success,
- *         or NULL on failure due to invalid dimensions, a NaN or infinite entry, singular columns,
- *         or memory allocation errors.
+ *         or NULL on failure due to invalid dimensions (including rows < columns),
+ *         a NaN or infinite entry, or memory allocation errors.
  */
 
 QR *QR_decomposition(double *A, int rows, int columns);
 
 /**
- * @brief Performs parallelized QR decomposition on a given matrix using OpenMP.
+ * @brief Performs QR decomposition with Householder reflections using OpenMP.
  *
- * This function decomposes a matrix A into an orthogonal matrix Q
- * and an upper triangular matrix R such that A = Q * R. The computation is
- * parallelized using OpenMP for improved performance on large matrices.
- * The orthogonalisation runs in place in Q, which starts as a copy of A,
- * so QR->A keeps the original matrix.
+ * Same decomposition as QR_decomposition (A = Q * R, thin QR, non-negative
+ * diagonal of R, rank-deficient matrices accepted), with each reflection
+ * applied to blocks of columns shared between threads. The result is
+ * bit-identical to QR_decomposition.
  *
  * @param A Pointer to the input matrix (size: rows x columns).
- * @param rows Number of rows in the matrix (must be positive).
+ * @param rows Number of rows in the matrix (must be positive and at least columns).
  * @param columns Number of columns in the matrix (must be positive).
  *
  * @return Pointer to the QR structure containing Q and R matrices on success,
- *         or NULL on failure due to invalid dimensions, a NaN or infinite entry, singular columns,
- *         or memory allocation errors.
+ *         or NULL on failure due to invalid dimensions (including rows < columns),
+ *         a NaN or infinite entry, or memory allocation errors.
  */
 
 QR *QR_decomposition_parallel(double *A, int rows, int columns);
