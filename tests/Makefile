@@ -43,4 +43,5 @@ $(LIB) $(HEADER):
 
 clean:
 	rm -f *.o *~ $(LIB) $(HEADER) $(TESTS)
+	rm -rf *.dSYM
 	rm -rf results

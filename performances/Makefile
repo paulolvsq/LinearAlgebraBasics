@@ -26,3 +26,4 @@ $(LIB) $(HEADER):
 
 clean:
 	rm -f *.o *~ $(LIB) $(HEADER) $(PERFS)
+	rm -rf *.dSYM

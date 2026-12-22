@@ -1,5 +1,5 @@
-#ifndef __LinearAlgebraBasics_
-#define __LinearAlgebraBasics_
+#ifndef LINEAR_ALGEBRA_BASICS_H
+#define LINEAR_ALGEBRA_BASICS_H
 
 #include <stdio.h>
 #include <stdlib.h>
@@ -782,4 +782,4 @@ QR *QR_decomposition_parallel(double *A, int rows, int columns);
 
 void QR_free(QR *QR_decomposition);
 
-#endif 
+#endif /* LINEAR_ALGEBRA_BASICS_H */
