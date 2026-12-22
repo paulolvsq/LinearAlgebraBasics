@@ -98,7 +98,8 @@ int main(void) {
     setvbuf(stdout, NULL, _IONBF, 0);
 
     /* Fixed seed: the same random matrix on every run (must precede the first generate_matrix_double). */
-    setenv("LAB_SEED", "2026", 1);
+    /* putenv, not setenv: setenv is POSIX only and missing on Windows (MinGW). */
+    putenv("LAB_SEED=2026");
 
     printf("##################################### ZERO PIVOT: [[0, 1], [1, 0]] #####################################\n");
 
