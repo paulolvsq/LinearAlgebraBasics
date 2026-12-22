@@ -1,6 +1,8 @@
 ##################################### LU #####################################
 ok   - LU_decomposition: L * U = P * A
 ok   - LU_decomposition_parallel: L * U = P * A
+ok   - LU_decomposition: LU->A is still A
+ok   - LU_decomposition_parallel: LU->A is still A
 ##################################### SOLVERS #####################################
 ok   - solve_LU_system: A * x = b
 ok   - forward_substitution: L * y = b
@@ -9,11 +11,15 @@ ok   - matrix_inverse: A * A^-1 = I
 ##################################### QR #####################################
 ok   - QR_decomposition: Q * R = A (40 x 25)
 ok   - QR_decomposition: Q^T * Q = I
+ok   - QR_decomposition: QR->A is still A
 ok   - QR_decomposition_parallel: Q * R = A (40 x 25)
 ok   - QR_decomposition_parallel: Q^T * Q = I
+ok   - QR_decomposition_parallel: QR->A is still A
 ##################################### CHOLESKY AND LDLT #####################################
 ok   - Cholesky_decomposition: L * L^T = A
+ok   - Cholesky_decomposition: Cholesky->A is still A
 ok   - LDLT_decomposition: L * D * L^T = A
+ok   - LDLT_decomposition: LDLT->A is still A
 ##################################### PARALLEL PRODUCTS #####################################
 ok   - parallel_matrix_product: identical to sequential_matrix_product (300 x 300)
 ok   - parallel_vector_matrix_product: identical to sequential_vector_matrix_product

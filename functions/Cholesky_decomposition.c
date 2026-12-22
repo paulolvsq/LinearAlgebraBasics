@@ -42,7 +42,7 @@ Cholesky *create_Cholesky(double *A, int size) {
 
     if (!Cholesky_decomposition->A || !Cholesky_decomposition->L || !Cholesky_decomposition->L_t) {
         fprintf(stderr, "Memory allocation failed for matrices in Cholesky structure.\n");
-        free_Cholesky(Cholesky_decomposition);
+        Cholesky_free(Cholesky_decomposition);
         return NULL;
     }
 
@@ -113,7 +113,7 @@ Cholesky *Cholesky_decomposition(double *A, int size) {
 		
                 if (diag_value <= 0) {
                     fprintf(stderr, "Matrix is not positive definite at row %d.\n", j);
-                    free_Cholesky(Cholesky_decomp);
+                    Cholesky_free(Cholesky_decomp);
                     return NULL;
                 }
 
@@ -146,7 +146,7 @@ Cholesky *Cholesky_decomposition(double *A, int size) {
  * @param Cholesky_decomposition Pointer to the Cholesky structure to free.
  */
 
-void free_Cholesky(Cholesky *Cholesky_decomposition) {
+void Cholesky_free(Cholesky *Cholesky_decomposition) {
 
     if (!Cholesky_decomposition) return;
 

@@ -143,8 +143,8 @@ Functions</h2></td></tr>
 <tr class="memdesc:ac8d0dbf19dd187878637e336f87fc5c4"><td class="mdescLeft">&#160;</td><td class="mdescRight">Allocates and initializes a <a class="el" href="structCholesky.html" title="Represents the Cholesky decomposition of a matrix.">Cholesky</a> decomposition structure.  <br /></td></tr>
 <tr class="memitem:a350d06a55ab3d0dc99bb0ef6486dad4b" id="r_a350d06a55ab3d0dc99bb0ef6486dad4b"><td class="memItemLeft"><a class="el" href="structCholesky.html">Cholesky</a> *&#160;</td><td class="memItemRight"><a class="el" href="#a350d06a55ab3d0dc99bb0ef6486dad4b">Cholesky_decomposition</a> (double *A, int size)</td></tr>
 <tr class="memdesc:a350d06a55ab3d0dc99bb0ef6486dad4b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Performs <a class="el" href="structCholesky.html" title="Represents the Cholesky decomposition of a matrix.">Cholesky</a> decomposition on a symmetric positive-definite matrix.  <br /></td></tr>
-<tr class="memitem:a74389f362649420e94a4a70a4a6e53ef" id="r_a74389f362649420e94a4a70a4a6e53ef"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a74389f362649420e94a4a70a4a6e53ef">free_Cholesky</a> (<a class="el" href="structCholesky.html">Cholesky</a> *Cholesky_decomposition)</td></tr>
-<tr class="memdesc:a74389f362649420e94a4a70a4a6e53ef"><td class="mdescLeft">&#160;</td><td class="mdescRight">Frees all memory associated with a <a class="el" href="structCholesky.html" title="Represents the Cholesky decomposition of a matrix.">Cholesky</a> decomposition structure.  <br /></td></tr>
+<tr class="memitem:a036998e6f2bd5686fce1d60ea9ff42c5" id="r_a036998e6f2bd5686fce1d60ea9ff42c5"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a036998e6f2bd5686fce1d60ea9ff42c5">Cholesky_free</a> (<a class="el" href="structCholesky.html">Cholesky</a> *Cholesky_decomposition)</td></tr>
+<tr class="memdesc:a036998e6f2bd5686fce1d60ea9ff42c5"><td class="mdescLeft">&#160;</td><td class="mdescRight">Frees all memory associated with a <a class="el" href="structCholesky.html" title="Represents the Cholesky decomposition of a matrix.">Cholesky</a> decomposition structure.  <br /></td></tr>
 </table>
 <a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Function Documentation</h2>
 <a id="a350d06a55ab3d0dc99bb0ef6486dad4b" name="a350d06a55ab3d0dc99bb0ef6486dad4b"></a>
@@ -224,7 +224,7 @@ Functions</h2></td></tr>
 <div class="line"><span class="lineno">  113</span>        </div>
 <div class="line"><span class="lineno">  114</span>                <span class="keywordflow">if</span> (diag_value &lt;= 0) {</div>
 <div class="line"><span class="lineno">  115</span>                    fprintf(stderr, <span class="stringliteral">&quot;Matrix is not positive definite at row %d.\n&quot;</span>, j);</div>
-<div class="line"><span class="lineno">  116</span>                    <a class="code hl_function" href="#a74389f362649420e94a4a70a4a6e53ef">free_Cholesky</a>(Cholesky_decomp);</div>
+<div class="line"><span class="lineno">  116</span>                    <a class="code hl_function" href="#a036998e6f2bd5686fce1d60ea9ff42c5">Cholesky_free</a>(Cholesky_decomp);</div>
 <div class="line"><span class="lineno">  117</span>                    <span class="keywordflow">return</span> NULL;</div>
 <div class="line"><span class="lineno">  118</span>                }</div>
 <div class="line"><span class="lineno">  119</span> </div>
@@ -247,12 +247,53 @@ Functions</h2></td></tr>
 <div class="line"><span class="lineno">  136</span>    </div>
 <div class="line"><span class="lineno">  137</span>    <span class="keywordflow">return</span> Cholesky_decomp;</div>
 <div class="line"><span class="lineno">  138</span>}</div>
-<div class="ttc" id="aCholesky__decomposition_8c_html_a74389f362649420e94a4a70a4a6e53ef"><div class="ttname"><a href="#a74389f362649420e94a4a70a4a6e53ef">free_Cholesky</a></div><div class="ttdeci">void free_Cholesky(Cholesky *Cholesky_decomposition)</div><div class="ttdoc">Frees all memory associated with a Cholesky decomposition structure.</div><div class="ttdef"><b>Definition</b> <a href="Cholesky__decomposition_8c_source.html#l00149">Cholesky_decomposition.c:149</a></div></div>
+<div class="ttc" id="aCholesky__decomposition_8c_html_a036998e6f2bd5686fce1d60ea9ff42c5"><div class="ttname"><a href="#a036998e6f2bd5686fce1d60ea9ff42c5">Cholesky_free</a></div><div class="ttdeci">void Cholesky_free(Cholesky *Cholesky_decomposition)</div><div class="ttdoc">Frees all memory associated with a Cholesky decomposition structure.</div><div class="ttdef"><b>Definition</b> <a href="Cholesky__decomposition_8c_source.html#l00149">Cholesky_decomposition.c:149</a></div></div>
 <div class="ttc" id="aCholesky__decomposition_8c_html_ac8d0dbf19dd187878637e336f87fc5c4"><div class="ttname"><a href="#ac8d0dbf19dd187878637e336f87fc5c4">create_Cholesky</a></div><div class="ttdeci">Cholesky * create_Cholesky(double *A, int size)</div><div class="ttdoc">Allocates and initializes a Cholesky decomposition structure.</div><div class="ttdef"><b>Definition</b> <a href="Cholesky__decomposition_8c_source.html#l00018">Cholesky_decomposition.c:18</a></div></div>
 <div class="ttc" id="aLinearAlgebraBasics_8h_html_a41653dcf454c39aec24fce8198c5f349"><div class="ttname"><a href="LinearAlgebraBasics_8h.html#a41653dcf454c39aec24fce8198c5f349">LAB_NOT_EQUAL</a></div><div class="ttdeci">#define LAB_NOT_EQUAL(a, b)</div><div class="ttdoc">Non-zero when a and b differ by more than LAB_EPSILON relative to their magnitude (absolute below 1),...</div><div class="ttdef"><b>Definition</b> <a href="LinearAlgebraBasics_8h_source.html#l00028">LinearAlgebraBasics.h:28</a></div></div>
 <div class="ttc" id="astructCholesky_html"><div class="ttname"><a href="structCholesky.html">Cholesky</a></div><div class="ttdoc">Represents the Cholesky decomposition of a matrix.</div><div class="ttdef"><b>Definition</b> <a href="LinearAlgebraBasics_8h_source.html#l00118">LinearAlgebraBasics.h:118</a></div></div>
 <div class="ttc" id="astructCholesky_html_ad92150fd8517cedab474b8d3861ab48a"><div class="ttname"><a href="structCholesky.html#ad92150fd8517cedab474b8d3861ab48a">Cholesky::L_t</a></div><div class="ttdeci">double * L_t</div><div class="ttdef"><b>Definition</b> <a href="LinearAlgebraBasics_8h_source.html#l00124">LinearAlgebraBasics.h:124</a></div></div>
 <div class="ttc" id="astructCholesky_html_aff66d99e9e99b1dbca3935458c8341b7"><div class="ttname"><a href="structCholesky.html#aff66d99e9e99b1dbca3935458c8341b7">Cholesky::L</a></div><div class="ttdeci">double * L</div><div class="ttdef"><b>Definition</b> <a href="LinearAlgebraBasics_8h_source.html#l00123">LinearAlgebraBasics.h:123</a></div></div>
+</div><!-- fragment -->
+</div>
+</div>
+<a id="a036998e6f2bd5686fce1d60ea9ff42c5" name="a036998e6f2bd5686fce1d60ea9ff42c5"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a036998e6f2bd5686fce1d60ea9ff42c5">&#9670;&#160;</a></span>Cholesky_free()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void Cholesky_free </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="structCholesky.html">Cholesky</a> *</td>          <td class="paramname"><span class="paramname"><em>Cholesky_decomposition</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Frees all memory associated with a <a class="el" href="structCholesky.html" title="Represents the Cholesky decomposition of a matrix.">Cholesky</a> decomposition structure. </p>
+<p>This function releases the memory allocated for the matrices A, L, and Lᵀ, as well as the <a class="el" href="structCholesky.html" title="Represents the Cholesky decomposition of a matrix.">Cholesky</a> structure itself.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">Cholesky_decomposition</td><td>Pointer to the <a class="el" href="structCholesky.html" title="Represents the Cholesky decomposition of a matrix.">Cholesky</a> structure to free. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="definition">Definition at line <a class="el" href="Cholesky__decomposition_8c_source.html#l00149">149</a> of file <a class="el" href="Cholesky__decomposition_8c_source.html">Cholesky_decomposition.c</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">  149</span>                                                     {</div>
+<div class="line"><span class="lineno">  150</span> </div>
+<div class="line"><span class="lineno">  151</span>    <span class="keywordflow">if</span> (!<a class="code hl_function" href="#a350d06a55ab3d0dc99bb0ef6486dad4b">Cholesky_decomposition</a>) <span class="keywordflow">return</span>;</div>
+<div class="line"><span class="lineno">  152</span> </div>
+<div class="line"><span class="lineno">  153</span>    free(<a class="code hl_function" href="#a350d06a55ab3d0dc99bb0ef6486dad4b">Cholesky_decomposition</a>-&gt;<a class="code hl_variable" href="structCholesky.html#a3ac58d3c22df830c76e939b8ea452b8d">A</a>);</div>
+<div class="line"><span class="lineno">  154</span>    free(<a class="code hl_function" href="#a350d06a55ab3d0dc99bb0ef6486dad4b">Cholesky_decomposition</a>-&gt;<a class="code hl_variable" href="structCholesky.html#aff66d99e9e99b1dbca3935458c8341b7">L</a>);</div>
+<div class="line"><span class="lineno">  155</span>    free(<a class="code hl_function" href="#a350d06a55ab3d0dc99bb0ef6486dad4b">Cholesky_decomposition</a>-&gt;<a class="code hl_variable" href="structCholesky.html#ad92150fd8517cedab474b8d3861ab48a">L_t</a>);</div>
+<div class="line"><span class="lineno">  156</span> </div>
+<div class="line"><span class="lineno">  157</span>    free(<a class="code hl_function" href="#a350d06a55ab3d0dc99bb0ef6486dad4b">Cholesky_decomposition</a>);</div>
+<div class="line"><span class="lineno">  158</span> </div>
+<div class="line"><span class="lineno">  159</span>}</div>
+<div class="ttc" id="aCholesky__decomposition_8c_html_a350d06a55ab3d0dc99bb0ef6486dad4b"><div class="ttname"><a href="#a350d06a55ab3d0dc99bb0ef6486dad4b">Cholesky_decomposition</a></div><div class="ttdeci">Cholesky * Cholesky_decomposition(double *A, int size)</div><div class="ttdoc">Performs Cholesky decomposition on a symmetric positive-definite matrix.</div><div class="ttdef"><b>Definition</b> <a href="Cholesky__decomposition_8c_source.html#l00071">Cholesky_decomposition.c:71</a></div></div>
+<div class="ttc" id="astructCholesky_html_a3ac58d3c22df830c76e939b8ea452b8d"><div class="ttname"><a href="structCholesky.html#a3ac58d3c22df830c76e939b8ea452b8d">Cholesky::A</a></div><div class="ttdeci">double * A</div><div class="ttdef"><b>Definition</b> <a href="LinearAlgebraBasics_8h_source.html#l00122">LinearAlgebraBasics.h:122</a></div></div>
 </div><!-- fragment -->
 </div>
 </div>
@@ -314,7 +355,7 @@ Functions</h2></td></tr>
 <div class="line"><span class="lineno">   42</span> </div>
 <div class="line"><span class="lineno">   43</span>    <span class="keywordflow">if</span> (!<a class="code hl_function" href="#a350d06a55ab3d0dc99bb0ef6486dad4b">Cholesky_decomposition</a>-&gt;<a class="code hl_variable" href="structCholesky.html#a3ac58d3c22df830c76e939b8ea452b8d">A</a> || !<a class="code hl_function" href="#a350d06a55ab3d0dc99bb0ef6486dad4b">Cholesky_decomposition</a>-&gt;<a class="code hl_variable" href="structCholesky.html#aff66d99e9e99b1dbca3935458c8341b7">L</a> || !<a class="code hl_function" href="#a350d06a55ab3d0dc99bb0ef6486dad4b">Cholesky_decomposition</a>-&gt;<a class="code hl_variable" href="structCholesky.html#ad92150fd8517cedab474b8d3861ab48a">L_t</a>) {</div>
 <div class="line"><span class="lineno">   44</span>        fprintf(stderr, <span class="stringliteral">&quot;Memory allocation failed for matrices in Cholesky structure.\n&quot;</span>);</div>
-<div class="line"><span class="lineno">   45</span>        <a class="code hl_function" href="#a74389f362649420e94a4a70a4a6e53ef">free_Cholesky</a>(<a class="code hl_function" href="#a350d06a55ab3d0dc99bb0ef6486dad4b">Cholesky_decomposition</a>);</div>
+<div class="line"><span class="lineno">   45</span>        <a class="code hl_function" href="#a036998e6f2bd5686fce1d60ea9ff42c5">Cholesky_free</a>(<a class="code hl_function" href="#a350d06a55ab3d0dc99bb0ef6486dad4b">Cholesky_decomposition</a>);</div>
 <div class="line"><span class="lineno">   46</span>        <span class="keywordflow">return</span> NULL;</div>
 <div class="line"><span class="lineno">   47</span>    }</div>
 <div class="line"><span class="lineno">   48</span> </div>
@@ -323,48 +364,7 @@ Functions</h2></td></tr>
 <div class="line"><span class="lineno">   51</span>    <span class="keywordflow">return</span> <a class="code hl_function" href="#a350d06a55ab3d0dc99bb0ef6486dad4b">Cholesky_decomposition</a>;</div>
 <div class="line"><span class="lineno">   52</span> </div>
 <div class="line"><span class="lineno">   53</span>}</div>
-<div class="ttc" id="aCholesky__decomposition_8c_html_a350d06a55ab3d0dc99bb0ef6486dad4b"><div class="ttname"><a href="#a350d06a55ab3d0dc99bb0ef6486dad4b">Cholesky_decomposition</a></div><div class="ttdeci">Cholesky * Cholesky_decomposition(double *A, int size)</div><div class="ttdoc">Performs Cholesky decomposition on a symmetric positive-definite matrix.</div><div class="ttdef"><b>Definition</b> <a href="Cholesky__decomposition_8c_source.html#l00071">Cholesky_decomposition.c:71</a></div></div>
-<div class="ttc" id="astructCholesky_html_a3ac58d3c22df830c76e939b8ea452b8d"><div class="ttname"><a href="structCholesky.html#a3ac58d3c22df830c76e939b8ea452b8d">Cholesky::A</a></div><div class="ttdeci">double * A</div><div class="ttdef"><b>Definition</b> <a href="LinearAlgebraBasics_8h_source.html#l00122">LinearAlgebraBasics.h:122</a></div></div>
 <div class="ttc" id="astructCholesky_html_a5cf16c697483e9ea855c41d19dc58496"><div class="ttname"><a href="structCholesky.html#a5cf16c697483e9ea855c41d19dc58496">Cholesky::size</a></div><div class="ttdeci">int size</div><div class="ttdef"><b>Definition</b> <a href="LinearAlgebraBasics_8h_source.html#l00120">LinearAlgebraBasics.h:120</a></div></div>
-</div><!-- fragment -->
-</div>
-</div>
-<a id="a74389f362649420e94a4a70a4a6e53ef" name="a74389f362649420e94a4a70a4a6e53ef"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a74389f362649420e94a4a70a4a6e53ef">&#9670;&#160;</a></span>free_Cholesky()</h2>
-
-<div class="memitem">
-<div class="memproto">
-      <table class="memname">
-        <tr>
-          <td class="memname">void free_Cholesky </td>
-          <td>(</td>
-          <td class="paramtype"><a class="el" href="structCholesky.html">Cholesky</a> *</td>          <td class="paramname"><span class="paramname"><em>Cholesky_decomposition</em></span></td><td>)</td>
-          <td></td>
-        </tr>
-      </table>
-</div><div class="memdoc">
-
-<p>Frees all memory associated with a <a class="el" href="structCholesky.html" title="Represents the Cholesky decomposition of a matrix.">Cholesky</a> decomposition structure. </p>
-<p>This function releases the memory allocated for the matrices A, L, and Lᵀ, as well as the <a class="el" href="structCholesky.html" title="Represents the Cholesky decomposition of a matrix.">Cholesky</a> structure itself.</p>
-<dl class="params"><dt>Parameters</dt><dd>
-  <table class="params">
-    <tr><td class="paramname">Cholesky_decomposition</td><td>Pointer to the <a class="el" href="structCholesky.html" title="Represents the Cholesky decomposition of a matrix.">Cholesky</a> structure to free. </td></tr>
-  </table>
-  </dd>
-</dl>
-
-<p class="definition">Definition at line <a class="el" href="Cholesky__decomposition_8c_source.html#l00149">149</a> of file <a class="el" href="Cholesky__decomposition_8c_source.html">Cholesky_decomposition.c</a>.</p>
-<div class="fragment"><div class="line"><span class="lineno">  149</span>                                                     {</div>
-<div class="line"><span class="lineno">  150</span> </div>
-<div class="line"><span class="lineno">  151</span>    <span class="keywordflow">if</span> (!<a class="code hl_function" href="#a350d06a55ab3d0dc99bb0ef6486dad4b">Cholesky_decomposition</a>) <span class="keywordflow">return</span>;</div>
-<div class="line"><span class="lineno">  152</span> </div>
-<div class="line"><span class="lineno">  153</span>    free(<a class="code hl_function" href="#a350d06a55ab3d0dc99bb0ef6486dad4b">Cholesky_decomposition</a>-&gt;<a class="code hl_variable" href="structCholesky.html#a3ac58d3c22df830c76e939b8ea452b8d">A</a>);</div>
-<div class="line"><span class="lineno">  154</span>    free(<a class="code hl_function" href="#a350d06a55ab3d0dc99bb0ef6486dad4b">Cholesky_decomposition</a>-&gt;<a class="code hl_variable" href="structCholesky.html#aff66d99e9e99b1dbca3935458c8341b7">L</a>);</div>
-<div class="line"><span class="lineno">  155</span>    free(<a class="code hl_function" href="#a350d06a55ab3d0dc99bb0ef6486dad4b">Cholesky_decomposition</a>-&gt;<a class="code hl_variable" href="structCholesky.html#ad92150fd8517cedab474b8d3861ab48a">L_t</a>);</div>
-<div class="line"><span class="lineno">  156</span> </div>
-<div class="line"><span class="lineno">  157</span>    free(<a class="code hl_function" href="#a350d06a55ab3d0dc99bb0ef6486dad4b">Cholesky_decomposition</a>);</div>
-<div class="line"><span class="lineno">  158</span> </div>
-<div class="line"><span class="lineno">  159</span>}</div>
 </div><!-- fragment -->
 </div>
 </div>

@@ -40,7 +40,7 @@ int main() {
 	printf("\n");
     }
 
-    free_LDLT(LDLT_test);
+    LDLT_free(LDLT_test);
 
     return 0;
     

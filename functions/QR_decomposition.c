@@ -61,6 +61,8 @@ QR *create_QR(double *A, int rows, int columns) {
  *
  * This function decomposes a matrix A into an orthogonal matrix Q
  * and an upper triangular matrix R such that A = Q * R.
+ * The orthogonalisation runs in place in Q, which starts as a copy of A,
+ * so QR->A keeps the original matrix.
  *
  * @param A Pointer to the input matrix (size: rows x columns).
  * @param rows Number of rows in the matrix (must be positive).
@@ -79,6 +81,11 @@ QR *QR_decomposition(double *A, int rows, int columns) {
         return NULL;
     }
 
+    /* Modified Gram-Schmidt in place in Q, which starts as a copy of A: column k of Q
+       is normalised, then removed from the columns i > k. QR->A is left untouched. */
+    double *Q = QR_decomposition->Q;
+    memcpy(Q, QR_decomposition->A, (size_t)rows * columns * sizeof(double));
+
     double val;
     
     for (int k = 0; k < columns; k++) {
@@ -86,7 +93,7 @@ QR *QR_decomposition(double *A, int rows, int columns) {
 	double s = 0.0;
 
 	for (int j = 0; j < rows; j++) {
-	    val = QR_decomposition->A[j * columns + k];
+	    val = Q[j * columns + k];
 	    s += val * val;
 	}
 	
@@ -99,17 +106,17 @@ QR *QR_decomposition(double *A, int rows, int columns) {
 	QR_decomposition->R[k * columns + k] = sqrt(s);
 	
 	for (int j = 0; j < rows; j++) {
-	    QR_decomposition->Q[j * columns + k] = QR_decomposition->A[j * columns + k] / QR_decomposition->R[k * columns + k];
+	    Q[j * columns + k] = Q[j * columns + k] / QR_decomposition->R[k * columns + k];
 	}
 	
 	for (int i = k + 1; i < columns; i++) {
 	    s = 0.0;
 	    for (int j = 0; j < rows; j++) {
-		s += QR_decomposition->A[j * columns + i] * QR_decomposition->Q[j * columns + k];
+		s += Q[j * columns + i] * Q[j * columns + k];
 	    }
 	    QR_decomposition->R[k * columns + i] = s;
 	    for (int j = 0; j < rows; j++) {
-		QR_decomposition->A[j * columns + i] = QR_decomposition->A[j * columns + i] - QR_decomposition->R[k * columns + i] * QR_decomposition->Q[j * columns + k];
+		Q[j * columns + i] = Q[j * columns + i] - QR_decomposition->R[k * columns + i] * Q[j * columns + k];
 	    }
 	}
 	
@@ -125,6 +132,8 @@ QR *QR_decomposition(double *A, int rows, int columns) {
  * This function decomposes a matrix A into an orthogonal matrix Q
  * and an upper triangular matrix R such that A = Q * R. The computation is
  * parallelized using OpenMP for improved performance on large matrices.
+ * The orthogonalisation runs in place in Q, which starts as a copy of A,
+ * so QR->A keeps the original matrix.
  *
  * @param A Pointer to the input matrix (size: rows x columns).
  * @param rows Number of rows in the matrix (must be positive).
@@ -142,7 +151,11 @@ QR *QR_decomposition_parallel(double *A, int rows, int columns) {
         fprintf(stderr, "Error: Failed to create parallelized QR decomposition structure.\n");
         return NULL;
     }
-    
+
+    /* Same in-place Modified Gram-Schmidt as QR_decomposition: Q starts as a copy of A,
+       and QR->A is left untouched. */
+    double *Q = QR_decomposition->Q;
+    memcpy(Q, QR_decomposition->A, (size_t)rows * columns * sizeof(double));
 
     for (int k = 0; k < columns; k++) {
 
@@ -150,7 +163,7 @@ QR *QR_decomposition_parallel(double *A, int rows, int columns) {
 
 #pragma omp parallel for reduction(+:s) schedule(static)
         for (int j = 0; j < rows; j++) {
-	    double val = QR_decomposition->A[j * columns + k];
+	    double val = Q[j * columns + k];
             s += val * val;
         }
 	
@@ -165,7 +178,7 @@ QR *QR_decomposition_parallel(double *A, int rows, int columns) {
 	/* R[k][k] >= sqrt(LAB_EPSILON) here, so the division is safe. */
 #pragma omp parallel for schedule(static)
         for (int j = 0; j < rows; j++) {
-            QR_decomposition->Q[j * columns + k] = QR_decomposition->A[j * columns + k] / QR_decomposition->R[k * columns + k];
+            Q[j * columns + k] = Q[j * columns + k] / QR_decomposition->R[k * columns + k];
 	}
 
 	/* Once Q[:, k] is known, the columns i > k are updated independently: the
@@ -175,11 +188,11 @@ QR *QR_decomposition_parallel(double *A, int rows, int columns) {
         for (int i = k + 1; i < columns; i++) {
 	    double dot = 0.0;
             for (int j = 0; j < rows; j++) {
-                dot += QR_decomposition->A[j * columns + i] * QR_decomposition->Q[j * columns + k];
+                dot += Q[j * columns + i] * Q[j * columns + k];
             }
 	    QR_decomposition->R[k * columns + i] = dot;
 	    for (int j = 0; j < rows; j++) {
-                QR_decomposition->A[j * columns + i] -= dot * QR_decomposition->Q[j * columns + k];
+                Q[j * columns + i] -= dot * Q[j * columns + k];
             }
         }
 	

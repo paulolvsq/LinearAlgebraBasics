@@ -101,7 +101,7 @@ int main(void) {
     check(create_Cholesky(NULL, 2) == NULL, "create_Cholesky: NULL matrix -> NULL");
     Cholesky *Cholesky_valid = create_Cholesky(A, 2);
     check(Cholesky_valid && Cholesky_valid->A[3] == A[3], "create_Cholesky: valid matrix -> structure holding a copy of A");
-    free_Cholesky(Cholesky_valid);
+    Cholesky_free(Cholesky_valid);
     check(Cholesky_decomposition(not_symmetric, 2) == NULL, "Cholesky_decomposition: not symmetric -> NULL");
     check(Cholesky_decomposition(not_positive_definite, 2) == NULL, "Cholesky_decomposition: not positive definite -> NULL");
 
@@ -109,15 +109,15 @@ int main(void) {
     check(create_LDLT(A, 0) == NULL, "create_LDLT: zero size -> NULL");
     LDLT *LDLT_valid = create_LDLT(A, 2);
     check(LDLT_valid && LDLT_valid->A[3] == A[3], "create_LDLT: valid matrix -> structure holding a copy of A");
-    free_LDLT(LDLT_valid);
+    LDLT_free(LDLT_valid);
     check(LDLT_decomposition(not_symmetric, 2) == NULL, "LDLT_decomposition: not symmetric -> NULL");
     check(LDLT_decomposition(ones, 2) == NULL, "LDLT_decomposition: singular (zero in D) -> NULL");
 
     LU_free(NULL);
     QR_free(NULL);
-    free_Cholesky(NULL);
-    free_LDLT(NULL);
-    check(1, "LU_free, QR_free, free_Cholesky, free_LDLT: NULL is accepted");
+    Cholesky_free(NULL);
+    LDLT_free(NULL);
+    check(1, "LU_free, QR_free, Cholesky_free, LDLT_free: NULL is accepted");
 
     printf("##################################### SUMMARY #####################################\n");
     printf("%d check(s) failed.\n", failures);

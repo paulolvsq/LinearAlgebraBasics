@@ -31,7 +31,7 @@ int main() {
 	printf("\n");
     }
 
-    free_Cholesky(Cholesky_test);
+    Cholesky_free(Cholesky_test);
 
     return 0;
     

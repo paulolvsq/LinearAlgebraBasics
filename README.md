@@ -51,7 +51,7 @@ Each benchmark times the sequential and parallel versions with `omp_get_wtime()`
 ## Conventions
 
 - Matrices are flat row-major `double` arrays: element (i, j) of a `rows x columns` matrix is `A[i * columns + j]`.
-- Functions return newly allocated results: freeing them is the caller's responsibility (`LU_free`, `QR_free`, `free_Cholesky`, `free_LDLT` for the decomposition structures).
+- Functions return newly allocated results: freeing them is the caller's responsibility (`LU_free`, `QR_free`, `Cholesky_free`, `LDLT_free` for the decomposition structures). Each decomposition structure keeps an unchanged copy of the input matrix in its `A` field.
 - On invalid input, functions print an `Error: ...` message on stderr and return `NULL`. Functions returning a number return `NAN` when `-1` would be a valid result (`matrix_trace`, `matrix_determinant`; test with `isnan()`) and `-1` for norms. The determinant of a singular matrix is `0`.
 - LU works on square matrices only and uses partial pivoting: it computes `P * A = L * U`, where `P` is stored as an array of row indexes (row `i` of `P * A` is row `P[i]` of `A`) and `sign` is its determinant (±1). Every invertible matrix can be decomposed; a singular matrix is decomposed too, with a zero on the diagonal of `U` (determinant 0, and `solve_LU_system`/`matrix_inverse` return `NULL`). `TEST_LU_pivoting` checks this on matrices that need row swaps.
 - `LAB_EPSILON` (default `1e-10`) is the tolerance below which a pivot or a diagonal entry counts as zero; rebuild the library with `-DLAB_EPSILON=...` to change it.

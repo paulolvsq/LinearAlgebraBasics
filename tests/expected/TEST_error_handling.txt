@@ -108,6 +108,6 @@ Error: Matrix is not symmetric in LDLT_decomposition (A[0][1]=2, A[1][0]=1).
 ok   - LDLT_decomposition: not symmetric -> NULL
 Matrix is nearly singular.
 ok   - LDLT_decomposition: singular (zero in D) -> NULL
-ok   - LU_free, QR_free, free_Cholesky, free_LDLT: NULL is accepted
+ok   - LU_free, QR_free, Cholesky_free, LDLT_free: NULL is accepted
 ##################################### SUMMARY #####################################
 0 check(s) failed.

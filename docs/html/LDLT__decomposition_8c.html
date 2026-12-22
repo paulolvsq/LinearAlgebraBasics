@@ -143,8 +143,8 @@ Functions</h2></td></tr>
 <tr class="memdesc:a725b6b2a17ae379e310d0f00629a25da"><td class="mdescLeft">&#160;</td><td class="mdescRight">Allocates and initializes an <a class="el" href="structLDLT.html" title="Represents the LDLT decomposition of a symmetric square matrix.">LDLT</a> decomposition structure.  <br /></td></tr>
 <tr class="memitem:a3622119e46c48977b2f6585298aef240" id="r_a3622119e46c48977b2f6585298aef240"><td class="memItemLeft"><a class="el" href="structLDLT.html">LDLT</a> *&#160;</td><td class="memItemRight"><a class="el" href="#a3622119e46c48977b2f6585298aef240">LDLT_decomposition</a> (double *A, int size)</td></tr>
 <tr class="memdesc:a3622119e46c48977b2f6585298aef240"><td class="mdescLeft">&#160;</td><td class="mdescRight">Performs <a class="el" href="structLDLT.html" title="Represents the LDLT decomposition of a symmetric square matrix.">LDLT</a> decomposition on a symmetric square matrix.  <br /></td></tr>
-<tr class="memitem:afa4ebadc45c0bec7766adad95df0080e" id="r_afa4ebadc45c0bec7766adad95df0080e"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#afa4ebadc45c0bec7766adad95df0080e">free_LDLT</a> (<a class="el" href="structLDLT.html">LDLT</a> *LDLT_decomposition)</td></tr>
-<tr class="memdesc:afa4ebadc45c0bec7766adad95df0080e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Frees all memory associated with an <a class="el" href="structLDLT.html" title="Represents the LDLT decomposition of a symmetric square matrix.">LDLT</a> decomposition structure.  <br /></td></tr>
+<tr class="memitem:ac304bb97638d7c08f8b3312770890754" id="r_ac304bb97638d7c08f8b3312770890754"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#ac304bb97638d7c08f8b3312770890754">LDLT_free</a> (<a class="el" href="structLDLT.html">LDLT</a> *LDLT_decomposition)</td></tr>
+<tr class="memdesc:ac304bb97638d7c08f8b3312770890754"><td class="mdescLeft">&#160;</td><td class="mdescRight">Frees all memory associated with an <a class="el" href="structLDLT.html" title="Represents the LDLT decomposition of a symmetric square matrix.">LDLT</a> decomposition structure.  <br /></td></tr>
 </table>
 <a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Function Documentation</h2>
 <a id="a725b6b2a17ae379e310d0f00629a25da" name="a725b6b2a17ae379e310d0f00629a25da"></a>
@@ -206,7 +206,7 @@ Functions</h2></td></tr>
 <div class="line"><span class="lineno">   43</span> </div>
 <div class="line"><span class="lineno">   44</span>    <span class="keywordflow">if</span> (!<a class="code hl_function" href="#a3622119e46c48977b2f6585298aef240">LDLT_decomposition</a>-&gt;<a class="code hl_variable" href="structLDLT.html#a32c52aa87ce494c055d7757ed0a0334d">A</a> || !<a class="code hl_function" href="#a3622119e46c48977b2f6585298aef240">LDLT_decomposition</a>-&gt;<a class="code hl_variable" href="structLDLT.html#a0ed688c6562ea5adadcb43b9f03a6eae">L</a> || !<a class="code hl_function" href="#a3622119e46c48977b2f6585298aef240">LDLT_decomposition</a>-&gt;<a class="code hl_variable" href="structLDLT.html#a53aa38236cdc15fdc8871e489b6a74ee">D</a> || !<a class="code hl_function" href="#a3622119e46c48977b2f6585298aef240">LDLT_decomposition</a>-&gt;<a class="code hl_variable" href="structLDLT.html#a568193135fdc089c3513e8623b7b78a4">L_t</a>) {</div>
 <div class="line"><span class="lineno">   45</span>        fprintf(stderr, <span class="stringliteral">&quot;Memory allocation failed for matrices in LDLT structure.\n&quot;</span>);</div>
-<div class="line"><span class="lineno">   46</span>        <a class="code hl_function" href="#afa4ebadc45c0bec7766adad95df0080e">free_LDLT</a>(<a class="code hl_function" href="#a3622119e46c48977b2f6585298aef240">LDLT_decomposition</a>);</div>
+<div class="line"><span class="lineno">   46</span>        <a class="code hl_function" href="#ac304bb97638d7c08f8b3312770890754">LDLT_free</a>(<a class="code hl_function" href="#a3622119e46c48977b2f6585298aef240">LDLT_decomposition</a>);</div>
 <div class="line"><span class="lineno">   47</span>        <span class="keywordflow">return</span> NULL;</div>
 <div class="line"><span class="lineno">   48</span>    }</div>
 <div class="line"><span class="lineno">   49</span> </div>
@@ -216,53 +216,13 @@ Functions</h2></td></tr>
 <div class="line"><span class="lineno">   53</span> </div>
 <div class="line"><span class="lineno">   54</span>}</div>
 <div class="ttc" id="aLDLT__decomposition_8c_html_a3622119e46c48977b2f6585298aef240"><div class="ttname"><a href="#a3622119e46c48977b2f6585298aef240">LDLT_decomposition</a></div><div class="ttdeci">LDLT * LDLT_decomposition(double *A, int size)</div><div class="ttdoc">Performs LDLT decomposition on a symmetric square matrix.</div><div class="ttdef"><b>Definition</b> <a href="LDLT__decomposition_8c_source.html#l00076">LDLT_decomposition.c:76</a></div></div>
-<div class="ttc" id="aLDLT__decomposition_8c_html_afa4ebadc45c0bec7766adad95df0080e"><div class="ttname"><a href="#afa4ebadc45c0bec7766adad95df0080e">free_LDLT</a></div><div class="ttdeci">void free_LDLT(LDLT *LDLT_decomposition)</div><div class="ttdoc">Frees all memory associated with an LDLT decomposition structure.</div><div class="ttdef"><b>Definition</b> <a href="LDLT__decomposition_8c_source.html#l00159">LDLT_decomposition.c:159</a></div></div>
+<div class="ttc" id="aLDLT__decomposition_8c_html_ac304bb97638d7c08f8b3312770890754"><div class="ttname"><a href="#ac304bb97638d7c08f8b3312770890754">LDLT_free</a></div><div class="ttdeci">void LDLT_free(LDLT *LDLT_decomposition)</div><div class="ttdoc">Frees all memory associated with an LDLT decomposition structure.</div><div class="ttdef"><b>Definition</b> <a href="LDLT__decomposition_8c_source.html#l00159">LDLT_decomposition.c:159</a></div></div>
 <div class="ttc" id="astructLDLT_html"><div class="ttname"><a href="structLDLT.html">LDLT</a></div><div class="ttdoc">Represents the LDLT decomposition of a symmetric square matrix.</div><div class="ttdef"><b>Definition</b> <a href="LinearAlgebraBasics_8h_source.html#l00152">LinearAlgebraBasics.h:152</a></div></div>
 <div class="ttc" id="astructLDLT_html_a0ed688c6562ea5adadcb43b9f03a6eae"><div class="ttname"><a href="structLDLT.html#a0ed688c6562ea5adadcb43b9f03a6eae">LDLT::L</a></div><div class="ttdeci">double * L</div><div class="ttdef"><b>Definition</b> <a href="LinearAlgebraBasics_8h_source.html#l00157">LinearAlgebraBasics.h:157</a></div></div>
 <div class="ttc" id="astructLDLT_html_a32c52aa87ce494c055d7757ed0a0334d"><div class="ttname"><a href="structLDLT.html#a32c52aa87ce494c055d7757ed0a0334d">LDLT::A</a></div><div class="ttdeci">double * A</div><div class="ttdef"><b>Definition</b> <a href="LinearAlgebraBasics_8h_source.html#l00156">LinearAlgebraBasics.h:156</a></div></div>
 <div class="ttc" id="astructLDLT_html_a53aa38236cdc15fdc8871e489b6a74ee"><div class="ttname"><a href="structLDLT.html#a53aa38236cdc15fdc8871e489b6a74ee">LDLT::D</a></div><div class="ttdeci">double * D</div><div class="ttdef"><b>Definition</b> <a href="LinearAlgebraBasics_8h_source.html#l00158">LinearAlgebraBasics.h:158</a></div></div>
 <div class="ttc" id="astructLDLT_html_a568193135fdc089c3513e8623b7b78a4"><div class="ttname"><a href="structLDLT.html#a568193135fdc089c3513e8623b7b78a4">LDLT::L_t</a></div><div class="ttdeci">double * L_t</div><div class="ttdef"><b>Definition</b> <a href="LinearAlgebraBasics_8h_source.html#l00159">LinearAlgebraBasics.h:159</a></div></div>
 <div class="ttc" id="astructLDLT_html_a770d8ded43a1da667102dd7a388876ea"><div class="ttname"><a href="structLDLT.html#a770d8ded43a1da667102dd7a388876ea">LDLT::size</a></div><div class="ttdeci">int size</div><div class="ttdef"><b>Definition</b> <a href="LinearAlgebraBasics_8h_source.html#l00154">LinearAlgebraBasics.h:154</a></div></div>
-</div><!-- fragment -->
-</div>
-</div>
-<a id="afa4ebadc45c0bec7766adad95df0080e" name="afa4ebadc45c0bec7766adad95df0080e"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#afa4ebadc45c0bec7766adad95df0080e">&#9670;&#160;</a></span>free_LDLT()</h2>
-
-<div class="memitem">
-<div class="memproto">
-      <table class="memname">
-        <tr>
-          <td class="memname">void free_LDLT </td>
-          <td>(</td>
-          <td class="paramtype"><a class="el" href="structLDLT.html">LDLT</a> *</td>          <td class="paramname"><span class="paramname"><em>LDLT_decomposition</em></span></td><td>)</td>
-          <td></td>
-        </tr>
-      </table>
-</div><div class="memdoc">
-
-<p>Frees all memory associated with an <a class="el" href="structLDLT.html" title="Represents the LDLT decomposition of a symmetric square matrix.">LDLT</a> decomposition structure. </p>
-<p>This function releases the memory allocated for the matrices A, L, D, and Lᵀ, as well as the <a class="el" href="structLDLT.html" title="Represents the LDLT decomposition of a symmetric square matrix.">LDLT</a> structure itself.</p>
-<dl class="params"><dt>Parameters</dt><dd>
-  <table class="params">
-    <tr><td class="paramname">LDLT_decomposition</td><td>Pointer to the <a class="el" href="structLDLT.html" title="Represents the LDLT decomposition of a symmetric square matrix.">LDLT</a> structure to free. </td></tr>
-  </table>
-  </dd>
-</dl>
-
-<p class="definition">Definition at line <a class="el" href="LDLT__decomposition_8c_source.html#l00159">159</a> of file <a class="el" href="LDLT__decomposition_8c_source.html">LDLT_decomposition.c</a>.</p>
-<div class="fragment"><div class="line"><span class="lineno">  159</span>                                         {</div>
-<div class="line"><span class="lineno">  160</span> </div>
-<div class="line"><span class="lineno">  161</span>    <span class="keywordflow">if</span> (!<a class="code hl_function" href="#a3622119e46c48977b2f6585298aef240">LDLT_decomposition</a>) <span class="keywordflow">return</span>;</div>
-<div class="line"><span class="lineno">  162</span> </div>
-<div class="line"><span class="lineno">  163</span>    free(<a class="code hl_function" href="#a3622119e46c48977b2f6585298aef240">LDLT_decomposition</a>-&gt;<a class="code hl_variable" href="structLDLT.html#a32c52aa87ce494c055d7757ed0a0334d">A</a>);</div>
-<div class="line"><span class="lineno">  164</span>    free(<a class="code hl_function" href="#a3622119e46c48977b2f6585298aef240">LDLT_decomposition</a>-&gt;<a class="code hl_variable" href="structLDLT.html#a0ed688c6562ea5adadcb43b9f03a6eae">L</a>);</div>
-<div class="line"><span class="lineno">  165</span>    free(<a class="code hl_function" href="#a3622119e46c48977b2f6585298aef240">LDLT_decomposition</a>-&gt;<a class="code hl_variable" href="structLDLT.html#a568193135fdc089c3513e8623b7b78a4">L_t</a>);</div>
-<div class="line"><span class="lineno">  166</span>    free(<a class="code hl_function" href="#a3622119e46c48977b2f6585298aef240">LDLT_decomposition</a>-&gt;<a class="code hl_variable" href="structLDLT.html#a53aa38236cdc15fdc8871e489b6a74ee">D</a>);</div>
-<div class="line"><span class="lineno">  167</span>    </div>
-<div class="line"><span class="lineno">  168</span>    free(<a class="code hl_function" href="#a3622119e46c48977b2f6585298aef240">LDLT_decomposition</a>);</div>
-<div class="line"><span class="lineno">  169</span> </div>
-<div class="line"><span class="lineno">  170</span>}</div>
 </div><!-- fragment -->
 </div>
 </div>
@@ -349,7 +309,7 @@ Functions</h2></td></tr>
 <div class="line"><span class="lineno">  119</span> </div>
 <div class="line"><span class="lineno">  120</span>    <span class="keywordflow">if</span> (fabs(LDLT_decomp-&gt;<a class="code hl_variable" href="structLDLT.html#a53aa38236cdc15fdc8871e489b6a74ee">D</a>[i * size + i]) &lt; <a class="code hl_define" href="LinearAlgebraBasics_8h.html#a5a6da53c54bd572f15635b4cc16bd73f">LAB_EPSILON</a>) {</div>
 <div class="line"><span class="lineno">  121</span>        fprintf(stderr, <span class="stringliteral">&quot;Matrix is nearly singular.\n&quot;</span>);</div>
-<div class="line"><span class="lineno">  122</span>        <a class="code hl_function" href="#afa4ebadc45c0bec7766adad95df0080e">free_LDLT</a>(LDLT_decomp);</div>
+<div class="line"><span class="lineno">  122</span>        <a class="code hl_function" href="#ac304bb97638d7c08f8b3312770890754">LDLT_free</a>(LDLT_decomp);</div>
 <div class="line"><span class="lineno">  123</span>        <span class="keywordflow">return</span> NULL;</div>
 <div class="line"><span class="lineno">  124</span>    }</div>
 <div class="line"><span class="lineno">  125</span> </div>
@@ -379,6 +339,46 @@ Functions</h2></td></tr>
 <div class="ttc" id="aLDLT__decomposition_8c_html_a725b6b2a17ae379e310d0f00629a25da"><div class="ttname"><a href="#a725b6b2a17ae379e310d0f00629a25da">create_LDLT</a></div><div class="ttdeci">LDLT * create_LDLT(double *A, int size)</div><div class="ttdoc">Allocates and initializes an LDLT decomposition structure.</div><div class="ttdef"><b>Definition</b> <a href="LDLT__decomposition_8c_source.html#l00018">LDLT_decomposition.c:18</a></div></div>
 <div class="ttc" id="aLinearAlgebraBasics_8h_html_a41653dcf454c39aec24fce8198c5f349"><div class="ttname"><a href="LinearAlgebraBasics_8h.html#a41653dcf454c39aec24fce8198c5f349">LAB_NOT_EQUAL</a></div><div class="ttdeci">#define LAB_NOT_EQUAL(a, b)</div><div class="ttdoc">Non-zero when a and b differ by more than LAB_EPSILON relative to their magnitude (absolute below 1),...</div><div class="ttdef"><b>Definition</b> <a href="LinearAlgebraBasics_8h_source.html#l00028">LinearAlgebraBasics.h:28</a></div></div>
 <div class="ttc" id="aLinearAlgebraBasics_8h_html_a5a6da53c54bd572f15635b4cc16bd73f"><div class="ttname"><a href="LinearAlgebraBasics_8h.html#a5a6da53c54bd572f15635b4cc16bd73f">LAB_EPSILON</a></div><div class="ttdeci">#define LAB_EPSILON</div><div class="ttdoc">Absolute tolerance below which a pivot, a diagonal entry or a squared column norm is treated as zero ...</div><div class="ttdef"><b>Definition</b> <a href="LinearAlgebraBasics_8h_source.html#l00020">LinearAlgebraBasics.h:20</a></div></div>
+</div><!-- fragment -->
+</div>
+</div>
+<a id="ac304bb97638d7c08f8b3312770890754" name="ac304bb97638d7c08f8b3312770890754"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ac304bb97638d7c08f8b3312770890754">&#9670;&#160;</a></span>LDLT_free()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void LDLT_free </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="structLDLT.html">LDLT</a> *</td>          <td class="paramname"><span class="paramname"><em>LDLT_decomposition</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Frees all memory associated with an <a class="el" href="structLDLT.html" title="Represents the LDLT decomposition of a symmetric square matrix.">LDLT</a> decomposition structure. </p>
+<p>This function releases the memory allocated for the matrices A, L, D, and Lᵀ, as well as the <a class="el" href="structLDLT.html" title="Represents the LDLT decomposition of a symmetric square matrix.">LDLT</a> structure itself.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">LDLT_decomposition</td><td>Pointer to the <a class="el" href="structLDLT.html" title="Represents the LDLT decomposition of a symmetric square matrix.">LDLT</a> structure to free. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="definition">Definition at line <a class="el" href="LDLT__decomposition_8c_source.html#l00159">159</a> of file <a class="el" href="LDLT__decomposition_8c_source.html">LDLT_decomposition.c</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">  159</span>                                         {</div>
+<div class="line"><span class="lineno">  160</span> </div>
+<div class="line"><span class="lineno">  161</span>    <span class="keywordflow">if</span> (!<a class="code hl_function" href="#a3622119e46c48977b2f6585298aef240">LDLT_decomposition</a>) <span class="keywordflow">return</span>;</div>
+<div class="line"><span class="lineno">  162</span> </div>
+<div class="line"><span class="lineno">  163</span>    free(<a class="code hl_function" href="#a3622119e46c48977b2f6585298aef240">LDLT_decomposition</a>-&gt;<a class="code hl_variable" href="structLDLT.html#a32c52aa87ce494c055d7757ed0a0334d">A</a>);</div>
+<div class="line"><span class="lineno">  164</span>    free(<a class="code hl_function" href="#a3622119e46c48977b2f6585298aef240">LDLT_decomposition</a>-&gt;<a class="code hl_variable" href="structLDLT.html#a0ed688c6562ea5adadcb43b9f03a6eae">L</a>);</div>
+<div class="line"><span class="lineno">  165</span>    free(<a class="code hl_function" href="#a3622119e46c48977b2f6585298aef240">LDLT_decomposition</a>-&gt;<a class="code hl_variable" href="structLDLT.html#a568193135fdc089c3513e8623b7b78a4">L_t</a>);</div>
+<div class="line"><span class="lineno">  166</span>    free(<a class="code hl_function" href="#a3622119e46c48977b2f6585298aef240">LDLT_decomposition</a>-&gt;<a class="code hl_variable" href="structLDLT.html#a53aa38236cdc15fdc8871e489b6a74ee">D</a>);</div>
+<div class="line"><span class="lineno">  167</span>    </div>
+<div class="line"><span class="lineno">  168</span>    free(<a class="code hl_function" href="#a3622119e46c48977b2f6585298aef240">LDLT_decomposition</a>);</div>
+<div class="line"><span class="lineno">  169</span> </div>
+<div class="line"><span class="lineno">  170</span>}</div>
 </div><!-- fragment -->
 </div>
 </div>

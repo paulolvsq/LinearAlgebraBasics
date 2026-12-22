@@ -4,7 +4,7 @@
  * Checks mathematical properties on random matrices generated with a fixed
  * seed: PA = LU, A = QR with Q orthonormal, A * A^-1 = I, Ax = b, A = LL^T,
  * A = LDL^T, parallel products equal to sequential ones, trace and determinant
- * against the eigenvalues. Only "ok"/"FAIL" is printed (the exact errors
+ * against the eigenvalues, and every decomposition keeps an unchanged copy of A. Only "ok"/"FAIL" is printed (the exact errors
  * depend on the platform and the number of threads); the exit code is the
  * number of failures.
  */
@@ -85,6 +85,8 @@ int main(void) {
     double *PA_parallel = factors_parallel ? permute_rows(A, factors_parallel->P, n) : NULL;
     check(relative_difference(PA, LU_product, nn) < TOLERANCE, "LU_decomposition: L * U = P * A");
     check(relative_difference(PA_parallel, LU_product_parallel, nn) < TOLERANCE, "LU_decomposition_parallel: L * U = P * A");
+    check(relative_difference(A, factors ? factors->A : NULL, nn) == 0.0, "LU_decomposition: LU->A is still A");
+    check(relative_difference(A, factors_parallel ? factors_parallel->A : NULL, nn) == 0.0, "LU_decomposition_parallel: LU->A is still A");
 
     printf("##################################### SOLVERS #####################################\n");
 
@@ -121,6 +123,8 @@ int main(void) {
         check(relative_difference(T, QR_product, (size_t)rows * columns) < TOLERANCE, description);
         snprintf(description, sizeof description, "%s: Q^T * Q = I", qr_name[v]);
         check(relative_difference(I_columns, QtQ, (size_t)columns * columns) < TOLERANCE, description);
+        snprintf(description, sizeof description, "%s: QR->A is still A", qr_name[v]);
+        check(relative_difference(T, qr[v] ? qr[v]->A : NULL, (size_t)rows * columns) == 0.0, description);
         free(QR_product);
         free(Qt);
         free(QtQ);
@@ -133,11 +137,13 @@ int main(void) {
     Cholesky *cholesky = Cholesky_decomposition(S, n);
     double *LLt = cholesky ? sequential_matrix_product(cholesky->L, n, n, cholesky->L_t, n, n) : NULL;
     check(relative_difference(S, LLt, nn) < TOLERANCE, "Cholesky_decomposition: L * L^T = A");
+    check(relative_difference(S, cholesky ? cholesky->A : NULL, nn) == 0.0, "Cholesky_decomposition: Cholesky->A is still A");
 
     LDLT *ldlt = LDLT_decomposition(S, n);
     double *LD = ldlt ? sequential_matrix_product(ldlt->L, n, n, ldlt->D, n, n) : NULL;
     double *LDLt = LD ? sequential_matrix_product(LD, n, n, ldlt->L_t, n, n) : NULL;
     check(relative_difference(S, LDLt, nn) < TOLERANCE, "LDLT_decomposition: L * D * L^T = A");
+    check(relative_difference(S, ldlt ? ldlt->A : NULL, nn) == 0.0, "LDLT_decomposition: LDLT->A is still A");
 
     printf("##################################### PARALLEL PRODUCTS #####################################\n");
 
@@ -180,8 +186,8 @@ int main(void) {
     for (size_t i = 0; i < sizeof to_free / sizeof to_free[0]; i++) free(to_free[i]);
     LU_free(factors);
     LU_free(factors_parallel);
-    free_Cholesky(cholesky);
-    free_LDLT(ldlt);
+    Cholesky_free(cholesky);
+    LDLT_free(ldlt);
 
     return failures;
 

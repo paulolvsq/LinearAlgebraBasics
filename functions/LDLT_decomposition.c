@@ -43,7 +43,7 @@ LDLT *create_LDLT(double *A, int size) {
 
     if (!LDLT_decomposition->A || !LDLT_decomposition->L || !LDLT_decomposition->D || !LDLT_decomposition->L_t) {
         fprintf(stderr, "Memory allocation failed for matrices in LDLT structure.\n");
-        free_LDLT(LDLT_decomposition);
+        LDLT_free(LDLT_decomposition);
         return NULL;
     }
 
@@ -119,7 +119,7 @@ LDLT *LDLT_decomposition(double *A, int size) {
 
 	if (fabs(LDLT_decomp->D[i * size + i]) < LAB_EPSILON) {
 	    fprintf(stderr, "Matrix is nearly singular.\n");
-	    free_LDLT(LDLT_decomp);
+	    LDLT_free(LDLT_decomp);
 	    return NULL;
 	}
 
@@ -156,7 +156,7 @@ LDLT *LDLT_decomposition(double *A, int size) {
  * @param LDLT_decomposition Pointer to the LDLT structure to free.
  */
 
-void free_LDLT(LDLT *LDLT_decomposition) {
+void LDLT_free(LDLT *LDLT_decomposition) {
 
     if (!LDLT_decomposition) return;
 

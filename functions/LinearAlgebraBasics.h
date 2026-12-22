@@ -42,7 +42,7 @@
  * @var LU::columns
  * Number of columns in the matrix.
  * @var LU::A
- * Pointer to the original matrix (size: rows x columns).
+ * Pointer to a copy of the original matrix, unchanged by the decomposition (size: rows x columns).
  * @var LU::L
  * Pointer to the lower triangular matrix (size: rows x columns).
  * @var LU::U
@@ -79,7 +79,7 @@ typedef struct LU {
  * @var QR::columns
  * Number of columns in the matrix.
  * @var QR::A
- * Pointer to the original matrix (size: rows x columns).
+ * Pointer to a copy of the original matrix, unchanged by the decomposition (size: rows x columns).
  * @var QR::Q
  * Pointer to the orthogonal matrix (size: rows x columns).
  * @var QR::R
@@ -108,7 +108,7 @@ typedef struct QR {
  * @var Cholesky::size
  * Dimension of the square matrix A (size x size).
  * @var Cholesky::A
- * Pointer to the original square matrix (size: size x size).
+ * Pointer to a copy of the original square matrix, unchanged by the decomposition (size: size x size).
  * @var Cholesky::L
  * Pointer to the lower triangular matrix resulting from the decomposition (size: size x size).
  * @var Cholesky::L_t
@@ -140,7 +140,7 @@ typedef struct Cholesky {
  * @var LDLT::size
  * Dimension of the square matrix A (size x size).
  * @var LDLT::A
- * Pointer to the original square matrix (size: size x size).
+ * Pointer to a copy of the original square matrix, unchanged by the decomposition (size: size x size).
  * @var LDLT::L
  * Pointer to the lower triangular matrix resulting from the decomposition (size: size x size).
  * @var LDLT::D
@@ -209,7 +209,7 @@ LDLT *LDLT_decomposition(double *A, int size);
  * @param LDLT_decomposition Pointer to the LDLT structure to free.
  */
 
-void free_LDLT(LDLT *LDLT_decomposition);
+void LDLT_free(LDLT *LDLT_decomposition);
 
 /* Cholesky_decomposition.c */
 
@@ -256,7 +256,7 @@ Cholesky *Cholesky_decomposition(double *A, int size);
  * @param Cholesky_decomposition Pointer to the Cholesky structure to free.
  */
 
-void free_Cholesky(Cholesky *Cholesky_decomposition);
+void Cholesky_free(Cholesky *Cholesky_decomposition);
     
 /* generate_matrix.c */
 
@@ -746,6 +746,8 @@ QR *create_QR(double *A, int rows, int columns);
  *
  * This function decomposes a matrix A into an orthogonal matrix Q
  * and an upper triangular matrix R such that A = Q * R.
+ * The orthogonalisation runs in place in Q, which starts as a copy of A,
+ * so QR->A keeps the original matrix.
  *
  * @param A Pointer to the input matrix (size: rows x columns).
  * @param rows Number of rows in the matrix (must be positive).
@@ -763,6 +765,8 @@ QR *QR_decomposition(double *A, int rows, int columns);
  * This function decomposes a matrix A into an orthogonal matrix Q
  * and an upper triangular matrix R such that A = Q * R. The computation is
  * parallelized using OpenMP for improved performance on large matrices.
+ * The orthogonalisation runs in place in Q, which starts as a copy of A,
+ * so QR->A keeps the original matrix.
  *
  * @param A Pointer to the input matrix (size: rows x columns).
  * @param rows Number of rows in the matrix (must be positive).
