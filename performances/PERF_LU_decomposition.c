@@ -17,15 +17,20 @@ static double relative_difference(const double *X, const double *Y, size_t n) {
     return scale > 0.0 ? difference / scale : difference;
 }
 
-/* ||L * U - A|| / ||A|| with max norms: how well a factorisation reproduces A.
-   Without pivoting, L and U amplify rounding differences (U can grow far larger
-   than A), so the sequential and parallel factors are compared through this
-   residual rather than entry by entry. Returns INFINITY if the product fails. */
+/* ||L * U - P * A|| / ||A|| with max norms: how well a factorisation reproduces A.
+   Each factorisation is checked through this residual, which does not depend on
+   rounding details. Returns INFINITY if an allocation fails. */
 static double residual(const LU *factors, const double *A, int n) {
     double *product = parallel_matrix_product(factors->L, n, n, factors->U, n, n);
-    if (!product) return INFINITY;
-    double value = relative_difference(A, product, (size_t)n * n);
+    double *PA = malloc((size_t)n * n * sizeof(double));
+    double value = INFINITY;
+    if (product && PA) {
+        for (int i = 0; i < n; i++)
+            for (int j = 0; j < n; j++) PA[i * n + j] = A[(size_t)factors->P[i] * n + j];
+        value = relative_difference(PA, product, (size_t)n * n);
+    }
     free(product);
+    free(PA);
     return value;
 }
 
@@ -72,7 +77,7 @@ int main(void) {
     double residual_sequential = residual(LU_sequential, A, rows);
     double residual_parallel = residual(LU_parallel, A, rows);
 
-    printf("Residual ||LU - A|| / ||A|| : sequential %.3e, parallel %.3e\n", residual_sequential, residual_parallel);
+    printf("Residual ||LU - PA|| / ||A|| : sequential %.3e, parallel %.3e\n", residual_sequential, residual_parallel);
 
     int status = report(sequential, parallel, "Largest residual", fmax(residual_sequential, residual_parallel));
 

@@ -140,13 +140,13 @@ Include dependency graph for LU_decomposition.c:</div>
 <tr class="heading"><td colspan="2"><h2 id="header-func-members" class="groupheader"><a id="func-members" name="func-members"></a>
 Functions</h2></td></tr>
 <tr class="memitem:acf5298e7555b47573be8d1fe056ef476" id="r_acf5298e7555b47573be8d1fe056ef476"><td class="memItemLeft"><a class="el" href="structLU.html">LU</a> *&#160;</td><td class="memItemRight"><a class="el" href="#acf5298e7555b47573be8d1fe056ef476">create_LU</a> (double *A, int rows, int columns)</td></tr>
-<tr class="memdesc:acf5298e7555b47573be8d1fe056ef476"><td class="mdescLeft">&#160;</td><td class="mdescRight">Allocates and initializes an <a class="el" href="structLU.html" title="Represents the LU decomposition of a matrix.">LU</a> decomposition structure.  <br /></td></tr>
+<tr class="memdesc:acf5298e7555b47573be8d1fe056ef476"><td class="mdescLeft">&#160;</td><td class="mdescRight">Allocates and initializes an <a class="el" href="structLU.html" title="Represents the LU decomposition with partial pivoting of a matrix: P * A = L * U.">LU</a> decomposition structure.  <br /></td></tr>
 <tr class="memitem:a1f6ed70ab3ea41666ce5119c1c7fc888" id="r_a1f6ed70ab3ea41666ce5119c1c7fc888"><td class="memItemLeft"><a class="el" href="structLU.html">LU</a> *&#160;</td><td class="memItemRight"><a class="el" href="#a1f6ed70ab3ea41666ce5119c1c7fc888">LU_decomposition</a> (double *A, int rows, int columns)</td></tr>
-<tr class="memdesc:a1f6ed70ab3ea41666ce5119c1c7fc888"><td class="mdescLeft">&#160;</td><td class="mdescRight">Performs <a class="el" href="structLU.html" title="Represents the LU decomposition of a matrix.">LU</a> decomposition on a given matrix using Doolittle's algorithm.  <br /></td></tr>
+<tr class="memdesc:a1f6ed70ab3ea41666ce5119c1c7fc888"><td class="mdescLeft">&#160;</td><td class="mdescRight">Performs <a class="el" href="structLU.html" title="Represents the LU decomposition with partial pivoting of a matrix: P * A = L * U.">LU</a> decomposition with partial pivoting: P * A = L * U.  <br /></td></tr>
 <tr class="memitem:a4ed399d64cf97cc003108c6e4fca58db" id="r_a4ed399d64cf97cc003108c6e4fca58db"><td class="memItemLeft"><a class="el" href="structLU.html">LU</a> *&#160;</td><td class="memItemRight"><a class="el" href="#a4ed399d64cf97cc003108c6e4fca58db">LU_decomposition_parallel</a> (double *A, int rows, int columns)</td></tr>
-<tr class="memdesc:a4ed399d64cf97cc003108c6e4fca58db"><td class="mdescLeft">&#160;</td><td class="mdescRight">Performs parallelized <a class="el" href="structLU.html" title="Represents the LU decomposition of a matrix.">LU</a> decomposition on a given matrix using OpenMP.  <br /></td></tr>
+<tr class="memdesc:a4ed399d64cf97cc003108c6e4fca58db"><td class="mdescLeft">&#160;</td><td class="mdescRight">Performs <a class="el" href="structLU.html" title="Represents the LU decomposition with partial pivoting of a matrix: P * A = L * U.">LU</a> decomposition with partial pivoting (P * A = L * U) using OpenMP.  <br /></td></tr>
 <tr class="memitem:a4578cd04c124fd535888b31da4b4fb30" id="r_a4578cd04c124fd535888b31da4b4fb30"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a4578cd04c124fd535888b31da4b4fb30">LU_free</a> (<a class="el" href="structLU.html">LU</a> *LU_decomposition)</td></tr>
-<tr class="memdesc:a4578cd04c124fd535888b31da4b4fb30"><td class="mdescLeft">&#160;</td><td class="mdescRight">Frees all memory associated with an <a class="el" href="structLU.html" title="Represents the LU decomposition of a matrix.">LU</a> decomposition structure.  <br /></td></tr>
+<tr class="memdesc:a4578cd04c124fd535888b31da4b4fb30"><td class="mdescLeft">&#160;</td><td class="mdescRight">Frees all memory associated with an <a class="el" href="structLU.html" title="Represents the LU decomposition with partial pivoting of a matrix: P * A = L * U.">LU</a> decomposition structure.  <br /></td></tr>
 </table>
 <a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Function Documentation</h2>
 <a id="acf5298e7555b47573be8d1fe056ef476" name="acf5298e7555b47573be8d1fe056ef476"></a>
@@ -173,8 +173,8 @@ Functions</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p>Allocates and initializes an <a class="el" href="structLU.html" title="Represents the LU decomposition of a matrix.">LU</a> decomposition structure. </p>
-<p>This function creates an <a class="el" href="structLU.html" title="Represents the LU decomposition of a matrix.">LU</a> decomposition structure for a given square matrix A and initializes its components (L, U, and A).</p>
+<p>Allocates and initializes an <a class="el" href="structLU.html" title="Represents the LU decomposition with partial pivoting of a matrix: P * A = L * U.">LU</a> decomposition structure. </p>
+<p>This function creates an <a class="el" href="structLU.html" title="Represents the LU decomposition with partial pivoting of a matrix: P * A = L * U.">LU</a> decomposition structure for a given square matrix A and initializes its components (A, L, U, P and sign). P starts as the identity permutation and sign as +1.</p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramname">A</td><td>Pointer to the input matrix (size: rows x columns). </td></tr>
@@ -183,61 +183,69 @@ Functions</h2></td></tr>
   </table>
   </dd>
 </dl>
-<dl class="section return"><dt>Returns</dt><dd>Pointer to the <a class="el" href="structLU.html" title="Represents the LU decomposition of a matrix.">LU</a> structure containing L, U, and A matrices on success, or NULL on failure due to invalid or non-square dimensions or memory allocation errors. </dd></dl>
+<dl class="section return"><dt>Returns</dt><dd>Pointer to the <a class="el" href="structLU.html" title="Represents the LU decomposition with partial pivoting of a matrix: P * A = L * U.">LU</a> structure containing L, U, P and A on success, or NULL on failure due to invalid or non-square dimensions or memory allocation errors. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="LU__decomposition_8c_source.html#l00018">18</a> of file <a class="el" href="LU__decomposition_8c_source.html">LU_decomposition.c</a>.</p>
-<div class="fragment"><div class="line"><span class="lineno">   18</span>                                                {</div>
-<div class="line"><span class="lineno">   19</span> </div>
-<div class="line"><span class="lineno">   20</span>    <span class="keywordflow">if</span> (rows &lt;= 0 || columns &lt;= 0) {</div>
-<div class="line"><span class="lineno">   21</span>        fprintf(stderr, <span class="stringliteral">&quot;Error: Invalid dimensions for LU decomposition (rows=%d, columns=%d). Both must be strictly positive.\n&quot;</span>, rows, columns);</div>
-<div class="line"><span class="lineno">   22</span>        <span class="keywordflow">return</span> NULL;</div>
-<div class="line"><span class="lineno">   23</span>    }</div>
-<div class="line"><span class="lineno">   24</span> </div>
-<div class="line"><span class="lineno">   25</span>    <span class="keywordflow">if</span> (rows != columns) {</div>
-<div class="line"><span class="lineno">   26</span>        fprintf(stderr, <span class="stringliteral">&quot;Error: LU decomposition needs a square matrix (rows=%d, columns=%d).\n&quot;</span>, rows, columns);</div>
-<div class="line"><span class="lineno">   27</span>        <span class="keywordflow">return</span> NULL;</div>
-<div class="line"><span class="lineno">   28</span>    }</div>
-<div class="line"><span class="lineno">   29</span> </div>
-<div class="line"><span class="lineno">   30</span>    <span class="keywordflow">if</span> (!A) {</div>
-<div class="line"><span class="lineno">   31</span>        fprintf(stderr, <span class="stringliteral">&quot;Error: Null pointer detected for input matrix in create_LU.\n&quot;</span>);</div>
-<div class="line"><span class="lineno">   32</span>        <span class="keywordflow">return</span> NULL;</div>
-<div class="line"><span class="lineno">   33</span>    }</div>
-<div class="line"><span class="lineno">   34</span> </div>
-<div class="line"><span class="lineno">   35</span>    <a class="code hl_struct" href="structLU.html">LU</a> *<a class="code hl_function" href="LinearAlgebraBasics_8h.html#a1f6ed70ab3ea41666ce5119c1c7fc888">LU_decomposition</a> = malloc(<span class="keyword">sizeof</span>(<a class="code hl_struct" href="structLU.html">LU</a>));</div>
-<div class="line"><span class="lineno">   36</span> </div>
-<div class="line"><span class="lineno">   37</span>    <span class="keywordflow">if</span> (!<a class="code hl_function" href="LinearAlgebraBasics_8h.html#a1f6ed70ab3ea41666ce5119c1c7fc888">LU_decomposition</a>) {</div>
-<div class="line"><span class="lineno">   38</span>        fprintf(stderr, <span class="stringliteral">&quot;Error: Memory allocation failed for LU structure.\n&quot;</span>);</div>
-<div class="line"><span class="lineno">   39</span>        <span class="keywordflow">return</span> NULL;</div>
-<div class="line"><span class="lineno">   40</span>    }</div>
-<div class="line"><span class="lineno">   41</span> </div>
-<div class="line"><span class="lineno">   42</span>    <a class="code hl_function" href="LinearAlgebraBasics_8h.html#a1f6ed70ab3ea41666ce5119c1c7fc888">LU_decomposition</a>-&gt;<a class="code hl_variable" href="structLU.html#af6128e9fb0fbbb732d4f6c7465a1b150">rows</a> = rows;</div>
-<div class="line"><span class="lineno">   43</span>    <a class="code hl_function" href="LinearAlgebraBasics_8h.html#a1f6ed70ab3ea41666ce5119c1c7fc888">LU_decomposition</a>-&gt;<a class="code hl_variable" href="structLU.html#a9b9f8070fedacd7c80f3c91eaff473ed">columns</a> = columns;</div>
-<div class="line"><span class="lineno">   44</span> </div>
-<div class="line"><span class="lineno">   45</span>    <a class="code hl_function" href="LinearAlgebraBasics_8h.html#a1f6ed70ab3ea41666ce5119c1c7fc888">LU_decomposition</a>-&gt;<a class="code hl_variable" href="structLU.html#a76f96ea23ee32ce142502116de25dd0b">A</a> = malloc((<span class="keywordtype">size_t</span>)rows * columns * <span class="keyword">sizeof</span>(<span class="keywordtype">double</span>));</div>
-<div class="line"><span class="lineno">   46</span>    <a class="code hl_function" href="LinearAlgebraBasics_8h.html#a1f6ed70ab3ea41666ce5119c1c7fc888">LU_decomposition</a>-&gt;<a class="code hl_variable" href="structLU.html#ad1b87bc6e8e06cb4c0ab4716372cff00">L</a> = malloc((<span class="keywordtype">size_t</span>)rows * columns * <span class="keyword">sizeof</span>(<span class="keywordtype">double</span>));</div>
-<div class="line"><span class="lineno">   47</span>    <a class="code hl_function" href="LinearAlgebraBasics_8h.html#a1f6ed70ab3ea41666ce5119c1c7fc888">LU_decomposition</a>-&gt;<a class="code hl_variable" href="structLU.html#ac8d2009f85e2aee2a595864bc5a2bf82">U</a> = malloc((<span class="keywordtype">size_t</span>)rows * columns * <span class="keyword">sizeof</span>(<span class="keywordtype">double</span>));</div>
-<div class="line"><span class="lineno">   48</span> </div>
-<div class="line"><span class="lineno">   49</span>    <span class="keywordflow">if</span> (!<a class="code hl_function" href="LinearAlgebraBasics_8h.html#a1f6ed70ab3ea41666ce5119c1c7fc888">LU_decomposition</a>-&gt;<a class="code hl_variable" href="structLU.html#a76f96ea23ee32ce142502116de25dd0b">A</a> || !<a class="code hl_function" href="LinearAlgebraBasics_8h.html#a1f6ed70ab3ea41666ce5119c1c7fc888">LU_decomposition</a>-&gt;<a class="code hl_variable" href="structLU.html#ad1b87bc6e8e06cb4c0ab4716372cff00">L</a> || !<a class="code hl_function" href="LinearAlgebraBasics_8h.html#a1f6ed70ab3ea41666ce5119c1c7fc888">LU_decomposition</a>-&gt;<a class="code hl_variable" href="structLU.html#ac8d2009f85e2aee2a595864bc5a2bf82">U</a>) {</div>
-<div class="line"><span class="lineno">   50</span>        fprintf(stderr, <span class="stringliteral">&quot;Error: Memory allocation failed for matrices in create_LU.\n&quot;</span>);</div>
-<div class="line"><span class="lineno">   51</span>        free(<a class="code hl_function" href="LinearAlgebraBasics_8h.html#a1f6ed70ab3ea41666ce5119c1c7fc888">LU_decomposition</a>-&gt;<a class="code hl_variable" href="structLU.html#a76f96ea23ee32ce142502116de25dd0b">A</a>);</div>
-<div class="line"><span class="lineno">   52</span>        free(<a class="code hl_function" href="LinearAlgebraBasics_8h.html#a1f6ed70ab3ea41666ce5119c1c7fc888">LU_decomposition</a>-&gt;<a class="code hl_variable" href="structLU.html#ad1b87bc6e8e06cb4c0ab4716372cff00">L</a>);</div>
-<div class="line"><span class="lineno">   53</span>        free(<a class="code hl_function" href="LinearAlgebraBasics_8h.html#a1f6ed70ab3ea41666ce5119c1c7fc888">LU_decomposition</a>-&gt;<a class="code hl_variable" href="structLU.html#ac8d2009f85e2aee2a595864bc5a2bf82">U</a>);</div>
-<div class="line"><span class="lineno">   54</span>        free(<a class="code hl_function" href="LinearAlgebraBasics_8h.html#a1f6ed70ab3ea41666ce5119c1c7fc888">LU_decomposition</a>);</div>
-<div class="line"><span class="lineno">   55</span>        <span class="keywordflow">return</span> NULL;</div>
-<div class="line"><span class="lineno">   56</span>    }</div>
-<div class="line"><span class="lineno">   57</span> </div>
-<div class="line"><span class="lineno">   58</span>    memcpy(<a class="code hl_function" href="LinearAlgebraBasics_8h.html#a1f6ed70ab3ea41666ce5119c1c7fc888">LU_decomposition</a>-&gt;<a class="code hl_variable" href="structLU.html#a76f96ea23ee32ce142502116de25dd0b">A</a>, A, (<span class="keywordtype">size_t</span>)rows * columns * <span class="keyword">sizeof</span>(<span class="keywordtype">double</span>));</div>
-<div class="line"><span class="lineno">   59</span> </div>
-<div class="line"><span class="lineno">   60</span>    <span class="keywordflow">return</span> <a class="code hl_function" href="LinearAlgebraBasics_8h.html#a1f6ed70ab3ea41666ce5119c1c7fc888">LU_decomposition</a>;</div>
+<p class="definition">Definition at line <a class="el" href="LU__decomposition_8c_source.html#l00019">19</a> of file <a class="el" href="LU__decomposition_8c_source.html">LU_decomposition.c</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">   19</span>                                                {</div>
+<div class="line"><span class="lineno">   20</span> </div>
+<div class="line"><span class="lineno">   21</span>    <span class="keywordflow">if</span> (rows &lt;= 0 || columns &lt;= 0) {</div>
+<div class="line"><span class="lineno">   22</span>        fprintf(stderr, <span class="stringliteral">&quot;Error: Invalid dimensions for LU decomposition (rows=%d, columns=%d). Both must be strictly positive.\n&quot;</span>, rows, columns);</div>
+<div class="line"><span class="lineno">   23</span>        <span class="keywordflow">return</span> NULL;</div>
+<div class="line"><span class="lineno">   24</span>    }</div>
+<div class="line"><span class="lineno">   25</span> </div>
+<div class="line"><span class="lineno">   26</span>    <span class="keywordflow">if</span> (rows != columns) {</div>
+<div class="line"><span class="lineno">   27</span>        fprintf(stderr, <span class="stringliteral">&quot;Error: LU decomposition needs a square matrix (rows=%d, columns=%d).\n&quot;</span>, rows, columns);</div>
+<div class="line"><span class="lineno">   28</span>        <span class="keywordflow">return</span> NULL;</div>
+<div class="line"><span class="lineno">   29</span>    }</div>
+<div class="line"><span class="lineno">   30</span> </div>
+<div class="line"><span class="lineno">   31</span>    <span class="keywordflow">if</span> (!A) {</div>
+<div class="line"><span class="lineno">   32</span>        fprintf(stderr, <span class="stringliteral">&quot;Error: Null pointer detected for input matrix in create_LU.\n&quot;</span>);</div>
+<div class="line"><span class="lineno">   33</span>        <span class="keywordflow">return</span> NULL;</div>
+<div class="line"><span class="lineno">   34</span>    }</div>
+<div class="line"><span class="lineno">   35</span> </div>
+<div class="line"><span class="lineno">   36</span>    <a class="code hl_struct" href="structLU.html">LU</a> *<a class="code hl_function" href="LinearAlgebraBasics_8h.html#a1f6ed70ab3ea41666ce5119c1c7fc888">LU_decomposition</a> = malloc(<span class="keyword">sizeof</span>(<a class="code hl_struct" href="structLU.html">LU</a>));</div>
+<div class="line"><span class="lineno">   37</span> </div>
+<div class="line"><span class="lineno">   38</span>    <span class="keywordflow">if</span> (!<a class="code hl_function" href="LinearAlgebraBasics_8h.html#a1f6ed70ab3ea41666ce5119c1c7fc888">LU_decomposition</a>) {</div>
+<div class="line"><span class="lineno">   39</span>        fprintf(stderr, <span class="stringliteral">&quot;Error: Memory allocation failed for LU structure.\n&quot;</span>);</div>
+<div class="line"><span class="lineno">   40</span>        <span class="keywordflow">return</span> NULL;</div>
+<div class="line"><span class="lineno">   41</span>    }</div>
+<div class="line"><span class="lineno">   42</span> </div>
+<div class="line"><span class="lineno">   43</span>    <a class="code hl_function" href="LinearAlgebraBasics_8h.html#a1f6ed70ab3ea41666ce5119c1c7fc888">LU_decomposition</a>-&gt;<a class="code hl_variable" href="structLU.html#af6128e9fb0fbbb732d4f6c7465a1b150">rows</a> = rows;</div>
+<div class="line"><span class="lineno">   44</span>    <a class="code hl_function" href="LinearAlgebraBasics_8h.html#a1f6ed70ab3ea41666ce5119c1c7fc888">LU_decomposition</a>-&gt;<a class="code hl_variable" href="structLU.html#a9b9f8070fedacd7c80f3c91eaff473ed">columns</a> = columns;</div>
+<div class="line"><span class="lineno">   45</span>    <a class="code hl_function" href="LinearAlgebraBasics_8h.html#a1f6ed70ab3ea41666ce5119c1c7fc888">LU_decomposition</a>-&gt;<a class="code hl_variable" href="structLU.html#a6241712205c2d90b43221a2f0d268d43">sign</a> = 1;</div>
+<div class="line"><span class="lineno">   46</span> </div>
+<div class="line"><span class="lineno">   47</span>    <a class="code hl_function" href="LinearAlgebraBasics_8h.html#a1f6ed70ab3ea41666ce5119c1c7fc888">LU_decomposition</a>-&gt;<a class="code hl_variable" href="structLU.html#a76f96ea23ee32ce142502116de25dd0b">A</a> = malloc((<span class="keywordtype">size_t</span>)rows * columns * <span class="keyword">sizeof</span>(<span class="keywordtype">double</span>));</div>
+<div class="line"><span class="lineno">   48</span>    <a class="code hl_function" href="LinearAlgebraBasics_8h.html#a1f6ed70ab3ea41666ce5119c1c7fc888">LU_decomposition</a>-&gt;<a class="code hl_variable" href="structLU.html#ad1b87bc6e8e06cb4c0ab4716372cff00">L</a> = malloc((<span class="keywordtype">size_t</span>)rows * columns * <span class="keyword">sizeof</span>(<span class="keywordtype">double</span>));</div>
+<div class="line"><span class="lineno">   49</span>    <a class="code hl_function" href="LinearAlgebraBasics_8h.html#a1f6ed70ab3ea41666ce5119c1c7fc888">LU_decomposition</a>-&gt;<a class="code hl_variable" href="structLU.html#ac8d2009f85e2aee2a595864bc5a2bf82">U</a> = malloc((<span class="keywordtype">size_t</span>)rows * columns * <span class="keyword">sizeof</span>(<span class="keywordtype">double</span>));</div>
+<div class="line"><span class="lineno">   50</span>    <a class="code hl_function" href="LinearAlgebraBasics_8h.html#a1f6ed70ab3ea41666ce5119c1c7fc888">LU_decomposition</a>-&gt;<a class="code hl_variable" href="structLU.html#aa473c05632b50ea44d007900c18a266a">P</a> = malloc(rows * <span class="keyword">sizeof</span>(<span class="keywordtype">int</span>));</div>
+<div class="line"><span class="lineno">   51</span> </div>
+<div class="line"><span class="lineno">   52</span>    <span class="keywordflow">if</span> (!<a class="code hl_function" href="LinearAlgebraBasics_8h.html#a1f6ed70ab3ea41666ce5119c1c7fc888">LU_decomposition</a>-&gt;<a class="code hl_variable" href="structLU.html#a76f96ea23ee32ce142502116de25dd0b">A</a> || !<a class="code hl_function" href="LinearAlgebraBasics_8h.html#a1f6ed70ab3ea41666ce5119c1c7fc888">LU_decomposition</a>-&gt;<a class="code hl_variable" href="structLU.html#ad1b87bc6e8e06cb4c0ab4716372cff00">L</a> || !<a class="code hl_function" href="LinearAlgebraBasics_8h.html#a1f6ed70ab3ea41666ce5119c1c7fc888">LU_decomposition</a>-&gt;<a class="code hl_variable" href="structLU.html#ac8d2009f85e2aee2a595864bc5a2bf82">U</a> || !<a class="code hl_function" href="LinearAlgebraBasics_8h.html#a1f6ed70ab3ea41666ce5119c1c7fc888">LU_decomposition</a>-&gt;<a class="code hl_variable" href="structLU.html#aa473c05632b50ea44d007900c18a266a">P</a>) {</div>
+<div class="line"><span class="lineno">   53</span>        fprintf(stderr, <span class="stringliteral">&quot;Error: Memory allocation failed for matrices in create_LU.\n&quot;</span>);</div>
+<div class="line"><span class="lineno">   54</span>        free(<a class="code hl_function" href="LinearAlgebraBasics_8h.html#a1f6ed70ab3ea41666ce5119c1c7fc888">LU_decomposition</a>-&gt;<a class="code hl_variable" href="structLU.html#a76f96ea23ee32ce142502116de25dd0b">A</a>);</div>
+<div class="line"><span class="lineno">   55</span>        free(<a class="code hl_function" href="LinearAlgebraBasics_8h.html#a1f6ed70ab3ea41666ce5119c1c7fc888">LU_decomposition</a>-&gt;<a class="code hl_variable" href="structLU.html#ad1b87bc6e8e06cb4c0ab4716372cff00">L</a>);</div>
+<div class="line"><span class="lineno">   56</span>        free(<a class="code hl_function" href="LinearAlgebraBasics_8h.html#a1f6ed70ab3ea41666ce5119c1c7fc888">LU_decomposition</a>-&gt;<a class="code hl_variable" href="structLU.html#ac8d2009f85e2aee2a595864bc5a2bf82">U</a>);</div>
+<div class="line"><span class="lineno">   57</span>        free(<a class="code hl_function" href="LinearAlgebraBasics_8h.html#a1f6ed70ab3ea41666ce5119c1c7fc888">LU_decomposition</a>-&gt;<a class="code hl_variable" href="structLU.html#aa473c05632b50ea44d007900c18a266a">P</a>);</div>
+<div class="line"><span class="lineno">   58</span>        free(<a class="code hl_function" href="LinearAlgebraBasics_8h.html#a1f6ed70ab3ea41666ce5119c1c7fc888">LU_decomposition</a>);</div>
+<div class="line"><span class="lineno">   59</span>        <span class="keywordflow">return</span> NULL;</div>
+<div class="line"><span class="lineno">   60</span>    }</div>
 <div class="line"><span class="lineno">   61</span> </div>
-<div class="line"><span class="lineno">   62</span>}</div>
-<div class="ttc" id="aLinearAlgebraBasics_8h_html_a1f6ed70ab3ea41666ce5119c1c7fc888"><div class="ttname"><a href="LinearAlgebraBasics_8h.html#a1f6ed70ab3ea41666ce5119c1c7fc888">LU_decomposition</a></div><div class="ttdeci">LU * LU_decomposition(double *A, int rows, int columns)</div><div class="ttdoc">Performs LU decomposition on a given matrix using Doolittle&#39;s algorithm.</div><div class="ttdef"><b>Definition</b> <a href="LU__decomposition_8c_source.html#l00084">LU_decomposition.c:84</a></div></div>
-<div class="ttc" id="astructLU_html"><div class="ttname"><a href="structLU.html">LU</a></div><div class="ttdoc">Represents the LU decomposition of a matrix.</div><div class="ttdef"><b>Definition</b> <a href="LinearAlgebraBasics_8h_source.html#l00051">LinearAlgebraBasics.h:51</a></div></div>
-<div class="ttc" id="astructLU_html_a76f96ea23ee32ce142502116de25dd0b"><div class="ttname"><a href="structLU.html#a76f96ea23ee32ce142502116de25dd0b">LU::A</a></div><div class="ttdeci">double * A</div><div class="ttdef"><b>Definition</b> <a href="LinearAlgebraBasics_8h_source.html#l00055">LinearAlgebraBasics.h:55</a></div></div>
-<div class="ttc" id="astructLU_html_a9b9f8070fedacd7c80f3c91eaff473ed"><div class="ttname"><a href="structLU.html#a9b9f8070fedacd7c80f3c91eaff473ed">LU::columns</a></div><div class="ttdeci">int columns</div><div class="ttdef"><b>Definition</b> <a href="LinearAlgebraBasics_8h_source.html#l00053">LinearAlgebraBasics.h:53</a></div></div>
-<div class="ttc" id="astructLU_html_ac8d2009f85e2aee2a595864bc5a2bf82"><div class="ttname"><a href="structLU.html#ac8d2009f85e2aee2a595864bc5a2bf82">LU::U</a></div><div class="ttdeci">double * U</div><div class="ttdef"><b>Definition</b> <a href="LinearAlgebraBasics_8h_source.html#l00057">LinearAlgebraBasics.h:57</a></div></div>
-<div class="ttc" id="astructLU_html_ad1b87bc6e8e06cb4c0ab4716372cff00"><div class="ttname"><a href="structLU.html#ad1b87bc6e8e06cb4c0ab4716372cff00">LU::L</a></div><div class="ttdeci">double * L</div><div class="ttdef"><b>Definition</b> <a href="LinearAlgebraBasics_8h_source.html#l00056">LinearAlgebraBasics.h:56</a></div></div>
-<div class="ttc" id="astructLU_html_af6128e9fb0fbbb732d4f6c7465a1b150"><div class="ttname"><a href="structLU.html#af6128e9fb0fbbb732d4f6c7465a1b150">LU::rows</a></div><div class="ttdeci">int rows</div><div class="ttdef"><b>Definition</b> <a href="LinearAlgebraBasics_8h_source.html#l00053">LinearAlgebraBasics.h:53</a></div></div>
+<div class="line"><span class="lineno">   62</span>    memcpy(<a class="code hl_function" href="LinearAlgebraBasics_8h.html#a1f6ed70ab3ea41666ce5119c1c7fc888">LU_decomposition</a>-&gt;<a class="code hl_variable" href="structLU.html#a76f96ea23ee32ce142502116de25dd0b">A</a>, A, (<span class="keywordtype">size_t</span>)rows * columns * <span class="keyword">sizeof</span>(<span class="keywordtype">double</span>));</div>
+<div class="line"><span class="lineno">   63</span> </div>
+<div class="line"><span class="lineno">   64</span>    <span class="keywordflow">for</span> (<span class="keywordtype">int</span> i = 0; i &lt; rows; i++)</div>
+<div class="line"><span class="lineno">   65</span>        <a class="code hl_function" href="LinearAlgebraBasics_8h.html#a1f6ed70ab3ea41666ce5119c1c7fc888">LU_decomposition</a>-&gt;<a class="code hl_variable" href="structLU.html#aa473c05632b50ea44d007900c18a266a">P</a>[i] = i;</div>
+<div class="line"><span class="lineno">   66</span> </div>
+<div class="line"><span class="lineno">   67</span>    <span class="keywordflow">return</span> <a class="code hl_function" href="LinearAlgebraBasics_8h.html#a1f6ed70ab3ea41666ce5119c1c7fc888">LU_decomposition</a>;</div>
+<div class="line"><span class="lineno">   68</span> </div>
+<div class="line"><span class="lineno">   69</span>}</div>
+<div class="ttc" id="aLinearAlgebraBasics_8h_html_a1f6ed70ab3ea41666ce5119c1c7fc888"><div class="ttname"><a href="LinearAlgebraBasics_8h.html#a1f6ed70ab3ea41666ce5119c1c7fc888">LU_decomposition</a></div><div class="ttdeci">LU * LU_decomposition(double *A, int rows, int columns)</div><div class="ttdoc">Performs LU decomposition with partial pivoting: P * A = L * U.</div><div class="ttdef"><b>Definition</b> <a href="LU__decomposition_8c_source.html#l00200">LU_decomposition.c:200</a></div></div>
+<div class="ttc" id="astructLU_html"><div class="ttname"><a href="structLU.html">LU</a></div><div class="ttdoc">Represents the LU decomposition with partial pivoting of a matrix: P * A = L * U.</div><div class="ttdef"><b>Definition</b> <a href="LinearAlgebraBasics_8h_source.html#l00056">LinearAlgebraBasics.h:56</a></div></div>
+<div class="ttc" id="astructLU_html_a6241712205c2d90b43221a2f0d268d43"><div class="ttname"><a href="structLU.html#a6241712205c2d90b43221a2f0d268d43">LU::sign</a></div><div class="ttdeci">int sign</div><div class="ttdef"><b>Definition</b> <a href="LinearAlgebraBasics_8h_source.html#l00064">LinearAlgebraBasics.h:64</a></div></div>
+<div class="ttc" id="astructLU_html_a76f96ea23ee32ce142502116de25dd0b"><div class="ttname"><a href="structLU.html#a76f96ea23ee32ce142502116de25dd0b">LU::A</a></div><div class="ttdeci">double * A</div><div class="ttdef"><b>Definition</b> <a href="LinearAlgebraBasics_8h_source.html#l00060">LinearAlgebraBasics.h:60</a></div></div>
+<div class="ttc" id="astructLU_html_a9b9f8070fedacd7c80f3c91eaff473ed"><div class="ttname"><a href="structLU.html#a9b9f8070fedacd7c80f3c91eaff473ed">LU::columns</a></div><div class="ttdeci">int columns</div><div class="ttdef"><b>Definition</b> <a href="LinearAlgebraBasics_8h_source.html#l00058">LinearAlgebraBasics.h:58</a></div></div>
+<div class="ttc" id="astructLU_html_aa473c05632b50ea44d007900c18a266a"><div class="ttname"><a href="structLU.html#aa473c05632b50ea44d007900c18a266a">LU::P</a></div><div class="ttdeci">int * P</div><div class="ttdef"><b>Definition</b> <a href="LinearAlgebraBasics_8h_source.html#l00063">LinearAlgebraBasics.h:63</a></div></div>
+<div class="ttc" id="astructLU_html_ac8d2009f85e2aee2a595864bc5a2bf82"><div class="ttname"><a href="structLU.html#ac8d2009f85e2aee2a595864bc5a2bf82">LU::U</a></div><div class="ttdeci">double * U</div><div class="ttdef"><b>Definition</b> <a href="LinearAlgebraBasics_8h_source.html#l00062">LinearAlgebraBasics.h:62</a></div></div>
+<div class="ttc" id="astructLU_html_ad1b87bc6e8e06cb4c0ab4716372cff00"><div class="ttname"><a href="structLU.html#ad1b87bc6e8e06cb4c0ab4716372cff00">LU::L</a></div><div class="ttdeci">double * L</div><div class="ttdef"><b>Definition</b> <a href="LinearAlgebraBasics_8h_source.html#l00061">LinearAlgebraBasics.h:61</a></div></div>
+<div class="ttc" id="astructLU_html_af6128e9fb0fbbb732d4f6c7465a1b150"><div class="ttname"><a href="structLU.html#af6128e9fb0fbbb732d4f6c7465a1b150">LU::rows</a></div><div class="ttdeci">int rows</div><div class="ttdef"><b>Definition</b> <a href="LinearAlgebraBasics_8h_source.html#l00058">LinearAlgebraBasics.h:58</a></div></div>
 </div><!-- fragment -->
 </div>
 </div>
@@ -265,75 +273,25 @@ Functions</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p>Performs <a class="el" href="structLU.html" title="Represents the LU decomposition of a matrix.">LU</a> decomposition on a given matrix using Doolittle's algorithm. </p>
-<p>This function decomposes a matrix A into a lower triangular matrix L and an upper triangular matrix U such that A = L * U.</p>
+<p>Performs <a class="el" href="structLU.html" title="Represents the LU decomposition with partial pivoting of a matrix: P * A = L * U.">LU</a> decomposition with partial pivoting: P * A = L * U. </p>
+<p>This function decomposes a square matrix A into a unit lower triangular matrix L and an upper triangular matrix U such that P * A = L * U, where P is the row permutation stored in the structure (row i of P * A is row P[i] of A). At each step, the row with the largest entry in the current column is used as the pivot, so every |L[i][j]| &lt;= 1 and any invertible matrix can be decomposed.</p>
+<p>A singular matrix is decomposed too: U then has a diagonal entry below LAB_EPSILON (the determinant is 0, and the substitutions report it).</p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
-    <tr><td class="paramname">A</td><td>Pointer to the input matrix (size: rows x columns). No pivoting is done: if a pivot U[i][i] with i &lt; rows - 1 is below LAB_EPSILON, the decomposition stops (e.g. [[0, 1], [1, 0]], although invertible). A zero last pivot is kept, since it is not used as a divisor (singular matrix). A NaN or infinite pivot (overflow) also stops the decomposition.</td></tr>
+    <tr><td class="paramname">A</td><td>Pointer to the input matrix (size: rows x columns). </td></tr>
     <tr><td class="paramname">rows</td><td>Number of rows in the matrix (must be positive and equal to columns). </td></tr>
     <tr><td class="paramname">columns</td><td>Number of columns in the matrix (must be positive and equal to rows).</td></tr>
   </table>
   </dd>
 </dl>
-<dl class="section return"><dt>Returns</dt><dd>Pointer to the <a class="el" href="structLU.html" title="Represents the LU decomposition of a matrix.">LU</a> structure containing L and U matrices on success, or NULL on failure due to invalid or non-square dimensions, a zero or non-finite pivot, or memory allocation errors. </dd></dl>
+<dl class="section return"><dt>Returns</dt><dd>Pointer to the <a class="el" href="structLU.html" title="Represents the LU decomposition with partial pivoting of a matrix: P * A = L * U.">LU</a> structure containing L, U, P and sign on success, or NULL on failure due to invalid or non-square dimensions, a NaN or infinite entry in A, an overflow during the elimination, or memory allocation errors. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="LU__decomposition_8c_source.html#l00084">84</a> of file <a class="el" href="LU__decomposition_8c_source.html">LU_decomposition.c</a>.</p>
-<div class="fragment"><div class="line"><span class="lineno">   84</span>                                                       {</div>
-<div class="line"><span class="lineno">   85</span> </div>
-<div class="line"><span class="lineno">   86</span>    <a class="code hl_struct" href="structLU.html">LU</a> *<a class="code hl_function" href="LinearAlgebraBasics_8h.html#a1f6ed70ab3ea41666ce5119c1c7fc888">LU_decomposition</a> = <a class="code hl_function" href="LinearAlgebraBasics_8h.html#acf5298e7555b47573be8d1fe056ef476">create_LU</a>(A, rows, columns);</div>
-<div class="line"><span class="lineno">   87</span> </div>
-<div class="line"><span class="lineno">   88</span>    <span class="keywordflow">if</span> (!<a class="code hl_function" href="LinearAlgebraBasics_8h.html#a1f6ed70ab3ea41666ce5119c1c7fc888">LU_decomposition</a>) {</div>
-<div class="line"><span class="lineno">   89</span>        fprintf(stderr, <span class="stringliteral">&quot;Error: Failed to create LU decomposition structure.\n&quot;</span>);</div>
-<div class="line"><span class="lineno">   90</span>        <span class="keywordflow">return</span> NULL;</div>
-<div class="line"><span class="lineno">   91</span>    }</div>
-<div class="line"><span class="lineno">   92</span> </div>
-<div class="line"><span class="lineno">   93</span>    <span class="keywordflow">for</span> (<span class="keywordtype">int</span> i = 0; i &lt; rows; i++) {</div>
-<div class="line"><span class="lineno">   94</span>        <span class="keywordflow">for</span> (<span class="keywordtype">int</span> j = 0; j &lt; columns; j++) {</div>
-<div class="line"><span class="lineno">   95</span>            <span class="keywordflow">if</span> (i == j) {</div>
-<div class="line"><span class="lineno">   96</span>                <a class="code hl_function" href="LinearAlgebraBasics_8h.html#a1f6ed70ab3ea41666ce5119c1c7fc888">LU_decomposition</a>-&gt;<a class="code hl_variable" href="structLU.html#ad1b87bc6e8e06cb4c0ab4716372cff00">L</a>[i * columns + j] = 1;</div>
-<div class="line"><span class="lineno">   97</span>        }</div>
-<div class="line"><span class="lineno">   98</span>            <span class="keywordflow">else</span> {</div>
-<div class="line"><span class="lineno">   99</span>                <a class="code hl_function" href="LinearAlgebraBasics_8h.html#a1f6ed70ab3ea41666ce5119c1c7fc888">LU_decomposition</a>-&gt;<a class="code hl_variable" href="structLU.html#ad1b87bc6e8e06cb4c0ab4716372cff00">L</a>[i * columns + j] = 0;</div>
-<div class="line"><span class="lineno">  100</span>        }</div>
-<div class="line"><span class="lineno">  101</span>            <a class="code hl_function" href="LinearAlgebraBasics_8h.html#a1f6ed70ab3ea41666ce5119c1c7fc888">LU_decomposition</a>-&gt;<a class="code hl_variable" href="structLU.html#ac8d2009f85e2aee2a595864bc5a2bf82">U</a>[i * columns + j] = 0;</div>
-<div class="line"><span class="lineno">  102</span>        }</div>
-<div class="line"><span class="lineno">  103</span>    }</div>
-<div class="line"><span class="lineno">  104</span> </div>
-<div class="line"><span class="lineno">  105</span>    <span class="keywordflow">for</span> (<span class="keywordtype">int</span> i = 0; i &lt; rows; i++) {</div>
-<div class="line"><span class="lineno">  106</span>        <span class="keywordflow">for</span> (<span class="keywordtype">int</span> j = i; j &lt; columns; j++) {</div>
-<div class="line"><span class="lineno">  107</span>            <a class="code hl_function" href="LinearAlgebraBasics_8h.html#a1f6ed70ab3ea41666ce5119c1c7fc888">LU_decomposition</a>-&gt;<a class="code hl_variable" href="structLU.html#ac8d2009f85e2aee2a595864bc5a2bf82">U</a>[i * columns + j] = A[i * columns + j];</div>
-<div class="line"><span class="lineno">  108</span>            <span class="keywordflow">for</span> (<span class="keywordtype">int</span> k = 0; k &lt; i; k++) {</div>
-<div class="line"><span class="lineno">  109</span>                <a class="code hl_function" href="LinearAlgebraBasics_8h.html#a1f6ed70ab3ea41666ce5119c1c7fc888">LU_decomposition</a>-&gt;<a class="code hl_variable" href="structLU.html#ac8d2009f85e2aee2a595864bc5a2bf82">U</a>[i * columns + j] -= <a class="code hl_function" href="LinearAlgebraBasics_8h.html#a1f6ed70ab3ea41666ce5119c1c7fc888">LU_decomposition</a>-&gt;<a class="code hl_variable" href="structLU.html#ad1b87bc6e8e06cb4c0ab4716372cff00">L</a>[i * columns + k] * <a class="code hl_function" href="LinearAlgebraBasics_8h.html#a1f6ed70ab3ea41666ce5119c1c7fc888">LU_decomposition</a>-&gt;<a class="code hl_variable" href="structLU.html#ac8d2009f85e2aee2a595864bc5a2bf82">U</a>[k * columns + j];</div>
-<div class="line"><span class="lineno">  110</span>            }</div>
-<div class="line"><span class="lineno">  111</span>        }</div>
-<div class="line"><span class="lineno">  112</span> </div>
-<div class="line"><span class="lineno">  113</span>        <span class="keywordflow">if</span> (!isfinite(<a class="code hl_function" href="LinearAlgebraBasics_8h.html#a1f6ed70ab3ea41666ce5119c1c7fc888">LU_decomposition</a>-&gt;<a class="code hl_variable" href="structLU.html#ac8d2009f85e2aee2a595864bc5a2bf82">U</a>[i * columns + i])) {</div>
-<div class="line"><span class="lineno">  114</span>            fprintf(stderr, <span class="stringliteral">&quot;Error: Non-finite pivot at row %d in %s (overflow).\n&quot;</span>, i, __func__);</div>
-<div class="line"><span class="lineno">  115</span>            <a class="code hl_function" href="LinearAlgebraBasics_8h.html#a4578cd04c124fd535888b31da4b4fb30">LU_free</a>(<a class="code hl_function" href="LinearAlgebraBasics_8h.html#a1f6ed70ab3ea41666ce5119c1c7fc888">LU_decomposition</a>);</div>
-<div class="line"><span class="lineno">  116</span>            <span class="keywordflow">return</span> NULL;</div>
-<div class="line"><span class="lineno">  117</span>        }</div>
-<div class="line"><span class="lineno">  118</span> </div>
-<div class="line"><span class="lineno">  119</span>        <span class="keywordflow">if</span> (i &lt; rows - 1 &amp;&amp; fabs(<a class="code hl_function" href="LinearAlgebraBasics_8h.html#a1f6ed70ab3ea41666ce5119c1c7fc888">LU_decomposition</a>-&gt;<a class="code hl_variable" href="structLU.html#ac8d2009f85e2aee2a595864bc5a2bf82">U</a>[i * columns + i]) &lt; <a class="code hl_define" href="LinearAlgebraBasics_8h.html#a5a6da53c54bd572f15635b4cc16bd73f">LAB_EPSILON</a>) {</div>
-<div class="line"><span class="lineno">  120</span>            fprintf(stderr, <span class="stringliteral">&quot;Error: Zero pivot at row %d in %s (no pivoting is implemented).\n&quot;</span>, i, __func__);</div>
-<div class="line"><span class="lineno">  121</span>            <a class="code hl_function" href="LinearAlgebraBasics_8h.html#a4578cd04c124fd535888b31da4b4fb30">LU_free</a>(<a class="code hl_function" href="LinearAlgebraBasics_8h.html#a1f6ed70ab3ea41666ce5119c1c7fc888">LU_decomposition</a>);</div>
-<div class="line"><span class="lineno">  122</span>            <span class="keywordflow">return</span> NULL;</div>
-<div class="line"><span class="lineno">  123</span>        }</div>
-<div class="line"><span class="lineno">  124</span> </div>
-<div class="line"><span class="lineno">  125</span>        <span class="keywordflow">for</span> (<span class="keywordtype">int</span> j = i + 1; j &lt; rows; j++) {</div>
-<div class="line"><span class="lineno">  126</span>            <a class="code hl_function" href="LinearAlgebraBasics_8h.html#a1f6ed70ab3ea41666ce5119c1c7fc888">LU_decomposition</a>-&gt;<a class="code hl_variable" href="structLU.html#ad1b87bc6e8e06cb4c0ab4716372cff00">L</a>[j * columns + i] = A[j * columns + i];</div>
-<div class="line"><span class="lineno">  127</span>            <span class="keywordflow">for</span> (<span class="keywordtype">int</span> k = 0; k &lt; i; k++) {</div>
-<div class="line"><span class="lineno">  128</span>                <a class="code hl_function" href="LinearAlgebraBasics_8h.html#a1f6ed70ab3ea41666ce5119c1c7fc888">LU_decomposition</a>-&gt;<a class="code hl_variable" href="structLU.html#ad1b87bc6e8e06cb4c0ab4716372cff00">L</a>[j * columns + i] -= <a class="code hl_function" href="LinearAlgebraBasics_8h.html#a1f6ed70ab3ea41666ce5119c1c7fc888">LU_decomposition</a>-&gt;<a class="code hl_variable" href="structLU.html#ad1b87bc6e8e06cb4c0ab4716372cff00">L</a>[j * columns + k] * <a class="code hl_function" href="LinearAlgebraBasics_8h.html#a1f6ed70ab3ea41666ce5119c1c7fc888">LU_decomposition</a>-&gt;<a class="code hl_variable" href="structLU.html#ac8d2009f85e2aee2a595864bc5a2bf82">U</a>[k * columns + i];</div>
-<div class="line"><span class="lineno">  129</span>            }</div>
-<div class="line"><span class="lineno">  130</span>            <a class="code hl_function" href="LinearAlgebraBasics_8h.html#a1f6ed70ab3ea41666ce5119c1c7fc888">LU_decomposition</a>-&gt;<a class="code hl_variable" href="structLU.html#ad1b87bc6e8e06cb4c0ab4716372cff00">L</a>[j * columns + i] /= <a class="code hl_function" href="LinearAlgebraBasics_8h.html#a1f6ed70ab3ea41666ce5119c1c7fc888">LU_decomposition</a>-&gt;<a class="code hl_variable" href="structLU.html#ac8d2009f85e2aee2a595864bc5a2bf82">U</a>[i * columns + i];</div>
-<div class="line"><span class="lineno">  131</span>        }</div>
-<div class="line"><span class="lineno">  132</span>    }</div>
-<div class="line"><span class="lineno">  133</span>    </div>
-<div class="line"><span class="lineno">  134</span>    <span class="keywordflow">return</span> <a class="code hl_function" href="LinearAlgebraBasics_8h.html#a1f6ed70ab3ea41666ce5119c1c7fc888">LU_decomposition</a>;</div>
-<div class="line"><span class="lineno">  135</span> </div>
-<div class="line"><span class="lineno">  136</span>}</div>
-<div class="ttc" id="aLinearAlgebraBasics_8h_html_a4578cd04c124fd535888b31da4b4fb30"><div class="ttname"><a href="LinearAlgebraBasics_8h.html#a4578cd04c124fd535888b31da4b4fb30">LU_free</a></div><div class="ttdeci">void LU_free(LU *LU_decomposition)</div><div class="ttdoc">Frees all memory associated with an LU decomposition structure.</div><div class="ttdef"><b>Definition</b> <a href="LU__decomposition_8c_source.html#l00228">LU_decomposition.c:228</a></div></div>
-<div class="ttc" id="aLinearAlgebraBasics_8h_html_a5a6da53c54bd572f15635b4cc16bd73f"><div class="ttname"><a href="LinearAlgebraBasics_8h.html#a5a6da53c54bd572f15635b4cc16bd73f">LAB_EPSILON</a></div><div class="ttdeci">#define LAB_EPSILON</div><div class="ttdoc">Absolute tolerance below which a pivot, a diagonal entry or a squared column norm is treated as zero ...</div><div class="ttdef"><b>Definition</b> <a href="LinearAlgebraBasics_8h_source.html#l00020">LinearAlgebraBasics.h:20</a></div></div>
-<div class="ttc" id="aLinearAlgebraBasics_8h_html_acf5298e7555b47573be8d1fe056ef476"><div class="ttname"><a href="LinearAlgebraBasics_8h.html#acf5298e7555b47573be8d1fe056ef476">create_LU</a></div><div class="ttdeci">LU * create_LU(double *A, int rows, int columns)</div><div class="ttdoc">Allocates and initializes an LU decomposition structure.</div><div class="ttdef"><b>Definition</b> <a href="LU__decomposition_8c_source.html#l00018">LU_decomposition.c:18</a></div></div>
+<p class="definition">Definition at line <a class="el" href="LU__decomposition_8c_source.html#l00200">200</a> of file <a class="el" href="LU__decomposition_8c_source.html">LU_decomposition.c</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">  200</span>                                                       {</div>
+<div class="line"><span class="lineno">  201</span> </div>
+<div class="line"><span class="lineno">  202</span>    <span class="keywordflow">return</span> LU_factorise(A, rows, columns, 0, __func__);</div>
+<div class="line"><span class="lineno">  203</span> </div>
+<div class="line"><span class="lineno">  204</span>}</div>
 </div><!-- fragment -->
 </div>
 </div>
@@ -361,78 +319,24 @@ Functions</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p>Performs parallelized <a class="el" href="structLU.html" title="Represents the LU decomposition of a matrix.">LU</a> decomposition on a given matrix using OpenMP. </p>
-<p>This function decomposes a matrix A into a lower triangular matrix L and an upper triangular matrix U such that A = L * U. The computation is parallelized using OpenMP for improved performance on large matrices.</p>
+<p>Performs <a class="el" href="structLU.html" title="Represents the LU decomposition with partial pivoting of a matrix: P * A = L * U.">LU</a> decomposition with partial pivoting (P * A = L * U) using OpenMP. </p>
+<p>Same decomposition as LU_decomposition, with the update of the rows below each pivot shared between threads. The result is bit-identical to LU_decomposition.</p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
-    <tr><td class="paramname">A</td><td>Pointer to the input matrix (size: rows x columns). No pivoting is done: if a pivot U[i][i] with i &lt; rows - 1 is below LAB_EPSILON, the decomposition stops (e.g. [[0, 1], [1, 0]], although invertible). A zero last pivot is kept, since it is not used as a divisor (singular matrix). A NaN or infinite pivot (overflow) also stops the decomposition.</td></tr>
+    <tr><td class="paramname">A</td><td>Pointer to the input matrix (size: rows x columns). </td></tr>
     <tr><td class="paramname">rows</td><td>Number of rows in the matrix (must be positive and equal to columns). </td></tr>
     <tr><td class="paramname">columns</td><td>Number of columns in the matrix (must be positive and equal to rows).</td></tr>
   </table>
   </dd>
 </dl>
-<dl class="section return"><dt>Returns</dt><dd>Pointer to the <a class="el" href="structLU.html" title="Represents the LU decomposition of a matrix.">LU</a> structure containing L and U matrices on success, or NULL on failure due to invalid or non-square dimensions, a zero or non-finite pivot, or memory allocation errors. </dd></dl>
+<dl class="section return"><dt>Returns</dt><dd>Pointer to the <a class="el" href="structLU.html" title="Represents the LU decomposition with partial pivoting of a matrix: P * A = L * U.">LU</a> structure containing L, U, P and sign on success, or NULL on failure due to invalid or non-square dimensions, a NaN or infinite entry in A, an overflow during the elimination, or memory allocation errors. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="LU__decomposition_8c_source.html#l00159">159</a> of file <a class="el" href="LU__decomposition_8c_source.html">LU_decomposition.c</a>.</p>
-<div class="fragment"><div class="line"><span class="lineno">  159</span>                                                                {</div>
-<div class="line"><span class="lineno">  160</span> </div>
-<div class="line"><span class="lineno">  161</span>    <span class="comment">// ASSERTION : THE USER WILL ALWAYS GIVE MATRICES OF THE RIGHT SIZE AS INPUT</span></div>
-<div class="line"><span class="lineno">  162</span> </div>
-<div class="line"><span class="lineno">  163</span>    <a class="code hl_struct" href="structLU.html">LU</a> *<a class="code hl_function" href="LinearAlgebraBasics_8h.html#a1f6ed70ab3ea41666ce5119c1c7fc888">LU_decomposition</a> = <a class="code hl_function" href="LinearAlgebraBasics_8h.html#acf5298e7555b47573be8d1fe056ef476">create_LU</a>(A, rows, columns);</div>
-<div class="line"><span class="lineno">  164</span> </div>
-<div class="line"><span class="lineno">  165</span>    <span class="keywordflow">if</span> (!<a class="code hl_function" href="LinearAlgebraBasics_8h.html#a1f6ed70ab3ea41666ce5119c1c7fc888">LU_decomposition</a>) {</div>
-<div class="line"><span class="lineno">  166</span>        fprintf(stderr, <span class="stringliteral">&quot;Error: Failed to create LU decomposition structure.\n&quot;</span>);</div>
-<div class="line"><span class="lineno">  167</span>        <span class="keywordflow">return</span> NULL;</div>
-<div class="line"><span class="lineno">  168</span>    }</div>
-<div class="line"><span class="lineno">  169</span>    </div>
-<div class="line"><span class="lineno">  170</span><span class="preprocessor">#pragma omp parallel for</span></div>
-<div class="line"><span class="lineno">  171</span>    <span class="keywordflow">for</span> (<span class="keywordtype">int</span> i = 0; i &lt; rows; i++) {</div>
-<div class="line"><span class="lineno">  172</span>        <span class="keywordflow">for</span> (<span class="keywordtype">int</span> j = 0; j &lt; columns; j++) {</div>
-<div class="line"><span class="lineno">  173</span>            <span class="keywordflow">if</span> (i == j) {</div>
-<div class="line"><span class="lineno">  174</span>                <a class="code hl_function" href="LinearAlgebraBasics_8h.html#a1f6ed70ab3ea41666ce5119c1c7fc888">LU_decomposition</a>-&gt;<a class="code hl_variable" href="structLU.html#ad1b87bc6e8e06cb4c0ab4716372cff00">L</a>[i * columns + j] = 1;</div>
-<div class="line"><span class="lineno">  175</span>        }</div>
-<div class="line"><span class="lineno">  176</span>        <span class="keywordflow">else</span> {</div>
-<div class="line"><span class="lineno">  177</span>                <a class="code hl_function" href="LinearAlgebraBasics_8h.html#a1f6ed70ab3ea41666ce5119c1c7fc888">LU_decomposition</a>-&gt;<a class="code hl_variable" href="structLU.html#ad1b87bc6e8e06cb4c0ab4716372cff00">L</a>[i * columns + j] = 0;</div>
-<div class="line"><span class="lineno">  178</span>        }</div>
-<div class="line"><span class="lineno">  179</span>            <a class="code hl_function" href="LinearAlgebraBasics_8h.html#a1f6ed70ab3ea41666ce5119c1c7fc888">LU_decomposition</a>-&gt;<a class="code hl_variable" href="structLU.html#ac8d2009f85e2aee2a595864bc5a2bf82">U</a>[i * columns + j] = 0;</div>
-<div class="line"><span class="lineno">  180</span>        }</div>
-<div class="line"><span class="lineno">  181</span>    }</div>
-<div class="line"><span class="lineno">  182</span> </div>
-<div class="line"><span class="lineno">  183</span>    <span class="keywordflow">for</span> (<span class="keywordtype">int</span> i = 0; i &lt; rows; i++) {</div>
-<div class="line"><span class="lineno">  184</span><span class="preprocessor">#pragma omp parallel for</span></div>
-<div class="line"><span class="lineno">  185</span>        <span class="keywordflow">for</span> (<span class="keywordtype">int</span> j = i; j &lt; columns; j++) {</div>
-<div class="line"><span class="lineno">  186</span>            <span class="keywordtype">double</span> sum = 0.0;</div>
-<div class="line"><span class="lineno">  187</span>            <span class="keywordflow">for</span> (<span class="keywordtype">int</span> k = 0; k &lt; i; k++) {</div>
-<div class="line"><span class="lineno">  188</span>                sum += <a class="code hl_function" href="LinearAlgebraBasics_8h.html#a1f6ed70ab3ea41666ce5119c1c7fc888">LU_decomposition</a>-&gt;<a class="code hl_variable" href="structLU.html#ad1b87bc6e8e06cb4c0ab4716372cff00">L</a>[i * columns + k] * <a class="code hl_function" href="LinearAlgebraBasics_8h.html#a1f6ed70ab3ea41666ce5119c1c7fc888">LU_decomposition</a>-&gt;<a class="code hl_variable" href="structLU.html#ac8d2009f85e2aee2a595864bc5a2bf82">U</a>[k * columns + j];</div>
-<div class="line"><span class="lineno">  189</span>            }</div>
-<div class="line"><span class="lineno">  190</span>            <a class="code hl_function" href="LinearAlgebraBasics_8h.html#a1f6ed70ab3ea41666ce5119c1c7fc888">LU_decomposition</a>-&gt;<a class="code hl_variable" href="structLU.html#ac8d2009f85e2aee2a595864bc5a2bf82">U</a>[i * columns + j] = A[i * columns + j] - sum;</div>
-<div class="line"><span class="lineno">  191</span>        }</div>
-<div class="line"><span class="lineno">  192</span> </div>
-<div class="line"><span class="lineno">  193</span>        <span class="keywordflow">if</span> (!isfinite(<a class="code hl_function" href="LinearAlgebraBasics_8h.html#a1f6ed70ab3ea41666ce5119c1c7fc888">LU_decomposition</a>-&gt;<a class="code hl_variable" href="structLU.html#ac8d2009f85e2aee2a595864bc5a2bf82">U</a>[i * columns + i])) {</div>
-<div class="line"><span class="lineno">  194</span>            fprintf(stderr, <span class="stringliteral">&quot;Error: Non-finite pivot at row %d in %s (overflow).\n&quot;</span>, i, __func__);</div>
-<div class="line"><span class="lineno">  195</span>            <a class="code hl_function" href="LinearAlgebraBasics_8h.html#a4578cd04c124fd535888b31da4b4fb30">LU_free</a>(<a class="code hl_function" href="LinearAlgebraBasics_8h.html#a1f6ed70ab3ea41666ce5119c1c7fc888">LU_decomposition</a>);</div>
-<div class="line"><span class="lineno">  196</span>            <span class="keywordflow">return</span> NULL;</div>
-<div class="line"><span class="lineno">  197</span>        }</div>
-<div class="line"><span class="lineno">  198</span> </div>
-<div class="line"><span class="lineno">  199</span>        <span class="keywordflow">if</span> (i &lt; rows - 1 &amp;&amp; fabs(<a class="code hl_function" href="LinearAlgebraBasics_8h.html#a1f6ed70ab3ea41666ce5119c1c7fc888">LU_decomposition</a>-&gt;<a class="code hl_variable" href="structLU.html#ac8d2009f85e2aee2a595864bc5a2bf82">U</a>[i * columns + i]) &lt; <a class="code hl_define" href="LinearAlgebraBasics_8h.html#a5a6da53c54bd572f15635b4cc16bd73f">LAB_EPSILON</a>) {</div>
-<div class="line"><span class="lineno">  200</span>            fprintf(stderr, <span class="stringliteral">&quot;Error: Zero pivot at row %d in %s (no pivoting is implemented).\n&quot;</span>, i, __func__);</div>
-<div class="line"><span class="lineno">  201</span>            <a class="code hl_function" href="LinearAlgebraBasics_8h.html#a4578cd04c124fd535888b31da4b4fb30">LU_free</a>(<a class="code hl_function" href="LinearAlgebraBasics_8h.html#a1f6ed70ab3ea41666ce5119c1c7fc888">LU_decomposition</a>);</div>
-<div class="line"><span class="lineno">  202</span>            <span class="keywordflow">return</span> NULL;</div>
-<div class="line"><span class="lineno">  203</span>        }</div>
-<div class="line"><span class="lineno">  204</span>    </div>
-<div class="line"><span class="lineno">  205</span><span class="preprocessor">#pragma omp parallel for</span></div>
-<div class="line"><span class="lineno">  206</span>        <span class="keywordflow">for</span> (<span class="keywordtype">int</span> j = i + 1; j &lt; rows; j++) {</div>
-<div class="line"><span class="lineno">  207</span>            <span class="keywordtype">double</span> sum = 0.0;</div>
-<div class="line"><span class="lineno">  208</span>            <span class="keywordflow">for</span> (<span class="keywordtype">int</span> k = 0; k &lt; i; k++) {</div>
-<div class="line"><span class="lineno">  209</span>        sum += <a class="code hl_function" href="LinearAlgebraBasics_8h.html#a1f6ed70ab3ea41666ce5119c1c7fc888">LU_decomposition</a>-&gt;<a class="code hl_variable" href="structLU.html#ad1b87bc6e8e06cb4c0ab4716372cff00">L</a>[j * columns + k] * <a class="code hl_function" href="LinearAlgebraBasics_8h.html#a1f6ed70ab3ea41666ce5119c1c7fc888">LU_decomposition</a>-&gt;<a class="code hl_variable" href="structLU.html#ac8d2009f85e2aee2a595864bc5a2bf82">U</a>[k * columns + i];</div>
-<div class="line"><span class="lineno">  210</span>            }</div>
-<div class="line"><span class="lineno">  211</span>            <a class="code hl_function" href="LinearAlgebraBasics_8h.html#a1f6ed70ab3ea41666ce5119c1c7fc888">LU_decomposition</a>-&gt;<a class="code hl_variable" href="structLU.html#ad1b87bc6e8e06cb4c0ab4716372cff00">L</a>[j * columns + i] = (A[j * columns + i] - sum) / <a class="code hl_function" href="LinearAlgebraBasics_8h.html#a1f6ed70ab3ea41666ce5119c1c7fc888">LU_decomposition</a>-&gt;<a class="code hl_variable" href="structLU.html#ac8d2009f85e2aee2a595864bc5a2bf82">U</a>[i * columns + i];</div>
-<div class="line"><span class="lineno">  212</span>        }</div>
-<div class="line"><span class="lineno">  213</span>    }</div>
-<div class="line"><span class="lineno">  214</span> </div>
-<div class="line"><span class="lineno">  215</span>    <span class="keywordflow">return</span> <a class="code hl_function" href="LinearAlgebraBasics_8h.html#a1f6ed70ab3ea41666ce5119c1c7fc888">LU_decomposition</a>;</div>
-<div class="line"><span class="lineno">  216</span>    </div>
-<div class="line"><span class="lineno">  217</span>}</div>
+<p class="definition">Definition at line <a class="el" href="LU__decomposition_8c_source.html#l00221">221</a> of file <a class="el" href="LU__decomposition_8c_source.html">LU_decomposition.c</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">  221</span>                                                                {</div>
+<div class="line"><span class="lineno">  222</span> </div>
+<div class="line"><span class="lineno">  223</span>    <span class="keywordflow">return</span> LU_factorise(A, rows, columns, 1, __func__);</div>
+<div class="line"><span class="lineno">  224</span> </div>
+<div class="line"><span class="lineno">  225</span>}</div>
 </div><!-- fragment -->
 </div>
 </div>
@@ -451,27 +355,28 @@ Functions</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p>Frees all memory associated with an <a class="el" href="structLU.html" title="Represents the LU decomposition of a matrix.">LU</a> decomposition structure. </p>
-<p>This function releases the memory allocated for the matrices L, U, and A, as well as the <a class="el" href="structLU.html" title="Represents the LU decomposition of a matrix.">LU</a> structure itself.</p>
+<p>Frees all memory associated with an <a class="el" href="structLU.html" title="Represents the LU decomposition with partial pivoting of a matrix: P * A = L * U.">LU</a> decomposition structure. </p>
+<p>This function releases the memory allocated for A, L, U and P, as well as the <a class="el" href="structLU.html" title="Represents the LU decomposition with partial pivoting of a matrix: P * A = L * U.">LU</a> structure itself.</p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
-    <tr><td class="paramname">LU_decomposition</td><td>Pointer to the <a class="el" href="structLU.html" title="Represents the LU decomposition of a matrix.">LU</a> structure to free. </td></tr>
+    <tr><td class="paramname">LU_decomposition</td><td>Pointer to the <a class="el" href="structLU.html" title="Represents the LU decomposition with partial pivoting of a matrix: P * A = L * U.">LU</a> structure to free. </td></tr>
   </table>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="LU__decomposition_8c_source.html#l00228">228</a> of file <a class="el" href="LU__decomposition_8c_source.html">LU_decomposition.c</a>.</p>
-<div class="fragment"><div class="line"><span class="lineno">  228</span>                                   {</div>
-<div class="line"><span class="lineno">  229</span> </div>
-<div class="line"><span class="lineno">  230</span>    <span class="keywordflow">if</span> (!<a class="code hl_function" href="LinearAlgebraBasics_8h.html#a1f6ed70ab3ea41666ce5119c1c7fc888">LU_decomposition</a>) <span class="keywordflow">return</span>;</div>
-<div class="line"><span class="lineno">  231</span>    </div>
-<div class="line"><span class="lineno">  232</span>    free(<a class="code hl_function" href="LinearAlgebraBasics_8h.html#a1f6ed70ab3ea41666ce5119c1c7fc888">LU_decomposition</a>-&gt;<a class="code hl_variable" href="structLU.html#a76f96ea23ee32ce142502116de25dd0b">A</a>);</div>
-<div class="line"><span class="lineno">  233</span>    free(<a class="code hl_function" href="LinearAlgebraBasics_8h.html#a1f6ed70ab3ea41666ce5119c1c7fc888">LU_decomposition</a>-&gt;<a class="code hl_variable" href="structLU.html#ad1b87bc6e8e06cb4c0ab4716372cff00">L</a>);</div>
-<div class="line"><span class="lineno">  234</span>    free(<a class="code hl_function" href="LinearAlgebraBasics_8h.html#a1f6ed70ab3ea41666ce5119c1c7fc888">LU_decomposition</a>-&gt;<a class="code hl_variable" href="structLU.html#ac8d2009f85e2aee2a595864bc5a2bf82">U</a>);</div>
-<div class="line"><span class="lineno">  235</span> </div>
-<div class="line"><span class="lineno">  236</span>    free(<a class="code hl_function" href="LinearAlgebraBasics_8h.html#a1f6ed70ab3ea41666ce5119c1c7fc888">LU_decomposition</a>);</div>
+<p class="definition">Definition at line <a class="el" href="LU__decomposition_8c_source.html#l00236">236</a> of file <a class="el" href="LU__decomposition_8c_source.html">LU_decomposition.c</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">  236</span>                                   {</div>
 <div class="line"><span class="lineno">  237</span> </div>
-<div class="line"><span class="lineno">  238</span>}</div>
+<div class="line"><span class="lineno">  238</span>    <span class="keywordflow">if</span> (!<a class="code hl_function" href="LinearAlgebraBasics_8h.html#a1f6ed70ab3ea41666ce5119c1c7fc888">LU_decomposition</a>) <span class="keywordflow">return</span>;</div>
+<div class="line"><span class="lineno">  239</span> </div>
+<div class="line"><span class="lineno">  240</span>    free(<a class="code hl_function" href="LinearAlgebraBasics_8h.html#a1f6ed70ab3ea41666ce5119c1c7fc888">LU_decomposition</a>-&gt;<a class="code hl_variable" href="structLU.html#a76f96ea23ee32ce142502116de25dd0b">A</a>);</div>
+<div class="line"><span class="lineno">  241</span>    free(<a class="code hl_function" href="LinearAlgebraBasics_8h.html#a1f6ed70ab3ea41666ce5119c1c7fc888">LU_decomposition</a>-&gt;<a class="code hl_variable" href="structLU.html#ad1b87bc6e8e06cb4c0ab4716372cff00">L</a>);</div>
+<div class="line"><span class="lineno">  242</span>    free(<a class="code hl_function" href="LinearAlgebraBasics_8h.html#a1f6ed70ab3ea41666ce5119c1c7fc888">LU_decomposition</a>-&gt;<a class="code hl_variable" href="structLU.html#ac8d2009f85e2aee2a595864bc5a2bf82">U</a>);</div>
+<div class="line"><span class="lineno">  243</span>    free(<a class="code hl_function" href="LinearAlgebraBasics_8h.html#a1f6ed70ab3ea41666ce5119c1c7fc888">LU_decomposition</a>-&gt;<a class="code hl_variable" href="structLU.html#aa473c05632b50ea44d007900c18a266a">P</a>);</div>
+<div class="line"><span class="lineno">  244</span> </div>
+<div class="line"><span class="lineno">  245</span>    free(<a class="code hl_function" href="LinearAlgebraBasics_8h.html#a1f6ed70ab3ea41666ce5119c1c7fc888">LU_decomposition</a>);</div>
+<div class="line"><span class="lineno">  246</span> </div>
+<div class="line"><span class="lineno">  247</span>}</div>
 </div><!-- fragment -->
 </div>
 </div>

@@ -1,6 +1,6 @@
 ##################################### LU #####################################
-ok   - LU_decomposition: L * U = A
-ok   - LU_decomposition_parallel: L * U = A
+ok   - LU_decomposition: L * U = P * A
+ok   - LU_decomposition_parallel: L * U = P * A
 ##################################### SOLVERS #####################################
 ok   - solve_LU_system: A * x = b
 ok   - forward_substitution: L * y = b

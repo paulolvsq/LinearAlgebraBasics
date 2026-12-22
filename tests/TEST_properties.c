@@ -2,7 +2,7 @@
 
 /*
  * Checks mathematical properties on random matrices generated with a fixed
- * seed: A = LU, A = QR with Q orthonormal, A * A^-1 = I, Ax = b, A = LL^T,
+ * seed: PA = LU, A = QR with Q orthonormal, A * A^-1 = I, Ax = b, A = LL^T,
  * A = LDL^T, parallel products equal to sequential ones, trace and determinant
  * against the eigenvalues. Only "ok"/"FAIL" is printed (the exact errors
  * depend on the platform and the number of threads); the exit code is the
@@ -32,7 +32,17 @@ static double relative_difference(const double *X, const double *Y, size_t n) {
     return scale > 0.0 ? difference / scale : difference;
 }
 
-/* Random n x n matrix made strictly diagonally dominant: invertible, LU needs no pivoting. */
+/* P * A: row i is row P[i] of A (n x n). NULL if P or A is NULL. */
+static double *permute_rows(const double *A, const int *P, int n) {
+    if (!A || !P) return NULL;
+    double *PA = malloc((size_t)n * n * sizeof(double));
+    if (PA)
+        for (int i = 0; i < n; i++)
+            for (int j = 0; j < n; j++) PA[i * n + j] = A[P[i] * n + j];
+    return PA;
+}
+
+/* Random n x n matrix made strictly diagonally dominant: well conditioned and invertible. */
 static double *dominant_matrix(int n) {
     double *M = generate_matrix_double(n, n);
     if (M)
@@ -71,8 +81,10 @@ int main(void) {
     LU *factors_parallel = LU_decomposition_parallel(A, n, n);
     double *LU_product = factors ? sequential_matrix_product(factors->L, n, n, factors->U, n, n) : NULL;
     double *LU_product_parallel = factors_parallel ? sequential_matrix_product(factors_parallel->L, n, n, factors_parallel->U, n, n) : NULL;
-    check(relative_difference(A, LU_product, nn) < TOLERANCE, "LU_decomposition: L * U = A");
-    check(relative_difference(A, LU_product_parallel, nn) < TOLERANCE, "LU_decomposition_parallel: L * U = A");
+    double *PA = factors ? permute_rows(A, factors->P, n) : NULL;
+    double *PA_parallel = factors_parallel ? permute_rows(A, factors_parallel->P, n) : NULL;
+    check(relative_difference(PA, LU_product, nn) < TOLERANCE, "LU_decomposition: L * U = P * A");
+    check(relative_difference(PA_parallel, LU_product_parallel, nn) < TOLERANCE, "LU_decomposition_parallel: L * U = P * A");
 
     printf("##################################### SOLVERS #####################################\n");
 
@@ -163,7 +175,7 @@ int main(void) {
     printf("##################################### SUMMARY #####################################\n");
     printf("%d check(s) failed.\n", failures);
 
-    double *to_free[] = {I, A, LU_product, LU_product_parallel, b, x, Ax, y, Ly, z, Uz, inverse, A_inverse,
+    double *to_free[] = {I, A, LU_product, LU_product_parallel, PA, PA_parallel, b, x, Ax, y, Ly, z, Uz, inverse, A_inverse,
                          T, I_columns, S, LLt, LD, LDLt, P, Q, v, PQ, PQ_parallel, Pv, Pv_parallel, eigenvalues};
     for (size_t i = 0; i < sizeof to_free / sizeof to_free[0]; i++) free(to_free[i]);
     LU_free(factors);

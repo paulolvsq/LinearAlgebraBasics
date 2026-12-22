@@ -2,7 +2,7 @@
 
 /*
  * Checks how the library reports errors: NULL pointers, invalid sizes,
- * singular or non-symmetric matrices, zero pivots, no convergence.
+ * singular or non-symmetric matrices, NaN entries, no convergence.
  * Each check prints "ok" or "FAIL"; the exit code is the number of failures.
  * The library's own error messages (stderr) are part of the expected output.
  */
@@ -22,7 +22,7 @@ int main(void) {
     double A[] = {1.0, 2.0, 3.0, 4.0};
     double B[] = {5.0, 6.0, 7.0, 8.0};
     double singular[] = {1.0, 2.0, 2.0, 4.0};
-    double needs_pivoting[] = {0.0, 1.0, 1.0, 0.0};
+    double with_nan[] = {1.0, NAN, 3.0, 4.0};
     double not_symmetric[] = {4.0, 2.0, 1.0, 3.0};
     double rotation[] = {0.0, -1.0, 1.0, 0.0};
     double b[] = {1.0, 2.0};
@@ -40,7 +40,7 @@ int main(void) {
     check(isnan(matrix_determinant(A, 2, 3)), "matrix_determinant: non-square -> NAN");
     check(isnan(matrix_determinant(NULL, 2, 2)), "matrix_determinant: NULL matrix -> NAN");
     check(matrix_determinant(singular, 2, 2) == 0.0, "matrix_determinant: singular matrix -> 0");
-    check(isnan(matrix_determinant(needs_pivoting, 2, 2)), "matrix_determinant: zero pivot (no pivoting) -> NAN");
+    check(isnan(matrix_determinant(with_nan, 2, 2)), "matrix_determinant: NaN entry -> NAN");
 
     printf("##################################### CONVERGENCE AND EIGENVALUES #####################################\n");
 
@@ -60,7 +60,7 @@ int main(void) {
     check(forward_substitution(A, 0, b) == NULL, "forward_substitution: zero dimension -> NULL");
     check(backward_substitution(zero_diagonal, 2, b) == NULL, "backward_substitution: zero on the diagonal -> NULL");
     check(backward_substitution(A, 2, NULL) == NULL, "backward_substitution: NULL vector -> NULL");
-    check(solve_LU_system(needs_pivoting, b, 2) == NULL, "solve_LU_system: zero pivot -> NULL");
+    check(solve_LU_system(with_nan, b, 2) == NULL, "solve_LU_system: NaN entry -> NULL");
     check(solve_LU_system(singular, b, 2) == NULL, "solve_LU_system: singular matrix -> NULL");
     check(matrix_inverse(singular, 2) == NULL, "matrix_inverse: singular matrix -> NULL");
     check(matrix_inverse(NULL, 2) == NULL, "matrix_inverse: NULL matrix -> NULL");
@@ -86,8 +86,8 @@ int main(void) {
     LU *LU_valid = create_LU(A, 2, 2);
     check(LU_valid && LU_valid->A[3] == A[3], "create_LU: valid matrix -> structure holding a copy of A");
     LU_free(LU_valid);
-    check(LU_decomposition(needs_pivoting, 2, 2) == NULL, "LU_decomposition: zero pivot -> NULL");
-    check(LU_decomposition_parallel(needs_pivoting, 2, 2) == NULL, "LU_decomposition_parallel: zero pivot -> NULL");
+    check(LU_decomposition(with_nan, 2, 2) == NULL, "LU_decomposition: NaN entry -> NULL");
+    check(LU_decomposition_parallel(with_nan, 2, 2) == NULL, "LU_decomposition_parallel: NaN entry -> NULL");
 
     double zero_column[] = {0.0, 1.0, 0.0, 1.0};
     check(create_QR(A, 0, 2) == NULL, "create_QR: zero rows -> NULL");

@@ -4,7 +4,7 @@ A small C library of linear algebra routines, with OpenMP-parallel variants:
 
 - vector and matrix operations: addition, scaling, transpose, trace, norms, determinant;
 - sequential and parallel matrix-matrix and matrix-vector products;
-- decompositions: LU, QR (modified Gram-Schmidt), Cholesky, LDLᵀ;
+- decompositions: LU with partial pivoting, QR (modified Gram-Schmidt), Cholesky, LDLᵀ;
 - solvers: forward and backward substitution, `Ax = b` through LU, matrix inverse;
 - eigenvalues of a square matrix (unshifted QR algorithm).
 
@@ -40,20 +40,20 @@ The library is compiled without optimisation flags on purpose, so that the bench
 
 Each test prints its results; `make` compares every output (stdout and stderr) with its reference in `tests/expected/` and prints one line per test and a final report such as `14/14 tests run, 14/14 passed`. On a mismatch it shows the differing lines and the full output is kept in `tests/results/`.
 
-- `TEST_error_handling` checks how every function reports invalid input, and `TEST_properties` checks mathematical identities (A = LU, QᵀQ = I, A·A⁻¹ = I, parallel = sequential…) on random matrices with a fixed seed. Both also fail on their own if a check fails.
+- `TEST_error_handling` checks how every function reports invalid input, and `TEST_properties` checks mathematical identities (PA = LU, QᵀQ = I, A·A⁻¹ = I, parallel = sequential…) on random matrices with a fixed seed. Both also fail on their own if a check fails.
 - After a change that legitimately alters an output, check the new output, then record it with `make -C tests references`.
 - A test is stopped after 60 seconds; set `TEST_TIMEOUT` to change this.
 
 ### Benchmarks
 
-Each benchmark times the sequential and parallel versions with `omp_get_wtime()`, prints the speedup and fails if the two results disagree (for LU, if either factorisation does not reproduce A).
+Each benchmark times the sequential and parallel versions with `omp_get_wtime()`, prints the speedup and fails if the two results disagree (for LU, if either factorisation does not reproduce PA).
 
 ## Conventions
 
 - Matrices are flat row-major `double` arrays: element (i, j) of a `rows x columns` matrix is `A[i * columns + j]`.
 - Functions return newly allocated results: freeing them is the caller's responsibility (`LU_free`, `QR_free`, `free_Cholesky`, `free_LDLT` for the decomposition structures).
 - On invalid input, functions print an `Error: ...` message on stderr and return `NULL`. Functions returning a number return `NAN` when `-1` would be a valid result (`matrix_trace`, `matrix_determinant`; test with `isnan()`) and `-1` for norms. The determinant of a singular matrix is `0`.
-- LU works on square matrices only and does not pivot: it fails on a zero pivot before the last row, even for some invertible matrices such as `[[0, 1], [1, 0]]`.
+- LU works on square matrices only and uses partial pivoting: it computes `P * A = L * U`, where `P` is stored as an array of row indexes (row `i` of `P * A` is row `P[i]` of `A`) and `sign` is its determinant (±1). Every invertible matrix can be decomposed; a singular matrix is decomposed too, with a zero on the diagonal of `U` (determinant 0, and `solve_LU_system`/`matrix_inverse` return `NULL`). `TEST_LU_pivoting` checks this on matrices that need row swaps.
 - `LAB_EPSILON` (default `1e-10`) is the tolerance below which a pivot or a diagonal entry counts as zero; rebuild the library with `-DLAB_EPSILON=...` to change it.
 - `generate_matrix_double` draws from `rand()`, seeded once from the time, or from the `LAB_SEED` environment variable for reproducible runs (`LAB_SEED=42 ./program`).
 

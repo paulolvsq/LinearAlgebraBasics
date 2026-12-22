@@ -113,7 +113,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('structLU.html'
 </div><!--header-->
 <div class="contents">
 
-<p>Represents the <a class="el" href="structLU.html" title="Represents the LU decomposition of a matrix.">LU</a> decomposition of a matrix.  
+<p>Represents the <a class="el" href="structLU.html" title="Represents the LU decomposition with partial pivoting of a matrix: P * A = L * U.">LU</a> decomposition with partial pivoting of a matrix: P * A = L * U.  
  <a href="#details">More...</a></p>
 
 <p><code>#include &lt;<a class="el" href="LinearAlgebraBasics_8h_source.html">LinearAlgebraBasics.h</a>&gt;</code></p>
@@ -125,16 +125,19 @@ Public Attributes</h2></td></tr>
 <tr class="memitem:a76f96ea23ee32ce142502116de25dd0b" id="r_a76f96ea23ee32ce142502116de25dd0b"><td class="memItemLeft">double *&#160;</td><td class="memItemRight"><a class="el" href="#a76f96ea23ee32ce142502116de25dd0b">A</a></td></tr>
 <tr class="memitem:ad1b87bc6e8e06cb4c0ab4716372cff00" id="r_ad1b87bc6e8e06cb4c0ab4716372cff00"><td class="memItemLeft">double *&#160;</td><td class="memItemRight"><a class="el" href="#ad1b87bc6e8e06cb4c0ab4716372cff00">L</a></td></tr>
 <tr class="memitem:ac8d2009f85e2aee2a595864bc5a2bf82" id="r_ac8d2009f85e2aee2a595864bc5a2bf82"><td class="memItemLeft">double *&#160;</td><td class="memItemRight"><a class="el" href="#ac8d2009f85e2aee2a595864bc5a2bf82">U</a></td></tr>
+<tr class="memitem:aa473c05632b50ea44d007900c18a266a" id="r_aa473c05632b50ea44d007900c18a266a"><td class="memItemLeft">int *&#160;</td><td class="memItemRight"><a class="el" href="#aa473c05632b50ea44d007900c18a266a">P</a></td></tr>
+<tr class="memitem:a6241712205c2d90b43221a2f0d268d43" id="r_a6241712205c2d90b43221a2f0d268d43"><td class="memItemLeft">int&#160;</td><td class="memItemRight"><a class="el" href="#a6241712205c2d90b43221a2f0d268d43">sign</a></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
-<div class="textblock"><p>Represents the <a class="el" href="structLU.html" title="Represents the LU decomposition of a matrix.">LU</a> decomposition of a matrix. </p>
-<p>This structure stores the components of an <a class="el" href="structLU.html" title="Represents the LU decomposition of a matrix.">LU</a> decomposition, where:</p><ul>
+<div class="textblock"><p>Represents the <a class="el" href="structLU.html" title="Represents the LU decomposition with partial pivoting of a matrix: P * A = L * U.">LU</a> decomposition with partial pivoting of a matrix: P * A = L * U. </p>
+<p>This structure stores the components of an <a class="el" href="structLU.html" title="Represents the LU decomposition with partial pivoting of a matrix: P * A = L * U.">LU</a> decomposition, where:</p><ul>
 <li>A is the original matrix,</li>
-<li>L is the lower triangular matrix,</li>
-<li>U is the upper triangular matrix. </li>
+<li>L is the unit lower triangular matrix,</li>
+<li>U is the upper triangular matrix,</li>
+<li>P is the row permutation: row i of P * A is row P[i] of A. </li>
 </ul>
 
-<p class="definition">Definition at line <a class="el" href="LinearAlgebraBasics_8h_source.html#l00051">51</a> of file <a class="el" href="LinearAlgebraBasics_8h_source.html">LinearAlgebraBasics.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="LinearAlgebraBasics_8h_source.html#l00056">56</a> of file <a class="el" href="LinearAlgebraBasics_8h_source.html">LinearAlgebraBasics.h</a>.</p>
 </div><a name="doc-variable-members" id="doc-variable-members"></a><h2 id="header-doc-variable-members" class="groupheader">Member Data Documentation</h2>
 <a id="a76f96ea23ee32ce142502116de25dd0b" name="a76f96ea23ee32ce142502116de25dd0b"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a76f96ea23ee32ce142502116de25dd0b">&#9670;&#160;</a></span>A</h2>
@@ -149,7 +152,7 @@ Public Attributes</h2></td></tr>
 </div><div class="memdoc">
 <p>Pointer to the original matrix (size: rows x columns). </p>
 
-<p class="definition">Definition at line <a class="el" href="LinearAlgebraBasics_8h_source.html#l00055">55</a> of file <a class="el" href="LinearAlgebraBasics_8h_source.html">LinearAlgebraBasics.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="LinearAlgebraBasics_8h_source.html#l00060">60</a> of file <a class="el" href="LinearAlgebraBasics_8h_source.html">LinearAlgebraBasics.h</a>.</p>
 
 </div>
 </div>
@@ -166,7 +169,7 @@ Public Attributes</h2></td></tr>
 </div><div class="memdoc">
 <p>Number of columns in the matrix. </p>
 
-<p class="definition">Definition at line <a class="el" href="LinearAlgebraBasics_8h_source.html#l00053">53</a> of file <a class="el" href="LinearAlgebraBasics_8h_source.html">LinearAlgebraBasics.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="LinearAlgebraBasics_8h_source.html#l00058">58</a> of file <a class="el" href="LinearAlgebraBasics_8h_source.html">LinearAlgebraBasics.h</a>.</p>
 
 </div>
 </div>
@@ -183,7 +186,24 @@ Public Attributes</h2></td></tr>
 </div><div class="memdoc">
 <p>Pointer to the lower triangular matrix (size: rows x columns). </p>
 
-<p class="definition">Definition at line <a class="el" href="LinearAlgebraBasics_8h_source.html#l00056">56</a> of file <a class="el" href="LinearAlgebraBasics_8h_source.html">LinearAlgebraBasics.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="LinearAlgebraBasics_8h_source.html#l00061">61</a> of file <a class="el" href="LinearAlgebraBasics_8h_source.html">LinearAlgebraBasics.h</a>.</p>
+
+</div>
+</div>
+<a id="aa473c05632b50ea44d007900c18a266a" name="aa473c05632b50ea44d007900c18a266a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa473c05632b50ea44d007900c18a266a">&#9670;&#160;</a></span>P</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int* LU::P</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Row permutation (size: rows): row i of P * A is row P[i] of A. </p>
+
+<p class="definition">Definition at line <a class="el" href="LinearAlgebraBasics_8h_source.html#l00063">63</a> of file <a class="el" href="LinearAlgebraBasics_8h_source.html">LinearAlgebraBasics.h</a>.</p>
 
 </div>
 </div>
@@ -200,7 +220,24 @@ Public Attributes</h2></td></tr>
 </div><div class="memdoc">
 <p>Number of rows in the matrix. </p>
 
-<p class="definition">Definition at line <a class="el" href="LinearAlgebraBasics_8h_source.html#l00053">53</a> of file <a class="el" href="LinearAlgebraBasics_8h_source.html">LinearAlgebraBasics.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="LinearAlgebraBasics_8h_source.html#l00058">58</a> of file <a class="el" href="LinearAlgebraBasics_8h_source.html">LinearAlgebraBasics.h</a>.</p>
+
+</div>
+</div>
+<a id="a6241712205c2d90b43221a2f0d268d43" name="a6241712205c2d90b43221a2f0d268d43"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a6241712205c2d90b43221a2f0d268d43">&#9670;&#160;</a></span>sign</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int LU::sign</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Determinant of the permutation: +1 for an even number of row swaps, -1 for an odd number. </p>
+
+<p class="definition">Definition at line <a class="el" href="LinearAlgebraBasics_8h_source.html#l00064">64</a> of file <a class="el" href="LinearAlgebraBasics_8h_source.html">LinearAlgebraBasics.h</a>.</p>
 
 </div>
 </div>
@@ -217,7 +254,7 @@ Public Attributes</h2></td></tr>
 </div><div class="memdoc">
 <p>Pointer to the upper triangular matrix (size: rows x columns). </p>
 
-<p class="definition">Definition at line <a class="el" href="LinearAlgebraBasics_8h_source.html#l00057">57</a> of file <a class="el" href="LinearAlgebraBasics_8h_source.html">LinearAlgebraBasics.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="LinearAlgebraBasics_8h_source.html#l00062">62</a> of file <a class="el" href="LinearAlgebraBasics_8h_source.html">LinearAlgebraBasics.h</a>.</p>
 
 </div>
 </div>

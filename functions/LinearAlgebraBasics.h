@@ -28,12 +28,13 @@
 #define LAB_NOT_EQUAL(a, b) (fabs((a) - (b)) > LAB_EPSILON * fmax(1.0, fmax(fabs(a), fabs(b))))
 
 /**
- * @brief Represents the LU decomposition of a matrix.
+ * @brief Represents the LU decomposition with partial pivoting of a matrix: P * A = L * U.
  *
  * This structure stores the components of an LU decomposition, where:
  * - A is the original matrix,
- * - L is the lower triangular matrix,
- * - U is the upper triangular matrix.
+ * - L is the unit lower triangular matrix,
+ * - U is the upper triangular matrix,
+ * - P is the row permutation: row i of P * A is row P[i] of A.
  *
  * @struct LU
  * @var LU::rows
@@ -46,6 +47,10 @@
  * Pointer to the lower triangular matrix (size: rows x columns).
  * @var LU::U
  * Pointer to the upper triangular matrix (size: rows x columns).
+ * @var LU::P
+ * Row permutation (size: rows): row i of P * A is row P[i] of A.
+ * @var LU::sign
+ * Determinant of the permutation: +1 for an even number of row swaps, -1 for an odd number.
  */
 
 typedef struct LU {
@@ -55,6 +60,8 @@ typedef struct LU {
     double *A;
     double *L;
     double *U;
+    int *P;
+    int sign;
 
 } LU;
 
@@ -535,8 +542,9 @@ double frobenius_norm(double *A, int rows, int columns);
 /**
  * @brief Computes the determinant of a square matrix A using LU decomposition.
  *
- * This function calculates the determinant by performing LU decomposition
- * and multiplying the diagonal elements of U (the diagonal of L is all ones).
+ * This function calculates the determinant by performing LU decomposition (P * A = L * U)
+ * and multiplying the diagonal elements of U (the diagonal of L is all ones) by the
+ * sign of the permutation P.
  *
  * @param A Pointer to the input square matrix (size: rows x rows).
  * @param rows Number of rows in the square matrix (must equal columns and be positive).
@@ -544,8 +552,7 @@ double frobenius_norm(double *A, int rows, int columns);
  *
  * @return The determinant of the matrix on success, 0.0 if a diagonal entry of U is below
  *         LAB_EPSILON (singular matrix), or NAN on failure due to invalid dimensions, null pointers,
- *         or LU decomposition failure (a zero pivot before the last row: this LU does not pivot,
- *         so it also fails on some invalid-looking but invertible matrices). Test with isnan().
+ *         or LU decomposition failure (e.g. a NaN or infinite entry). Test with isnan().
  */
 
 double matrix_determinant(double *A, int rows, int columns);
@@ -603,14 +610,14 @@ double *backward_substitution(double *U, int d, double *c);
  * @brief Solves a linear system Ax = b using LU decomposition.
  *
  * This function computes the solution vector x for a square matrix A and right-hand side vector b
- * by performing LU decomposition and solving Ly = b followed by Ux = y.
+ * by performing LU decomposition (P * A = L * U) and solving Ly = Pb followed by Ux = y.
  *
  * @param A Pointer to the square matrix A (size: d x d).
  * @param b Pointer to the right-hand side vector b (size: d).
  * @param d Dimension of the square matrix A and vector b (must be positive).
  *
  * @return Pointer to the solution vector x on success, or NULL on failure due to invalid dimensions,
- *         null pointers, LU decomposition failure, or memory allocation errors.
+ *         null pointers, LU decomposition failure, a singular matrix, or memory allocation errors.
  */
 
 double *solve_LU_system(double *A, double *b, int d);
@@ -625,7 +632,7 @@ double *solve_LU_system(double *A, double *b, int d);
  * @param d Dimension of the square matrix A (must be positive).
  *
  * @return Pointer to the inverse matrix on success, or NULL on failure due to invalid dimensions,
- *         null pointers, LU decomposition failure, or memory allocation errors.
+ *         null pointers, LU decomposition failure, a singular matrix, or memory allocation errors.
  */
 
 double *matrix_inverse(double *A, int d);
@@ -652,59 +659,55 @@ int has_converged(double *H, int n, double tol);
  * @brief Allocates and initializes an LU decomposition structure.
  *
  * This function creates an LU decomposition structure for a given square matrix A
- * and initializes its components (L, U, and A).
+ * and initializes its components (A, L, U, P and sign). P starts as the identity
+ * permutation and sign as +1.
  *
  * @param A Pointer to the input matrix (size: rows x columns).
  * @param rows Number of rows in the matrix (must be positive and equal to columns).
  * @param columns Number of columns in the matrix (must be positive and equal to rows).
  *
- * @return Pointer to the LU structure containing L, U, and A matrices on success,
+ * @return Pointer to the LU structure containing L, U, P and A on success,
  *         or NULL on failure due to invalid or non-square dimensions or memory allocation errors.
  */
 
 LU *create_LU(double *A, int rows, int columns);
 
 /**
- * @brief Performs LU decomposition on a given matrix using Doolittle's algorithm.
+ * @brief Performs LU decomposition with partial pivoting: P * A = L * U.
  *
- * This function decomposes a matrix A into a lower triangular matrix L
- * and an upper triangular matrix U such that A = L * U.
+ * This function decomposes a square matrix A into a unit lower triangular matrix L
+ * and an upper triangular matrix U such that P * A = L * U, where P is the row
+ * permutation stored in the structure (row i of P * A is row P[i] of A).
+ * At each step, the row with the largest entry in the current column is used as
+ * the pivot, so every |L[i][j]| <= 1 and any invertible matrix can be decomposed.
+ *
+ * A singular matrix is decomposed too: U then has a diagonal entry below
+ * LAB_EPSILON (the determinant is 0, and the substitutions report it).
  *
  * @param A Pointer to the input matrix (size: rows x columns).
- * No pivoting is done: if a pivot U[i][i] with i < rows - 1 is below LAB_EPSILON,
- * the decomposition stops (e.g. [[0, 1], [1, 0]], although invertible). A zero
- * last pivot is kept, since it is not used as a divisor (singular matrix).
- * A NaN or infinite pivot (overflow) also stops the decomposition.
- *
  * @param rows Number of rows in the matrix (must be positive and equal to columns).
  * @param columns Number of columns in the matrix (must be positive and equal to rows).
  *
- * @return Pointer to the LU structure containing L and U matrices on success,
- *         or NULL on failure due to invalid or non-square dimensions, a zero or non-finite pivot,
- *         or memory allocation errors.
+ * @return Pointer to the LU structure containing L, U, P and sign on success,
+ *         or NULL on failure due to invalid or non-square dimensions, a NaN or infinite
+ *         entry in A, an overflow during the elimination, or memory allocation errors.
  */
 
 LU *LU_decomposition(double *A, int rows, int columns);
 
 /**
- * @brief Performs parallelized LU decomposition on a given matrix using OpenMP.
+ * @brief Performs LU decomposition with partial pivoting (P * A = L * U) using OpenMP.
  *
- * This function decomposes a matrix A into a lower triangular matrix L
- * and an upper triangular matrix U such that A = L * U. The computation is
- * parallelized using OpenMP for improved performance on large matrices.
+ * Same decomposition as LU_decomposition, with the update of the rows below each
+ * pivot shared between threads. The result is bit-identical to LU_decomposition.
  *
  * @param A Pointer to the input matrix (size: rows x columns).
- * No pivoting is done: if a pivot U[i][i] with i < rows - 1 is below LAB_EPSILON,
- * the decomposition stops (e.g. [[0, 1], [1, 0]], although invertible). A zero
- * last pivot is kept, since it is not used as a divisor (singular matrix).
- * A NaN or infinite pivot (overflow) also stops the decomposition.
- *
  * @param rows Number of rows in the matrix (must be positive and equal to columns).
  * @param columns Number of columns in the matrix (must be positive and equal to rows).
  *
- * @return Pointer to the LU structure containing L and U matrices on success,
- *         or NULL on failure due to invalid or non-square dimensions, a zero or non-finite pivot,
- *         or memory allocation errors.
+ * @return Pointer to the LU structure containing L, U, P and sign on success,
+ *         or NULL on failure due to invalid or non-square dimensions, a NaN or infinite
+ *         entry in A, an overflow during the elimination, or memory allocation errors.
  */
 
 LU *LU_decomposition_parallel(double *A, int rows, int columns);
@@ -712,7 +715,7 @@ LU *LU_decomposition_parallel(double *A, int rows, int columns);
 /**
  * @brief Frees all memory associated with an LU decomposition structure.
  *
- * This function releases the memory allocated for the matrices L, U, and A,
+ * This function releases the memory allocated for A, L, U and P,
  * as well as the LU structure itself.
  *
  * @param LU_decomposition Pointer to the LU structure to free.

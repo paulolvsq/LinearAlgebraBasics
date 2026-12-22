@@ -27,6 +27,13 @@ int main() {
 	printf("\n");
     }
 
+    printf("P =\n");
+
+    for (int i = 0; i < rows; i++) {
+	printf("%d\t", LU_test->P[i]);
+    }
+    printf("\n");
+
     LU_free(LU_test);
     
     printf("##################################### TEST LU DECOMPOSITION 2 #####################################\n");
@@ -53,6 +60,13 @@ int main() {
 	printf("\n");
     }
 
+    printf("P =\n");
+
+    for (int i = 0; i < rows; i++) {
+	printf("%d\t", LU_test2->P[i]);
+    }
+    printf("\n");
+
     LU_free(LU_test2);
     
     printf("##################################### TEST LU DECOMPOSITION PARALLEL 1 #####################################\n");
@@ -77,6 +91,13 @@ int main() {
 	printf("\n");
     }
 
+    printf("P =\n");
+
+    for (int i = 0; i < rows; i++) {
+	printf("%d\t", LU_test_parallel->P[i]);
+    }
+    printf("\n");
+
     LU_free(LU_test_parallel);
     
     printf("##################################### TEST LU DECOMPOSITION PARALLEL 2 #####################################\n");
@@ -100,6 +121,13 @@ int main() {
 	}
 	printf("\n");
     }
+
+    printf("P =\n");
+
+    for (int i = 0; i < rows; i++) {
+	printf("%d\t", LU_test_parallel2->P[i]);
+    }
+    printf("\n");
 
     LU_free(LU_test_parallel2);
     

@@ -5,13 +5,14 @@
  * @brief Allocates and initializes an LU decomposition structure.
  *
  * This function creates an LU decomposition structure for a given square matrix A
- * and initializes its components (L, U, and A).
+ * and initializes its components (A, L, U, P and sign). P starts as the identity
+ * permutation and sign as +1.
  *
  * @param A Pointer to the input matrix (size: rows x columns).
  * @param rows Number of rows in the matrix (must be positive and equal to columns).
  * @param columns Number of columns in the matrix (must be positive and equal to rows).
  *
- * @return Pointer to the LU structure containing L, U, and A matrices on success,
+ * @return Pointer to the LU structure containing L, U, P and A on success,
  *         or NULL on failure due to invalid or non-square dimensions or memory allocation errors.
  */
 
@@ -41,185 +42,192 @@ LU *create_LU(double *A, int rows, int columns) {
 
     LU_decomposition->rows = rows;
     LU_decomposition->columns = columns;
+    LU_decomposition->sign = 1;
 
     LU_decomposition->A = malloc((size_t)rows * columns * sizeof(double));
     LU_decomposition->L = malloc((size_t)rows * columns * sizeof(double));
     LU_decomposition->U = malloc((size_t)rows * columns * sizeof(double));
+    LU_decomposition->P = malloc(rows * sizeof(int));
 
-    if (!LU_decomposition->A || !LU_decomposition->L || !LU_decomposition->U) {
+    if (!LU_decomposition->A || !LU_decomposition->L || !LU_decomposition->U || !LU_decomposition->P) {
         fprintf(stderr, "Error: Memory allocation failed for matrices in create_LU.\n");
         free(LU_decomposition->A);
         free(LU_decomposition->L);
         free(LU_decomposition->U);
+        free(LU_decomposition->P);
         free(LU_decomposition);
         return NULL;
     }
 
     memcpy(LU_decomposition->A, A, (size_t)rows * columns * sizeof(double));
 
+    for (int i = 0; i < rows; i++)
+        LU_decomposition->P[i] = i;
+
     return LU_decomposition;
 
 }
 
-/**
- * @brief Performs LU decomposition on a given matrix using Doolittle's algorithm.
- *
- * This function decomposes a matrix A into a lower triangular matrix L
- * and an upper triangular matrix U such that A = L * U.
- *
- * @param A Pointer to the input matrix (size: rows x columns).
- * No pivoting is done: if a pivot U[i][i] with i < rows - 1 is below LAB_EPSILON,
- * the decomposition stops (e.g. [[0, 1], [1, 0]], although invertible). A zero
- * last pivot is kept, since it is not used as a divisor (singular matrix).
- * A NaN or infinite pivot (overflow) also stops the decomposition.
- *
- * @param rows Number of rows in the matrix (must be positive and equal to columns).
- * @param columns Number of columns in the matrix (must be positive and equal to rows).
- *
- * @return Pointer to the LU structure containing L and U matrices on success,
- *         or NULL on failure due to invalid or non-square dimensions, a zero or non-finite pivot,
- *         or memory allocation errors.
+/*
+ * Gaussian elimination with partial pivoting, shared by LU_decomposition and
+ * LU_decomposition_parallel. At step k, the row with the largest |U[i][k]|
+ * (i >= k) is swapped with row k, then every row below is updated. Those row
+ * updates are independent, so they run in parallel when parallel is non-zero;
+ * each row is computed in the same order either way, so both versions give
+ * bit-identical results.
  */
 
-LU *LU_decomposition(double *A, int rows, int columns) {
- 
+static LU *LU_factorise(double *A, int rows, int columns, int parallel, const char *caller) {
+
     LU *LU_decomposition = create_LU(A, rows, columns);
 
     if (!LU_decomposition) {
-        fprintf(stderr, "Error: Failed to create LU decomposition structure.\n");
+        fprintf(stderr, "Error: Failed to create LU decomposition structure in %s.\n", caller);
         return NULL;
     }
 
-    for (int i = 0; i < rows; i++) {
-        for (int j = 0; j < columns; j++) {
-            if (i == j) {
-                LU_decomposition->L[i * columns + j] = 1;
-	    }
-            else {
-                LU_decomposition->L[i * columns + j] = 0;
-	    }
-            LU_decomposition->U[i * columns + j] = 0;
-        }
-    }
+    int n = rows;
+    size_t size = (size_t)n * n;
+    double *L = LU_decomposition->L;
+    double *U = LU_decomposition->U;
+    int *P = LU_decomposition->P;
 
-    for (int i = 0; i < rows; i++) {
-        for (int j = i; j < columns; j++) {
-            LU_decomposition->U[i * columns + j] = A[i * columns + j];
-            for (int k = 0; k < i; k++) {
-                LU_decomposition->U[i * columns + j] -= LU_decomposition->L[i * columns + k] * LU_decomposition->U[k * columns + j];
-            }
-        }
-
-        if (!isfinite(LU_decomposition->U[i * columns + i])) {
-            fprintf(stderr, "Error: Non-finite pivot at row %d in %s (overflow).\n", i, __func__);
+    for (size_t i = 0; i < size; i++) {
+        if (!isfinite(A[i])) {
+            fprintf(stderr, "Error: Non-finite entry A[%zu][%zu] in %s.\n", i / n, i % n, caller);
             LU_free(LU_decomposition);
             return NULL;
         }
+    }
 
-        if (i < rows - 1 && fabs(LU_decomposition->U[i * columns + i]) < LAB_EPSILON) {
-            fprintf(stderr, "Error: Zero pivot at row %d in %s (no pivoting is implemented).\n", i, __func__);
+    memcpy(U, A, size * sizeof(double));
+
+    for (int i = 0; i < n; i++)
+        for (int j = 0; j < n; j++)
+            L[i * n + j] = (i == j) ? 1.0 : 0.0;
+
+    for (int k = 0; k < n; k++) {
+
+        /* Partial pivoting: the largest entry of column k (rows k..n-1) becomes the pivot. */
+        int pivot_row = k;
+        double largest = fabs(U[k * n + k]);
+
+        for (int i = k + 1; i < n; i++) {
+            if (fabs(U[i * n + k]) > largest) {
+                largest = fabs(U[i * n + k]);
+                pivot_row = i;
+            }
+        }
+
+        if (pivot_row != k) {
+
+            for (int j = 0; j < n; j++) {
+                double swap = U[k * n + j];
+                U[k * n + j] = U[pivot_row * n + j];
+                U[pivot_row * n + j] = swap;
+            }
+
+            /* The multipliers already computed (columns < k) follow their rows. */
+            for (int j = 0; j < k; j++) {
+                double swap = L[k * n + j];
+                L[k * n + j] = L[pivot_row * n + j];
+                L[pivot_row * n + j] = swap;
+            }
+
+            int swap = P[k];
+            P[k] = P[pivot_row];
+            P[pivot_row] = swap;
+
+            LU_decomposition->sign = -LU_decomposition->sign;
+
+        }
+
+        /* Whole column below the diagonal is (near) zero: the matrix is singular. Nothing to
+           eliminate; U[k][k] stays near zero, so the determinant is 0 and the substitutions
+           report the singularity. */
+        if (largest < LAB_EPSILON) {
+            for (int i = k + 1; i < n; i++)
+                U[i * n + k] = 0.0;
+            continue;
+        }
+
+        double pivot = U[k * n + k];
+
+#pragma omp parallel for schedule(static) if(parallel)
+        for (int i = k + 1; i < n; i++) {
+            double factor = U[i * n + k] / pivot;
+            L[i * n + k] = factor;
+            U[i * n + k] = 0.0;
+            for (int j = k + 1; j < n; j++)
+                U[i * n + j] -= factor * U[k * n + j];
+        }
+
+    }
+
+    for (size_t i = 0; i < size; i++) {
+        if (!isfinite(L[i]) || !isfinite(U[i])) {
+            fprintf(stderr, "Error: Non-finite value in the factors at [%zu][%zu] in %s (overflow).\n", i / n, i % n, caller);
             LU_free(LU_decomposition);
             return NULL;
         }
-
-        for (int j = i + 1; j < rows; j++) {
-            LU_decomposition->L[j * columns + i] = A[j * columns + i];
-            for (int k = 0; k < i; k++) {
-                LU_decomposition->L[j * columns + i] -= LU_decomposition->L[j * columns + k] * LU_decomposition->U[k * columns + i];
-            }
-            LU_decomposition->L[j * columns + i] /= LU_decomposition->U[i * columns + i];
-        }
     }
-    
+
     return LU_decomposition;
 
 }
 
 /**
- * @brief Performs parallelized LU decomposition on a given matrix using OpenMP.
+ * @brief Performs LU decomposition with partial pivoting: P * A = L * U.
  *
- * This function decomposes a matrix A into a lower triangular matrix L
- * and an upper triangular matrix U such that A = L * U. The computation is
- * parallelized using OpenMP for improved performance on large matrices.
+ * This function decomposes a square matrix A into a unit lower triangular matrix L
+ * and an upper triangular matrix U such that P * A = L * U, where P is the row
+ * permutation stored in the structure (row i of P * A is row P[i] of A).
+ * At each step, the row with the largest entry in the current column is used as
+ * the pivot, so every |L[i][j]| <= 1 and any invertible matrix can be decomposed.
+ *
+ * A singular matrix is decomposed too: U then has a diagonal entry below
+ * LAB_EPSILON (the determinant is 0, and the substitutions report it).
  *
  * @param A Pointer to the input matrix (size: rows x columns).
- * No pivoting is done: if a pivot U[i][i] with i < rows - 1 is below LAB_EPSILON,
- * the decomposition stops (e.g. [[0, 1], [1, 0]], although invertible). A zero
- * last pivot is kept, since it is not used as a divisor (singular matrix).
- * A NaN or infinite pivot (overflow) also stops the decomposition.
- *
  * @param rows Number of rows in the matrix (must be positive and equal to columns).
  * @param columns Number of columns in the matrix (must be positive and equal to rows).
  *
- * @return Pointer to the LU structure containing L and U matrices on success,
- *         or NULL on failure due to invalid or non-square dimensions, a zero or non-finite pivot,
- *         or memory allocation errors.
+ * @return Pointer to the LU structure containing L, U, P and sign on success,
+ *         or NULL on failure due to invalid or non-square dimensions, a NaN or infinite
+ *         entry in A, an overflow during the elimination, or memory allocation errors.
+ */
+
+LU *LU_decomposition(double *A, int rows, int columns) {
+
+    return LU_factorise(A, rows, columns, 0, __func__);
+
+}
+
+/**
+ * @brief Performs LU decomposition with partial pivoting (P * A = L * U) using OpenMP.
+ *
+ * Same decomposition as LU_decomposition, with the update of the rows below each
+ * pivot shared between threads. The result is bit-identical to LU_decomposition.
+ *
+ * @param A Pointer to the input matrix (size: rows x columns).
+ * @param rows Number of rows in the matrix (must be positive and equal to columns).
+ * @param columns Number of columns in the matrix (must be positive and equal to rows).
+ *
+ * @return Pointer to the LU structure containing L, U, P and sign on success,
+ *         or NULL on failure due to invalid or non-square dimensions, a NaN or infinite
+ *         entry in A, an overflow during the elimination, or memory allocation errors.
  */
 
 LU *LU_decomposition_parallel(double *A, int rows, int columns) {
 
-    // ASSERTION : THE USER WILL ALWAYS GIVE MATRICES OF THE RIGHT SIZE AS INPUT
+    return LU_factorise(A, rows, columns, 1, __func__);
 
-    LU *LU_decomposition = create_LU(A, rows, columns);
-
-    if (!LU_decomposition) {
-        fprintf(stderr, "Error: Failed to create LU decomposition structure.\n");
-        return NULL;
-    }
-    
-#pragma omp parallel for
-    for (int i = 0; i < rows; i++) {
-        for (int j = 0; j < columns; j++) {
-            if (i == j) {
-                LU_decomposition->L[i * columns + j] = 1;
-	    }
-	    else {
-                LU_decomposition->L[i * columns + j] = 0;
-	    }
-            LU_decomposition->U[i * columns + j] = 0;
-        }
-    }
-
-    for (int i = 0; i < rows; i++) {
-#pragma omp parallel for
-        for (int j = i; j < columns; j++) {
-            double sum = 0.0;
-            for (int k = 0; k < i; k++) {
-                sum += LU_decomposition->L[i * columns + k] * LU_decomposition->U[k * columns + j];
-            }
-            LU_decomposition->U[i * columns + j] = A[i * columns + j] - sum;
-        }
-
-        if (!isfinite(LU_decomposition->U[i * columns + i])) {
-            fprintf(stderr, "Error: Non-finite pivot at row %d in %s (overflow).\n", i, __func__);
-            LU_free(LU_decomposition);
-            return NULL;
-        }
-
-        if (i < rows - 1 && fabs(LU_decomposition->U[i * columns + i]) < LAB_EPSILON) {
-            fprintf(stderr, "Error: Zero pivot at row %d in %s (no pivoting is implemented).\n", i, __func__);
-            LU_free(LU_decomposition);
-            return NULL;
-        }
-	
-#pragma omp parallel for
-        for (int j = i + 1; j < rows; j++) {
-            double sum = 0.0;
-            for (int k = 0; k < i; k++) {
-		sum += LU_decomposition->L[j * columns + k] * LU_decomposition->U[k * columns + i];
-            }
-            LU_decomposition->L[j * columns + i] = (A[j * columns + i] - sum) / LU_decomposition->U[i * columns + i];
-        }
-    }
-
-    return LU_decomposition;
-    
 }
 
 /**
  * @brief Frees all memory associated with an LU decomposition structure.
  *
- * This function releases the memory allocated for the matrices L, U, and A,
+ * This function releases the memory allocated for A, L, U and P,
  * as well as the LU structure itself.
  *
  * @param LU_decomposition Pointer to the LU structure to free.
@@ -228,10 +236,11 @@ LU *LU_decomposition_parallel(double *A, int rows, int columns) {
 void LU_free(LU *LU_decomposition) {
 
     if (!LU_decomposition) return;
-    
+
     free(LU_decomposition->A);
     free(LU_decomposition->L);
     free(LU_decomposition->U);
+    free(LU_decomposition->P);
 
     free(LU_decomposition);
 

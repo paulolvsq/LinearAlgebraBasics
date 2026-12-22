@@ -20,9 +20,9 @@ ok   - matrix_determinant: non-square -> NAN
 Error: Null pointer detected for input square matrix in determinant computation.
 ok   - matrix_determinant: NULL matrix -> NAN
 ok   - matrix_determinant: singular matrix -> 0
-Error: Zero pivot at row 0 in LU_decomposition (no pivoting is implemented).
+Error: Non-finite entry A[0][1] in LU_decomposition.
 Error: LU decomposition failed during determinant computation.
-ok   - matrix_determinant: zero pivot (no pivoting) -> NAN
+ok   - matrix_determinant: NaN entry -> NAN
 ##################################### CONVERGENCE AND EIGENVALUES #####################################
 Error: Null pointer detected for input matrix in has_converged.
 ok   - has_converged: NULL matrix -> -1
@@ -45,9 +45,9 @@ Error: Singular matrix detected in backward_substitution at row 0.
 ok   - backward_substitution: zero on the diagonal -> NULL
 Error: Null pointer detected in backward_substitution.
 ok   - backward_substitution: NULL vector -> NULL
-Error: Zero pivot at row 0 in LU_decomposition (no pivoting is implemented).
+Error: Non-finite entry A[0][1] in LU_decomposition.
 Error: LU decomposition failed in solve_LU_system.
-ok   - solve_LU_system: zero pivot -> NULL
+ok   - solve_LU_system: NaN entry -> NULL
 Error: Singular matrix detected in backward_substitution at row 1.
 Error: Backward substitution failed in solve_LU_system.
 ok   - solve_LU_system: singular matrix -> NULL
@@ -83,10 +83,10 @@ ok   - create_LU: non-square -> NULL
 Error: Null pointer detected for input matrix in create_LU.
 ok   - create_LU: NULL matrix -> NULL
 ok   - create_LU: valid matrix -> structure holding a copy of A
-Error: Zero pivot at row 0 in LU_decomposition (no pivoting is implemented).
-ok   - LU_decomposition: zero pivot -> NULL
-Error: Zero pivot at row 0 in LU_decomposition_parallel (no pivoting is implemented).
-ok   - LU_decomposition_parallel: zero pivot -> NULL
+Error: Non-finite entry A[0][1] in LU_decomposition.
+ok   - LU_decomposition: NaN entry -> NULL
+Error: Non-finite entry A[0][1] in LU_decomposition_parallel.
+ok   - LU_decomposition_parallel: NaN entry -> NULL
 Error: Invalid dimensions for QR decomposition (rows=0, columns=2). Both must be strictly positive.
 ok   - create_QR: zero rows -> NULL
 ok   - create_QR: valid matrix -> structure holding a copy of A

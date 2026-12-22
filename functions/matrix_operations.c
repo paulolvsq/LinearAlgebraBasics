@@ -240,8 +240,9 @@ double frobenius_norm(double *A, int rows, int columns) {
 /**
  * @brief Computes the determinant of a square matrix A using LU decomposition.
  *
- * This function calculates the determinant by performing LU decomposition
- * and multiplying the diagonal elements of U (the diagonal of L is all ones).
+ * This function calculates the determinant by performing LU decomposition (P * A = L * U)
+ * and multiplying the diagonal elements of U (the diagonal of L is all ones) by the
+ * sign of the permutation P.
  *
  * @param A Pointer to the input square matrix (size: rows x rows).
  * @param rows Number of rows in the square matrix (must equal columns and be positive).
@@ -249,8 +250,7 @@ double frobenius_norm(double *A, int rows, int columns) {
  *
  * @return The determinant of the matrix on success, 0.0 if a diagonal entry of U is below
  *         LAB_EPSILON (singular matrix), or NAN on failure due to invalid dimensions, null pointers,
- *         or LU decomposition failure (a zero pivot before the last row: this LU does not pivot,
- *         so it also fails on some invalid-looking but invertible matrices). Test with isnan().
+ *         or LU decomposition failure (e.g. a NaN or infinite entry). Test with isnan().
  */
 
 double matrix_determinant(double *A, int rows, int columns) {
@@ -272,7 +272,7 @@ double matrix_determinant(double *A, int rows, int columns) {
         return NAN;
     }
 
-    double determinant = 1.0;
+    double determinant = LU_matrices->sign;
     
     for (int i = 0; i < rows; i++) {
 
@@ -552,14 +552,14 @@ double *backward_substitution(double *U, int d, double *c) {
  * @brief Solves a linear system Ax = b using LU decomposition.
  *
  * This function computes the solution vector x for a square matrix A and right-hand side vector b
- * by performing LU decomposition and solving Ly = b followed by Ux = y.
+ * by performing LU decomposition (P * A = L * U) and solving Ly = Pb followed by Ux = y.
  *
  * @param A Pointer to the square matrix A (size: d x d).
  * @param b Pointer to the right-hand side vector b (size: d).
  * @param d Dimension of the square matrix A and vector b (must be positive).
  *
  * @return Pointer to the solution vector x on success, or NULL on failure due to invalid dimensions,
- *         null pointers, LU decomposition failure, or memory allocation errors.
+ *         null pointers, LU decomposition failure, a singular matrix, or memory allocation errors.
  */
 
 double *solve_LU_system(double *A, double *b, int d) {
@@ -581,8 +581,22 @@ double *solve_LU_system(double *A, double *b, int d) {
         return NULL;
     }
     
-    // Ly = b
-    double *y = forward_substitution(LU_matrix->L, d, b);
+    // Pb: the rows of b in the pivoting order
+    double *Pb = malloc(d * sizeof(double));
+
+    if (!Pb) {
+        fprintf(stderr, "Error: Memory allocation failed in solve_LU_system.\n");
+        LU_free(LU_matrix);
+        return NULL;
+    }
+
+    for (int i = 0; i < d; i++)
+        Pb[i] = b[LU_matrix->P[i]];
+
+    // Ly = Pb
+    double *y = forward_substitution(LU_matrix->L, d, Pb);
+
+    free(Pb);
 
     if (!y) {
         fprintf(stderr, "Error: Forward substitution failed in solve_LU_system.\n");
@@ -618,7 +632,7 @@ double *solve_LU_system(double *A, double *b, int d) {
  * @param d Dimension of the square matrix A (must be positive).
  *
  * @return Pointer to the inverse matrix on success, or NULL on failure due to invalid dimensions,
- *         null pointers, LU decomposition failure, or memory allocation errors.
+ *         null pointers, LU decomposition failure, a singular matrix, or memory allocation errors.
  */
 
 double *matrix_inverse(double *A, int d) {
@@ -667,8 +681,9 @@ double *matrix_inverse(double *A, int d) {
     
     for (int i = 0; i < d; i++) {
 
+	// Column i of P * I: Ax_i = e_i becomes L(Ux_i) = Pe_i
 	for (int j = 0; j < d; j++) {
-	    b_i[j] = I[j * d + i];
+	    b_i[j] = I[LU_matrix->P[j] * d + i];
 	}
 	
 	c_i = forward_substitution(LU_matrix->L, d, b_i);
