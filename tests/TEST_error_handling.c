@@ -23,6 +23,7 @@ int main(void) {
     double B[] = {5.0, 6.0, 7.0, 8.0};
     double singular[] = {1.0, 2.0, 2.0, 4.0};
     double with_nan[] = {1.0, NAN, 3.0, 4.0};
+    double symmetric_nan[] = {4.0, NAN, NAN, 3.0};   /* LAB_NOT_EQUAL(NaN, NaN) is false: the symmetry test lets it through */
     double not_symmetric[] = {4.0, 2.0, 1.0, 3.0};
     double rotation[] = {0.0, -1.0, 1.0, 0.0};
     double b[] = {1.0, 2.0};
@@ -51,6 +52,9 @@ int main(void) {
     check(has_converged(A, 2, 1e-9) == 0, "has_converged: full matrix -> 0");
     check(matrix_eigenvalues(A, 2, 3, 100, 1e-9) == NULL, "matrix_eigenvalues: non-square -> NULL");
     check(matrix_eigenvalues(A, 2, 2, 100, 0.0) == NULL, "matrix_eigenvalues: zero tolerance -> NULL");
+    check(matrix_eigenvalues(A, 2, 2, -1, 1e-9) == NULL, "matrix_eigenvalues: negative max_iter -> NULL");
+    check(matrix_eigenvalues(with_nan, 2, 2, 100, 1e-9) == NULL, "matrix_eigenvalues: NaN entry -> NULL");
+    check(matrix_eigenvalues(A, 2, 2, 0, 1e-9) == NULL, "matrix_eigenvalues: max_iter = 0 on a full matrix -> NULL");
     check(matrix_eigenvalues(rotation, 2, 2, 100, 1e-9) == NULL, "matrix_eigenvalues: complex eigenvalues, no convergence -> NULL");
 
     printf("##################################### SUBSTITUTIONS AND SOLVERS #####################################\n");
@@ -73,7 +77,10 @@ int main(void) {
     check(sequential_vector_matrix_product(M23, 2, 3, b, 2) == NULL, "sequential_vector_matrix_product: size mismatch -> NULL");
     check(parallel_vector_matrix_product(M23, 2, 3, b, 2) == NULL, "parallel_vector_matrix_product: size mismatch -> NULL");
     check(vectors_addition(A, B, 0) == NULL, "vectors_addition: zero dimension -> NULL");
-    check(scalar_product(NULL, B, 2) == NULL, "scalar_product: NULL vector -> NULL");
+    check(vectors_hadamard_product(NULL, B, 2) == NULL, "vectors_hadamard_product: NULL vector -> NULL");
+    check(isnan(dot_product(NULL, B, 2)), "dot_product: NULL vector -> NAN");
+    check(isnan(dot_product(A, B, 0)), "dot_product: zero dimension -> NAN");
+    check(dot_product(A, B, 2) == 17.0, "dot_product: [1, 2] . [5, 6] = 17");
     check(vector_product(A, NULL) == NULL, "vector_product: NULL vector -> NULL");
     check(vector_norm(NULL, 2) == -1.0, "vector_norm: NULL vector -> -1");
     check(generate_matrix_double(0, 3) == NULL, "generate_matrix_double: zero rows -> NULL");
@@ -96,6 +103,8 @@ int main(void) {
     QR_free(QR_valid);
     check(QR_decomposition(zero_column, 2, 2) == NULL, "QR_decomposition: zero column -> NULL");
     check(QR_decomposition_parallel(zero_column, 2, 2) == NULL, "QR_decomposition_parallel: zero column -> NULL");
+    check(QR_decomposition(with_nan, 2, 2) == NULL, "QR_decomposition: NaN entry -> NULL");
+    check(QR_decomposition_parallel(with_nan, 2, 2) == NULL, "QR_decomposition_parallel: NaN entry -> NULL");
 
     double not_positive_definite[] = {1.0, 2.0, 2.0, 1.0};
     check(create_Cholesky(NULL, 2) == NULL, "create_Cholesky: NULL matrix -> NULL");
@@ -104,6 +113,7 @@ int main(void) {
     Cholesky_free(Cholesky_valid);
     check(Cholesky_decomposition(not_symmetric, 2) == NULL, "Cholesky_decomposition: not symmetric -> NULL");
     check(Cholesky_decomposition(not_positive_definite, 2) == NULL, "Cholesky_decomposition: not positive definite -> NULL");
+    check(Cholesky_decomposition(symmetric_nan, 2) == NULL, "Cholesky_decomposition: NaN entry (symmetric) -> NULL");
 
     double ones[] = {1.0, 1.0, 1.0, 1.0};
     check(create_LDLT(A, 0) == NULL, "create_LDLT: zero size -> NULL");
@@ -112,6 +122,7 @@ int main(void) {
     LDLT_free(LDLT_valid);
     check(LDLT_decomposition(not_symmetric, 2) == NULL, "LDLT_decomposition: not symmetric -> NULL");
     check(LDLT_decomposition(ones, 2) == NULL, "LDLT_decomposition: singular (zero in D) -> NULL");
+    check(LDLT_decomposition(symmetric_nan, 2) == NULL, "LDLT_decomposition: NaN entry (symmetric) -> NULL");
 
     LU_free(NULL);
     QR_free(NULL);

@@ -1,4 +1,4 @@
-#include "LinearAlgebraBasics.h"
+#include "lab_internal.h"
 #include <string.h>
 
 /**
@@ -69,7 +69,8 @@ QR *create_QR(double *A, int rows, int columns) {
  * @param columns Number of columns in the matrix (must be positive).
  *
  * @return Pointer to the QR structure containing Q and R matrices on success,
- *         or NULL on failure due to invalid dimensions, singular columns, or memory allocation errors.
+ *         or NULL on failure due to invalid dimensions, a NaN or infinite entry, singular columns,
+ *         or memory allocation errors.
  */
 
 QR *QR_decomposition(double *A, int rows, int columns) {
@@ -78,6 +79,11 @@ QR *QR_decomposition(double *A, int rows, int columns) {
 
     if (!QR_decomposition) {
         fprintf(stderr, "Error: Failed to create QR decomposition structure.\n");
+        return NULL;
+    }
+
+    if (!lab_all_finite(A, (size_t)rows * columns, columns, __func__)) {
+        QR_free(QR_decomposition);
         return NULL;
     }
 
@@ -140,7 +146,8 @@ QR *QR_decomposition(double *A, int rows, int columns) {
  * @param columns Number of columns in the matrix (must be positive).
  *
  * @return Pointer to the QR structure containing Q and R matrices on success,
- *         or NULL on failure due to invalid dimensions, singular columns, or memory allocation errors.
+ *         or NULL on failure due to invalid dimensions, a NaN or infinite entry, singular columns,
+ *         or memory allocation errors.
  */
 
 QR *QR_decomposition_parallel(double *A, int rows, int columns) {
@@ -149,6 +156,11 @@ QR *QR_decomposition_parallel(double *A, int rows, int columns) {
 
     if (!QR_decomposition) {
         fprintf(stderr, "Error: Failed to create parallelized QR decomposition structure.\n");
+        return NULL;
+    }
+
+    if (!lab_all_finite(A, (size_t)rows * columns, columns, __func__)) {
+        QR_free(QR_decomposition);
         return NULL;
     }
 

@@ -1,4 +1,4 @@
-#include "LinearAlgebraBasics.h"
+#include "lab_internal.h"
 #include <string.h>
 
 /**
@@ -30,7 +30,7 @@ LDLT *create_LDLT(double *A, int size) {
     LDLT *LDLT_decomposition = malloc(sizeof(LDLT));
 
     if (!LDLT_decomposition) {
-	fprintf(stderr, "Memory allocation failed for LDLT structure.\n");
+	fprintf(stderr, "Error: Memory allocation failed for LDLT structure.\n");
 	return NULL;
     }
 
@@ -42,7 +42,7 @@ LDLT *create_LDLT(double *A, int size) {
     LDLT_decomposition->L_t = calloc((size_t)size * size, sizeof(double));
 
     if (!LDLT_decomposition->A || !LDLT_decomposition->L || !LDLT_decomposition->D || !LDLT_decomposition->L_t) {
-        fprintf(stderr, "Memory allocation failed for matrices in LDLT structure.\n");
+        fprintf(stderr, "Error: Memory allocation failed for matrices in LDLT structure.\n");
         LDLT_free(LDLT_decomposition);
         return NULL;
     }
@@ -69,7 +69,7 @@ LDLT *create_LDLT(double *A, int size) {
  * @param size Dimension of the square matrix A (must be positive).
  *
  * @return Pointer to the LDLT structure containing matrices A, L, D, and Lᵀ on success,
- *         or NULL on failure due to invalid dimensions, non-symmetric matrix,
+ *         or NULL on failure due to invalid dimensions, a NaN or infinite entry, non-symmetric matrix,
  *         singularity detection, or memory allocation errors.
  */
 
@@ -85,6 +85,9 @@ LDLT *LDLT_decomposition(double *A, int size) {
         return NULL;
     }
 
+    if (!lab_all_finite(A, (size_t)size * size, size, __func__))
+        return NULL;
+
     for (int i = 0; i < size; i++) {
 	for (int j = i + 1; j < size; j++) {
 	    if (LAB_NOT_EQUAL(A[i * size + j], A[j * size + i])) {
@@ -98,7 +101,7 @@ LDLT *LDLT_decomposition(double *A, int size) {
     LDLT *LDLT_decomp = create_LDLT(A, size);
 
     if (!LDLT_decomp) {
-	fprintf(stderr, "Memory allocation failed for LDLT structure.\n");
+	fprintf(stderr, "Error: Failed to create LDLT decomposition structure.\n");
 	return NULL;
     }
 
@@ -118,7 +121,7 @@ LDLT *LDLT_decomposition(double *A, int size) {
 	LDLT_decomp->D[i * size + i] = LDLT_decomp->A[i * size + i] - sum;
 
 	if (fabs(LDLT_decomp->D[i * size + i]) < LAB_EPSILON) {
-	    fprintf(stderr, "Matrix is nearly singular.\n");
+	    fprintf(stderr, "Error: Matrix is nearly singular in LDLT_decomposition (D[%d][%d] below LAB_EPSILON).\n", i, i);
 	    LDLT_free(LDLT_decomp);
 	    return NULL;
 	}

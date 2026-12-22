@@ -1,5 +1,4 @@
 var searchData=
 [
-  ['forward_5fsubstitution_0',['forward_substitution',['../LinearAlgebraBasics_8h.html#ae84896641166c83b819eb9c4cf9000d6',1,'forward_substitution(double *L, int d, double *b):&#160;matrix_operations.c'],['../matrix__operations_8c.html#ae84896641166c83b819eb9c4cf9000d6',1,'forward_substitution(double *L, int d, double *b):&#160;matrix_operations.c']]],
-  ['frobenius_5fnorm_1',['frobenius_norm',['../LinearAlgebraBasics_8h.html#ad61c10c1bd0c988b38e58a7e3b15d21d',1,'frobenius_norm(double *A, int rows, int columns):&#160;matrix_operations.c'],['../matrix__operations_8c.html#ad61c10c1bd0c988b38e58a7e3b15d21d',1,'frobenius_norm(double *A, int rows, int columns):&#160;matrix_operations.c']]]
+  ['dot_5fproduct_0',['dot_product',['../LinearAlgebraBasics_8h.html#af56b03f18c3acbc139a4d84e0ed6825c',1,'dot_product(double *X, double *Y, int dimension):&#160;vector_operations.c'],['../vector__operations_8c.html#af56b03f18c3acbc139a4d84e0ed6825c',1,'dot_product(double *X, double *Y, int dimension):&#160;vector_operations.c']]]
 ];

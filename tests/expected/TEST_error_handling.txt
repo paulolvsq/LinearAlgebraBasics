@@ -30,11 +30,17 @@ Error: Invalid tolerance (0.000000). Must be strictly positive.
 ok   - has_converged: zero tolerance -> -1
 ok   - has_converged: upper triangular -> 1
 ok   - has_converged: full matrix -> 0
-Error: Matrix must be square for eigenvalue computation.
+Error: Matrix must be square for eigenvalue computation (rows=2, columns=3).
 ok   - matrix_eigenvalues: non-square -> NULL
-Error: Invalid tolerance (0.000000). Must be strictly positive.
+Error: Invalid tolerance (0) in matrix_eigenvalues. Must be strictly positive.
 ok   - matrix_eigenvalues: zero tolerance -> NULL
-Error: No convergence after 100 iteration(s) in matrix_eigenvalues.
+Error: Invalid maximum number of iterations (-1) in matrix_eigenvalues. Must not be negative.
+ok   - matrix_eigenvalues: negative max_iter -> NULL
+Error: Non-finite entry A[0][1] in matrix_eigenvalues.
+ok   - matrix_eigenvalues: NaN entry -> NULL
+Error: No convergence after 0 iteration(s) in matrix_eigenvalues (complex eigenvalues?).
+ok   - matrix_eigenvalues: max_iter = 0 on a full matrix -> NULL
+Error: No convergence after 100 iteration(s) in matrix_eigenvalues (complex eigenvalues?).
 ok   - matrix_eigenvalues: complex eigenvalues, no convergence -> NULL
 ##################################### SUBSTITUTIONS AND SOLVERS #####################################
 Error: Singular matrix detected in forward_substitution at row 0.
@@ -67,8 +73,13 @@ Error: Dimension mismatch. Columns of matrix (3) must equal size of vector (2).
 ok   - parallel_vector_matrix_product: size mismatch -> NULL
 Error: Invalid dimension (0). Must be strictly positive.
 ok   - vectors_addition: zero dimension -> NULL
-Error: Null pointer detected in scalar_product.
-ok   - scalar_product: NULL vector -> NULL
+Error: Null pointer detected in vectors_hadamard_product.
+ok   - vectors_hadamard_product: NULL vector -> NULL
+Error: Null pointer detected in dot_product.
+ok   - dot_product: NULL vector -> NAN
+Error: Invalid dimension (0) in dot_product. Must be strictly positive.
+ok   - dot_product: zero dimension -> NAN
+ok   - dot_product: [1, 2] . [5, 6] = 17
 Error: Null pointer detected in vector_product.
 ok   - vector_product: NULL vector -> NULL
 Error: Null pointer detected in vector_norm.
@@ -94,20 +105,28 @@ Error: Column 0 is singular or zero during QR decomposition and s = 0.000000.
 ok   - QR_decomposition: zero column -> NULL
 Error: Singular column detected at column 0 during QR decomposition.
 ok   - QR_decomposition_parallel: zero column -> NULL
+Error: Non-finite entry A[0][1] in QR_decomposition.
+ok   - QR_decomposition: NaN entry -> NULL
+Error: Non-finite entry A[0][1] in QR_decomposition_parallel.
+ok   - QR_decomposition_parallel: NaN entry -> NULL
 Error: Null pointer detected for input matrix A in create_Cholesky.
 ok   - create_Cholesky: NULL matrix -> NULL
 ok   - create_Cholesky: valid matrix -> structure holding a copy of A
 Error: Matrix is not symmetric in Cholesky_decomposition (A[0][1]=2, A[1][0]=1).
 ok   - Cholesky_decomposition: not symmetric -> NULL
-Matrix is not positive definite at row 1.
+Error: Matrix is not positive definite in Cholesky_decomposition (row 1).
 ok   - Cholesky_decomposition: not positive definite -> NULL
+Error: Non-finite entry A[0][1] in Cholesky_decomposition.
+ok   - Cholesky_decomposition: NaN entry (symmetric) -> NULL
 Error: Invalid size (0). Must be strictly positive.
 ok   - create_LDLT: zero size -> NULL
 ok   - create_LDLT: valid matrix -> structure holding a copy of A
 Error: Matrix is not symmetric in LDLT_decomposition (A[0][1]=2, A[1][0]=1).
 ok   - LDLT_decomposition: not symmetric -> NULL
-Matrix is nearly singular.
+Error: Matrix is nearly singular in LDLT_decomposition (D[1][1] below LAB_EPSILON).
 ok   - LDLT_decomposition: singular (zero in D) -> NULL
+Error: Non-finite entry A[0][1] in LDLT_decomposition.
+ok   - LDLT_decomposition: NaN entry (symmetric) -> NULL
 ok   - LU_free, QR_free, Cholesky_free, LDLT_free: NULL is accepted
 ##################################### SUMMARY #####################################
 0 check(s) failed.

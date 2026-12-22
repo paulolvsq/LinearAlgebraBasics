@@ -1,4 +1,4 @@
-#include "LinearAlgebraBasics.h"
+#include "lab_internal.h"
 #include <string.h>
 
 /**
@@ -30,7 +30,7 @@ Cholesky *create_Cholesky(double *A, int size) {
     Cholesky *Cholesky_decomposition = malloc(sizeof(Cholesky));
 
     if (!Cholesky_decomposition) {
-        fprintf(stderr, "Memory allocation failed for Cholesky structure.\n");
+        fprintf(stderr, "Error: Memory allocation failed for Cholesky structure.\n");
         return NULL;
     }
 
@@ -41,7 +41,7 @@ Cholesky *create_Cholesky(double *A, int size) {
     Cholesky_decomposition->L_t = calloc((size_t)size * size, sizeof(double));
 
     if (!Cholesky_decomposition->A || !Cholesky_decomposition->L || !Cholesky_decomposition->L_t) {
-        fprintf(stderr, "Memory allocation failed for matrices in Cholesky structure.\n");
+        fprintf(stderr, "Error: Memory allocation failed for matrices in Cholesky structure.\n");
         Cholesky_free(Cholesky_decomposition);
         return NULL;
     }
@@ -64,8 +64,8 @@ Cholesky *create_Cholesky(double *A, int size) {
  * @param size Dimension of the square matrix A (must be positive).
  *
  * @return Pointer to the Cholesky structure containing matrices A, L, and Lᵀ on success,
- *         or NULL on failure due to invalid dimensions, non-symmetric matrix, non-positive definite matrix,
- *         or memory allocation errors.
+ *         or NULL on failure due to invalid dimensions, a NaN or infinite entry, non-symmetric matrix,
+ *         non-positive definite matrix, or memory allocation errors.
  */
 
 Cholesky *Cholesky_decomposition(double *A, int size) {
@@ -80,6 +80,9 @@ Cholesky *Cholesky_decomposition(double *A, int size) {
 	return NULL;
     }
 
+    if (!lab_all_finite(A, (size_t)size * size, size, __func__))
+        return NULL;
+
     for (int i = 0; i < size; i++) {
         for (int j = i + 1; j < size; j++) {
             if (LAB_NOT_EQUAL(A[i * size + j], A[j * size + i])) {
@@ -89,7 +92,7 @@ Cholesky *Cholesky_decomposition(double *A, int size) {
             }
         }
         if (A[i * size + i] <= 0) {
-            fprintf(stderr, "Matrix is not positive definite.\n");
+            fprintf(stderr, "Error: Matrix is not positive definite in Cholesky_decomposition (A[%d][%d]=%g <= 0).\n", i, i, A[i * size + i]);
             return NULL;
         }
     }
@@ -97,7 +100,7 @@ Cholesky *Cholesky_decomposition(double *A, int size) {
     Cholesky *Cholesky_decomp = create_Cholesky(A, size);
     
     if (!Cholesky_decomp) {
-	fprintf(stderr, "Memory allocation failed for Cholesky structure.\n");
+	fprintf(stderr, "Error: Failed to create Cholesky decomposition structure.\n");
 	return NULL;
     }
 
@@ -112,7 +115,7 @@ Cholesky *Cholesky_decomposition(double *A, int size) {
                 double diag_value = A[j * size + j] - sum;
 		
                 if (diag_value <= 0) {
-                    fprintf(stderr, "Matrix is not positive definite at row %d.\n", j);
+                    fprintf(stderr, "Error: Matrix is not positive definite in Cholesky_decomposition (row %d).\n", j);
                     Cholesky_free(Cholesky_decomp);
                     return NULL;
                 }

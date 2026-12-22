@@ -17,6 +17,7 @@ var LinearAlgebraBasics_8h =
     [ "create_LDLT", "LinearAlgebraBasics_8h.html#a725b6b2a17ae379e310d0f00629a25da", null ],
     [ "create_LU", "LinearAlgebraBasics_8h.html#acf5298e7555b47573be8d1fe056ef476", null ],
     [ "create_QR", "LinearAlgebraBasics_8h.html#ac39bbe14b32561a2a25097701fbe67f8", null ],
+    [ "dot_product", "LinearAlgebraBasics_8h.html#af56b03f18c3acbc139a4d84e0ed6825c", null ],
     [ "forward_substitution", "LinearAlgebraBasics_8h.html#ae84896641166c83b819eb9c4cf9000d6", null ],
     [ "frobenius_norm", "LinearAlgebraBasics_8h.html#ad61c10c1bd0c988b38e58a7e3b15d21d", null ],
     [ "generate_identity_matrix", "LinearAlgebraBasics_8h.html#a83f8e5e3bd6682c07fa62217cf56f35c", null ],
@@ -40,11 +41,11 @@ var LinearAlgebraBasics_8h =
     [ "QR_decomposition", "LinearAlgebraBasics_8h.html#a6754f4559d8bec5abef16e288288af6b", null ],
     [ "QR_decomposition_parallel", "LinearAlgebraBasics_8h.html#aa92f22e6f2eccdd68c7cee48c192002b", null ],
     [ "QR_free", "LinearAlgebraBasics_8h.html#ae266b1eaa592ab695cd19e7ef485ec46", null ],
-    [ "scalar_product", "LinearAlgebraBasics_8h.html#a4f27de4bb570f0a8c6600d9e8a437dc7", null ],
     [ "sequential_matrix_product", "LinearAlgebraBasics_8h.html#a0e55e27347a0ff7830ef1a67836e8450", null ],
     [ "sequential_vector_matrix_product", "LinearAlgebraBasics_8h.html#a99a52647408b2a06b3e6e6067b0888d9", null ],
     [ "solve_LU_system", "LinearAlgebraBasics_8h.html#a1ffd72a697959b35a429a46ca13bc97f", null ],
     [ "vector_norm", "LinearAlgebraBasics_8h.html#adcaeb6a1daa74680eb005e8f241b2895", null ],
     [ "vector_product", "LinearAlgebraBasics_8h.html#adb297e4c3090b7f799045850fa55cd55", null ],
-    [ "vectors_addition", "LinearAlgebraBasics_8h.html#a2d0e981ea7a5e7f5b726ad6d99877b26", null ]
+    [ "vectors_addition", "LinearAlgebraBasics_8h.html#a2d0e981ea7a5e7f5b726ad6d99877b26", null ],
+    [ "vectors_hadamard_product", "LinearAlgebraBasics_8h.html#a63f8155bf2b440655f2861f260a50fce", null ]
 ];

@@ -1,5 +1,5 @@
 var searchData=
 [
-  ['generate_5fidentity_5fmatrix_0',['generate_identity_matrix',['../generate__matrix_8c.html#a83f8e5e3bd6682c07fa62217cf56f35c',1,'generate_identity_matrix(int dimension):&#160;generate_matrix.c'],['../LinearAlgebraBasics_8h.html#a83f8e5e3bd6682c07fa62217cf56f35c',1,'generate_identity_matrix(int dimension):&#160;generate_matrix.c']]],
-  ['generate_5fmatrix_5fdouble_1',['generate_matrix_double',['../generate__matrix_8c.html#a49d0df43249b94d1bbf8becb47fe655b',1,'generate_matrix_double(int rows, int columns):&#160;generate_matrix.c'],['../LinearAlgebraBasics_8h.html#a49d0df43249b94d1bbf8becb47fe655b',1,'generate_matrix_double(int rows, int columns):&#160;generate_matrix.c']]]
+  ['forward_5fsubstitution_0',['forward_substitution',['../LinearAlgebraBasics_8h.html#ae84896641166c83b819eb9c4cf9000d6',1,'forward_substitution(double *L, int d, double *b):&#160;matrix_operations.c'],['../matrix__operations_8c.html#ae84896641166c83b819eb9c4cf9000d6',1,'forward_substitution(double *L, int d, double *b):&#160;matrix_operations.c']]],
+  ['frobenius_5fnorm_1',['frobenius_norm',['../LinearAlgebraBasics_8h.html#ad61c10c1bd0c988b38e58a7e3b15d21d',1,'frobenius_norm(double *A, int rows, int columns):&#160;matrix_operations.c'],['../matrix__operations_8c.html#ad61c10c1bd0c988b38e58a7e3b15d21d',1,'frobenius_norm(double *A, int rows, int columns):&#160;matrix_operations.c']]]
 ];

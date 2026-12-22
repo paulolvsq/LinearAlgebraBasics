@@ -194,7 +194,7 @@ LDLT *create_LDLT(double *A, int size);
  * @param size Dimension of the square matrix A (must be positive).
  *
  * @return Pointer to the LDLT structure containing matrices A, L, D, and Lᵀ on success,
- *         or NULL on failure due to invalid dimensions, non-symmetric matrix,
+ *         or NULL on failure due to invalid dimensions, a NaN or infinite entry, non-symmetric matrix,
  *         singularity detection, or memory allocation errors.
  */
 
@@ -241,8 +241,8 @@ Cholesky *create_Cholesky(double *A, int size);
  * @param size Dimension of the square matrix A (must be positive).
  *
  * @return Pointer to the Cholesky structure containing matrices A, L, and Lᵀ on success,
- *         or NULL on failure due to invalid dimensions, non-symmetric matrix, non-positive definite matrix,
- *         or memory allocation errors.
+ *         or NULL on failure due to invalid dimensions, a NaN or infinite entry, non-symmetric matrix,
+ *         non-positive definite matrix, or memory allocation errors.
  */
 
 Cholesky *Cholesky_decomposition(double *A, int size);
@@ -398,10 +398,11 @@ double *parallel_matrix_product(double *P, int P_rows, int P_columns, double *Q,
 double *vectors_addition(double *X, double *Y, int dimension);
 
 /**
- * @brief Computes the element-wise product of two vectors X and Y.
+ * @brief Computes the element-wise (Hadamard) product of two vectors X and Y.
  *
  * This function calculates the vector result = X .* Y, where .* denotes
- * element-wise multiplication.
+ * element-wise multiplication: result[i] = X[i] * Y[i]. For the scalar
+ * (dot) product, which returns a number, see dot_product.
  *
  * @param X Pointer to the first input vector (size: dimension).
  * @param Y Pointer to the second input vector (size: dimension).
@@ -411,7 +412,23 @@ double *vectors_addition(double *X, double *Y, int dimension);
  *         null pointers, or memory allocation errors.
  */
 
-double *scalar_product(double *X, double *Y, int dimension);
+double *vectors_hadamard_product(double *X, double *Y, int dimension);
+
+/**
+ * @brief Computes the scalar (dot) product of two vectors X and Y.
+ *
+ * This function calculates X . Y = sum of X[i] * Y[i] for i = 0 .. dimension - 1.
+ *
+ * @param X Pointer to the first input vector (size: dimension).
+ * @param Y Pointer to the second input vector (size: dimension).
+ * @param dimension Dimension of the vectors (must be positive).
+ *
+ * @return The dot product on success, or NAN on failure due to invalid dimension
+ *         or null pointers (a dot product can be negative, so -1 is not an error value).
+ *         Test with isnan().
+ */
+
+double dot_product(double *X, double *Y, int dimension);
 
 /**
  * @brief Computes the cross product of two 3-dimensional vectors X and Y.
@@ -558,20 +575,28 @@ double frobenius_norm(double *A, int rows, int columns);
 double matrix_determinant(double *A, int rows, int columns);
 
 /**
- * @brief Computes eigenvalues of a square matrix using QR decomposition with iterative refinement.
+ * @brief Computes the eigenvalues of a square matrix with the shifted QR algorithm.
  *
- * This function uses QR decomposition iteratively until convergence is achieved within
- * a specified tolerance or until reaching a maximum number of iterations. Eigenvalues are extracted from
- * diagonal elements after convergence.
+ * The matrix is copied, then repeatedly replaced by Q^T H Q (one QR step, with
+ * Householder reflections and a Wilkinson shift), which keeps its eigenvalues.
+ * Each time every entry left of the diagonal in the last active row is at most
+ * tol in absolute value, that diagonal entry is an eigenvalue and the row is set
+ * aside (deflation). Singular matrices and eigenvalues of opposite signs (e.g. 1
+ * and -1) are handled.
+ *
+ * Only real eigenvalues can be found: a matrix with complex eigenvalues (e.g. a
+ * rotation) does not converge and gives NULL. The eigenvalues are returned in the
+ * order they appear on the diagonal, not sorted.
  *
  * @param A Pointer to the input square matrix (size: rows x columns).
- * @param rows Number of rows in the input matrix (must be positive).
- * @param columns Number of columns in the input matrix (must be positive).
- * @param max_iter Maximum number of iterations for convergence.
- * @param tol Tolerance for convergence check (must be positive).
+ * @param rows Number of rows in the input matrix (must be positive and equal to columns).
+ * @param columns Number of columns in the input matrix (must be positive and equal to rows).
+ * @param max_iter Maximum total number of QR steps (must not be negative).
+ * @param tol Absolute tolerance below which an entry left of the diagonal counts as zero (must be positive).
  *
- * @return Pointer to an array containing eigenvalues on success, or NULL on failure due to invalid dimensions,
-           null pointers, memory allocation errors, or lack of convergence within max_iter iterations.
+ * @return Pointer to an array of rows eigenvalues on success, or NULL on failure due to invalid dimensions,
+ *         a non-square matrix, a negative max_iter, a non-positive tol, null pointers, a NaN or infinite entry,
+ *         memory allocation errors, or no convergence within max_iter steps (complex eigenvalues, for instance).
  */
 
 double *matrix_eigenvalues(double *A, int rows, int columns, int max_iter, double tol);
@@ -754,7 +779,8 @@ QR *create_QR(double *A, int rows, int columns);
  * @param columns Number of columns in the matrix (must be positive).
  *
  * @return Pointer to the QR structure containing Q and R matrices on success,
- *         or NULL on failure due to invalid dimensions, singular columns, or memory allocation errors.
+ *         or NULL on failure due to invalid dimensions, a NaN or infinite entry, singular columns,
+ *         or memory allocation errors.
  */
 
 QR *QR_decomposition(double *A, int rows, int columns);
@@ -773,7 +799,8 @@ QR *QR_decomposition(double *A, int rows, int columns);
  * @param columns Number of columns in the matrix (must be positive).
  *
  * @return Pointer to the QR structure containing Q and R matrices on success,
- *         or NULL on failure due to invalid dimensions, singular columns, or memory allocation errors.
+ *         or NULL on failure due to invalid dimensions, a NaN or infinite entry, singular columns,
+ *         or memory allocation errors.
  */
 
 QR *QR_decomposition_parallel(double *A, int rows, int columns);

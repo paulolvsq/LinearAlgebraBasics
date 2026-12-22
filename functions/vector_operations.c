@@ -41,10 +41,11 @@ double *vectors_addition(double *X, double *Y, int dimension) {
 }
 
 /**
- * @brief Computes the element-wise product of two vectors X and Y.
+ * @brief Computes the element-wise (Hadamard) product of two vectors X and Y.
  *
  * This function calculates the vector result = X .* Y, where .* denotes
- * element-wise multiplication.
+ * element-wise multiplication: result[i] = X[i] * Y[i]. For the scalar
+ * (dot) product, which returns a number, see dot_product.
  *
  * @param X Pointer to the first input vector (size: dimension).
  * @param Y Pointer to the second input vector (size: dimension).
@@ -54,7 +55,7 @@ double *vectors_addition(double *X, double *Y, int dimension) {
  *         null pointers, or memory allocation errors.
  */
 
-double *scalar_product(double *X, double *Y, int dimension) {
+double *vectors_hadamard_product(double *X, double *Y, int dimension) {
 
     if (dimension <= 0) {
         fprintf(stderr, "Error: Invalid dimension (%d). Must be strictly positive.\n", dimension);
@@ -62,14 +63,14 @@ double *scalar_product(double *X, double *Y, int dimension) {
     }
 
     if (!X || !Y) {
-        fprintf(stderr, "Error: Null pointer detected in scalar_product.\n");
+        fprintf(stderr, "Error: Null pointer detected in vectors_hadamard_product.\n");
         return NULL;
     }
 
     double *vector = malloc(dimension * sizeof(double));
 
     if (!vector) {
-        fprintf(stderr, "Error: Memory allocation failed for scalar_product (dimension=%d).\n", dimension);
+        fprintf(stderr, "Error: Memory allocation failed for vectors_hadamard_product (dimension=%d).\n", dimension);
         return NULL;
     }
     
@@ -77,6 +78,41 @@ double *scalar_product(double *X, double *Y, int dimension) {
 	vector[i] = X[i] * Y[i];
 
     return vector;
+
+}
+
+/**
+ * @brief Computes the scalar (dot) product of two vectors X and Y.
+ *
+ * This function calculates X . Y = sum of X[i] * Y[i] for i = 0 .. dimension - 1.
+ *
+ * @param X Pointer to the first input vector (size: dimension).
+ * @param Y Pointer to the second input vector (size: dimension).
+ * @param dimension Dimension of the vectors (must be positive).
+ *
+ * @return The dot product on success, or NAN on failure due to invalid dimension
+ *         or null pointers (a dot product can be negative, so -1 is not an error value).
+ *         Test with isnan().
+ */
+
+double dot_product(double *X, double *Y, int dimension) {
+
+    if (dimension <= 0) {
+        fprintf(stderr, "Error: Invalid dimension (%d) in dot_product. Must be strictly positive.\n", dimension);
+        return NAN;
+    }
+
+    if (!X || !Y) {
+        fprintf(stderr, "Error: Null pointer detected in dot_product.\n");
+        return NAN;
+    }
+
+    double sum = 0.0;
+
+    for (int i = 0; i < dimension; i++)
+        sum += X[i] * Y[i];
+
+    return sum;
 
 }
 

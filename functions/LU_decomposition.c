@@ -1,4 +1,4 @@
-#include "LinearAlgebraBasics.h"
+#include "lab_internal.h"
 #include <string.h>
 
 /**
@@ -92,12 +92,9 @@ static LU *LU_factorise(double *A, int rows, int columns, int parallel, const ch
     double *U = LU_decomposition->U;
     int *P = LU_decomposition->P;
 
-    for (size_t i = 0; i < size; i++) {
-        if (!isfinite(A[i])) {
-            fprintf(stderr, "Error: Non-finite entry A[%zu][%zu] in %s.\n", i / n, i % n, caller);
-            LU_free(LU_decomposition);
-            return NULL;
-        }
+    if (!lab_all_finite(A, size, n, caller)) {
+        LU_free(LU_decomposition);
+        return NULL;
     }
 
     memcpy(U, A, size * sizeof(double));

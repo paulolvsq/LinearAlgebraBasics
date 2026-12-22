@@ -2,6 +2,7 @@ var dir_35baea09d55bebfe17654fdf4bf061ce =
 [
     [ "Cholesky_decomposition.c", "Cholesky__decomposition_8c.html", "Cholesky__decomposition_8c" ],
     [ "generate_matrix.c", "generate__matrix_8c.html", "generate__matrix_8c" ],
+    [ "lab_internal.h", "lab__internal_8h.html", null ],
     [ "LDLT_decomposition.c", "LDLT__decomposition_8c.html", "LDLT__decomposition_8c" ],
     [ "LinearAlgebraBasics.h", "LinearAlgebraBasics_8h.html", "LinearAlgebraBasics_8h" ],
     [ "LU_decomposition.c", "LU__decomposition_8c.html", "LU__decomposition_8c" ],

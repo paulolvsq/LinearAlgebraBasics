@@ -36,7 +36,7 @@ $(MODE_STAMP):
 	@rm -f .build-*
 	@touch $@
 
-%.o: %.c $(HEADER) $(MODE_STAMP)
+%.o: %.c $(HEADER) lab_internal.h $(MODE_STAMP)
 	$(CC) $(CFLAGS) -c $< -o $@
 
 clean:

@@ -24,7 +24,6 @@ ok   - LDLT_decomposition: LDLT->A is still A
 ok   - parallel_matrix_product: identical to sequential_matrix_product (300 x 300)
 ok   - parallel_vector_matrix_product: identical to sequential_vector_matrix_product
 ##################################### EIGENVALUES #####################################
-Info: matrix_eigenvalues converged in 70 iteration(s).
 ok   - matrix_eigenvalues: sum = trace
 ok   - matrix_eigenvalues: product = determinant
 ##################################### SUMMARY #####################################

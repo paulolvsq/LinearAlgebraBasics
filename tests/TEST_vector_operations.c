@@ -18,16 +18,16 @@ int main() {
 
     free(result_vectors_addition);
 
-    double *result_scalar_product = scalar_product(X, Y, dimension);
+    double *result_hadamard_product = vectors_hadamard_product(X, Y, dimension);
 
     printf("##################################### TEST 2 #####################################\n");
     
     for (int i = 0; i < dimension; i++)
-	printf("%lf\t", result_scalar_product[i]);
+	printf("%lf\t", result_hadamard_product[i]);
 
     printf("\n");
 
-    free(result_scalar_product);
+    free(result_hadamard_product);
 
     double *result_vector_product = vector_product(X, Y);
     
@@ -45,6 +45,12 @@ int main() {
     printf("##################################### TEST 4 #####################################\n");
 
     printf("Norm = %lf\n", norm);
+
+    double dot = dot_product(X, Y, dimension);
+
+    printf("##################################### TEST 5 #####################################\n");
+
+    printf("Dot product = %lf\n", dot);
 
     return 0;
 

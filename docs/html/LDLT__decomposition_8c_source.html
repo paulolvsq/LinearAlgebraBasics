@@ -112,7 +112,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('LDLT__decompos
   <div class="headertitle"><div class="title">LDLT_decomposition.c</div></div>
 </div><!--header-->
 <div class="contents">
-<a href="LDLT__decomposition_8c.html">Go to the documentation of this file.</a><div class="fragment"><div class="line"><a id="l00001" name="l00001"></a><span class="lineno">    1</span><span class="preprocessor">#include &quot;<a class="code" href="LinearAlgebraBasics_8h.html">LinearAlgebraBasics.h</a>&quot;</span></div>
+<a href="LDLT__decomposition_8c.html">Go to the documentation of this file.</a><div class="fragment"><div class="line"><a id="l00001" name="l00001"></a><span class="lineno">    1</span><span class="preprocessor">#include &quot;<a class="code" href="lab__internal_8h.html">lab_internal.h</a>&quot;</span></div>
 <div class="line"><a id="l00002" name="l00002"></a><span class="lineno">    2</span><span class="preprocessor">#include &lt;string.h&gt;</span></div>
 <div class="line"><a id="l00003" name="l00003"></a><span class="lineno">    3</span></div>
 <div class="line"><a id="l00017" name="l00017"></a><span class="lineno">   17</span> </div>
@@ -132,7 +132,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('LDLT__decompos
 <div class="line"><a id="l00030" name="l00030"></a><span class="lineno">   30</span>    <a class="code hl_struct" href="structLDLT.html">LDLT</a> *<a class="code hl_function" href="LDLT__decomposition_8c.html#a3622119e46c48977b2f6585298aef240">LDLT_decomposition</a> = malloc(<span class="keyword">sizeof</span>(<a class="code hl_struct" href="structLDLT.html">LDLT</a>));</div>
 <div class="line"><a id="l00031" name="l00031"></a><span class="lineno">   31</span> </div>
 <div class="line"><a id="l00032" name="l00032"></a><span class="lineno">   32</span>    <span class="keywordflow">if</span> (!<a class="code hl_function" href="LDLT__decomposition_8c.html#a3622119e46c48977b2f6585298aef240">LDLT_decomposition</a>) {</div>
-<div class="line"><a id="l00033" name="l00033"></a><span class="lineno">   33</span>    fprintf(stderr, <span class="stringliteral">&quot;Memory allocation failed for LDLT structure.\n&quot;</span>);</div>
+<div class="line"><a id="l00033" name="l00033"></a><span class="lineno">   33</span>    fprintf(stderr, <span class="stringliteral">&quot;Error: Memory allocation failed for LDLT structure.\n&quot;</span>);</div>
 <div class="line"><a id="l00034" name="l00034"></a><span class="lineno">   34</span>    <span class="keywordflow">return</span> NULL;</div>
 <div class="line"><a id="l00035" name="l00035"></a><span class="lineno">   35</span>    }</div>
 <div class="line"><a id="l00036" name="l00036"></a><span class="lineno">   36</span> </div>
@@ -144,7 +144,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('LDLT__decompos
 <div class="line"><a id="l00042" name="l00042"></a><span class="lineno">   42</span>    <a class="code hl_function" href="LDLT__decomposition_8c.html#a3622119e46c48977b2f6585298aef240">LDLT_decomposition</a>-&gt;<a class="code hl_variable" href="structLDLT.html#a568193135fdc089c3513e8623b7b78a4">L_t</a> = calloc((<span class="keywordtype">size_t</span>)size * size, <span class="keyword">sizeof</span>(<span class="keywordtype">double</span>));</div>
 <div class="line"><a id="l00043" name="l00043"></a><span class="lineno">   43</span> </div>
 <div class="line"><a id="l00044" name="l00044"></a><span class="lineno">   44</span>    <span class="keywordflow">if</span> (!<a class="code hl_function" href="LDLT__decomposition_8c.html#a3622119e46c48977b2f6585298aef240">LDLT_decomposition</a>-&gt;<a class="code hl_variable" href="structLDLT.html#a32c52aa87ce494c055d7757ed0a0334d">A</a> || !<a class="code hl_function" href="LDLT__decomposition_8c.html#a3622119e46c48977b2f6585298aef240">LDLT_decomposition</a>-&gt;<a class="code hl_variable" href="structLDLT.html#a0ed688c6562ea5adadcb43b9f03a6eae">L</a> || !<a class="code hl_function" href="LDLT__decomposition_8c.html#a3622119e46c48977b2f6585298aef240">LDLT_decomposition</a>-&gt;<a class="code hl_variable" href="structLDLT.html#a53aa38236cdc15fdc8871e489b6a74ee">D</a> || !<a class="code hl_function" href="LDLT__decomposition_8c.html#a3622119e46c48977b2f6585298aef240">LDLT_decomposition</a>-&gt;<a class="code hl_variable" href="structLDLT.html#a568193135fdc089c3513e8623b7b78a4">L_t</a>) {</div>
-<div class="line"><a id="l00045" name="l00045"></a><span class="lineno">   45</span>        fprintf(stderr, <span class="stringliteral">&quot;Memory allocation failed for matrices in LDLT structure.\n&quot;</span>);</div>
+<div class="line"><a id="l00045" name="l00045"></a><span class="lineno">   45</span>        fprintf(stderr, <span class="stringliteral">&quot;Error: Memory allocation failed for matrices in LDLT structure.\n&quot;</span>);</div>
 <div class="line"><a id="l00046" name="l00046"></a><span class="lineno">   46</span>        <a class="code hl_function" href="LDLT__decomposition_8c.html#ac304bb97638d7c08f8b3312770890754">LDLT_free</a>(<a class="code hl_function" href="LDLT__decomposition_8c.html#a3622119e46c48977b2f6585298aef240">LDLT_decomposition</a>);</div>
 <div class="line"><a id="l00047" name="l00047"></a><span class="lineno">   47</span>        <span class="keywordflow">return</span> NULL;</div>
 <div class="line"><a id="l00048" name="l00048"></a><span class="lineno">   48</span>    }</div>
@@ -170,91 +170,94 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('LDLT__decompos
 <div class="line"><a id="l00085" name="l00085"></a><span class="lineno">   85</span>        <span class="keywordflow">return</span> NULL;</div>
 <div class="line"><a id="l00086" name="l00086"></a><span class="lineno">   86</span>    }</div>
 <div class="line"><a id="l00087" name="l00087"></a><span class="lineno">   87</span> </div>
-<div class="line"><a id="l00088" name="l00088"></a><span class="lineno">   88</span>    <span class="keywordflow">for</span> (<span class="keywordtype">int</span> i = 0; i &lt; size; i++) {</div>
-<div class="line"><a id="l00089" name="l00089"></a><span class="lineno">   89</span>    <span class="keywordflow">for</span> (<span class="keywordtype">int</span> j = i + 1; j &lt; size; j++) {</div>
-<div class="line"><a id="l00090" name="l00090"></a><span class="lineno">   90</span>        <span class="keywordflow">if</span> (<a class="code hl_define" href="LinearAlgebraBasics_8h.html#a41653dcf454c39aec24fce8198c5f349">LAB_NOT_EQUAL</a>(A[i * size + j], A[j * size + i])) {</div>
-<div class="line"><a id="l00091" name="l00091"></a><span class="lineno">   91</span>        fprintf(stderr, <span class="stringliteral">&quot;Error: Matrix is not symmetric in LDLT_decomposition (A[%d][%d]=%g, A[%d][%d]=%g).\n&quot;</span>,</div>
-<div class="line"><a id="l00092" name="l00092"></a><span class="lineno">   92</span>            i, j, A[i * size + j], j, i, A[j * size + i]);</div>
-<div class="line"><a id="l00093" name="l00093"></a><span class="lineno">   93</span>        <span class="keywordflow">return</span> NULL;</div>
-<div class="line"><a id="l00094" name="l00094"></a><span class="lineno">   94</span>        }</div>
-<div class="line"><a id="l00095" name="l00095"></a><span class="lineno">   95</span>    }</div>
-<div class="line"><a id="l00096" name="l00096"></a><span class="lineno">   96</span>    }</div>
-<div class="line"><a id="l00097" name="l00097"></a><span class="lineno">   97</span> </div>
-<div class="line"><a id="l00098" name="l00098"></a><span class="lineno">   98</span>    <a class="code hl_struct" href="structLDLT.html">LDLT</a> *LDLT_decomp = <a class="code hl_function" href="LDLT__decomposition_8c.html#a725b6b2a17ae379e310d0f00629a25da">create_LDLT</a>(A, size);</div>
-<div class="line"><a id="l00099" name="l00099"></a><span class="lineno">   99</span> </div>
-<div class="line"><a id="l00100" name="l00100"></a><span class="lineno">  100</span>    <span class="keywordflow">if</span> (!LDLT_decomp) {</div>
-<div class="line"><a id="l00101" name="l00101"></a><span class="lineno">  101</span>    fprintf(stderr, <span class="stringliteral">&quot;Memory allocation failed for LDLT structure.\n&quot;</span>);</div>
-<div class="line"><a id="l00102" name="l00102"></a><span class="lineno">  102</span>    <span class="keywordflow">return</span> NULL;</div>
-<div class="line"><a id="l00103" name="l00103"></a><span class="lineno">  103</span>    }</div>
-<div class="line"><a id="l00104" name="l00104"></a><span class="lineno">  104</span> </div>
-<div class="line"><a id="l00105" name="l00105"></a><span class="lineno">  105</span>    <span class="keywordflow">for</span> (<span class="keywordtype">int</span> i = 0; i &lt; size; i++) {</div>
-<div class="line"><a id="l00106" name="l00106"></a><span class="lineno">  106</span>    LDLT_decomp-&gt;<a class="code hl_variable" href="structLDLT.html#a0ed688c6562ea5adadcb43b9f03a6eae">L</a>[i * size + i] = 1.0;</div>
-<div class="line"><a id="l00107" name="l00107"></a><span class="lineno">  107</span>    }</div>
-<div class="line"><a id="l00108" name="l00108"></a><span class="lineno">  108</span> </div>
-<div class="line"><a id="l00109" name="l00109"></a><span class="lineno">  109</span>    </div>
-<div class="line"><a id="l00110" name="l00110"></a><span class="lineno">  110</span>    <span class="keywordflow">for</span> (<span class="keywordtype">int</span> i = 0; i &lt; size; i++) {</div>
-<div class="line"><a id="l00111" name="l00111"></a><span class="lineno">  111</span>    </div>
-<div class="line"><a id="l00112" name="l00112"></a><span class="lineno">  112</span>    <span class="keywordtype">double</span> sum = 0.0;</div>
-<div class="line"><a id="l00113" name="l00113"></a><span class="lineno">  113</span> </div>
-<div class="line"><a id="l00114" name="l00114"></a><span class="lineno">  114</span>    <span class="keywordflow">for</span> (<span class="keywordtype">int</span> k = 0; k &lt; i; k++) {</div>
-<div class="line"><a id="l00115" name="l00115"></a><span class="lineno">  115</span>        sum += LDLT_decomp-&gt;<a class="code hl_variable" href="structLDLT.html#a0ed688c6562ea5adadcb43b9f03a6eae">L</a>[i * size + k] * LDLT_decomp-&gt;<a class="code hl_variable" href="structLDLT.html#a0ed688c6562ea5adadcb43b9f03a6eae">L</a>[i * size + k] * LDLT_decomp-&gt;<a class="code hl_variable" href="structLDLT.html#a53aa38236cdc15fdc8871e489b6a74ee">D</a>[k * size + k];</div>
-<div class="line"><a id="l00116" name="l00116"></a><span class="lineno">  116</span>    }</div>
-<div class="line"><a id="l00117" name="l00117"></a><span class="lineno">  117</span> </div>
-<div class="line"><a id="l00118" name="l00118"></a><span class="lineno">  118</span>    LDLT_decomp-&gt;<a class="code hl_variable" href="structLDLT.html#a53aa38236cdc15fdc8871e489b6a74ee">D</a>[i * size + i] = LDLT_decomp-&gt;<a class="code hl_variable" href="structLDLT.html#a32c52aa87ce494c055d7757ed0a0334d">A</a>[i * size + i] - sum;</div>
-<div class="line"><a id="l00119" name="l00119"></a><span class="lineno">  119</span> </div>
-<div class="line"><a id="l00120" name="l00120"></a><span class="lineno">  120</span>    <span class="keywordflow">if</span> (fabs(LDLT_decomp-&gt;<a class="code hl_variable" href="structLDLT.html#a53aa38236cdc15fdc8871e489b6a74ee">D</a>[i * size + i]) &lt; <a class="code hl_define" href="LinearAlgebraBasics_8h.html#a5a6da53c54bd572f15635b4cc16bd73f">LAB_EPSILON</a>) {</div>
-<div class="line"><a id="l00121" name="l00121"></a><span class="lineno">  121</span>        fprintf(stderr, <span class="stringliteral">&quot;Matrix is nearly singular.\n&quot;</span>);</div>
-<div class="line"><a id="l00122" name="l00122"></a><span class="lineno">  122</span>        <a class="code hl_function" href="LDLT__decomposition_8c.html#ac304bb97638d7c08f8b3312770890754">LDLT_free</a>(LDLT_decomp);</div>
-<div class="line"><a id="l00123" name="l00123"></a><span class="lineno">  123</span>        <span class="keywordflow">return</span> NULL;</div>
-<div class="line"><a id="l00124" name="l00124"></a><span class="lineno">  124</span>    }</div>
-<div class="line"><a id="l00125" name="l00125"></a><span class="lineno">  125</span> </div>
-<div class="line"><a id="l00126" name="l00126"></a><span class="lineno">  126</span>    <span class="keywordflow">for</span> (<span class="keywordtype">int</span> j = i + 1; j &lt; size; j++) {</div>
-<div class="line"><a id="l00127" name="l00127"></a><span class="lineno">  127</span> </div>
-<div class="line"><a id="l00128" name="l00128"></a><span class="lineno">  128</span>        <span class="keywordtype">double</span> sum_j = 0.0;</div>
-<div class="line"><a id="l00129" name="l00129"></a><span class="lineno">  129</span> </div>
-<div class="line"><a id="l00130" name="l00130"></a><span class="lineno">  130</span>        <span class="keywordflow">for</span> (<span class="keywordtype">int</span> k = 0; k &lt; i; k++) {</div>
-<div class="line"><a id="l00131" name="l00131"></a><span class="lineno">  131</span>        sum_j += LDLT_decomp-&gt;<a class="code hl_variable" href="structLDLT.html#a0ed688c6562ea5adadcb43b9f03a6eae">L</a>[j * size + k] * LDLT_decomp-&gt;<a class="code hl_variable" href="structLDLT.html#a0ed688c6562ea5adadcb43b9f03a6eae">L</a>[i * size + k] * LDLT_decomp-&gt;<a class="code hl_variable" href="structLDLT.html#a53aa38236cdc15fdc8871e489b6a74ee">D</a>[k * size + k];</div>
-<div class="line"><a id="l00132" name="l00132"></a><span class="lineno">  132</span>        }</div>
-<div class="line"><a id="l00133" name="l00133"></a><span class="lineno">  133</span> </div>
-<div class="line"><a id="l00134" name="l00134"></a><span class="lineno">  134</span>        LDLT_decomp-&gt;<a class="code hl_variable" href="structLDLT.html#a0ed688c6562ea5adadcb43b9f03a6eae">L</a>[j * size + i] = (LDLT_decomp-&gt;<a class="code hl_variable" href="structLDLT.html#a32c52aa87ce494c055d7757ed0a0334d">A</a>[j * size + i] - sum_j) / LDLT_decomp-&gt;<a class="code hl_variable" href="structLDLT.html#a53aa38236cdc15fdc8871e489b6a74ee">D</a>[i * size + i];</div>
-<div class="line"><a id="l00135" name="l00135"></a><span class="lineno">  135</span> </div>
-<div class="line"><a id="l00136" name="l00136"></a><span class="lineno">  136</span>    }</div>
-<div class="line"><a id="l00137" name="l00137"></a><span class="lineno">  137</span> </div>
-<div class="line"><a id="l00138" name="l00138"></a><span class="lineno">  138</span>    }</div>
-<div class="line"><a id="l00139" name="l00139"></a><span class="lineno">  139</span> </div>
-<div class="line"><a id="l00140" name="l00140"></a><span class="lineno">  140</span>    <span class="keywordflow">for</span> (<span class="keywordtype">int</span> i = 0; i &lt; size; i++) {</div>
-<div class="line"><a id="l00141" name="l00141"></a><span class="lineno">  141</span>    <span class="keywordflow">for</span> (<span class="keywordtype">int</span> j = 0; j &lt; size; j++) {</div>
-<div class="line"><a id="l00142" name="l00142"></a><span class="lineno">  142</span>        LDLT_decomp-&gt;<a class="code hl_variable" href="structLDLT.html#a568193135fdc089c3513e8623b7b78a4">L_t</a>[j * size + i] = LDLT_decomp-&gt;<a class="code hl_variable" href="structLDLT.html#a0ed688c6562ea5adadcb43b9f03a6eae">L</a>[i * size + j];</div>
-<div class="line"><a id="l00143" name="l00143"></a><span class="lineno">  143</span>    }</div>
-<div class="line"><a id="l00144" name="l00144"></a><span class="lineno">  144</span>    }</div>
-<div class="line"><a id="l00145" name="l00145"></a><span class="lineno">  145</span>    </div>
-<div class="line"><a id="l00146" name="l00146"></a><span class="lineno">  146</span>    <span class="keywordflow">return</span> LDLT_decomp;</div>
-<div class="line"><a id="l00147" name="l00147"></a><span class="lineno">  147</span>    </div>
-<div class="line"><a id="l00148" name="l00148"></a><span class="lineno">  148</span>}</div>
+<div class="line"><a id="l00088" name="l00088"></a><span class="lineno">   88</span>    <span class="keywordflow">if</span> (!lab_all_finite(A, (<span class="keywordtype">size_t</span>)size * size, size, __func__))</div>
+<div class="line"><a id="l00089" name="l00089"></a><span class="lineno">   89</span>        <span class="keywordflow">return</span> NULL;</div>
+<div class="line"><a id="l00090" name="l00090"></a><span class="lineno">   90</span> </div>
+<div class="line"><a id="l00091" name="l00091"></a><span class="lineno">   91</span>    <span class="keywordflow">for</span> (<span class="keywordtype">int</span> i = 0; i &lt; size; i++) {</div>
+<div class="line"><a id="l00092" name="l00092"></a><span class="lineno">   92</span>    <span class="keywordflow">for</span> (<span class="keywordtype">int</span> j = i + 1; j &lt; size; j++) {</div>
+<div class="line"><a id="l00093" name="l00093"></a><span class="lineno">   93</span>        <span class="keywordflow">if</span> (<a class="code hl_define" href="LinearAlgebraBasics_8h.html#a41653dcf454c39aec24fce8198c5f349">LAB_NOT_EQUAL</a>(A[i * size + j], A[j * size + i])) {</div>
+<div class="line"><a id="l00094" name="l00094"></a><span class="lineno">   94</span>        fprintf(stderr, <span class="stringliteral">&quot;Error: Matrix is not symmetric in LDLT_decomposition (A[%d][%d]=%g, A[%d][%d]=%g).\n&quot;</span>,</div>
+<div class="line"><a id="l00095" name="l00095"></a><span class="lineno">   95</span>            i, j, A[i * size + j], j, i, A[j * size + i]);</div>
+<div class="line"><a id="l00096" name="l00096"></a><span class="lineno">   96</span>        <span class="keywordflow">return</span> NULL;</div>
+<div class="line"><a id="l00097" name="l00097"></a><span class="lineno">   97</span>        }</div>
+<div class="line"><a id="l00098" name="l00098"></a><span class="lineno">   98</span>    }</div>
+<div class="line"><a id="l00099" name="l00099"></a><span class="lineno">   99</span>    }</div>
+<div class="line"><a id="l00100" name="l00100"></a><span class="lineno">  100</span> </div>
+<div class="line"><a id="l00101" name="l00101"></a><span class="lineno">  101</span>    <a class="code hl_struct" href="structLDLT.html">LDLT</a> *LDLT_decomp = <a class="code hl_function" href="LDLT__decomposition_8c.html#a725b6b2a17ae379e310d0f00629a25da">create_LDLT</a>(A, size);</div>
+<div class="line"><a id="l00102" name="l00102"></a><span class="lineno">  102</span> </div>
+<div class="line"><a id="l00103" name="l00103"></a><span class="lineno">  103</span>    <span class="keywordflow">if</span> (!LDLT_decomp) {</div>
+<div class="line"><a id="l00104" name="l00104"></a><span class="lineno">  104</span>    fprintf(stderr, <span class="stringliteral">&quot;Error: Failed to create LDLT decomposition structure.\n&quot;</span>);</div>
+<div class="line"><a id="l00105" name="l00105"></a><span class="lineno">  105</span>    <span class="keywordflow">return</span> NULL;</div>
+<div class="line"><a id="l00106" name="l00106"></a><span class="lineno">  106</span>    }</div>
+<div class="line"><a id="l00107" name="l00107"></a><span class="lineno">  107</span> </div>
+<div class="line"><a id="l00108" name="l00108"></a><span class="lineno">  108</span>    <span class="keywordflow">for</span> (<span class="keywordtype">int</span> i = 0; i &lt; size; i++) {</div>
+<div class="line"><a id="l00109" name="l00109"></a><span class="lineno">  109</span>    LDLT_decomp-&gt;<a class="code hl_variable" href="structLDLT.html#a0ed688c6562ea5adadcb43b9f03a6eae">L</a>[i * size + i] = 1.0;</div>
+<div class="line"><a id="l00110" name="l00110"></a><span class="lineno">  110</span>    }</div>
+<div class="line"><a id="l00111" name="l00111"></a><span class="lineno">  111</span> </div>
+<div class="line"><a id="l00112" name="l00112"></a><span class="lineno">  112</span>    </div>
+<div class="line"><a id="l00113" name="l00113"></a><span class="lineno">  113</span>    <span class="keywordflow">for</span> (<span class="keywordtype">int</span> i = 0; i &lt; size; i++) {</div>
+<div class="line"><a id="l00114" name="l00114"></a><span class="lineno">  114</span>    </div>
+<div class="line"><a id="l00115" name="l00115"></a><span class="lineno">  115</span>    <span class="keywordtype">double</span> sum = 0.0;</div>
+<div class="line"><a id="l00116" name="l00116"></a><span class="lineno">  116</span> </div>
+<div class="line"><a id="l00117" name="l00117"></a><span class="lineno">  117</span>    <span class="keywordflow">for</span> (<span class="keywordtype">int</span> k = 0; k &lt; i; k++) {</div>
+<div class="line"><a id="l00118" name="l00118"></a><span class="lineno">  118</span>        sum += LDLT_decomp-&gt;<a class="code hl_variable" href="structLDLT.html#a0ed688c6562ea5adadcb43b9f03a6eae">L</a>[i * size + k] * LDLT_decomp-&gt;<a class="code hl_variable" href="structLDLT.html#a0ed688c6562ea5adadcb43b9f03a6eae">L</a>[i * size + k] * LDLT_decomp-&gt;<a class="code hl_variable" href="structLDLT.html#a53aa38236cdc15fdc8871e489b6a74ee">D</a>[k * size + k];</div>
+<div class="line"><a id="l00119" name="l00119"></a><span class="lineno">  119</span>    }</div>
+<div class="line"><a id="l00120" name="l00120"></a><span class="lineno">  120</span> </div>
+<div class="line"><a id="l00121" name="l00121"></a><span class="lineno">  121</span>    LDLT_decomp-&gt;<a class="code hl_variable" href="structLDLT.html#a53aa38236cdc15fdc8871e489b6a74ee">D</a>[i * size + i] = LDLT_decomp-&gt;<a class="code hl_variable" href="structLDLT.html#a32c52aa87ce494c055d7757ed0a0334d">A</a>[i * size + i] - sum;</div>
+<div class="line"><a id="l00122" name="l00122"></a><span class="lineno">  122</span> </div>
+<div class="line"><a id="l00123" name="l00123"></a><span class="lineno">  123</span>    <span class="keywordflow">if</span> (fabs(LDLT_decomp-&gt;<a class="code hl_variable" href="structLDLT.html#a53aa38236cdc15fdc8871e489b6a74ee">D</a>[i * size + i]) &lt; <a class="code hl_define" href="LinearAlgebraBasics_8h.html#a5a6da53c54bd572f15635b4cc16bd73f">LAB_EPSILON</a>) {</div>
+<div class="line"><a id="l00124" name="l00124"></a><span class="lineno">  124</span>        fprintf(stderr, <span class="stringliteral">&quot;Error: Matrix is nearly singular in LDLT_decomposition (D[%d][%d] below LAB_EPSILON).\n&quot;</span>, i, i);</div>
+<div class="line"><a id="l00125" name="l00125"></a><span class="lineno">  125</span>        <a class="code hl_function" href="LDLT__decomposition_8c.html#ac304bb97638d7c08f8b3312770890754">LDLT_free</a>(LDLT_decomp);</div>
+<div class="line"><a id="l00126" name="l00126"></a><span class="lineno">  126</span>        <span class="keywordflow">return</span> NULL;</div>
+<div class="line"><a id="l00127" name="l00127"></a><span class="lineno">  127</span>    }</div>
+<div class="line"><a id="l00128" name="l00128"></a><span class="lineno">  128</span> </div>
+<div class="line"><a id="l00129" name="l00129"></a><span class="lineno">  129</span>    <span class="keywordflow">for</span> (<span class="keywordtype">int</span> j = i + 1; j &lt; size; j++) {</div>
+<div class="line"><a id="l00130" name="l00130"></a><span class="lineno">  130</span> </div>
+<div class="line"><a id="l00131" name="l00131"></a><span class="lineno">  131</span>        <span class="keywordtype">double</span> sum_j = 0.0;</div>
+<div class="line"><a id="l00132" name="l00132"></a><span class="lineno">  132</span> </div>
+<div class="line"><a id="l00133" name="l00133"></a><span class="lineno">  133</span>        <span class="keywordflow">for</span> (<span class="keywordtype">int</span> k = 0; k &lt; i; k++) {</div>
+<div class="line"><a id="l00134" name="l00134"></a><span class="lineno">  134</span>        sum_j += LDLT_decomp-&gt;<a class="code hl_variable" href="structLDLT.html#a0ed688c6562ea5adadcb43b9f03a6eae">L</a>[j * size + k] * LDLT_decomp-&gt;<a class="code hl_variable" href="structLDLT.html#a0ed688c6562ea5adadcb43b9f03a6eae">L</a>[i * size + k] * LDLT_decomp-&gt;<a class="code hl_variable" href="structLDLT.html#a53aa38236cdc15fdc8871e489b6a74ee">D</a>[k * size + k];</div>
+<div class="line"><a id="l00135" name="l00135"></a><span class="lineno">  135</span>        }</div>
+<div class="line"><a id="l00136" name="l00136"></a><span class="lineno">  136</span> </div>
+<div class="line"><a id="l00137" name="l00137"></a><span class="lineno">  137</span>        LDLT_decomp-&gt;<a class="code hl_variable" href="structLDLT.html#a0ed688c6562ea5adadcb43b9f03a6eae">L</a>[j * size + i] = (LDLT_decomp-&gt;<a class="code hl_variable" href="structLDLT.html#a32c52aa87ce494c055d7757ed0a0334d">A</a>[j * size + i] - sum_j) / LDLT_decomp-&gt;<a class="code hl_variable" href="structLDLT.html#a53aa38236cdc15fdc8871e489b6a74ee">D</a>[i * size + i];</div>
+<div class="line"><a id="l00138" name="l00138"></a><span class="lineno">  138</span> </div>
+<div class="line"><a id="l00139" name="l00139"></a><span class="lineno">  139</span>    }</div>
+<div class="line"><a id="l00140" name="l00140"></a><span class="lineno">  140</span> </div>
+<div class="line"><a id="l00141" name="l00141"></a><span class="lineno">  141</span>    }</div>
+<div class="line"><a id="l00142" name="l00142"></a><span class="lineno">  142</span> </div>
+<div class="line"><a id="l00143" name="l00143"></a><span class="lineno">  143</span>    <span class="keywordflow">for</span> (<span class="keywordtype">int</span> i = 0; i &lt; size; i++) {</div>
+<div class="line"><a id="l00144" name="l00144"></a><span class="lineno">  144</span>    <span class="keywordflow">for</span> (<span class="keywordtype">int</span> j = 0; j &lt; size; j++) {</div>
+<div class="line"><a id="l00145" name="l00145"></a><span class="lineno">  145</span>        LDLT_decomp-&gt;<a class="code hl_variable" href="structLDLT.html#a568193135fdc089c3513e8623b7b78a4">L_t</a>[j * size + i] = LDLT_decomp-&gt;<a class="code hl_variable" href="structLDLT.html#a0ed688c6562ea5adadcb43b9f03a6eae">L</a>[i * size + j];</div>
+<div class="line"><a id="l00146" name="l00146"></a><span class="lineno">  146</span>    }</div>
+<div class="line"><a id="l00147" name="l00147"></a><span class="lineno">  147</span>    }</div>
+<div class="line"><a id="l00148" name="l00148"></a><span class="lineno">  148</span>    </div>
+<div class="line"><a id="l00149" name="l00149"></a><span class="lineno">  149</span>    <span class="keywordflow">return</span> LDLT_decomp;</div>
+<div class="line"><a id="l00150" name="l00150"></a><span class="lineno">  150</span>    </div>
+<div class="line"><a id="l00151" name="l00151"></a><span class="lineno">  151</span>}</div>
 </div>
-<div class="line"><a id="l00149" name="l00149"></a><span class="lineno">  149</span></div>
-<div class="line"><a id="l00158" name="l00158"></a><span class="lineno">  158</span> </div>
-<div class="foldopen" id="foldopen00159" data-start="{" data-end="}">
-<div class="line"><a id="l00159" name="l00159"></a><span class="lineno"><a class="line" href="LDLT__decomposition_8c.html#ac304bb97638d7c08f8b3312770890754">  159</a></span><span class="keywordtype">void</span> <a class="code hl_function" href="LDLT__decomposition_8c.html#ac304bb97638d7c08f8b3312770890754">LDLT_free</a>(<a class="code hl_struct" href="structLDLT.html">LDLT</a> *<a class="code hl_function" href="LDLT__decomposition_8c.html#a3622119e46c48977b2f6585298aef240">LDLT_decomposition</a>) {</div>
-<div class="line"><a id="l00160" name="l00160"></a><span class="lineno">  160</span> </div>
-<div class="line"><a id="l00161" name="l00161"></a><span class="lineno">  161</span>    <span class="keywordflow">if</span> (!<a class="code hl_function" href="LDLT__decomposition_8c.html#a3622119e46c48977b2f6585298aef240">LDLT_decomposition</a>) <span class="keywordflow">return</span>;</div>
-<div class="line"><a id="l00162" name="l00162"></a><span class="lineno">  162</span> </div>
-<div class="line"><a id="l00163" name="l00163"></a><span class="lineno">  163</span>    free(<a class="code hl_function" href="LDLT__decomposition_8c.html#a3622119e46c48977b2f6585298aef240">LDLT_decomposition</a>-&gt;<a class="code hl_variable" href="structLDLT.html#a32c52aa87ce494c055d7757ed0a0334d">A</a>);</div>
-<div class="line"><a id="l00164" name="l00164"></a><span class="lineno">  164</span>    free(<a class="code hl_function" href="LDLT__decomposition_8c.html#a3622119e46c48977b2f6585298aef240">LDLT_decomposition</a>-&gt;<a class="code hl_variable" href="structLDLT.html#a0ed688c6562ea5adadcb43b9f03a6eae">L</a>);</div>
-<div class="line"><a id="l00165" name="l00165"></a><span class="lineno">  165</span>    free(<a class="code hl_function" href="LDLT__decomposition_8c.html#a3622119e46c48977b2f6585298aef240">LDLT_decomposition</a>-&gt;<a class="code hl_variable" href="structLDLT.html#a568193135fdc089c3513e8623b7b78a4">L_t</a>);</div>
-<div class="line"><a id="l00166" name="l00166"></a><span class="lineno">  166</span>    free(<a class="code hl_function" href="LDLT__decomposition_8c.html#a3622119e46c48977b2f6585298aef240">LDLT_decomposition</a>-&gt;<a class="code hl_variable" href="structLDLT.html#a53aa38236cdc15fdc8871e489b6a74ee">D</a>);</div>
-<div class="line"><a id="l00167" name="l00167"></a><span class="lineno">  167</span>    </div>
-<div class="line"><a id="l00168" name="l00168"></a><span class="lineno">  168</span>    free(<a class="code hl_function" href="LDLT__decomposition_8c.html#a3622119e46c48977b2f6585298aef240">LDLT_decomposition</a>);</div>
-<div class="line"><a id="l00169" name="l00169"></a><span class="lineno">  169</span> </div>
-<div class="line"><a id="l00170" name="l00170"></a><span class="lineno">  170</span>}</div>
+<div class="line"><a id="l00152" name="l00152"></a><span class="lineno">  152</span></div>
+<div class="line"><a id="l00161" name="l00161"></a><span class="lineno">  161</span> </div>
+<div class="foldopen" id="foldopen00162" data-start="{" data-end="}">
+<div class="line"><a id="l00162" name="l00162"></a><span class="lineno"><a class="line" href="LDLT__decomposition_8c.html#ac304bb97638d7c08f8b3312770890754">  162</a></span><span class="keywordtype">void</span> <a class="code hl_function" href="LDLT__decomposition_8c.html#ac304bb97638d7c08f8b3312770890754">LDLT_free</a>(<a class="code hl_struct" href="structLDLT.html">LDLT</a> *<a class="code hl_function" href="LDLT__decomposition_8c.html#a3622119e46c48977b2f6585298aef240">LDLT_decomposition</a>) {</div>
+<div class="line"><a id="l00163" name="l00163"></a><span class="lineno">  163</span> </div>
+<div class="line"><a id="l00164" name="l00164"></a><span class="lineno">  164</span>    <span class="keywordflow">if</span> (!<a class="code hl_function" href="LDLT__decomposition_8c.html#a3622119e46c48977b2f6585298aef240">LDLT_decomposition</a>) <span class="keywordflow">return</span>;</div>
+<div class="line"><a id="l00165" name="l00165"></a><span class="lineno">  165</span> </div>
+<div class="line"><a id="l00166" name="l00166"></a><span class="lineno">  166</span>    free(<a class="code hl_function" href="LDLT__decomposition_8c.html#a3622119e46c48977b2f6585298aef240">LDLT_decomposition</a>-&gt;<a class="code hl_variable" href="structLDLT.html#a32c52aa87ce494c055d7757ed0a0334d">A</a>);</div>
+<div class="line"><a id="l00167" name="l00167"></a><span class="lineno">  167</span>    free(<a class="code hl_function" href="LDLT__decomposition_8c.html#a3622119e46c48977b2f6585298aef240">LDLT_decomposition</a>-&gt;<a class="code hl_variable" href="structLDLT.html#a0ed688c6562ea5adadcb43b9f03a6eae">L</a>);</div>
+<div class="line"><a id="l00168" name="l00168"></a><span class="lineno">  168</span>    free(<a class="code hl_function" href="LDLT__decomposition_8c.html#a3622119e46c48977b2f6585298aef240">LDLT_decomposition</a>-&gt;<a class="code hl_variable" href="structLDLT.html#a568193135fdc089c3513e8623b7b78a4">L_t</a>);</div>
+<div class="line"><a id="l00169" name="l00169"></a><span class="lineno">  169</span>    free(<a class="code hl_function" href="LDLT__decomposition_8c.html#a3622119e46c48977b2f6585298aef240">LDLT_decomposition</a>-&gt;<a class="code hl_variable" href="structLDLT.html#a53aa38236cdc15fdc8871e489b6a74ee">D</a>);</div>
+<div class="line"><a id="l00170" name="l00170"></a><span class="lineno">  170</span>    </div>
+<div class="line"><a id="l00171" name="l00171"></a><span class="lineno">  171</span>    free(<a class="code hl_function" href="LDLT__decomposition_8c.html#a3622119e46c48977b2f6585298aef240">LDLT_decomposition</a>);</div>
+<div class="line"><a id="l00172" name="l00172"></a><span class="lineno">  172</span> </div>
+<div class="line"><a id="l00173" name="l00173"></a><span class="lineno">  173</span>}</div>
 </div>
-<div class="line"><a id="l00171" name="l00171"></a><span class="lineno">  171</span> </div>
+<div class="line"><a id="l00174" name="l00174"></a><span class="lineno">  174</span> </div>
 <div class="ttc" id="aLDLT__decomposition_8c_html_a3622119e46c48977b2f6585298aef240"><div class="ttname"><a href="LDLT__decomposition_8c.html#a3622119e46c48977b2f6585298aef240">LDLT_decomposition</a></div><div class="ttdeci">LDLT * LDLT_decomposition(double *A, int size)</div><div class="ttdoc">Performs LDLT decomposition on a symmetric square matrix.</div><div class="ttdef"><b>Definition</b> <a href="#l00076">LDLT_decomposition.c:76</a></div></div>
 <div class="ttc" id="aLDLT__decomposition_8c_html_a725b6b2a17ae379e310d0f00629a25da"><div class="ttname"><a href="LDLT__decomposition_8c.html#a725b6b2a17ae379e310d0f00629a25da">create_LDLT</a></div><div class="ttdeci">LDLT * create_LDLT(double *A, int size)</div><div class="ttdoc">Allocates and initializes an LDLT decomposition structure.</div><div class="ttdef"><b>Definition</b> <a href="#l00018">LDLT_decomposition.c:18</a></div></div>
-<div class="ttc" id="aLDLT__decomposition_8c_html_ac304bb97638d7c08f8b3312770890754"><div class="ttname"><a href="LDLT__decomposition_8c.html#ac304bb97638d7c08f8b3312770890754">LDLT_free</a></div><div class="ttdeci">void LDLT_free(LDLT *LDLT_decomposition)</div><div class="ttdoc">Frees all memory associated with an LDLT decomposition structure.</div><div class="ttdef"><b>Definition</b> <a href="#l00159">LDLT_decomposition.c:159</a></div></div>
-<div class="ttc" id="aLinearAlgebraBasics_8h_html"><div class="ttname"><a href="LinearAlgebraBasics_8h.html">LinearAlgebraBasics.h</a></div></div>
+<div class="ttc" id="aLDLT__decomposition_8c_html_ac304bb97638d7c08f8b3312770890754"><div class="ttname"><a href="LDLT__decomposition_8c.html#ac304bb97638d7c08f8b3312770890754">LDLT_free</a></div><div class="ttdeci">void LDLT_free(LDLT *LDLT_decomposition)</div><div class="ttdoc">Frees all memory associated with an LDLT decomposition structure.</div><div class="ttdef"><b>Definition</b> <a href="#l00162">LDLT_decomposition.c:162</a></div></div>
 <div class="ttc" id="aLinearAlgebraBasics_8h_html_a41653dcf454c39aec24fce8198c5f349"><div class="ttname"><a href="LinearAlgebraBasics_8h.html#a41653dcf454c39aec24fce8198c5f349">LAB_NOT_EQUAL</a></div><div class="ttdeci">#define LAB_NOT_EQUAL(a, b)</div><div class="ttdoc">Non-zero when a and b differ by more than LAB_EPSILON relative to their magnitude (absolute below 1),...</div><div class="ttdef"><b>Definition</b> <a href="LinearAlgebraBasics_8h_source.html#l00028">LinearAlgebraBasics.h:28</a></div></div>
 <div class="ttc" id="aLinearAlgebraBasics_8h_html_a5a6da53c54bd572f15635b4cc16bd73f"><div class="ttname"><a href="LinearAlgebraBasics_8h.html#a5a6da53c54bd572f15635b4cc16bd73f">LAB_EPSILON</a></div><div class="ttdeci">#define LAB_EPSILON</div><div class="ttdoc">Absolute tolerance below which a pivot, a diagonal entry or a squared column norm is treated as zero ...</div><div class="ttdef"><b>Definition</b> <a href="LinearAlgebraBasics_8h_source.html#l00020">LinearAlgebraBasics.h:20</a></div></div>
+<div class="ttc" id="alab__internal_8h_html"><div class="ttname"><a href="lab__internal_8h.html">lab_internal.h</a></div></div>
 <div class="ttc" id="astructLDLT_html"><div class="ttname"><a href="structLDLT.html">LDLT</a></div><div class="ttdoc">Represents the LDLT decomposition of a symmetric square matrix.</div><div class="ttdef"><b>Definition</b> <a href="LinearAlgebraBasics_8h_source.html#l00152">LinearAlgebraBasics.h:152</a></div></div>
 <div class="ttc" id="astructLDLT_html_a0ed688c6562ea5adadcb43b9f03a6eae"><div class="ttname"><a href="structLDLT.html#a0ed688c6562ea5adadcb43b9f03a6eae">LDLT::L</a></div><div class="ttdeci">double * L</div><div class="ttdef"><b>Definition</b> <a href="LinearAlgebraBasics_8h_source.html#l00157">LinearAlgebraBasics.h:157</a></div></div>
 <div class="ttc" id="astructLDLT_html_a32c52aa87ce494c055d7757ed0a0334d"><div class="ttname"><a href="structLDLT.html#a32c52aa87ce494c055d7757ed0a0334d">LDLT::A</a></div><div class="ttdeci">double * A</div><div class="ttdef"><b>Definition</b> <a href="LinearAlgebraBasics_8h_source.html#l00156">LinearAlgebraBasics.h:156</a></div></div>

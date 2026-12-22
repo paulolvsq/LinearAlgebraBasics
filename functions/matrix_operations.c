@@ -1,4 +1,4 @@
-#include "LinearAlgebraBasics.h"
+#include "lab_internal.h"
 #include <string.h>
 
 // ASSERTION : THE USER WILL ALWAYS GIVE MATRICES OF THE RIGHT SIZE AS INPUT
@@ -338,36 +338,143 @@ int has_converged(double *H, int n, double tol) {
 		 
 }
 
+/*
+ * One shifted QR step on the leading k x k block B of H (row stride n):
+ * B - mu I = Q R with Householder reflections, then B <- R Q + mu I = Q^T B Q.
+ * Unlike Gram-Schmidt, Householder reflections keep Q orthogonal when B - mu I
+ * is singular, which is exactly what happens when mu is an eigenvalue.
+ * V is a workspace of at least k x k values for the reflection vectors.
+ */
+
+static void shifted_QR_step(double *H, int n, int k, double mu, double *V) {
+
+    for (int i = 0; i < k; i++)
+        H[i * n + i] -= mu;
+
+    /* B <- Q^T B = R: reflection j zeroes column j below the diagonal. */
+    for (int j = 0; j < k - 1; j++) {
+
+        double *v = V + (size_t)j * k;
+        double norm = 0.0;
+
+        for (int i = j; i < k; i++) {
+            v[i] = H[i * n + j];
+            norm += v[i] * v[i];
+        }
+
+        norm = sqrt(norm);
+        v[j] += (v[j] > 0.0) ? norm : -norm;   /* sign chosen to avoid cancellation */
+
+        double v_norm = 0.0;
+
+        for (int i = j; i < k; i++)
+            v_norm += v[i] * v[i];
+
+        if (v_norm == 0.0)
+            continue;                          /* column already zero: v = 0, no reflection */
+
+        v_norm = sqrt(v_norm);
+
+        for (int i = j; i < k; i++)
+            v[i] /= v_norm;
+
+        for (int c = j; c < k; c++) {
+            double dot = 0.0;
+            for (int i = j; i < k; i++)
+                dot += v[i] * H[i * n + c];
+            for (int i = j; i < k; i++)
+                H[i * n + c] -= 2.0 * dot * v[i];
+        }
+
+    }
+
+    /* B <- R Q, applying the same reflections from the right. */
+    for (int j = 0; j < k - 1; j++) {
+
+        double *v = V + (size_t)j * k;
+
+        for (int r = 0; r < k; r++) {
+            double dot = 0.0;
+            for (int i = j; i < k; i++)
+                dot += H[r * n + i] * v[i];
+            for (int i = j; i < k; i++)
+                H[r * n + i] -= 2.0 * dot * v[i];
+        }
+
+    }
+
+    for (int i = 0; i < k; i++)
+        H[i * n + i] += mu;
+
+}
+
+/*
+ * Wilkinson shift: the eigenvalue of the trailing 2 x 2 block of the leading
+ * (m + 1) x (m + 1) block of H that is closer to H[m][m]. If that 2 x 2 block has
+ * complex eigenvalues, falls back to H[m][m].
+ */
+
+static double wilkinson_shift(const double *H, int n, int m) {
+
+    double a = H[(m - 1) * n + (m - 1)], b = H[(m - 1) * n + m];
+    double c = H[m * n + (m - 1)], d = H[m * n + m];
+    double half = (a - d) / 2.0;
+    double discriminant = half * half + b * c;
+
+    if (discriminant < 0.0)
+        return d;
+
+    /* d + half - sign(half) * sqrt(discriminant), written without cancellation. */
+    double denominator = half + (half >= 0.0 ? sqrt(discriminant) : -sqrt(discriminant));
+
+    return denominator == 0.0 ? d : d - b * c / denominator;
+
+}
+
 /**
- * @brief Computes eigenvalues of a square matrix using QR decomposition with iterative refinement.
+ * @brief Computes the eigenvalues of a square matrix with the shifted QR algorithm.
  *
- * This function uses QR decomposition iteratively until convergence is achieved within
- * a specified tolerance or until reaching a maximum number of iterations. Eigenvalues are extracted from
- * diagonal elements after convergence.
+ * The matrix is copied, then repeatedly replaced by Q^T H Q (one QR step, with
+ * Householder reflections and a Wilkinson shift), which keeps its eigenvalues.
+ * Each time every entry left of the diagonal in the last active row is at most
+ * tol in absolute value, that diagonal entry is an eigenvalue and the row is set
+ * aside (deflation). Singular matrices and eigenvalues of opposite signs (e.g. 1
+ * and -1) are handled.
+ *
+ * Only real eigenvalues can be found: a matrix with complex eigenvalues (e.g. a
+ * rotation) does not converge and gives NULL. The eigenvalues are returned in the
+ * order they appear on the diagonal, not sorted.
  *
  * @param A Pointer to the input square matrix (size: rows x columns).
- * @param rows Number of rows in the input matrix (must be positive).
- * @param columns Number of columns in the input matrix (must be positive).
- * @param max_iter Maximum number of iterations for convergence.
- * @param tol Tolerance for convergence check (must be positive).
+ * @param rows Number of rows in the input matrix (must be positive and equal to columns).
+ * @param columns Number of columns in the input matrix (must be positive and equal to rows).
+ * @param max_iter Maximum total number of QR steps (must not be negative).
+ * @param tol Absolute tolerance below which an entry left of the diagonal counts as zero (must be positive).
  *
- * @return Pointer to an array containing eigenvalues on success, or NULL on failure due to invalid dimensions,
-           null pointers, memory allocation errors, or lack of convergence within max_iter iterations.
+ * @return Pointer to an array of rows eigenvalues on success, or NULL on failure due to invalid dimensions,
+ *         a non-square matrix, a negative max_iter, a non-positive tol, null pointers, a NaN or infinite entry,
+ *         memory allocation errors, or no convergence within max_iter steps (complex eigenvalues, for instance).
  */
 
 double *matrix_eigenvalues(double *A, int rows, int columns, int max_iter, double tol) {
-
-    // A (rows * columns) ||| Q (rows * rows) ||| R (rows * columns)
-    // A (m * n) ||| Q (m * m) ||| R (m * n)
-    // m > n with rank(A) = n
 
     if (rows <= 0 || columns <= 0) {
         fprintf(stderr, "Error: Invalid dimensions for eigenvalue computation (rows=%d, columns=%d). Both must be strictly positive.\n", rows, columns);
         return NULL;
     }
 
-    if (tol <= 0) {
-        fprintf(stderr, "Error: Invalid tolerance (%f). Must be strictly positive.\n", tol);
+    if (rows != columns) {
+        fprintf(stderr, "Error: Matrix must be square for eigenvalue computation (rows=%d, columns=%d).\n", rows, columns);
+        return NULL;
+    }
+
+    if (max_iter < 0) {
+        fprintf(stderr, "Error: Invalid maximum number of iterations (%d) in matrix_eigenvalues. Must not be negative.\n", max_iter);
+        return NULL;
+    }
+
+    if (!(tol > 0.0)) {
+        fprintf(stderr, "Error: Invalid tolerance (%g) in matrix_eigenvalues. Must be strictly positive.\n", tol);
         return NULL;
     }
 
@@ -376,72 +483,69 @@ double *matrix_eigenvalues(double *A, int rows, int columns, int max_iter, doubl
         return NULL;
     }
 
-    if (rows != columns) {
-        fprintf(stderr, "Error: Matrix must be square for eigenvalue computation.\n");
+    int n = rows;
+    size_t size = (size_t)n * n;
+
+    if (!lab_all_finite(A, size, n, __func__))
+        return NULL;
+
+    double *H = malloc(size * sizeof(double));
+    double *V = malloc(size * sizeof(double));
+    double *eigenvalues = malloc(n * sizeof(double));
+
+    if (!H || !V || !eigenvalues) {
+        fprintf(stderr, "Error: Memory allocation failed in matrix_eigenvalues.\n");
+        free(H);
+        free(V);
+        free(eigenvalues);
         return NULL;
     }
-    
-    double *H = malloc((size_t)rows * columns * sizeof(double));
 
-    if (!H) {
-        fprintf(stderr, "Error: Memory allocation failed for intermediate matrix H.\n");
-        return NULL;
-    }
-    
-    memcpy(H, A, (size_t)rows * columns * sizeof(double));
+    memcpy(H, A, size * sizeof(double));
 
-    int iter = 0;
-    
-    while (iter < max_iter && !has_converged(H, rows, tol)) {
+    int iter = 0, since_deflation = 0;
+    int m = n - 1;                  /* last row of the active block H[0..m][0..m] */
 
-	QR *QR_H = QR_decomposition(H, rows, columns);
+    while (m > 0) {
 
-	if (!QR_H) {
-            fprintf(stderr, "Error: QR decomposition failed during eigenvalue computation.\n");
+        double largest = 0.0;       /* largest |H[m][j]|, j < m */
+
+        for (int j = 0; j < m; j++)
+            largest = fmax(largest, fabs(H[m * n + j]));
+
+        if (largest <= tol) {
+            m--;                    /* H[m][m] is an eigenvalue */
+            since_deflation = 0;
+            continue;
+        }
+
+        if (iter >= max_iter) {
+            fprintf(stderr, "Error: No convergence after %d iteration(s) in matrix_eigenvalues (complex eigenvalues?).\n", max_iter);
             free(H);
+            free(V);
+            free(eigenvalues);
             return NULL;
         }
 
-	for (int i = 0; i < rows; i++) {
-            for (int j = 0; j < columns; j++) {
-		double sum = 0.0;
-                for (int k = 0; k < columns; k++) {
-                    sum += QR_H->R[i * columns + k] * QR_H->Q[k * columns + j];
-                }
-	        H[i * columns + j] = sum;
-            }
-        }
+        /* Every 10 steps without deflation, an exceptional shift breaks a possible cycle. */
+        double mu = (since_deflation > 0 && since_deflation % 10 == 0)
+            ? H[m * n + m] + 0.75 * largest
+            : wilkinson_shift(H, n, m);
 
-	QR_free(QR_H);
-	
-	iter++;
-	
+        shifted_QR_step(H, n, m + 1, mu, V);
+        iter++;
+        since_deflation++;
+
     }
 
-    if (has_converged(H, rows, tol) != 1) {
-        fprintf(stderr, "Error: No convergence after %d iteration(s) in matrix_eigenvalues.\n", max_iter);
-        free(H);
-        return NULL;
-    }
-    
-    double *eigenvalues = malloc(rows * sizeof(double));
-
-    if (!eigenvalues) {
-	fprintf(stderr, "Allocation failed for eigenvalues.\n");
-	free(H);
-	return NULL;
-    }
-    
-    for (int i = 0; i < rows; i++) {
-        eigenvalues[i] = H[i * rows + i];
-    }
-    
-    fprintf(stderr, "Info: matrix_eigenvalues converged in %d iteration(s).\n", iter);
+    for (int i = 0; i < n; i++)
+        eigenvalues[i] = H[i * n + i];
 
     free(H);
-    
+    free(V);
+
     return eigenvalues;
-    
+
 }
 
 /**

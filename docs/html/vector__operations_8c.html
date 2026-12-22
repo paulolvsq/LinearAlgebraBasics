@@ -138,22 +138,24 @@ Include dependency graph for vector_operations.c:</div>
 Functions</h2></td></tr>
 <tr class="memitem:a2d0e981ea7a5e7f5b726ad6d99877b26" id="r_a2d0e981ea7a5e7f5b726ad6d99877b26"><td class="memItemLeft">double *&#160;</td><td class="memItemRight"><a class="el" href="#a2d0e981ea7a5e7f5b726ad6d99877b26">vectors_addition</a> (double *X, double *Y, int dimension)</td></tr>
 <tr class="memdesc:a2d0e981ea7a5e7f5b726ad6d99877b26"><td class="mdescLeft">&#160;</td><td class="mdescRight">Computes the element-wise addition of two vectors X and Y.  <br /></td></tr>
-<tr class="memitem:a4f27de4bb570f0a8c6600d9e8a437dc7" id="r_a4f27de4bb570f0a8c6600d9e8a437dc7"><td class="memItemLeft">double *&#160;</td><td class="memItemRight"><a class="el" href="#a4f27de4bb570f0a8c6600d9e8a437dc7">scalar_product</a> (double *X, double *Y, int dimension)</td></tr>
-<tr class="memdesc:a4f27de4bb570f0a8c6600d9e8a437dc7"><td class="mdescLeft">&#160;</td><td class="mdescRight">Computes the element-wise product of two vectors X and Y.  <br /></td></tr>
+<tr class="memitem:a63f8155bf2b440655f2861f260a50fce" id="r_a63f8155bf2b440655f2861f260a50fce"><td class="memItemLeft">double *&#160;</td><td class="memItemRight"><a class="el" href="#a63f8155bf2b440655f2861f260a50fce">vectors_hadamard_product</a> (double *X, double *Y, int dimension)</td></tr>
+<tr class="memdesc:a63f8155bf2b440655f2861f260a50fce"><td class="mdescLeft">&#160;</td><td class="mdescRight">Computes the element-wise (Hadamard) product of two vectors X and Y.  <br /></td></tr>
+<tr class="memitem:af56b03f18c3acbc139a4d84e0ed6825c" id="r_af56b03f18c3acbc139a4d84e0ed6825c"><td class="memItemLeft">double&#160;</td><td class="memItemRight"><a class="el" href="#af56b03f18c3acbc139a4d84e0ed6825c">dot_product</a> (double *X, double *Y, int dimension)</td></tr>
+<tr class="memdesc:af56b03f18c3acbc139a4d84e0ed6825c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Computes the scalar (dot) product of two vectors X and Y.  <br /></td></tr>
 <tr class="memitem:adb297e4c3090b7f799045850fa55cd55" id="r_adb297e4c3090b7f799045850fa55cd55"><td class="memItemLeft">double *&#160;</td><td class="memItemRight"><a class="el" href="#adb297e4c3090b7f799045850fa55cd55">vector_product</a> (double *X, double *Y)</td></tr>
 <tr class="memdesc:adb297e4c3090b7f799045850fa55cd55"><td class="mdescLeft">&#160;</td><td class="mdescRight">Computes the cross product of two 3-dimensional vectors X and Y.  <br /></td></tr>
 <tr class="memitem:adcaeb6a1daa74680eb005e8f241b2895" id="r_adcaeb6a1daa74680eb005e8f241b2895"><td class="memItemLeft">double&#160;</td><td class="memItemRight"><a class="el" href="#adcaeb6a1daa74680eb005e8f241b2895">vector_norm</a> (double *X, int dimension)</td></tr>
 <tr class="memdesc:adcaeb6a1daa74680eb005e8f241b2895"><td class="mdescLeft">&#160;</td><td class="mdescRight">Computes the Euclidean norm (length) of a given vector X.  <br /></td></tr>
 </table>
 <a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Function Documentation</h2>
-<a id="a4f27de4bb570f0a8c6600d9e8a437dc7" name="a4f27de4bb570f0a8c6600d9e8a437dc7"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a4f27de4bb570f0a8c6600d9e8a437dc7">&#9670;&#160;</a></span>scalar_product()</h2>
+<a id="af56b03f18c3acbc139a4d84e0ed6825c" name="af56b03f18c3acbc139a4d84e0ed6825c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af56b03f18c3acbc139a4d84e0ed6825c">&#9670;&#160;</a></span>dot_product()</h2>
 
 <div class="memitem">
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">double * scalar_product </td>
+          <td class="memname">double dot_product </td>
           <td>(</td>
           <td class="paramtype">double *</td>          <td class="paramname"><span class="paramname"><em>X</em></span>, </td>
         </tr>
@@ -170,8 +172,8 @@ Functions</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p>Computes the element-wise product of two vectors X and Y. </p>
-<p>This function calculates the vector result = X .* Y, where .* denotes element-wise multiplication.</p>
+<p>Computes the scalar (dot) product of two vectors X and Y. </p>
+<p>This function calculates X . Y = sum of X[i] * Y[i] for i = 0 .. dimension - 1.</p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramname">X</td><td>Pointer to the first input vector (size: dimension). </td></tr>
@@ -180,34 +182,29 @@ Functions</h2></td></tr>
   </table>
   </dd>
 </dl>
-<dl class="section return"><dt>Returns</dt><dd>Pointer to the resulting vector on success, or NULL on failure due to invalid dimension, null pointers, or memory allocation errors. </dd></dl>
+<dl class="section return"><dt>Returns</dt><dd>The dot product on success, or NAN on failure due to invalid dimension or null pointers (a dot product can be negative, so -1 is not an error value). Test with isnan(). </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="vector__operations_8c_source.html#l00057">57</a> of file <a class="el" href="vector__operations_8c_source.html">vector_operations.c</a>.</p>
-<div class="fragment"><div class="line"><span class="lineno">   57</span>                                                            {</div>
-<div class="line"><span class="lineno">   58</span> </div>
-<div class="line"><span class="lineno">   59</span>    <span class="keywordflow">if</span> (dimension &lt;= 0) {</div>
-<div class="line"><span class="lineno">   60</span>        fprintf(stderr, <span class="stringliteral">&quot;Error: Invalid dimension (%d). Must be strictly positive.\n&quot;</span>, dimension);</div>
-<div class="line"><span class="lineno">   61</span>        <span class="keywordflow">return</span> NULL;</div>
-<div class="line"><span class="lineno">   62</span>    }</div>
-<div class="line"><span class="lineno">   63</span> </div>
-<div class="line"><span class="lineno">   64</span>    <span class="keywordflow">if</span> (!X || !Y) {</div>
-<div class="line"><span class="lineno">   65</span>        fprintf(stderr, <span class="stringliteral">&quot;Error: Null pointer detected in scalar_product.\n&quot;</span>);</div>
-<div class="line"><span class="lineno">   66</span>        <span class="keywordflow">return</span> NULL;</div>
-<div class="line"><span class="lineno">   67</span>    }</div>
-<div class="line"><span class="lineno">   68</span> </div>
-<div class="line"><span class="lineno">   69</span>    <span class="keywordtype">double</span> *vector = malloc(dimension * <span class="keyword">sizeof</span>(<span class="keywordtype">double</span>));</div>
-<div class="line"><span class="lineno">   70</span> </div>
-<div class="line"><span class="lineno">   71</span>    <span class="keywordflow">if</span> (!vector) {</div>
-<div class="line"><span class="lineno">   72</span>        fprintf(stderr, <span class="stringliteral">&quot;Error: Memory allocation failed for scalar_product (dimension=%d).\n&quot;</span>, dimension);</div>
-<div class="line"><span class="lineno">   73</span>        <span class="keywordflow">return</span> NULL;</div>
-<div class="line"><span class="lineno">   74</span>    }</div>
-<div class="line"><span class="lineno">   75</span>    </div>
-<div class="line"><span class="lineno">   76</span>    <span class="keywordflow">for</span> (<span class="keywordtype">int</span> i = 0; i &lt; dimension; i++)</div>
-<div class="line"><span class="lineno">   77</span>    vector[i] = X[i] * Y[i];</div>
-<div class="line"><span class="lineno">   78</span> </div>
-<div class="line"><span class="lineno">   79</span>    <span class="keywordflow">return</span> vector;</div>
-<div class="line"><span class="lineno">   80</span> </div>
-<div class="line"><span class="lineno">   81</span>}</div>
+<p class="definition">Definition at line <a class="el" href="vector__operations_8c_source.html#l00098">98</a> of file <a class="el" href="vector__operations_8c_source.html">vector_operations.c</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">   98</span>                                                        {</div>
+<div class="line"><span class="lineno">   99</span> </div>
+<div class="line"><span class="lineno">  100</span>    <span class="keywordflow">if</span> (dimension &lt;= 0) {</div>
+<div class="line"><span class="lineno">  101</span>        fprintf(stderr, <span class="stringliteral">&quot;Error: Invalid dimension (%d) in dot_product. Must be strictly positive.\n&quot;</span>, dimension);</div>
+<div class="line"><span class="lineno">  102</span>        <span class="keywordflow">return</span> NAN;</div>
+<div class="line"><span class="lineno">  103</span>    }</div>
+<div class="line"><span class="lineno">  104</span> </div>
+<div class="line"><span class="lineno">  105</span>    <span class="keywordflow">if</span> (!X || !Y) {</div>
+<div class="line"><span class="lineno">  106</span>        fprintf(stderr, <span class="stringliteral">&quot;Error: Null pointer detected in dot_product.\n&quot;</span>);</div>
+<div class="line"><span class="lineno">  107</span>        <span class="keywordflow">return</span> NAN;</div>
+<div class="line"><span class="lineno">  108</span>    }</div>
+<div class="line"><span class="lineno">  109</span> </div>
+<div class="line"><span class="lineno">  110</span>    <span class="keywordtype">double</span> sum = 0.0;</div>
+<div class="line"><span class="lineno">  111</span> </div>
+<div class="line"><span class="lineno">  112</span>    <span class="keywordflow">for</span> (<span class="keywordtype">int</span> i = 0; i &lt; dimension; i++)</div>
+<div class="line"><span class="lineno">  113</span>        sum += X[i] * Y[i];</div>
+<div class="line"><span class="lineno">  114</span> </div>
+<div class="line"><span class="lineno">  115</span>    <span class="keywordflow">return</span> sum;</div>
+<div class="line"><span class="lineno">  116</span> </div>
+<div class="line"><span class="lineno">  117</span>}</div>
 </div><!-- fragment -->
 </div>
 </div>
@@ -241,27 +238,27 @@ Functions</h2></td></tr>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>The Euclidean norm of the vector on success, or -1.0 on failure due to invalid dimension or null pointers. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="vector__operations_8c_source.html#l00135">135</a> of file <a class="el" href="vector__operations_8c_source.html">vector_operations.c</a>.</p>
-<div class="fragment"><div class="line"><span class="lineno">  135</span>                                             {</div>
-<div class="line"><span class="lineno">  136</span> </div>
-<div class="line"><span class="lineno">  137</span>    <span class="keywordflow">if</span> (dimension &lt;= 0) {</div>
-<div class="line"><span class="lineno">  138</span>        fprintf(stderr, <span class="stringliteral">&quot;Error: Invalid dimension (%d). Must be strictly positive.\n&quot;</span>, dimension);</div>
-<div class="line"><span class="lineno">  139</span>    <span class="keywordflow">return</span> -1.0; </div>
-<div class="line"><span class="lineno">  140</span>    }</div>
-<div class="line"><span class="lineno">  141</span> </div>
-<div class="line"><span class="lineno">  142</span>    <span class="keywordflow">if</span> (!X) {</div>
-<div class="line"><span class="lineno">  143</span>        fprintf(stderr, <span class="stringliteral">&quot;Error: Null pointer detected in vector_norm.\n&quot;</span>);</div>
-<div class="line"><span class="lineno">  144</span>        <span class="keywordflow">return</span> -1.0; </div>
-<div class="line"><span class="lineno">  145</span>    }</div>
-<div class="line"><span class="lineno">  146</span> </div>
-<div class="line"><span class="lineno">  147</span>    <span class="keywordtype">double</span> sum = 0.0;</div>
-<div class="line"><span class="lineno">  148</span> </div>
-<div class="line"><span class="lineno">  149</span>    <span class="keywordflow">for</span> (<span class="keywordtype">int</span> i = 0; i &lt; dimension; i++)</div>
-<div class="line"><span class="lineno">  150</span>    sum += X[i] * X[i];</div>
-<div class="line"><span class="lineno">  151</span> </div>
-<div class="line"><span class="lineno">  152</span>    <span class="keywordflow">return</span> sqrt(sum);</div>
-<div class="line"><span class="lineno">  153</span> </div>
-<div class="line"><span class="lineno">  154</span>}</div>
+<p class="definition">Definition at line <a class="el" href="vector__operations_8c_source.html#l00171">171</a> of file <a class="el" href="vector__operations_8c_source.html">vector_operations.c</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">  171</span>                                             {</div>
+<div class="line"><span class="lineno">  172</span> </div>
+<div class="line"><span class="lineno">  173</span>    <span class="keywordflow">if</span> (dimension &lt;= 0) {</div>
+<div class="line"><span class="lineno">  174</span>        fprintf(stderr, <span class="stringliteral">&quot;Error: Invalid dimension (%d). Must be strictly positive.\n&quot;</span>, dimension);</div>
+<div class="line"><span class="lineno">  175</span>    <span class="keywordflow">return</span> -1.0; </div>
+<div class="line"><span class="lineno">  176</span>    }</div>
+<div class="line"><span class="lineno">  177</span> </div>
+<div class="line"><span class="lineno">  178</span>    <span class="keywordflow">if</span> (!X) {</div>
+<div class="line"><span class="lineno">  179</span>        fprintf(stderr, <span class="stringliteral">&quot;Error: Null pointer detected in vector_norm.\n&quot;</span>);</div>
+<div class="line"><span class="lineno">  180</span>        <span class="keywordflow">return</span> -1.0; </div>
+<div class="line"><span class="lineno">  181</span>    }</div>
+<div class="line"><span class="lineno">  182</span> </div>
+<div class="line"><span class="lineno">  183</span>    <span class="keywordtype">double</span> sum = 0.0;</div>
+<div class="line"><span class="lineno">  184</span> </div>
+<div class="line"><span class="lineno">  185</span>    <span class="keywordflow">for</span> (<span class="keywordtype">int</span> i = 0; i &lt; dimension; i++)</div>
+<div class="line"><span class="lineno">  186</span>    sum += X[i] * X[i];</div>
+<div class="line"><span class="lineno">  187</span> </div>
+<div class="line"><span class="lineno">  188</span>    <span class="keywordflow">return</span> sqrt(sum);</div>
+<div class="line"><span class="lineno">  189</span> </div>
+<div class="line"><span class="lineno">  190</span>}</div>
 </div><!-- fragment -->
 </div>
 </div>
@@ -295,32 +292,32 @@ Functions</h2></td></tr>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>Pointer to the resulting vector (size: 3) on success, or NULL on failure due to null pointers or memory allocation errors. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="vector__operations_8c_source.html#l00096">96</a> of file <a class="el" href="vector__operations_8c_source.html">vector_operations.c</a>.</p>
-<div class="fragment"><div class="line"><span class="lineno">   96</span>                                             {</div>
-<div class="line"><span class="lineno">   97</span> </div>
-<div class="line"><span class="lineno">   98</span>    <span class="comment">// ONLY IN DIMENSION 3</span></div>
-<div class="line"><span class="lineno">   99</span> </div>
-<div class="line"><span class="lineno">  100</span>    <span class="keyword">const</span> <span class="keywordtype">int</span> dimension = 3;</div>
-<div class="line"><span class="lineno">  101</span> </div>
-<div class="line"><span class="lineno">  102</span>    <span class="keywordflow">if</span> (!X || !Y) {</div>
-<div class="line"><span class="lineno">  103</span>        fprintf(stderr, <span class="stringliteral">&quot;Error: Null pointer detected in vector_product.\n&quot;</span>);</div>
-<div class="line"><span class="lineno">  104</span>        <span class="keywordflow">return</span> NULL;</div>
-<div class="line"><span class="lineno">  105</span>    }</div>
-<div class="line"><span class="lineno">  106</span> </div>
-<div class="line"><span class="lineno">  107</span>    <span class="keywordtype">double</span> *vector = malloc(dimension * <span class="keyword">sizeof</span>(<span class="keywordtype">double</span>));</div>
-<div class="line"><span class="lineno">  108</span> </div>
-<div class="line"><span class="lineno">  109</span>    <span class="keywordflow">if</span> (!vector) {</div>
-<div class="line"><span class="lineno">  110</span>        fprintf(stderr, <span class="stringliteral">&quot;Error: Memory allocation failed for vector_product.\n&quot;</span>);</div>
-<div class="line"><span class="lineno">  111</span>        <span class="keywordflow">return</span> NULL;</div>
-<div class="line"><span class="lineno">  112</span>    }</div>
-<div class="line"><span class="lineno">  113</span> </div>
-<div class="line"><span class="lineno">  114</span>    vector[0] = X[1] * Y[2] - X[2] * Y[1];</div>
-<div class="line"><span class="lineno">  115</span>    vector[1] = X[2] * Y[0] - X[0] * Y[2];</div>
-<div class="line"><span class="lineno">  116</span>    vector[2] = X[0] * Y[1] - X[1] * Y[0];</div>
-<div class="line"><span class="lineno">  117</span> </div>
-<div class="line"><span class="lineno">  118</span>    <span class="keywordflow">return</span> vector;</div>
-<div class="line"><span class="lineno">  119</span>       </div>
-<div class="line"><span class="lineno">  120</span>}</div>
+<p class="definition">Definition at line <a class="el" href="vector__operations_8c_source.html#l00132">132</a> of file <a class="el" href="vector__operations_8c_source.html">vector_operations.c</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">  132</span>                                             {</div>
+<div class="line"><span class="lineno">  133</span> </div>
+<div class="line"><span class="lineno">  134</span>    <span class="comment">// ONLY IN DIMENSION 3</span></div>
+<div class="line"><span class="lineno">  135</span> </div>
+<div class="line"><span class="lineno">  136</span>    <span class="keyword">const</span> <span class="keywordtype">int</span> dimension = 3;</div>
+<div class="line"><span class="lineno">  137</span> </div>
+<div class="line"><span class="lineno">  138</span>    <span class="keywordflow">if</span> (!X || !Y) {</div>
+<div class="line"><span class="lineno">  139</span>        fprintf(stderr, <span class="stringliteral">&quot;Error: Null pointer detected in vector_product.\n&quot;</span>);</div>
+<div class="line"><span class="lineno">  140</span>        <span class="keywordflow">return</span> NULL;</div>
+<div class="line"><span class="lineno">  141</span>    }</div>
+<div class="line"><span class="lineno">  142</span> </div>
+<div class="line"><span class="lineno">  143</span>    <span class="keywordtype">double</span> *vector = malloc(dimension * <span class="keyword">sizeof</span>(<span class="keywordtype">double</span>));</div>
+<div class="line"><span class="lineno">  144</span> </div>
+<div class="line"><span class="lineno">  145</span>    <span class="keywordflow">if</span> (!vector) {</div>
+<div class="line"><span class="lineno">  146</span>        fprintf(stderr, <span class="stringliteral">&quot;Error: Memory allocation failed for vector_product.\n&quot;</span>);</div>
+<div class="line"><span class="lineno">  147</span>        <span class="keywordflow">return</span> NULL;</div>
+<div class="line"><span class="lineno">  148</span>    }</div>
+<div class="line"><span class="lineno">  149</span> </div>
+<div class="line"><span class="lineno">  150</span>    vector[0] = X[1] * Y[2] - X[2] * Y[1];</div>
+<div class="line"><span class="lineno">  151</span>    vector[1] = X[2] * Y[0] - X[0] * Y[2];</div>
+<div class="line"><span class="lineno">  152</span>    vector[2] = X[0] * Y[1] - X[1] * Y[0];</div>
+<div class="line"><span class="lineno">  153</span> </div>
+<div class="line"><span class="lineno">  154</span>    <span class="keywordflow">return</span> vector;</div>
+<div class="line"><span class="lineno">  155</span>       </div>
+<div class="line"><span class="lineno">  156</span>}</div>
 </div><!-- fragment -->
 </div>
 </div>
@@ -386,6 +383,71 @@ Functions</h2></td></tr>
 <div class="line"><span class="lineno">   39</span>    <span class="keywordflow">return</span> vector;</div>
 <div class="line"><span class="lineno">   40</span>    </div>
 <div class="line"><span class="lineno">   41</span>}</div>
+</div><!-- fragment -->
+</div>
+</div>
+<a id="a63f8155bf2b440655f2861f260a50fce" name="a63f8155bf2b440655f2861f260a50fce"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a63f8155bf2b440655f2861f260a50fce">&#9670;&#160;</a></span>vectors_hadamard_product()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">double * vectors_hadamard_product </td>
+          <td>(</td>
+          <td class="paramtype">double *</td>          <td class="paramname"><span class="paramname"><em>X</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">double *</td>          <td class="paramname"><span class="paramname"><em>Y</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>dimension</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Computes the element-wise (Hadamard) product of two vectors X and Y. </p>
+<p>This function calculates the vector result = X .* Y, where .* denotes element-wise multiplication: result[i] = X[i] * Y[i]. For the scalar (dot) product, which returns a number, see dot_product.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">X</td><td>Pointer to the first input vector (size: dimension). </td></tr>
+    <tr><td class="paramname">Y</td><td>Pointer to the second input vector (size: dimension). </td></tr>
+    <tr><td class="paramname">dimension</td><td>Dimension of the vectors (must be positive).</td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>Pointer to the resulting vector on success, or NULL on failure due to invalid dimension, null pointers, or memory allocation errors. </dd></dl>
+
+<p class="definition">Definition at line <a class="el" href="vector__operations_8c_source.html#l00058">58</a> of file <a class="el" href="vector__operations_8c_source.html">vector_operations.c</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">   58</span>                                                                      {</div>
+<div class="line"><span class="lineno">   59</span> </div>
+<div class="line"><span class="lineno">   60</span>    <span class="keywordflow">if</span> (dimension &lt;= 0) {</div>
+<div class="line"><span class="lineno">   61</span>        fprintf(stderr, <span class="stringliteral">&quot;Error: Invalid dimension (%d). Must be strictly positive.\n&quot;</span>, dimension);</div>
+<div class="line"><span class="lineno">   62</span>        <span class="keywordflow">return</span> NULL;</div>
+<div class="line"><span class="lineno">   63</span>    }</div>
+<div class="line"><span class="lineno">   64</span> </div>
+<div class="line"><span class="lineno">   65</span>    <span class="keywordflow">if</span> (!X || !Y) {</div>
+<div class="line"><span class="lineno">   66</span>        fprintf(stderr, <span class="stringliteral">&quot;Error: Null pointer detected in vectors_hadamard_product.\n&quot;</span>);</div>
+<div class="line"><span class="lineno">   67</span>        <span class="keywordflow">return</span> NULL;</div>
+<div class="line"><span class="lineno">   68</span>    }</div>
+<div class="line"><span class="lineno">   69</span> </div>
+<div class="line"><span class="lineno">   70</span>    <span class="keywordtype">double</span> *vector = malloc(dimension * <span class="keyword">sizeof</span>(<span class="keywordtype">double</span>));</div>
+<div class="line"><span class="lineno">   71</span> </div>
+<div class="line"><span class="lineno">   72</span>    <span class="keywordflow">if</span> (!vector) {</div>
+<div class="line"><span class="lineno">   73</span>        fprintf(stderr, <span class="stringliteral">&quot;Error: Memory allocation failed for vectors_hadamard_product (dimension=%d).\n&quot;</span>, dimension);</div>
+<div class="line"><span class="lineno">   74</span>        <span class="keywordflow">return</span> NULL;</div>
+<div class="line"><span class="lineno">   75</span>    }</div>
+<div class="line"><span class="lineno">   76</span>    </div>
+<div class="line"><span class="lineno">   77</span>    <span class="keywordflow">for</span> (<span class="keywordtype">int</span> i = 0; i &lt; dimension; i++)</div>
+<div class="line"><span class="lineno">   78</span>    vector[i] = X[i] * Y[i];</div>
+<div class="line"><span class="lineno">   79</span> </div>
+<div class="line"><span class="lineno">   80</span>    <span class="keywordflow">return</span> vector;</div>
+<div class="line"><span class="lineno">   81</span> </div>
+<div class="line"><span class="lineno">   82</span>}</div>
 </div><!-- fragment -->
 </div>
 </div>

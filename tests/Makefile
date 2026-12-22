@@ -9,6 +9,7 @@ TESTS := TEST_generate_matrix \
          TEST_matrix_operations \
          TEST_LU_decomposition \
          TEST_LU_pivoting \
+         TEST_eigenvalues \
          TEST_QR_decomposition \
          TEST_matrix_inverse \
          TEST_parallel_vector_matrix_product \
