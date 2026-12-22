@@ -133,15 +133,17 @@ typedef struct Cholesky {
 } Cholesky;
 
 /**
- * @brief Represents the LDLT decomposition of a symmetric square matrix.
+ * @brief Represents the LDLT decomposition with Bunch-Kaufman pivoting of a
+ * symmetric square matrix: P * A * Pᵀ = L * D * Lᵀ.
  *
  * This structure stores the components of an LDLT decomposition, where:
  * - A is the original square matrix,
  * - L is the lower triangular matrix with unit diagonal entries,
- * - D is the diagonal matrix containing the diagonal elements of the decomposition,
- * - Lᵀ is the transpose of the lower triangular matrix.
- *
- * The decomposition satisfies A = L * D * Lᵀ.
+ * - D is symmetric block diagonal, with 1 x 1 and 2 x 2 blocks (a 2 x 2 block
+ *   starts at k exactly when D[k + 1][k] != 0),
+ * - Lᵀ is the transpose of the lower triangular matrix,
+ * - P is the symmetric permutation: row i of P * A * Pᵀ is row P[i] of A, with
+ *   its columns reordered the same way, i.e. (P A Pᵀ)[i][j] = A[P[i]][P[j]].
  *
  * @struct LDLT
  * @var LDLT::size
@@ -151,9 +153,11 @@ typedef struct Cholesky {
  * @var LDLT::L
  * Pointer to the lower triangular matrix resulting from the decomposition (size: size x size).
  * @var LDLT::D
- * Pointer to the diagonal matrix containing diagonal elements (size: size x size).
+ * Pointer to the symmetric block diagonal matrix (size: size x size).
  * @var LDLT::L_t
  * Pointer to the transpose of the lower triangular matrix (size: size x size).
+ * @var LDLT::P
+ * Symmetric permutation (size: size): (P A Pᵀ)[i][j] = A[P[i]][P[j]].
  */
 
 typedef struct LDLT {
@@ -164,6 +168,7 @@ typedef struct LDLT {
     double *L;
     double *D;
     double *L_t;
+    int *P;
 
 } LDLT;
 
@@ -173,8 +178,9 @@ typedef struct LDLT {
  * @brief Allocates and initializes an LDLT decomposition structure.
  *
  * This function creates an LDLT decomposition structure for a given matrix A
- * and initializes its components (A, L, D, and Lᵀ). The input matrix A is copied
- * into the structure, and the matrices L, D, and Lᵀ are initialized to zero.
+ * and initializes its components (A, L, D, Lᵀ and P). The input matrix A is copied
+ * into the structure, the matrices L, D, and Lᵀ are initialized to zero, and P to
+ * the identity permutation.
  *
  * @param A Pointer to the input square matrix (size: size x size).
  * @param size Dimension of the square matrix A (must be positive).
@@ -186,23 +192,31 @@ typedef struct LDLT {
 LDLT *create_LDLT(double *A, int size);
 
 /**
- * @brief Performs LDLT decomposition on a symmetric square matrix.
+ * @brief Performs LDLT decomposition with Bunch-Kaufman pivoting: P * A * Pᵀ = L * D * Lᵀ.
  *
  * This function decomposes a symmetric square matrix A into:
+ * - P: a symmetric permutation (row i of P * A * Pᵀ is row P[i] of A, with its
+ *   columns reordered the same way),
  * - L: a lower triangular matrix with unit diagonal,
- * - D: a diagonal matrix,
- * - Lᵀ: the transpose of the lower triangular matrix.
+ * - D: a symmetric block diagonal matrix with 1 x 1 and 2 x 2 blocks (a 2 x 2
+ *   block starts at k exactly when D[k + 1][k] != 0),
+ * - Lᵀ: the transpose of L.
  *
- * The decomposition satisfies A = L * D * Lᵀ.
+ * Rows and columns are swapped together, and 2 x 2 pivots are used when no
+ * diagonal entry is large enough, so the decomposition is stable for every
+ * symmetric matrix, definite or not (e.g. [[0, 1], [1, 0]]). det(A) = det(D).
+ * A singular matrix is decomposed too: D then has a zero 1 x 1 block for each
+ * column found negligible (at most LAB_EPSILON times the largest |A[i][j]|).
  *
- * The function checks if the input matrix is symmetric (up to LAB_NOT_EQUAL) before performing the decomposition.
+ * The function checks that the input matrix is symmetric (LAB_NOT_EQUAL, relative
+ * to the largest |A[i][j]|) before performing the decomposition.
  *
  * @param A Pointer to the input square matrix (size: size x size).
  * @param size Dimension of the square matrix A (must be positive).
  *
- * @return Pointer to the LDLT structure containing matrices A, L, D, and Lᵀ on success,
- *         or NULL on failure due to invalid dimensions, a NaN or infinite entry, non-symmetric matrix,
- *         singularity detection, or memory allocation errors.
+ * @return Pointer to the LDLT structure containing A, L, D, Lᵀ and P on success,
+ *         or NULL on failure due to invalid dimensions, a NaN or infinite entry,
+ *         non-symmetric matrix, or memory allocation errors.
  */
 
 LDLT *LDLT_decomposition(double *A, int size);
@@ -210,8 +224,8 @@ LDLT *LDLT_decomposition(double *A, int size);
 /**
  * @brief Frees all memory associated with an LDLT decomposition structure.
  *
- * This function releases the memory allocated for the matrices A, L, D, and Lᵀ,
- * as well as the LDLT structure itself.
+ * This function releases the memory allocated for the matrices A, L, D, Lᵀ and
+ * the permutation P, as well as the LDLT structure itself.
  *
  * @param LDLT_decomposition Pointer to the LDLT structure to free.
  */

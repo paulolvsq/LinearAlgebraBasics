@@ -5,8 +5,9 @@
  * @brief Allocates and initializes an LDLT decomposition structure.
  *
  * This function creates an LDLT decomposition structure for a given matrix A
- * and initializes its components (A, L, D, and Lᵀ). The input matrix A is copied
- * into the structure, and the matrices L, D, and Lᵀ are initialized to zero.
+ * and initializes its components (A, L, D, Lᵀ and P). The input matrix A is copied
+ * into the structure, the matrices L, D, and Lᵀ are initialized to zero, and P to
+ * the identity permutation.
  *
  * @param A Pointer to the input square matrix (size: size x size).
  * @param size Dimension of the square matrix A (must be positive).
@@ -40,8 +41,10 @@ LDLT *create_LDLT(double *A, int size) {
     LDLT_decomposition->L = calloc((size_t)size * size, sizeof(double));
     LDLT_decomposition->D = calloc((size_t)size * size, sizeof(double));
     LDLT_decomposition->L_t = calloc((size_t)size * size, sizeof(double));
+    LDLT_decomposition->P = malloc(size * sizeof(int));
 
-    if (!LDLT_decomposition->A || !LDLT_decomposition->L || !LDLT_decomposition->D || !LDLT_decomposition->L_t) {
+    if (!LDLT_decomposition->A || !LDLT_decomposition->L || !LDLT_decomposition->D || !LDLT_decomposition->L_t
+        || !LDLT_decomposition->P) {
         fprintf(stderr, "Error: Memory allocation failed for matrices in LDLT structure.\n");
         LDLT_free(LDLT_decomposition);
         return NULL;
@@ -49,28 +52,116 @@ LDLT *create_LDLT(double *A, int size) {
 
     memcpy(LDLT_decomposition->A, A, (size_t)size * size * sizeof(double));
 
+    for (int i = 0; i < size; i++)
+        LDLT_decomposition->P[i] = i;
+
     return LDLT_decomposition;
 
 }
 
+/*
+ * How the decomposition works (Bunch-Kaufman pivoting, as in LAPACK's dsytrf)
+ * ------------------------------------------------------------------------------
+ *
+ * Without pivoting, LDL^T divides by D[k][k] at every step: a zero D[k][k] makes
+ * an invertible matrix fail (e.g. [[0, 1], [1, 0]]), and a small one makes L
+ * huge and the result inaccurate (9 digits were lost on a 3 x 3 example).
+ * Swapping only rows, as LU does, would break the symmetry. Bunch-Kaufman swaps a
+ * row AND the matching column (P A P^T stays symmetric) and, when no single
+ * diagonal entry is a good pivot, takes a 2 x 2 block as pivot. The result is
+ *
+ *     P A P^T = L D L^T,
+ *
+ * with L unit lower triangular and D symmetric block diagonal (1 x 1 and 2 x 2
+ * blocks). The growth of the entries during the elimination is bounded, so the
+ * decomposition is stable for every symmetric matrix.
+ *
+ * W is a working copy of A. At step k, with the active part W[k..n-1][k..n-1]:
+ *
+ *   colmax = largest |W[i][k]| below the diagonal (row imax),
+ *   rowmax = largest |W[imax][j]|, j != imax, in row imax of the active part.
+ *
+ *   1. |W[k][k]| >= ALPHA * colmax                 -> 1 x 1 pivot W[k][k] as is.
+ *   2. |W[k][k]| * rowmax >= ALPHA * colmax^2      -> 1 x 1 pivot W[k][k] as is.
+ *   3. |W[imax][imax]| >= ALPHA * rowmax           -> swap k and imax, 1 x 1 pivot.
+ *   4. otherwise                                   -> swap k + 1 and imax, 2 x 2 pivot
+ *                                                     made of rows/columns k, k + 1.
+ *
+ * ALPHA = (1 + sqrt(17)) / 8 minimises the bound on the growth. A 2 x 2 pivot
+ * E = [[a, b], [b, c]] (after the swap, b = colmax and c = old W[imax][imax]) is
+ * always invertible: case 2 failed, so |a| rowmax < ALPHA colmax^2, and case 3
+ * failed, so |c| < ALPHA rowmax; multiplying, |a c| < ALPHA^2 colmax^2 < colmax^2,
+ * hence det(E) = a c - colmax^2 < 0.
+ *
+ * Elimination with a 1 x 1 pivot d:  L[i][k] = W[i][k] / d, and
+ *     W[i][j] -= L[i][k] * W[j][k]   for i, j > k.
+ * With a 2 x 2 pivot E:  [L[i][k], L[i][k+1]] = [W[i][k], W[i][k+1]] E^-1, and
+ *     W[i][j] -= L[i][k] * W[j][k] + L[i][k+1] * W[j][k+1]   for i, j > k + 1.
+ * Only the lower triangle is computed and then mirrored, so W stays exactly
+ * symmetric despite rounding.
+ *
+ * If colmax and |W[k][k]| are both negligible (at most LAB_EPSILON times the
+ * largest |A[i][j]|), column k is zero: the matrix is singular, D[k][k] is set
+ * to exactly 0 and the decomposition goes on, as LU does.
+ */
+
+/* (1 + sqrt(17)) / 8 */
+#define BUNCH_KAUFMAN_ALPHA 0.6403882032022076
+
+/* Swaps index p and q in the symmetric matrix W (rows and columns), in the
+   multipliers already computed (columns 0 .. k-1 of L) and in P. */
+static void symmetric_swap(double *W, double *L, int *P, int n, int k, int p, int q) {
+
+    for (int j = 0; j < n; j++) {               /* rows p and q */
+        double t = W[p * n + j];
+        W[p * n + j] = W[q * n + j];
+        W[q * n + j] = t;
+    }
+
+    for (int i = 0; i < n; i++) {               /* columns p and q */
+        double t = W[i * n + p];
+        W[i * n + p] = W[i * n + q];
+        W[i * n + q] = t;
+    }
+
+    for (int j = 0; j < k; j++) {
+        double t = L[p * n + j];
+        L[p * n + j] = L[q * n + j];
+        L[q * n + j] = t;
+    }
+
+    int t = P[p];
+    P[p] = P[q];
+    P[q] = t;
+
+}
+
 /**
- * @brief Performs LDLT decomposition on a symmetric square matrix.
+ * @brief Performs LDLT decomposition with Bunch-Kaufman pivoting: P * A * Pᵀ = L * D * Lᵀ.
  *
  * This function decomposes a symmetric square matrix A into:
+ * - P: a symmetric permutation (row i of P * A * Pᵀ is row P[i] of A, with its
+ *   columns reordered the same way),
  * - L: a lower triangular matrix with unit diagonal,
- * - D: a diagonal matrix,
- * - Lᵀ: the transpose of the lower triangular matrix.
+ * - D: a symmetric block diagonal matrix with 1 x 1 and 2 x 2 blocks (a 2 x 2
+ *   block starts at k exactly when D[k + 1][k] != 0),
+ * - Lᵀ: the transpose of L.
  *
- * The decomposition satisfies A = L * D * Lᵀ.
+ * Rows and columns are swapped together, and 2 x 2 pivots are used when no
+ * diagonal entry is large enough, so the decomposition is stable for every
+ * symmetric matrix, definite or not (e.g. [[0, 1], [1, 0]]). det(A) = det(D).
+ * A singular matrix is decomposed too: D then has a zero 1 x 1 block for each
+ * column found negligible (at most LAB_EPSILON times the largest |A[i][j]|).
  *
- * The function checks if the input matrix is symmetric (up to LAB_NOT_EQUAL) before performing the decomposition.
+ * The function checks that the input matrix is symmetric (LAB_NOT_EQUAL, relative
+ * to the largest |A[i][j]|) before performing the decomposition.
  *
  * @param A Pointer to the input square matrix (size: size x size).
  * @param size Dimension of the square matrix A (must be positive).
  *
- * @return Pointer to the LDLT structure containing matrices A, L, D, and Lᵀ on success,
- *         or NULL on failure due to invalid dimensions, a NaN or infinite entry, non-symmetric matrix,
- *         singularity detection, or memory allocation errors.
+ * @return Pointer to the LDLT structure containing A, L, D, Lᵀ and P on success,
+ *         or NULL on failure due to invalid dimensions, a NaN or infinite entry,
+ *         non-symmetric matrix, or memory allocation errors.
  */
 
 LDLT *LDLT_decomposition(double *A, int size) {
@@ -93,72 +184,149 @@ LDLT *LDLT_decomposition(double *A, int size) {
     double zero_threshold = LAB_EPSILON * scale;
 
     for (int i = 0; i < size; i++) {
-	for (int j = i + 1; j < size; j++) {
-	    if (LAB_NOT_EQUAL(A[i * size + j], A[j * size + i], scale)) {
-		fprintf(stderr, "Error: Matrix is not symmetric in LDLT_decomposition (A[%d][%d]=%g, A[%d][%d]=%g).\n",
-			i, j, A[i * size + j], j, i, A[j * size + i]);
-		return NULL;
-	    }
-	}
+        for (int j = i + 1; j < size; j++) {
+            if (LAB_NOT_EQUAL(A[i * size + j], A[j * size + i], scale)) {
+                fprintf(stderr, "Error: Matrix is not symmetric in LDLT_decomposition (A[%d][%d]=%g, A[%d][%d]=%g).\n",
+                        i, j, A[i * size + j], j, i, A[j * size + i]);
+                return NULL;
+            }
+        }
     }
 
     LDLT *LDLT_decomp = create_LDLT(A, size);
 
     if (!LDLT_decomp) {
-	fprintf(stderr, "Error: Failed to create LDLT decomposition structure.\n");
-	return NULL;
+        fprintf(stderr, "Error: Failed to create LDLT decomposition structure.\n");
+        return NULL;
     }
 
-    for (int i = 0; i < size; i++) {
-	LDLT_decomp->L[i * size + i] = 1.0;
+    int n = size;
+    double *L = LDLT_decomp->L, *D = LDLT_decomp->D;
+    int *P = LDLT_decomp->P;
+    double *W = malloc((size_t)n * n * sizeof(double));
+
+    if (!W) {
+        fprintf(stderr, "Error: Memory allocation failed in LDLT_decomposition.\n");
+        LDLT_free(LDLT_decomp);
+        return NULL;
     }
 
-    
-    for (int i = 0; i < size; i++) {
-	
-	double sum = 0.0;
+    /* W = A with its lower triangle mirrored, so that W is exactly symmetric even when
+       A is symmetric only up to LAB_NOT_EQUAL. */
+    for (int i = 0; i < n; i++)
+        for (int j = 0; j <= i; j++)
+            W[i * n + j] = W[j * n + i] = A[i * n + j];
 
-	for (int k = 0; k < i; k++) {
-	    sum += LDLT_decomp->L[i * size + k] * LDLT_decomp->L[i * size + k] * LDLT_decomp->D[k * size + k];
-	}
+    for (int i = 0; i < n; i++)
+        L[i * n + i] = 1.0;
 
-	LDLT_decomp->D[i * size + i] = LDLT_decomp->A[i * size + i] - sum;
+    int k = 0;
 
-	if (fabs(LDLT_decomp->D[i * size + i]) <= zero_threshold) {
-	    fprintf(stderr, "Error: Matrix is nearly singular in LDLT_decomposition (|D[%d][%d]| <= LAB_EPSILON * max |A|).\n", i, i);
-	    LDLT_free(LDLT_decomp);
-	    return NULL;
-	}
+    while (k < n) {
 
-	for (int j = i + 1; j < size; j++) {
+        /* Pivot choice (see the comment above). */
+        double diagonal = fabs(W[k * n + k]);
+        double colmax = 0.0;
+        int imax = k;
 
-	    double sum_j = 0.0;
+        for (int i = k + 1; i < n; i++) {
+            if (fabs(W[i * n + k]) > colmax) {
+                colmax = fabs(W[i * n + k]);
+                imax = i;
+            }
+        }
 
-	    for (int k = 0; k < i; k++) {
-		sum_j += LDLT_decomp->L[j * size + k] * LDLT_decomp->L[i * size + k] * LDLT_decomp->D[k * size + k];
-	    }
+        if (fmax(diagonal, colmax) <= zero_threshold) {
+            /* Negligible column: singular matrix, zero 1 x 1 block. */
+            for (int i = k; i < n; i++)
+                W[i * n + k] = W[k * n + i] = 0.0;
+            D[k * n + k] = 0.0;
+            k++;
+            continue;
+        }
 
-	    LDLT_decomp->L[j * size + i] = (LDLT_decomp->A[j * size + i] - sum_j) / LDLT_decomp->D[i * size + i];
+        int step = 1;                       /* pivot size: 1 or 2 */
+        int swap_with = k;                  /* index brought to position k (or k + 1 if step = 2) */
 
-	}
+        if (diagonal < BUNCH_KAUFMAN_ALPHA * colmax) {
+
+            double rowmax = 0.0;
+
+            for (int j = k; j < n; j++)
+                if (j != imax && fabs(W[imax * n + j]) > rowmax)
+                    rowmax = fabs(W[imax * n + j]);
+
+            if (diagonal * rowmax >= BUNCH_KAUFMAN_ALPHA * colmax * colmax) {
+                /* case 2: W[k][k] is still a good pivot */
+            } else if (fabs(W[imax * n + imax]) >= BUNCH_KAUFMAN_ALPHA * rowmax) {
+                swap_with = imax;           /* case 3 */
+            } else {
+                step = 2;                   /* case 4 */
+                swap_with = imax;
+            }
+
+        }
+
+        int target = k + step - 1;          /* k for a 1 x 1 pivot, k + 1 for a 2 x 2 one */
+
+        if (swap_with != target)
+            symmetric_swap(W, L, P, n, k, target, swap_with);
+
+        if (step == 1) {
+
+            double d = W[k * n + k];
+
+            for (int i = k + 1; i < n; i++)
+                L[i * n + k] = W[i * n + k] / d;
+
+            for (int i = k + 1; i < n; i++)
+                for (int j = k + 1; j <= i; j++)
+                    W[i * n + j] = W[j * n + i] = W[i * n + j] - L[i * n + k] * W[j * n + k];
+
+            D[k * n + k] = d;
+
+        } else {
+
+            double a = W[k * n + k], b = W[(k + 1) * n + k], c = W[(k + 1) * n + (k + 1)];
+            double det = a * c - b * b;     /* < 0, see the comment above */
+
+            /* [L[i][k], L[i][k+1]] = [W[i][k], W[i][k+1]] E^-1, E^-1 = [[c, -b], [-b, a]] / det */
+            for (int i = k + 2; i < n; i++) {
+                double w0 = W[i * n + k], w1 = W[i * n + (k + 1)];
+                L[i * n + k] = (c * w0 - b * w1) / det;
+                L[i * n + (k + 1)] = (a * w1 - b * w0) / det;
+            }
+
+            for (int i = k + 2; i < n; i++)
+                for (int j = k + 2; j <= i; j++)
+                    W[i * n + j] = W[j * n + i] = W[i * n + j]
+                        - L[i * n + k] * W[j * n + k] - L[i * n + (k + 1)] * W[j * n + (k + 1)];
+
+            D[k * n + k] = a;
+            D[k * n + (k + 1)] = D[(k + 1) * n + k] = b;
+            D[(k + 1) * n + (k + 1)] = c;
+
+        }
+
+        k += step;
 
     }
 
-    for (int i = 0; i < size; i++) {
-	for (int j = 0; j < size; j++) {
-	    LDLT_decomp->L_t[j * size + i] = LDLT_decomp->L[i * size + j];
-	}
-    }
-    
+    for (int i = 0; i < n; i++)
+        for (int j = 0; j < n; j++)
+            LDLT_decomp->L_t[j * n + i] = L[i * n + j];
+
+    free(W);
+
     return LDLT_decomp;
-    
+
 }
 
 /**
  * @brief Frees all memory associated with an LDLT decomposition structure.
  *
- * This function releases the memory allocated for the matrices A, L, D, and Lᵀ,
- * as well as the LDLT structure itself.
+ * This function releases the memory allocated for the matrices A, L, D, Lᵀ and
+ * the permutation P, as well as the LDLT structure itself.
  *
  * @param LDLT_decomposition Pointer to the LDLT structure to free.
  */
@@ -171,6 +339,7 @@ void LDLT_free(LDLT *LDLT_decomposition) {
     free(LDLT_decomposition->L);
     free(LDLT_decomposition->L_t);
     free(LDLT_decomposition->D);
+    free(LDLT_decomposition->P);
     
     free(LDLT_decomposition);
 

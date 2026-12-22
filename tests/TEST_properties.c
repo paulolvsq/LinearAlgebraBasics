@@ -44,6 +44,16 @@ static double *permute_rows(const double *A, const int *P, int n) {
     return PA;
 }
 
+/* P * A * P^T for a symmetric permutation P (LDLT): entry (i, j) is A[P[i]][P[j]]. NULL if P or A is NULL. */
+static double *permute_symmetric(const double *A, const int *P, int n) {
+    if (!A || !P) return NULL;
+    double *PAPt = malloc((size_t)n * n * sizeof(double));
+    if (PAPt)
+        for (int i = 0; i < n; i++)
+            for (int j = 0; j < n; j++) PAPt[i * n + j] = A[P[i] * n + P[j]];
+    return PAPt;
+}
+
 /* Random n x n matrix made strictly diagonally dominant: well conditioned and invertible. */
 static double *dominant_matrix(int n) {
     double *M = generate_matrix_double(n, n);
@@ -144,7 +154,9 @@ int main(void) {
     LDLT *ldlt = LDLT_decomposition(S, n);
     double *LD = ldlt ? sequential_matrix_product(ldlt->L, n, n, ldlt->D, n, n) : NULL;
     double *LDLt = LD ? sequential_matrix_product(LD, n, n, ldlt->L_t, n, n) : NULL;
-    check(relative_difference(S, LDLt, nn) < TOLERANCE, "LDLT_decomposition: L * D * L^T = A");
+    double *PSPt = ldlt ? permute_symmetric(S, ldlt->P, n) : NULL;
+    check(relative_difference(PSPt, LDLt, nn) < TOLERANCE, "LDLT_decomposition: L * D * L^T = P * A * P^T");
+    free(PSPt);
     check(relative_difference(S, ldlt ? ldlt->A : NULL, nn) == 0.0, "LDLT_decomposition: LDLT->A is still A");
 
     printf("##################################### PARALLEL PRODUCTS #####################################\n");
@@ -194,9 +206,11 @@ int main(void) {
         double *LLt_scaled = cholesky_scaled ? sequential_matrix_product(cholesky_scaled->L, n, n, cholesky_scaled->L_t, n, n) : NULL;
         double *LD_scaled = ldlt_scaled ? sequential_matrix_product(ldlt_scaled->L, n, n, ldlt_scaled->D, n, n) : NULL;
         double *LDLt_scaled = LD_scaled ? sequential_matrix_product(LD_scaled, n, n, ldlt_scaled->L_t, n, n) : NULL;
-        snprintf(scale_description, sizeof scale_description, "SPD matrix * %g: Cholesky L * L^T = A and LDLT L * D * L^T = A", s);
-        check(relative_difference(S_scaled, LLt_scaled, nn) < TOLERANCE && relative_difference(S_scaled, LDLt_scaled, nn) < TOLERANCE,
+        double *PSPt_scaled = ldlt_scaled ? permute_symmetric(S_scaled, ldlt_scaled->P, n) : NULL;
+        snprintf(scale_description, sizeof scale_description, "SPD matrix * %g: Cholesky L * L^T = A and LDLT L * D * L^T = P * A * P^T", s);
+        check(relative_difference(S_scaled, LLt_scaled, nn) < TOLERANCE && relative_difference(PSPt_scaled, LDLt_scaled, nn) < TOLERANCE,
               scale_description);
+        free(PSPt_scaled);
 
         /* Triangular systems with a small or large scale: L y = b and L^T z = b. */
         double *L_scaled = cholesky ? matrix_scalar_multiplication(cholesky->L, n, n, s) : NULL;
@@ -222,8 +236,17 @@ int main(void) {
     double semidefinite_scales[] = {1.0, 1e6};
     for (int t = 0; semidefinite && t < 2; t++) {
         double *scaled = matrix_scalar_multiplication(semidefinite, 6, 6, semidefinite_scales[t]);
-        snprintf(scale_description, sizeof scale_description, "rank-3 6 x 6 B^T B * %g: Cholesky and LDLT -> NULL (singular)", semidefinite_scales[t]);
-        check(scaled && Cholesky_decomposition(scaled, 6) == NULL && LDLT_decomposition(scaled, 6) == NULL, scale_description);
+        /* Cholesky needs a positive definite matrix: NULL. LDLT decomposes singular matrices
+           (like LU): 3 zero 1 x 1 blocks in D, at every scale. */
+        LDLT *ldlt_singular = scaled ? LDLT_decomposition(scaled, 6) : NULL;
+        int zero_blocks = 0;
+        for (int i = 0; ldlt_singular && i < 6; i++) {
+            int in_2x2 = (i + 1 < 6 && ldlt_singular->D[(i + 1) * 6 + i] != 0.0) || (i > 0 && ldlt_singular->D[i * 6 + i - 1] != 0.0);
+            if (!in_2x2 && ldlt_singular->D[i * 6 + i] == 0.0) zero_blocks++;
+        }
+        snprintf(scale_description, sizeof scale_description, "rank-3 6 x 6 B^T B * %g: Cholesky -> NULL, LDLT -> 3 zero blocks in D", semidefinite_scales[t]);
+        check(scaled && Cholesky_decomposition(scaled, 6) == NULL && zero_blocks == 3, scale_description);
+        LDLT_free(ldlt_singular);
         free(scaled);
     }
     free(B3);

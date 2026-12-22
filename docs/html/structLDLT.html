@@ -113,7 +113,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('structLDLT.htm
 </div><!--header-->
 <div class="contents">
 
-<p>Represents the <a class="el" href="structLDLT.html" title="Represents the LDLT decomposition of a symmetric square matrix.">LDLT</a> decomposition of a symmetric square matrix.  
+<p>Represents the <a class="el" href="structLDLT.html" title="Represents the LDLT decomposition with Bunch-Kaufman pivoting of a symmetric square matrix: P * A * P...">LDLT</a> decomposition with Bunch-Kaufman pivoting of a symmetric square matrix: P * A * Pᵀ = L * D * Lᵀ.  
  <a href="#details">More...</a></p>
 
 <p><code>#include &lt;<a class="el" href="LinearAlgebraBasics_8h_source.html">LinearAlgebraBasics.h</a>&gt;</code></p>
@@ -125,18 +125,19 @@ Public Attributes</h2></td></tr>
 <tr class="memitem:a0ed688c6562ea5adadcb43b9f03a6eae" id="r_a0ed688c6562ea5adadcb43b9f03a6eae"><td class="memItemLeft">double *&#160;</td><td class="memItemRight"><a class="el" href="#a0ed688c6562ea5adadcb43b9f03a6eae">L</a></td></tr>
 <tr class="memitem:a53aa38236cdc15fdc8871e489b6a74ee" id="r_a53aa38236cdc15fdc8871e489b6a74ee"><td class="memItemLeft">double *&#160;</td><td class="memItemRight"><a class="el" href="#a53aa38236cdc15fdc8871e489b6a74ee">D</a></td></tr>
 <tr class="memitem:a568193135fdc089c3513e8623b7b78a4" id="r_a568193135fdc089c3513e8623b7b78a4"><td class="memItemLeft">double *&#160;</td><td class="memItemRight"><a class="el" href="#a568193135fdc089c3513e8623b7b78a4">L_t</a></td></tr>
+<tr class="memitem:a944af8047e6dbaa8f5ab72593fbea027" id="r_a944af8047e6dbaa8f5ab72593fbea027"><td class="memItemLeft">int *&#160;</td><td class="memItemRight"><a class="el" href="#a944af8047e6dbaa8f5ab72593fbea027">P</a></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
-<div class="textblock"><p>Represents the <a class="el" href="structLDLT.html" title="Represents the LDLT decomposition of a symmetric square matrix.">LDLT</a> decomposition of a symmetric square matrix. </p>
-<p>This structure stores the components of an <a class="el" href="structLDLT.html" title="Represents the LDLT decomposition of a symmetric square matrix.">LDLT</a> decomposition, where:</p><ul>
+<div class="textblock"><p>Represents the <a class="el" href="structLDLT.html" title="Represents the LDLT decomposition with Bunch-Kaufman pivoting of a symmetric square matrix: P * A * P...">LDLT</a> decomposition with Bunch-Kaufman pivoting of a symmetric square matrix: P * A * Pᵀ = L * D * Lᵀ. </p>
+<p>This structure stores the components of an <a class="el" href="structLDLT.html" title="Represents the LDLT decomposition with Bunch-Kaufman pivoting of a symmetric square matrix: P * A * P...">LDLT</a> decomposition, where:</p><ul>
 <li>A is the original square matrix,</li>
 <li>L is the lower triangular matrix with unit diagonal entries,</li>
-<li>D is the diagonal matrix containing the diagonal elements of the decomposition,</li>
-<li>Lᵀ is the transpose of the lower triangular matrix.</li>
+<li>D is symmetric block diagonal, with 1 x 1 and 2 x 2 blocks (a 2 x 2 block starts at k exactly when D[k + 1][k] != 0),</li>
+<li>Lᵀ is the transpose of the lower triangular matrix,</li>
+<li>P is the symmetric permutation: row i of P * A * Pᵀ is row P[i] of A, with its columns reordered the same way, i.e. (P A Pᵀ)[i][j] = A[P[i]][P[j]]. </li>
 </ul>
-<p>The decomposition satisfies A = L * D * Lᵀ. </p>
 
-<p class="definition">Definition at line <a class="el" href="LinearAlgebraBasics_8h_source.html#l00159">159</a> of file <a class="el" href="LinearAlgebraBasics_8h_source.html">LinearAlgebraBasics.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="LinearAlgebraBasics_8h_source.html#l00163">163</a> of file <a class="el" href="LinearAlgebraBasics_8h_source.html">LinearAlgebraBasics.h</a>.</p>
 </div><a name="doc-variable-members" id="doc-variable-members"></a><h2 id="header-doc-variable-members" class="groupheader">Member Data Documentation</h2>
 <a id="a32c52aa87ce494c055d7757ed0a0334d" name="a32c52aa87ce494c055d7757ed0a0334d"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a32c52aa87ce494c055d7757ed0a0334d">&#9670;&#160;</a></span>A</h2>
@@ -151,7 +152,7 @@ Public Attributes</h2></td></tr>
 </div><div class="memdoc">
 <p>Pointer to a copy of the original square matrix, unchanged by the decomposition (size: size x size). </p>
 
-<p class="definition">Definition at line <a class="el" href="LinearAlgebraBasics_8h_source.html#l00163">163</a> of file <a class="el" href="LinearAlgebraBasics_8h_source.html">LinearAlgebraBasics.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="LinearAlgebraBasics_8h_source.html#l00167">167</a> of file <a class="el" href="LinearAlgebraBasics_8h_source.html">LinearAlgebraBasics.h</a>.</p>
 
 </div>
 </div>
@@ -166,9 +167,9 @@ Public Attributes</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
-<p>Pointer to the diagonal matrix containing diagonal elements (size: size x size). </p>
+<p>Pointer to the symmetric block diagonal matrix (size: size x size). </p>
 
-<p class="definition">Definition at line <a class="el" href="LinearAlgebraBasics_8h_source.html#l00165">165</a> of file <a class="el" href="LinearAlgebraBasics_8h_source.html">LinearAlgebraBasics.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="LinearAlgebraBasics_8h_source.html#l00169">169</a> of file <a class="el" href="LinearAlgebraBasics_8h_source.html">LinearAlgebraBasics.h</a>.</p>
 
 </div>
 </div>
@@ -185,7 +186,7 @@ Public Attributes</h2></td></tr>
 </div><div class="memdoc">
 <p>Pointer to the lower triangular matrix resulting from the decomposition (size: size x size). </p>
 
-<p class="definition">Definition at line <a class="el" href="LinearAlgebraBasics_8h_source.html#l00164">164</a> of file <a class="el" href="LinearAlgebraBasics_8h_source.html">LinearAlgebraBasics.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="LinearAlgebraBasics_8h_source.html#l00168">168</a> of file <a class="el" href="LinearAlgebraBasics_8h_source.html">LinearAlgebraBasics.h</a>.</p>
 
 </div>
 </div>
@@ -202,7 +203,24 @@ Public Attributes</h2></td></tr>
 </div><div class="memdoc">
 <p>Pointer to the transpose of the lower triangular matrix (size: size x size). </p>
 
-<p class="definition">Definition at line <a class="el" href="LinearAlgebraBasics_8h_source.html#l00166">166</a> of file <a class="el" href="LinearAlgebraBasics_8h_source.html">LinearAlgebraBasics.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="LinearAlgebraBasics_8h_source.html#l00170">170</a> of file <a class="el" href="LinearAlgebraBasics_8h_source.html">LinearAlgebraBasics.h</a>.</p>
+
+</div>
+</div>
+<a id="a944af8047e6dbaa8f5ab72593fbea027" name="a944af8047e6dbaa8f5ab72593fbea027"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a944af8047e6dbaa8f5ab72593fbea027">&#9670;&#160;</a></span>P</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int* LDLT::P</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Symmetric permutation (size: size): (P A Pᵀ)[i][j] = A[P[i]][P[j]]. </p>
+
+<p class="definition">Definition at line <a class="el" href="LinearAlgebraBasics_8h_source.html#l00171">171</a> of file <a class="el" href="LinearAlgebraBasics_8h_source.html">LinearAlgebraBasics.h</a>.</p>
 
 </div>
 </div>
@@ -219,7 +237,7 @@ Public Attributes</h2></td></tr>
 </div><div class="memdoc">
 <p>Dimension of the square matrix A (size x size). </p>
 
-<p class="definition">Definition at line <a class="el" href="LinearAlgebraBasics_8h_source.html#l00161">161</a> of file <a class="el" href="LinearAlgebraBasics_8h_source.html">LinearAlgebraBasics.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="LinearAlgebraBasics_8h_source.html#l00165">165</a> of file <a class="el" href="LinearAlgebraBasics_8h_source.html">LinearAlgebraBasics.h</a>.</p>
 
 </div>
 </div>

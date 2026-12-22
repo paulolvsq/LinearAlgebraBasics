@@ -115,13 +115,11 @@ int main(void) {
     check(Cholesky_decomposition(not_positive_definite, 2) == NULL, "Cholesky_decomposition: not positive definite -> NULL");
     check(Cholesky_decomposition(symmetric_nan, 2) == NULL, "Cholesky_decomposition: NaN entry (symmetric) -> NULL");
 
-    double ones[] = {1.0, 1.0, 1.0, 1.0};
     check(create_LDLT(A, 0) == NULL, "create_LDLT: zero size -> NULL");
     LDLT *LDLT_valid = create_LDLT(A, 2);
     check(LDLT_valid && LDLT_valid->A[3] == A[3], "create_LDLT: valid matrix -> structure holding a copy of A");
     LDLT_free(LDLT_valid);
     check(LDLT_decomposition(not_symmetric, 2) == NULL, "LDLT_decomposition: not symmetric -> NULL");
-    check(LDLT_decomposition(ones, 2) == NULL, "LDLT_decomposition: singular (zero in D) -> NULL");
     check(LDLT_decomposition(symmetric_nan, 2) == NULL, "LDLT_decomposition: NaN entry (symmetric) -> NULL");
 
     LU_free(NULL);
