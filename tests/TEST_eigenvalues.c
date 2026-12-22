@@ -8,7 +8,8 @@
  * "ok"/"FAIL" for each check; the exit code is the number of failures.
  */
 
-/* Largest accepted error, relative to the largest absolute eigenvalue. */
+/* Largest accepted error, relative to the largest absolute eigenvalue (purely relative:
+   an absolute floor would accept wrong eigenvalues of a matrix with tiny entries). */
 #define TOLERANCE 1e-9
 
 /* Settings passed to matrix_eigenvalues. */
@@ -28,13 +29,14 @@ static int compare_doubles(const void *a, const void *b) {
 }
 
 /* Computes the eigenvalues of A (n x n), sorts them and compares them with the
-   sorted expected values: max |difference| <= TOLERANCE * max(1, max |expected|).
+   sorted expected values: max |difference| <= TOLERANCE * max |expected| (or TOLERANCE
+   if every expected value is 0).
    Fails on NULL or on a NaN/infinite eigenvalue. */
 static int same_eigenvalues(double *A, int n, const double *expected) {
     double *eigenvalues = matrix_eigenvalues(A, n, n, MAX_ITER, TOL);
     if (!eigenvalues) return 0;
     qsort(eigenvalues, n, sizeof(double), compare_doubles);
-    double scale = 1.0, difference = 0.0;
+    double scale = 0.0, difference = 0.0;
     int finite = 1;
     for (int i = 0; i < n; i++) {
         if (!isfinite(eigenvalues[i])) finite = 0;
@@ -42,6 +44,7 @@ static int same_eigenvalues(double *A, int n, const double *expected) {
         difference = fmax(difference, fabs(eigenvalues[i] - expected[i]));
     }
     free(eigenvalues);
+    if (scale == 0.0) scale = 1.0;
     return finite && difference <= TOLERANCE * scale;
 }
 
@@ -158,6 +161,26 @@ int main(void) {
         check(fabs(sum - matrix_trace(AtA, 5)) < TOLERANCE * largest, "sum = trace");
         check(fabs(sum_squares - frobenius * frobenius) < TOLERANCE * largest * largest, "sum of squares = ||A^T A||_F^2 (symmetric)");
     }
+
+    printf("##################################### SCALE INVARIANCE #####################################\n");
+
+    /* tol is relative to the largest |A[i][j]|: at any scale s, the eigenvalues are those of
+       the base matrix times s. With an absolute tol, the 1e-15 case returned its diagonal
+       {3e-15, 4e-15} as if it had converged. */
+    double base[] = {4.0, 1.0, 2.0, 3.0};
+    double scales[] = {1e-15, 1.0, 1e9};
+    char description[160];
+    for (int t = 0; t < 3; t++) {
+        double s = scales[t];
+        double scaled[4], scaled_expected[2] = {2.0 * s, 5.0 * s};
+        for (int i = 0; i < 4; i++) scaled[i] = s * base[i];
+        snprintf(description, sizeof description, "[[4, 1], [2, 3]] * %g -> {2, 5} * %g", s, s);
+        check(same_eigenvalues(scaled, 2, scaled_expected), description);
+    }
+
+    double zero[9] = {0.0};
+    double zero_expected[3] = {0.0, 0.0, 0.0};
+    check(same_eigenvalues(zero, 3, zero_expected), "all-zero 3 x 3 matrix -> {0, 0, 0}");
 
     printf("%d check(s) failed.\n", failures);
 

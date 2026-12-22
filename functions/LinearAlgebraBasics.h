@@ -588,8 +588,11 @@ double matrix_determinant(double *A, int rows, int columns);
  * The matrix is copied, then repeatedly replaced by Q^T H Q (one QR step, with
  * Householder reflections and a Wilkinson shift), which keeps its eigenvalues.
  * Each time every entry left of the diagonal in the last active row is at most
- * tol in absolute value, that diagonal entry is an eigenvalue and the row is set
- * aside (deflation). Singular matrices and eigenvalues of opposite signs (e.g. 1
+ * tol times the largest |A[i][j]| in absolute value, that diagonal entry is an
+ * eigenvalue and the row is set aside (deflation). The tolerance is relative, so
+ * multiplying A by any nonzero factor multiplies the eigenvalues by that factor
+ * and nothing else (an absolute tolerance returned the diagonal of a matrix whose
+ * entries were all below tol). Singular matrices and eigenvalues of opposite signs (e.g. 1
  * and -1) are handled.
  *
  * Only real eigenvalues can be found: a matrix with complex eigenvalues (e.g. a
@@ -600,7 +603,8 @@ double matrix_determinant(double *A, int rows, int columns);
  * @param rows Number of rows in the input matrix (must be positive and equal to columns).
  * @param columns Number of columns in the input matrix (must be positive and equal to rows).
  * @param max_iter Maximum total number of QR steps (must not be negative).
- * @param tol Absolute tolerance below which an entry left of the diagonal counts as zero (must be positive).
+ * @param tol Relative tolerance: an entry left of the diagonal counts as zero when its absolute value
+ *            is at most tol times the largest |A[i][j]| (must be positive, e.g. 1e-12).
  *
  * @return Pointer to an array of rows eigenvalues on success, or NULL on failure due to invalid dimensions,
  *         a non-square matrix, a negative max_iter, a non-positive tol, null pointers, a NaN or infinite entry,
@@ -675,12 +679,14 @@ double *matrix_inverse(double *A, int d);
 /**
  * @brief Checks if a square matrix H has converged based on a given tolerance.
  *
- * This function verifies whether all elements below the main diagonal are smaller than
- * a specified tolerance value. It assumes H is a square matrix.
+ * This function verifies whether all elements below the main diagonal are at most
+ * tol in absolute value. It assumes H is a square matrix. Unlike the rest of the
+ * library, tol is absolute here: scale it by the size of the entries of H if needed.
+ * (matrix_eigenvalues does not use this function.)
  *
  * @param H Pointer to the square matrix (size: n x n).
  * @param n Dimension of the square matrix (must be positive).
- * @param tol Tolerance for convergence check (must be positive).
+ * @param tol Absolute tolerance for the convergence check (must be positive).
  *
  * @return 1 if converged, 0 if not converged, or -1 on failure due to invalid dimensions,
  *         null pointers, or invalid tolerance values.
