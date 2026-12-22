@@ -18,6 +18,16 @@
  * checks of Cholesky and LDLT). Because the tests are relative, multiplying a
  * matrix by any nonzero factor does not change which matrices are accepted.
  *
+ * Range of values: results are reliable when the nonzero entries have absolute
+ * values roughly between 1e-150 and 1e150. Some computations multiply two
+ * entries together (the sums of squares of the Householder vectors in QR and
+ * matrix_eigenvalues, the determinant a * c - b * b of a 2 x 2 block in LDLT,
+ * vector_norm and frobenius_norm), and a double cannot hold such a product
+ * beyond about 1e308 or below about 1e-308: it becomes infinite or zero. Out of
+ * this range these functions may return wrong values (NaN, infinity, a zero
+ * norm, the diagonal instead of the eigenvalues) without an error message.
+ * LU, Cholesky and the solvers are not affected.
+ *
  * The library must be rebuilt for a new value to take effect, e.g.
  * make CFLAGS+=-DLAB_EPSILON=1e-12
  */

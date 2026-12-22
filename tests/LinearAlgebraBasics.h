@@ -1,0 +1,872 @@
+#ifndef LINEAR_ALGEBRA_BASICS_H
+#define LINEAR_ALGEBRA_BASICS_H
+
+#include <stdio.h>
+#include <stdlib.h>
+#include <time.h>
+
+#include <math.h>
+
+/**
+ * @brief Relative tolerance of every zero test in the library.
+ *
+ * A pivot or a diagonal entry x of a matrix M counts as zero when
+ * |x| <= LAB_EPSILON * (largest |M[i][j]|): LU pivots (and so the determinant,
+ * solve_LU_system and matrix_inverse), the diagonals in forward_substitution,
+ * backward_substitution, Cholesky and LDLT. Two entries a and b of M are
+ * different when LAB_NOT_EQUAL(a, b, largest |M[i][j]|) is true (symmetry
+ * checks of Cholesky and LDLT). Because the tests are relative, multiplying a
+ * matrix by any nonzero factor does not change which matrices are accepted.
+ *
+ * Range of values: results are reliable when the nonzero entries have absolute
+ * values roughly between 1e-150 and 1e150. Some computations multiply two
+ * entries together (the sums of squares of the Householder vectors in QR and
+ * matrix_eigenvalues, the determinant a * c - b * b of a 2 x 2 block in LDLT,
+ * vector_norm and frobenius_norm), and a double cannot hold such a product
+ * beyond about 1e308 or below about 1e-308: it becomes infinite or zero. Out of
+ * this range these functions may return wrong values (NaN, infinity, a zero
+ * norm, the diagonal instead of the eigenvalues) without an error message.
+ * LU, Cholesky and the solvers are not affected.
+ *
+ * The library must be rebuilt for a new value to take effect, e.g.
+ * make CFLAGS+=-DLAB_EPSILON=1e-12
+ */
+
+#ifndef LAB_EPSILON
+#define LAB_EPSILON 1e-10
+#endif
+
+/**
+ * @brief Non-zero when a and b differ by more than LAB_EPSILON times scale, the
+ * largest absolute value of the matrix they belong to. Used for symmetry checks:
+ * rounding errors do not break them, and the result does not depend on the units.
+ */
+
+#define LAB_NOT_EQUAL(a, b, scale) (fabs((a) - (b)) > LAB_EPSILON * (scale))
+
+/**
+ * @brief Represents the LU decomposition with partial pivoting of a matrix: P * A = L * U.
+ *
+ * This structure stores the components of an LU decomposition, where:
+ * - A is the original matrix,
+ * - L is the unit lower triangular matrix,
+ * - U is the upper triangular matrix,
+ * - P is the row permutation: row i of P * A is row P[i] of A.
+ *
+ * @struct LU
+ * @var LU::rows
+ * Number of rows in the matrix.
+ * @var LU::columns
+ * Number of columns in the matrix.
+ * @var LU::A
+ * Pointer to a copy of the original matrix, unchanged by the decomposition (size: rows x columns).
+ * @var LU::L
+ * Pointer to the lower triangular matrix (size: rows x columns).
+ * @var LU::U
+ * Pointer to the upper triangular matrix (size: rows x columns).
+ * @var LU::P
+ * Row permutation (size: rows): row i of P * A is row P[i] of A.
+ * @var LU::sign
+ * Determinant of the permutation: +1 for an even number of row swaps, -1 for an odd number.
+ */
+
+typedef struct LU {
+
+    int rows, columns;
+
+    double *A;
+    double *L;
+    double *U;
+    int *P;
+    int sign;
+
+} LU;
+
+/**
+ * @brief Represents the (thin) QR decomposition of a matrix: A = Q * R.
+ *
+ * This structure stores the components of a QR decomposition, where:
+ * - A is the original matrix (rows >= columns),
+ * - Q has orthonormal columns (Q^T * Q = I),
+ * - R is upper triangular with a non-negative diagonal.
+ *
+ * @struct QR
+ * @var QR::rows
+ * Number of rows in the matrix.
+ * @var QR::columns
+ * Number of columns in the matrix.
+ * @var QR::A
+ * Pointer to a copy of the original matrix, unchanged by the decomposition (size: rows x columns).
+ * @var QR::Q
+ * Pointer to the matrix with orthonormal columns (size: rows x columns).
+ * @var QR::R
+ * Pointer to the upper triangular matrix (size: columns x columns).
+ */
+
+typedef struct QR {
+
+    int rows, columns;
+
+    double *A;
+    double *Q;
+    double *R;
+
+} QR;
+
+/**
+ * @brief Represents the Cholesky decomposition of a matrix.
+ *
+ * This structure stores the components of a Cholesky decomposition, where:
+ * - A is the original square matrix,
+ * - L is the lower triangular matrix resulting from the decomposition,
+ * - Lᵀ is the transpose of the lower triangular matrix.
+ *
+ * @struct Cholesky
+ * @var Cholesky::size
+ * Dimension of the square matrix A (size x size).
+ * @var Cholesky::A
+ * Pointer to a copy of the original square matrix, unchanged by the decomposition (size: size x size).
+ * @var Cholesky::L
+ * Pointer to the lower triangular matrix resulting from the decomposition (size: size x size).
+ * @var Cholesky::L_t
+ * Pointer to the transpose of the lower triangular matrix (size: size x size).
+ */
+
+typedef struct Cholesky {
+
+    int size;
+
+    double *A;
+    double *L;
+    double *L_t;
+
+} Cholesky;
+
+/**
+ * @brief Represents the LDLT decomposition with Bunch-Kaufman pivoting of a
+ * symmetric square matrix: P * A * Pᵀ = L * D * Lᵀ.
+ *
+ * This structure stores the components of an LDLT decomposition, where:
+ * - A is the original square matrix,
+ * - L is the lower triangular matrix with unit diagonal entries,
+ * - D is symmetric block diagonal, with 1 x 1 and 2 x 2 blocks (a 2 x 2 block
+ *   starts at k exactly when D[k + 1][k] != 0),
+ * - Lᵀ is the transpose of the lower triangular matrix,
+ * - P is the symmetric permutation: row i of P * A * Pᵀ is row P[i] of A, with
+ *   its columns reordered the same way, i.e. (P A Pᵀ)[i][j] = A[P[i]][P[j]].
+ *
+ * @struct LDLT
+ * @var LDLT::size
+ * Dimension of the square matrix A (size x size).
+ * @var LDLT::A
+ * Pointer to a copy of the original square matrix, unchanged by the decomposition (size: size x size).
+ * @var LDLT::L
+ * Pointer to the lower triangular matrix resulting from the decomposition (size: size x size).
+ * @var LDLT::D
+ * Pointer to the symmetric block diagonal matrix (size: size x size).
+ * @var LDLT::L_t
+ * Pointer to the transpose of the lower triangular matrix (size: size x size).
+ * @var LDLT::P
+ * Symmetric permutation (size: size): (P A Pᵀ)[i][j] = A[P[i]][P[j]].
+ */
+
+typedef struct LDLT {
+
+    int size;
+
+    double *A;
+    double *L;
+    double *D;
+    double *L_t;
+    int *P;
+
+} LDLT;
+
+/* LDLT_decomposition.c */
+
+/**
+ * @brief Allocates and initializes an LDLT decomposition structure.
+ *
+ * This function creates an LDLT decomposition structure for a given matrix A
+ * and initializes its components (A, L, D, Lᵀ and P). The input matrix A is copied
+ * into the structure, the matrices L, D, and Lᵀ are initialized to zero, and P to
+ * the identity permutation.
+ *
+ * @param A Pointer to the input square matrix (size: size x size).
+ * @param size Dimension of the square matrix A (must be positive).
+ *
+ * @return Pointer to the LDLT structure on success, or NULL on failure due to
+ *         invalid dimensions or memory allocation errors.
+ */
+
+LDLT *create_LDLT(double *A, int size);
+
+/**
+ * @brief Performs LDLT decomposition with Bunch-Kaufman pivoting: P * A * Pᵀ = L * D * Lᵀ.
+ *
+ * This function decomposes a symmetric square matrix A into:
+ * - P: a symmetric permutation (row i of P * A * Pᵀ is row P[i] of A, with its
+ *   columns reordered the same way),
+ * - L: a lower triangular matrix with unit diagonal,
+ * - D: a symmetric block diagonal matrix with 1 x 1 and 2 x 2 blocks (a 2 x 2
+ *   block starts at k exactly when D[k + 1][k] != 0),
+ * - Lᵀ: the transpose of L.
+ *
+ * Rows and columns are swapped together, and 2 x 2 pivots are used when no
+ * diagonal entry is large enough, so the decomposition is stable for every
+ * symmetric matrix, definite or not (e.g. [[0, 1], [1, 0]]). det(A) = det(D).
+ * A singular matrix is decomposed too: D then has a zero 1 x 1 block for each
+ * column found negligible (at most LAB_EPSILON times the largest |A[i][j]|).
+ *
+ * The function checks that the input matrix is symmetric (LAB_NOT_EQUAL, relative
+ * to the largest |A[i][j]|) before performing the decomposition.
+ *
+ * @param A Pointer to the input square matrix (size: size x size).
+ * @param size Dimension of the square matrix A (must be positive).
+ *
+ * @return Pointer to the LDLT structure containing A, L, D, Lᵀ and P on success,
+ *         or NULL on failure due to invalid dimensions, a NaN or infinite entry,
+ *         non-symmetric matrix, or memory allocation errors.
+ */
+
+LDLT *LDLT_decomposition(double *A, int size);
+
+/**
+ * @brief Frees all memory associated with an LDLT decomposition structure.
+ *
+ * This function releases the memory allocated for the matrices A, L, D, Lᵀ and
+ * the permutation P, as well as the LDLT structure itself.
+ *
+ * @param LDLT_decomposition Pointer to the LDLT structure to free.
+ */
+
+void LDLT_free(LDLT *LDLT_decomposition);
+
+/* Cholesky_decomposition.c */
+
+/**
+ * @brief Allocates and initializes a Cholesky decomposition structure.
+ *
+ * This function creates a Cholesky decomposition structure for a given matrix A
+ * and initializes its components (A, L, and Lᵀ). The input matrix A is copied into
+ * the structure, and the matrices L and Lᵀ are initialized to zero.
+ *
+ * @param A Pointer to the input square matrix (size: size x size).
+ * @param size Dimension of the square matrix A (must be positive).
+ *
+ * @return Pointer to the Cholesky structure on success, or NULL on failure due to
+ *         invalid dimensions or memory allocation errors.
+ */
+
+Cholesky *create_Cholesky(double *A, int size);
+
+/**
+ * @brief Performs Cholesky decomposition on a symmetric positive-definite matrix.
+ *
+ * This function decomposes a symmetric positive-definite matrix A into a lower triangular matrix L
+ * such that A = L * Lᵀ. The resulting matrices L and Lᵀ are stored in the Cholesky structure.
+ *
+ * The function checks if the input matrix is symmetric (up to LAB_NOT_EQUAL) and positive definite before performing the decomposition.
+ *
+ * @param A Pointer to the input square matrix (size: size x size).
+ * @param size Dimension of the square matrix A (must be positive).
+ *
+ * @return Pointer to the Cholesky structure containing matrices A, L, and Lᵀ on success,
+ *         or NULL on failure due to invalid dimensions, a NaN or infinite entry, non-symmetric matrix,
+ *         non-positive definite matrix, or memory allocation errors.
+ */
+
+Cholesky *Cholesky_decomposition(double *A, int size);
+
+/**
+ * @brief Frees all memory associated with a Cholesky decomposition structure.
+ *
+ * This function releases the memory allocated for the matrices A, L, and Lᵀ,
+ * as well as the Cholesky structure itself.
+ *
+ * @param Cholesky_decomposition Pointer to the Cholesky structure to free.
+ */
+
+void Cholesky_free(Cholesky *Cholesky_decomposition);
+    
+/* generate_matrix.c */
+
+/**
+ * @brief Generates a matrix with random double values in [0, 100).
+ *
+ * This function creates a matrix of size rows x columns, where each element
+ * is a uniformly distributed random double value in the range [0, 100).
+ *
+ * The values come from a generator private to the library (SplitMix64): the C
+ * library's rand() is neither seeded nor consumed, so a program that uses
+ * srand()/rand() itself keeps its own random sequence. The generator is seeded
+ * once, on the first call: with the LAB_SEED environment variable if it is set
+ * (reproducible runs, e.g. LAB_SEED=42 ./program; the same seed gives the same
+ * matrices on every platform), otherwise with the current time. Later calls
+ * continue the same sequence, so two matrices generated in a row are different.
+ * The generator state is shared: do not call this function from several threads
+ * at once.
+ *
+ * @param rows Number of rows in the matrix (must be positive).
+ * @param columns Number of columns in the matrix (must be positive).
+ *
+ * @return Pointer to the generated matrix on success, or NULL on failure due to invalid dimensions
+ *         or memory allocation errors.
+ */
+
+double *generate_matrix_double (int rows, int columns);
+
+/**
+ * @brief Generates an identity matrix of given dimension.
+ *
+ * This function creates a square identity matrix of size dimension x dimension,
+ * where all diagonal elements are 1.0 and all off-diagonal elements are 0.0.
+ *
+ * @param dimension Dimension of the identity matrix (must be positive).
+ *
+ * @return Pointer to the generated identity matrix on success, or NULL on failure due to invalid dimension
+ *         or memory allocation errors.
+ */
+
+double *generate_identity_matrix (int dimension);
+
+/* sequential_matrix_product.c */
+
+/**
+ * @brief Computes the product of two matrices P and Q sequentially.
+ *
+ * This function calculates the matrix product C = P * Q, where P is of size
+ * P_rows x P_columns and Q is of size Q_rows x Q_columns. The computation is
+ * performed sequentially without parallelization.
+ *
+ * @param P Pointer to the first input matrix (size: P_rows x P_columns).
+ * @param P_rows Number of rows in matrix P (must be positive).
+ * @param P_columns Number of columns in matrix P (must equal Q_rows).
+ * @param Q Pointer to the second input matrix (size: Q_rows x Q_columns).
+ * @param Q_rows Number of rows in matrix Q (must equal P_columns).
+ * @param Q_columns Number of columns in matrix Q (must be positive).
+ *
+ * @return Pointer to the resulting matrix (size: P_rows x Q_columns) on success,
+ *         or NULL on failure due to invalid dimensions, null pointers, or memory allocation errors.
+ */
+
+double *sequential_matrix_product(double *P, int P_rows, int P_columns, double *Q, int Q_rows, int Q_columns);
+
+/* sequential_vector_matrix_product.c */
+
+/**
+ * @brief Computes the product of a matrix A and a vector X sequentially.
+ *
+ * This function calculates the vector result = A * X, where A is a matrix
+ * and X is a vector. The computation is performed sequentially without parallelization.
+ *
+ * @param A Pointer to the input matrix (size: A_rows x A_columns).
+ * @param A_rows Number of rows in the matrix A (must be positive).
+ * @param A_columns Number of columns in the matrix A (must equal dimension).
+ * @param X Pointer to the input vector (size: dimension).
+ * @param dimension Dimension of the vector X (must equal A_columns).
+ *
+ * @return Pointer to the resulting vector (size: A_rows) on success,
+ *         or NULL on failure due to invalid dimensions, null pointers, or memory allocation errors.
+ */
+
+double *sequential_vector_matrix_product(double *A, int A_rows, int A_columns, double *X, int dimension); 
+
+/* parallel_vector_matrix_product.c */
+
+/**
+ * @brief Computes the product of a matrix A and a vector X in parallel using OpenMP.
+ *
+ * This function calculates the vector result = A * X, where A is a matrix
+ * and X is a vector. The computation is parallelized using OpenMP to improve performance.
+ *
+ * @param A Pointer to the input matrix (size: A_rows x A_columns).
+ * @param A_rows Number of rows in the matrix A (must be positive).
+ * @param A_columns Number of columns in the matrix A (must equal dimension).
+ * @param X Pointer to the input vector (size: dimension).
+ * @param dimension Dimension of the vector X (must equal A_columns).
+ *
+ * @return Pointer to the resulting vector (size: A_rows) on success,
+ *         or NULL on failure due to invalid dimensions, null pointers, or memory allocation errors.
+ */
+
+double *parallel_vector_matrix_product(double *A, int A_rows, int A_columns, double *X, int dimension);
+
+/* parallel_matrix_product.c */
+
+/**
+ * @brief Computes the product of two matrices P and Q in parallel using OpenMP.
+ *
+ * This function calculates the matrix product C = P * Q using parallelization
+ * to improve performance. Each element of the resulting matrix is computed
+ * by summing the products of corresponding elements from rows of P and columns of Q.
+ *
+ * @param P Pointer to the first input matrix (size: P_rows x P_columns).
+ * @param P_rows Number of rows in matrix P (must be positive).
+ * @param P_columns Number of columns in matrix P (must equal Q_rows).
+ * @param Q Pointer to the second input matrix (size: Q_rows x Q_columns).
+ * @param Q_rows Number of rows in matrix Q (must equal P_columns).
+ * @param Q_columns Number of columns in matrix Q (must be positive).
+ *
+ * @return Pointer to the resulting matrix (size: P_rows x Q_columns) on success,
+ *         or NULL on failure due to invalid dimensions, null pointers, or memory allocation errors.
+ */
+
+double *parallel_matrix_product(double *P, int P_rows, int P_columns, double *Q, int Q_rows, int Q_columns);
+
+/* vector_operations.c */
+
+/**
+ * @brief Computes the element-wise addition of two vectors X and Y.
+ *
+ * This function calculates the vector result = X + Y, where X and Y are vectors
+ * of the same dimension.
+ *
+ * @param X Pointer to the first input vector (size: dimension).
+ * @param Y Pointer to the second input vector (size: dimension).
+ * @param dimension Dimension of the vectors (must be positive).
+ *
+ * @return Pointer to the resulting vector on success, or NULL on failure due to invalid dimension,
+ *         null pointers, or memory allocation errors.
+ */
+
+double *vectors_addition(double *X, double *Y, int dimension);
+
+/**
+ * @brief Computes the element-wise (Hadamard) product of two vectors X and Y.
+ *
+ * This function calculates the vector result = X .* Y, where .* denotes
+ * element-wise multiplication: result[i] = X[i] * Y[i]. For the scalar
+ * (dot) product, which returns a number, see dot_product.
+ *
+ * @param X Pointer to the first input vector (size: dimension).
+ * @param Y Pointer to the second input vector (size: dimension).
+ * @param dimension Dimension of the vectors (must be positive).
+ *
+ * @return Pointer to the resulting vector on success, or NULL on failure due to invalid dimension,
+ *         null pointers, or memory allocation errors.
+ */
+
+double *vectors_hadamard_product(double *X, double *Y, int dimension);
+
+/**
+ * @brief Computes the scalar (dot) product of two vectors X and Y.
+ *
+ * This function calculates X . Y = sum of X[i] * Y[i] for i = 0 .. dimension - 1.
+ *
+ * @param X Pointer to the first input vector (size: dimension).
+ * @param Y Pointer to the second input vector (size: dimension).
+ * @param dimension Dimension of the vectors (must be positive).
+ *
+ * @return The dot product on success, or NAN on failure due to invalid dimension
+ *         or null pointers (a dot product can be negative, so -1 is not an error value).
+ *         Test with isnan().
+ */
+
+double dot_product(double *X, double *Y, int dimension);
+
+/**
+ * @brief Computes the cross product of two 3-dimensional vectors X and Y.
+ *
+ * This function calculates the vector result = X x Y, where x denotes
+ * the cross product. It assumes that both input vectors are 3-dimensional.
+ *
+ * @param X Pointer to the first input vector (size: 3).
+ * @param Y Pointer to the second input vector (size: 3).
+ *
+ * @return Pointer to the resulting vector (size: 3) on success, or NULL on failure due to null pointers
+ *         or memory allocation errors.
+ */
+
+double *vector_product(double *X, double *Y);
+
+/**
+ * @brief Computes the Euclidean norm (length) of a given vector X.
+ *
+ * This function calculates the norm ||X|| = sqrt(X_1^2 + X_2^2 + ... + X_n^2),
+ * where n is the dimension of the vector.
+ *
+ * @param X Pointer to the input vector (size: dimension).
+ * @param dimension Dimension of the vector (must be positive).
+ *
+ * @return The Euclidean norm of the vector on success, or -1.0 on failure due to invalid dimension
+ *         or null pointers.
+ */
+
+double vector_norm(double *X, int dimension);
+
+/* matrix_operations.c */
+
+/**
+ * @brief Adds two matrices A and B of the same size (rows x columns).
+ *
+ * This function computes the element-wise sum of two matrices A and B
+ * and stores the result in a new matrix.
+ *
+ * @param A Pointer to the first input matrix (size: rows x columns).
+ * @param B Pointer to the second input matrix (size: rows x columns).
+ * @param rows Number of rows in the matrices (must be positive).
+ * @param columns Number of columns in the matrices (must be positive).
+ *
+ * @return Pointer to the resulting matrix on success, or NULL on failure due to invalid dimensions,
+ *         null pointers, or memory allocation errors.
+ */
+
+double *matrices_addition(double *A, double *B, int rows, int columns);
+
+/**
+ * @brief Multiplies a matrix A by a scalar value.
+ *
+ * This function multiplies each element of a matrix A by a given scalar value
+ * and stores the result in a new matrix.
+ *
+ * @param A Pointer to the input matrix (size: rows x columns).
+ * @param rows Number of rows in the matrix (must be positive).
+ * @param columns Number of columns in the matrix (must be positive).
+ * @param scalar Scalar value to multiply each element by.
+ *
+ * @return Pointer to the resulting matrix on success, or NULL on failure due to invalid dimensions,
+ *         null pointers, or memory allocation errors.
+ */
+
+double *matrix_scalar_multiplication(double *A, int rows, int columns, double scalar);
+
+/**
+ * @brief Computes the transpose of a given matrix A.
+ *
+ * This function creates a new matrix that is the transpose of the input matrix A.
+ *
+ * @param A Pointer to the input matrix (size: rows x columns).
+ * @param rows Number of rows in the input matrix (must be positive).
+ * @param columns Number of columns in the input matrix (must be positive).
+ *
+ * @return Pointer to the transposed matrix on success, or NULL on failure due to invalid dimensions,
+ *         null pointers, or memory allocation errors.
+ */
+
+double *matrix_transpose(double *A, int rows, int columns);
+
+/**
+ * @brief Computes the trace of a square matrix A.
+ *
+ * The trace is defined as the sum of the diagonal elements of a square matrix.
+ *
+ * @param A Pointer to the input square matrix (size: dimension x dimension).
+ * @param dimension Dimension of the square matrix (must be positive).
+ *
+ * @return The trace of the matrix on success, or NAN on failure due to invalid dimensions
+ *         or null pointers (test with isnan(): -1.0 is a valid trace).
+ */
+
+double matrix_trace(double *A, int dimension);
+
+/**
+ * @brief Computes the 1-norm of a given matrix A.
+ *
+ * The 1-norm is defined as the maximum absolute column sum of a matrix.
+ *
+ * @param A Pointer to the input matrix (size: rows x columns).
+ * @param rows Number of rows in the input matrix (must be positive).
+ * @param columns Number of columns in the input matrix (must be positive).
+ *
+ * @return The 1-norm of the matrix on success, or -1.0 on failure due to invalid dimensions
+ *         or null pointers.
+ */
+
+double matrix_norm(double *A, int rows, int columns);
+
+/**
+ * @brief Computes the Frobenius norm of a given matrix A.
+ *
+ * The Frobenius norm is defined as the square root of the sum of squares
+ * of all elements in a matrix.
+ *
+ * @param A Pointer to the input matrix (size: rows x columns).
+ * @param rows Number of rows in the input matrix (must be positive).
+ * @param columns Number of columns in the input matrix (must be positive).
+ *
+ * @return The Frobenius norm of the matrix on success, or -1.0 on failure due to invalid dimensions
+ *         or null pointers.
+ */
+
+double frobenius_norm(double *A, int rows, int columns);
+
+/**
+ * @brief Computes the determinant of a square matrix A using LU decomposition.
+ *
+ * This function calculates the determinant by performing LU decomposition (P * A = L * U)
+ * and multiplying the diagonal elements of U (the diagonal of L is all ones) by the
+ * sign of the permutation P.
+ *
+ * @param A Pointer to the input square matrix (size: rows x rows).
+ * @param rows Number of rows in the square matrix (must equal columns and be positive).
+ * @param columns Number of columns in the square matrix (must equal rows and be positive).
+ *
+ * @return The determinant of the matrix on success, 0.0 for a singular matrix (LU_decomposition
+ *         sets a pivot to exactly 0 when it is at most LAB_EPSILON times the largest |A[i][j]|),
+ *         or NAN on failure due to invalid dimensions, null pointers, or LU decomposition failure
+ *         (e.g. a NaN or infinite entry). Test with isnan().
+ */
+
+double matrix_determinant(double *A, int rows, int columns);
+
+/**
+ * @brief Computes the eigenvalues of a square matrix with the shifted QR algorithm.
+ *
+ * The matrix is copied and first reduced to upper Hessenberg form (zeros below the
+ * first subdiagonal; tridiagonal if A is symmetric) by Householder reflections,
+ * once, in O(n^3). It is then repeatedly replaced by Q^T H Q (one QR step with a
+ * Wilkinson shift), which keeps its eigenvalues and its Hessenberg form, so each
+ * step costs O(n^2) and the whole computation O(n^3).
+ * Each time every entry left of the diagonal in the last active row is at most
+ * tol times the largest |A[i][j]| in absolute value, that diagonal entry is an
+ * eigenvalue and the row is set aside (deflation). The tolerance is relative, so
+ * multiplying A by any nonzero factor multiplies the eigenvalues by that factor
+ * and nothing else (an absolute tolerance returned the diagonal of a matrix whose
+ * entries were all below tol). Singular matrices and eigenvalues of opposite signs (e.g. 1
+ * and -1) are handled.
+ *
+ * Only real eigenvalues can be found: a matrix with complex eigenvalues (e.g. a
+ * rotation) does not converge and gives NULL. The eigenvalues are returned in the
+ * order they appear on the diagonal, not sorted.
+ *
+ * @param A Pointer to the input square matrix (size: rows x columns).
+ * @param rows Number of rows in the input matrix (must be positive and equal to columns).
+ * @param columns Number of columns in the input matrix (must be positive and equal to rows).
+ * @param max_iter Maximum total number of QR steps (must not be negative).
+ * @param tol Relative tolerance: an entry left of the diagonal counts as zero when its absolute value
+ *            is at most tol times the largest |A[i][j]| (must be positive, e.g. 1e-12).
+ *
+ * @return Pointer to an array of rows eigenvalues on success, or NULL on failure due to invalid dimensions,
+ *         a non-square matrix, a negative max_iter, a non-positive tol, null pointers, a NaN or infinite entry,
+ *         memory allocation errors, or no convergence within max_iter steps (complex eigenvalues, for instance).
+ */
+
+double *matrix_eigenvalues(double *A, int rows, int columns, int max_iter, double tol);
+
+/**
+ * @brief Solves a lower triangular system Lc = b using forward substitution.
+ *
+ * This function computes the solution vector c such that Lc = b for a lower triangular matrix L.
+ *
+ * @param L Pointer to the lower triangular matrix (size: d x d).
+ * @param d Dimension of the square matrix L and vector b (must be positive).
+ * @param b Pointer to the right-hand side vector b (size: d).
+ *
+ * @return Pointer to the solution vector c on success, or NULL on failure due to invalid dimensions,
+ *         null pointers, singular matrix detection (a diagonal entry at most LAB_EPSILON times
+ *         the largest absolute value of the matrix), or memory allocation errors.
+ */
+
+double *forward_substitution(double *L, int d, double *b);
+
+/**
+ * @brief Solves an upper triangular system Ux = c using backward substitution.
+ *
+ * This function computes the solution vector x such that Ux = c for an upper triangular matrix U.
+ *
+ * @param U Pointer to the upper triangular matrix (size: d x d).
+ * @param d Dimension of the square matrix U and vector c (must be positive).
+ * @param c Pointer to the right-hand side vector c (size: d).
+ *
+ * @return Pointer to the solution vector x on success, or NULL on failure due to invalid dimensions,
+ *         null pointers, singular matrix detection (a diagonal entry at most LAB_EPSILON times
+ *         the largest absolute value of the matrix), or memory allocation errors.
+ */
+
+double *backward_substitution(double *U, int d, double *c);
+
+/**
+ * @brief Solves a linear system Ax = b using LU decomposition.
+ *
+ * This function computes the solution vector x for a square matrix A and right-hand side vector b
+ * by performing LU decomposition (P * A = L * U) and solving Ly = Pb followed by Ux = y.
+ *
+ * @param A Pointer to the square matrix A (size: d x d).
+ * @param b Pointer to the right-hand side vector b (size: d).
+ * @param d Dimension of the square matrix A and vector b (must be positive).
+ *
+ * @return Pointer to the solution vector x on success, or NULL on failure due to invalid dimensions,
+ *         null pointers, LU decomposition failure, a singular matrix, or memory allocation errors.
+ */
+
+double *solve_LU_system(double *A, double *b, int d);
+
+/**
+ * @brief Computes the inverse of a square matrix A using LU decomposition.
+ *
+ * This function calculates the inverse of a square matrix A by solving multiple systems
+ * Ax_i = e_i, where e_i are columns of the identity matrix. The result is stored in a new matrix.
+ *
+ * @param A Pointer to the square matrix A (size: d x d).
+ * @param d Dimension of the square matrix A (must be positive).
+ *
+ * @return Pointer to the inverse matrix on success, or NULL on failure due to invalid dimensions,
+ *         null pointers, LU decomposition failure, a singular matrix, or memory allocation errors.
+ */
+
+double *matrix_inverse(double *A, int d);
+
+/**
+ * @brief Checks if a square matrix H has converged based on a given tolerance.
+ *
+ * This function verifies whether all elements below the main diagonal are at most
+ * tol in absolute value. It assumes H is a square matrix. Unlike the rest of the
+ * library, tol is absolute here: scale it by the size of the entries of H if needed.
+ * (matrix_eigenvalues does not use this function.)
+ *
+ * @param H Pointer to the square matrix (size: n x n).
+ * @param n Dimension of the square matrix (must be positive).
+ * @param tol Absolute tolerance for the convergence check (must be positive).
+ *
+ * @return 1 if converged, 0 if not converged, or -1 on failure due to invalid dimensions,
+ *         null pointers, or invalid tolerance values.
+ */
+
+int has_converged(double *H, int n, double tol);
+
+/* LU_decomposition.c */
+
+/**
+ * @brief Allocates and initializes an LU decomposition structure.
+ *
+ * This function creates an LU decomposition structure for a given square matrix A
+ * and initializes its components (A, L, U, P and sign). P starts as the identity
+ * permutation and sign as +1.
+ *
+ * @param A Pointer to the input matrix (size: rows x columns).
+ * @param rows Number of rows in the matrix (must be positive and equal to columns).
+ * @param columns Number of columns in the matrix (must be positive and equal to rows).
+ *
+ * @return Pointer to the LU structure containing L, U, P and A on success,
+ *         or NULL on failure due to invalid or non-square dimensions or memory allocation errors.
+ */
+
+LU *create_LU(double *A, int rows, int columns);
+
+/**
+ * @brief Performs LU decomposition with partial pivoting: P * A = L * U.
+ *
+ * This function decomposes a square matrix A into a unit lower triangular matrix L
+ * and an upper triangular matrix U such that P * A = L * U, where P is the row
+ * permutation stored in the structure (row i of P * A is row P[i] of A).
+ * At each step, the row with the largest entry in the current column is used as
+ * the pivot, so every |L[i][j]| <= 1 and any invertible matrix can be decomposed.
+ *
+ * A singular matrix is decomposed too. When every candidate pivot of a column is at
+ * most LAB_EPSILON times the largest |A[i][j]|, that pivot is set to exactly 0: the
+ * determinant is then 0 and the substitutions report the singularity. The test is
+ * relative, so multiplying A by any nonzero factor does not change the outcome.
+ *
+ * @param A Pointer to the input matrix (size: rows x columns).
+ * @param rows Number of rows in the matrix (must be positive and equal to columns).
+ * @param columns Number of columns in the matrix (must be positive and equal to rows).
+ *
+ * @return Pointer to the LU structure containing L, U, P and sign on success,
+ *         or NULL on failure due to invalid or non-square dimensions, a NaN or infinite
+ *         entry in A, an overflow during the elimination, or memory allocation errors.
+ */
+
+LU *LU_decomposition(double *A, int rows, int columns);
+
+/**
+ * @brief Performs LU decomposition with partial pivoting (P * A = L * U) using OpenMP.
+ *
+ * Same decomposition as LU_decomposition, with the update of the rows below each
+ * pivot shared between threads. The result is bit-identical to LU_decomposition.
+ *
+ * @param A Pointer to the input matrix (size: rows x columns).
+ * @param rows Number of rows in the matrix (must be positive and equal to columns).
+ * @param columns Number of columns in the matrix (must be positive and equal to rows).
+ *
+ * @return Pointer to the LU structure containing L, U, P and sign on success,
+ *         or NULL on failure due to invalid or non-square dimensions, a NaN or infinite
+ *         entry in A, an overflow during the elimination, or memory allocation errors.
+ */
+
+LU *LU_decomposition_parallel(double *A, int rows, int columns);
+
+/**
+ * @brief Frees all memory associated with an LU decomposition structure.
+ *
+ * This function releases the memory allocated for A, L, U and P,
+ * as well as the LU structure itself.
+ *
+ * @param LU_decomposition Pointer to the LU structure to free.
+ */
+
+void LU_free(LU *LU_decomposition);
+
+/* QR_decomposition.c */
+
+/**
+ * @brief Allocates and initializes a QR decomposition structure.
+ *
+ * This function creates a QR decomposition structure for a given matrix A
+ * and initializes its components (Q, R, and A).
+ *
+ * @param A Pointer to the input matrix (size: rows x columns).
+ * @param rows Number of rows in the matrix (must be positive and at least columns).
+ * @param columns Number of columns in the matrix (must be positive).
+ *
+ * @return Pointer to the QR structure containing Q, R, and A matrices on success,
+ *         or NULL on failure due to invalid dimensions (including rows < columns)
+ *         or memory allocation errors.
+ */
+
+QR *create_QR(double *A, int rows, int columns);
+
+/**
+ * @brief Performs QR decomposition on a given matrix using Householder reflections.
+ *
+ * This function decomposes a matrix A (rows >= columns) into a matrix Q with
+ * orthonormal columns and an upper triangular matrix R such that A = Q * R
+ * (thin QR). Householder reflections keep Q orthonormal to machine precision
+ * even when A is ill-conditioned. The diagonal of R is non-negative.
+ *
+ * A rank-deficient matrix (a column that depends on the previous ones, or a
+ * zero column) is decomposed too: the matching diagonal entry of R is then
+ * zero or close to it, and Q is still orthonormal. QR->A keeps the original matrix.
+ *
+ * @param A Pointer to the input matrix (size: rows x columns).
+ * @param rows Number of rows in the matrix (must be positive and at least columns).
+ * @param columns Number of columns in the matrix (must be positive).
+ *
+ * @return Pointer to the QR structure containing Q and R matrices on success,
+ *         or NULL on failure due to invalid dimensions (including rows < columns),
+ *         a NaN or infinite entry, or memory allocation errors.
+ */
+
+QR *QR_decomposition(double *A, int rows, int columns);
+
+/**
+ * @brief Performs QR decomposition with Householder reflections using OpenMP.
+ *
+ * Same decomposition as QR_decomposition (A = Q * R, thin QR, non-negative
+ * diagonal of R, rank-deficient matrices accepted), with each reflection
+ * applied to blocks of columns shared between threads. The result is
+ * bit-identical to QR_decomposition.
+ *
+ * @param A Pointer to the input matrix (size: rows x columns).
+ * @param rows Number of rows in the matrix (must be positive and at least columns).
+ * @param columns Number of columns in the matrix (must be positive).
+ *
+ * @return Pointer to the QR structure containing Q and R matrices on success,
+ *         or NULL on failure due to invalid dimensions (including rows < columns),
+ *         a NaN or infinite entry, or memory allocation errors.
+ */
+
+QR *QR_decomposition_parallel(double *A, int rows, int columns);
+
+/**
+ * @brief Frees all memory associated with a QR decomposition structure.
+ *
+ * This function releases the memory allocated for the matrices Q, R, and A,
+ * as well as the QR structure itself.
+ *
+ * @param QR_decomposition Pointer to the QR structure to free.
+ */
+
+void QR_free(QR *QR_decomposition);
+
+#endif /* LINEAR_ALGEBRA_BASICS_H */
