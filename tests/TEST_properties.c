@@ -4,7 +4,8 @@
  * Checks mathematical properties on random matrices generated with a fixed
  * seed: PA = LU, A = QR with Q orthonormal, A * A^-1 = I, Ax = b, A = LL^T,
  * A = LDL^T, parallel products equal to sequential ones, trace and determinant
- * against the eigenvalues, and every decomposition keeps an unchanged copy of A. Only "ok"/"FAIL" is printed (the exact errors
+ * against the eigenvalues, every decomposition keeps an unchanged copy of A, and
+ * the zero tests do not depend on the scale of the matrix. Only "ok"/"FAIL" is printed (the exact errors
  * depend on the platform and the number of threads); the exit code is the
  * number of failures.
  */
@@ -163,7 +164,7 @@ int main(void) {
 
     printf("##################################### EIGENVALUES #####################################\n");
 
-    /* Fixed symmetric matrix with distinct eigenvalues, so the iteration count printed on stderr is the same everywhere. */
+    /* Fixed symmetric matrix with distinct eigenvalues. */
     double E[] = {4.0, 1.0, 0.0, 0.0,
                   1.0, 3.0, 1.0, 0.0,
                   0.0, 1.0, 2.0, 1.0,
@@ -177,6 +178,62 @@ int main(void) {
     double determinant = matrix_determinant(E, 4, 4);
     check(eigenvalues && fabs(sum - matrix_trace(E, 4)) < TOLERANCE * fabs(sum), "matrix_eigenvalues: sum = trace");
     check(eigenvalues && fabs(product - determinant) < TOLERANCE * fabs(determinant), "matrix_eigenvalues: product = determinant");
+
+    printf("##################################### SCALE INVARIANCE #####################################\n");
+
+    /* The zero and symmetry tests are relative to the largest |A[i][j]|: the same matrix in
+       other units must be accepted or rejected in the same way. */
+    double scales[] = {1e-12, 1e12};
+    char scale_description[160];
+    for (int t = 0; t < 2; t++) {
+        double s = scales[t];
+        double *S_scaled = matrix_scalar_multiplication(S, n, n, s);
+        Cholesky *cholesky_scaled = S_scaled ? Cholesky_decomposition(S_scaled, n) : NULL;
+        LDLT *ldlt_scaled = S_scaled ? LDLT_decomposition(S_scaled, n) : NULL;
+        double *LLt_scaled = cholesky_scaled ? sequential_matrix_product(cholesky_scaled->L, n, n, cholesky_scaled->L_t, n, n) : NULL;
+        double *LD_scaled = ldlt_scaled ? sequential_matrix_product(ldlt_scaled->L, n, n, ldlt_scaled->D, n, n) : NULL;
+        double *LDLt_scaled = LD_scaled ? sequential_matrix_product(LD_scaled, n, n, ldlt_scaled->L_t, n, n) : NULL;
+        snprintf(scale_description, sizeof scale_description, "SPD matrix * %g: Cholesky L * L^T = A and LDLT L * D * L^T = A", s);
+        check(relative_difference(S_scaled, LLt_scaled, nn) < TOLERANCE && relative_difference(S_scaled, LDLt_scaled, nn) < TOLERANCE,
+              scale_description);
+
+        /* Triangular systems with a small or large scale: L y = b and L^T z = b. */
+        double *L_scaled = cholesky ? matrix_scalar_multiplication(cholesky->L, n, n, s) : NULL;
+        double *Lt_scaled = cholesky ? matrix_scalar_multiplication(cholesky->L_t, n, n, s) : NULL;
+        double *y_scaled = L_scaled ? forward_substitution(L_scaled, n, b) : NULL;
+        double *z_scaled = Lt_scaled ? backward_substitution(Lt_scaled, n, b) : NULL;
+        double *Ly_scaled = y_scaled ? sequential_vector_matrix_product(L_scaled, n, n, y_scaled, n) : NULL;
+        double *Ltz_scaled = z_scaled ? sequential_vector_matrix_product(Lt_scaled, n, n, z_scaled, n) : NULL;
+        snprintf(scale_description, sizeof scale_description, "triangular L * %g: forward_substitution and backward_substitution succeed", s);
+        check(relative_difference(b, Ly_scaled, n) < TOLERANCE && relative_difference(b, Ltz_scaled, n) < TOLERANCE, scale_description);
+
+        double *to_free_scaled[] = {S_scaled, LLt_scaled, LD_scaled, LDLt_scaled, L_scaled, Lt_scaled, y_scaled, z_scaled, Ly_scaled, Ltz_scaled};
+        for (size_t i = 0; i < sizeof to_free_scaled / sizeof to_free_scaled[0]; i++) free(to_free_scaled[i]);
+        Cholesky_free(cholesky_scaled);
+        LDLT_free(ldlt_scaled);
+    }
+
+    /* B^T B with B 3 x 6: symmetric positive semidefinite of rank 3, so singular. Rounding
+       leaves tiny pivots that grow with the scale: they must be seen as zero at every scale. */
+    double *B3 = generate_matrix_double(3, 6);
+    double *B3t = B3 ? matrix_transpose(B3, 3, 6) : NULL;
+    double *semidefinite = B3t ? sequential_matrix_product(B3t, 6, 3, B3, 3, 6) : NULL;
+    double semidefinite_scales[] = {1.0, 1e6};
+    for (int t = 0; semidefinite && t < 2; t++) {
+        double *scaled = matrix_scalar_multiplication(semidefinite, 6, 6, semidefinite_scales[t]);
+        snprintf(scale_description, sizeof scale_description, "rank-3 6 x 6 B^T B * %g: Cholesky and LDLT -> NULL (singular)", semidefinite_scales[t]);
+        check(scaled && Cholesky_decomposition(scaled, 6) == NULL && LDLT_decomposition(scaled, 6) == NULL, scale_description);
+        free(scaled);
+    }
+    free(B3);
+    free(B3t);
+    free(semidefinite);
+
+    /* Not symmetric at a small scale: with the old absolute symmetry test, 1e-12 and 2e-12
+       counted as equal. */
+    double not_symmetric[] = {4e-12, 1e-12, 2e-12, 3e-12};
+    check(Cholesky_decomposition(not_symmetric, 2) == NULL && LDLT_decomposition(not_symmetric, 2) == NULL,
+          "[[4, 1], [2, 3]] * 1e-12 (not symmetric): Cholesky and LDLT -> NULL");
 
     printf("##################################### SUMMARY #####################################\n");
     printf("%d check(s) failed.\n", failures);

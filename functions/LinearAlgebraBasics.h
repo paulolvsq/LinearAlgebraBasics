@@ -8,9 +8,15 @@
 #include <math.h>
 
 /**
- * @brief Absolute tolerance below which a pivot, a diagonal entry or a squared
- * column norm is treated as zero (LU, QR, LDLT, substitutions, determinant).
- * Also the relative tolerance of the symmetry check in Cholesky and LDLT.
+ * @brief Relative tolerance of every zero test in the library.
+ *
+ * A pivot or a diagonal entry x of a matrix M counts as zero when
+ * |x| <= LAB_EPSILON * (largest |M[i][j]|): LU pivots (and so the determinant,
+ * solve_LU_system and matrix_inverse), the diagonals in forward_substitution,
+ * backward_substitution, Cholesky and LDLT. Two entries a and b of M are
+ * different when LAB_NOT_EQUAL(a, b, largest |M[i][j]|) is true (symmetry
+ * checks of Cholesky and LDLT). Because the tests are relative, multiplying a
+ * matrix by any nonzero factor does not change which matrices are accepted.
  *
  * The library must be rebuilt for a new value to take effect, e.g.
  * make CFLAGS+=-DLAB_EPSILON=1e-12
@@ -21,11 +27,12 @@
 #endif
 
 /**
- * @brief Non-zero when a and b differ by more than LAB_EPSILON relative to their
- * magnitude (absolute below 1), so that rounding errors do not break a symmetry check.
+ * @brief Non-zero when a and b differ by more than LAB_EPSILON times scale, the
+ * largest absolute value of the matrix they belong to. Used for symmetry checks:
+ * rounding errors do not break them, and the result does not depend on the units.
  */
 
-#define LAB_NOT_EQUAL(a, b) (fabs((a) - (b)) > LAB_EPSILON * fmax(1.0, fmax(fabs(a), fabs(b))))
+#define LAB_NOT_EQUAL(a, b, scale) (fabs((a) - (b)) > LAB_EPSILON * (scale))
 
 /**
  * @brief Represents the LU decomposition with partial pivoting of a matrix: P * A = L * U.
@@ -567,9 +574,10 @@ double frobenius_norm(double *A, int rows, int columns);
  * @param rows Number of rows in the square matrix (must equal columns and be positive).
  * @param columns Number of columns in the square matrix (must equal rows and be positive).
  *
- * @return The determinant of the matrix on success, 0.0 if a diagonal entry of U is below
- *         LAB_EPSILON (singular matrix), or NAN on failure due to invalid dimensions, null pointers,
- *         or LU decomposition failure (e.g. a NaN or infinite entry). Test with isnan().
+ * @return The determinant of the matrix on success, 0.0 for a singular matrix (LU_decomposition
+ *         sets a pivot to exactly 0 when it is at most LAB_EPSILON times the largest |A[i][j]|),
+ *         or NAN on failure due to invalid dimensions, null pointers, or LU decomposition failure
+ *         (e.g. a NaN or infinite entry). Test with isnan().
  */
 
 double matrix_determinant(double *A, int rows, int columns);
@@ -611,7 +619,8 @@ double *matrix_eigenvalues(double *A, int rows, int columns, int max_iter, doubl
  * @param b Pointer to the right-hand side vector b (size: d).
  *
  * @return Pointer to the solution vector c on success, or NULL on failure due to invalid dimensions,
- *         null pointers, singular matrix detection, or memory allocation errors.
+ *         null pointers, singular matrix detection (a diagonal entry at most LAB_EPSILON times
+ *         the largest absolute value of the matrix), or memory allocation errors.
  */
 
 double *forward_substitution(double *L, int d, double *b);
@@ -626,7 +635,8 @@ double *forward_substitution(double *L, int d, double *b);
  * @param c Pointer to the right-hand side vector c (size: d).
  *
  * @return Pointer to the solution vector x on success, or NULL on failure due to invalid dimensions,
- *         null pointers, singular matrix detection, or memory allocation errors.
+ *         null pointers, singular matrix detection (a diagonal entry at most LAB_EPSILON times
+ *         the largest absolute value of the matrix), or memory allocation errors.
  */
 
 double *backward_substitution(double *U, int d, double *c);
@@ -706,8 +716,10 @@ LU *create_LU(double *A, int rows, int columns);
  * At each step, the row with the largest entry in the current column is used as
  * the pivot, so every |L[i][j]| <= 1 and any invertible matrix can be decomposed.
  *
- * A singular matrix is decomposed too: U then has a diagonal entry below
- * LAB_EPSILON (the determinant is 0, and the substitutions report it).
+ * A singular matrix is decomposed too. When every candidate pivot of a column is at
+ * most LAB_EPSILON times the largest |A[i][j]|, that pivot is set to exactly 0: the
+ * determinant is then 0 and the substitutions report the singularity. The test is
+ * relative, so multiplying A by any nonzero factor does not change the outcome.
  *
  * @param A Pointer to the input matrix (size: rows x columns).
  * @param rows Number of rows in the matrix (must be positive and equal to columns).

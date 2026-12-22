@@ -99,6 +99,10 @@ static LU *LU_factorise(double *A, int rows, int columns, int parallel, const ch
 
     memcpy(U, A, size * sizeof(double));
 
+    /* A pivot counts as zero when it is at most LAB_EPSILON times the largest |A[i][j]|
+       (relative test, see lab_max_abs in lab_internal.h). */
+    double zero_threshold = LAB_EPSILON * lab_max_abs(A, size);
+
     for (int i = 0; i < n; i++)
         for (int j = 0; j < n; j++)
             L[i * n + j] = (i == j) ? 1.0 : 0.0;
@@ -139,11 +143,13 @@ static LU *LU_factorise(double *A, int rows, int columns, int parallel, const ch
 
         }
 
-        /* Whole column below the diagonal is (near) zero: the matrix is singular. Nothing to
-           eliminate; U[k][k] stays near zero, so the determinant is 0 and the substitutions
-           report the singularity. */
-        if (largest < LAB_EPSILON) {
-            for (int i = k + 1; i < n; i++)
+        /* Even the largest candidate pivot is negligible: column k is zero from the diagonal
+           down, so the matrix is singular. Nothing to eliminate: the column is set to exactly
+           zero, U[k][k] included (a change below LAB_EPSILON relative to A). Then the
+           determinant is exactly 0 and backward_substitution reports the singularity,
+           whatever their own scale. */
+        if (largest <= zero_threshold) {
+            for (int i = k; i < n; i++)
                 U[i * n + k] = 0.0;
             continue;
         }
@@ -182,8 +188,10 @@ static LU *LU_factorise(double *A, int rows, int columns, int parallel, const ch
  * At each step, the row with the largest entry in the current column is used as
  * the pivot, so every |L[i][j]| <= 1 and any invertible matrix can be decomposed.
  *
- * A singular matrix is decomposed too: U then has a diagonal entry below
- * LAB_EPSILON (the determinant is 0, and the substitutions report it).
+ * A singular matrix is decomposed too. When every candidate pivot of a column is at
+ * most LAB_EPSILON times the largest |A[i][j]|, that pivot is set to exactly 0: the
+ * determinant is then 0 and the substitutions report the singularity. The test is
+ * relative, so multiplying A by any nonzero factor does not change the outcome.
  *
  * @param A Pointer to the input matrix (size: rows x columns).
  * @param rows Number of rows in the matrix (must be positive and equal to columns).

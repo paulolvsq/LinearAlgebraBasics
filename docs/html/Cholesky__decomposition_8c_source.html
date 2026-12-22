@@ -172,89 +172,95 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('Cholesky__deco
 <div class="line"><a id="l00083" name="l00083"></a><span class="lineno">   83</span>    <span class="keywordflow">if</span> (!lab_all_finite(A, (<span class="keywordtype">size_t</span>)size * size, size, __func__))</div>
 <div class="line"><a id="l00084" name="l00084"></a><span class="lineno">   84</span>        <span class="keywordflow">return</span> NULL;</div>
 <div class="line"><a id="l00085" name="l00085"></a><span class="lineno">   85</span> </div>
-<div class="line"><a id="l00086" name="l00086"></a><span class="lineno">   86</span>    <span class="keywordflow">for</span> (<span class="keywordtype">int</span> i = 0; i &lt; size; i++) {</div>
-<div class="line"><a id="l00087" name="l00087"></a><span class="lineno">   87</span>        <span class="keywordflow">for</span> (<span class="keywordtype">int</span> j = i + 1; j &lt; size; j++) {</div>
-<div class="line"><a id="l00088" name="l00088"></a><span class="lineno">   88</span>            <span class="keywordflow">if</span> (<a class="code hl_define" href="LinearAlgebraBasics_8h.html#a41653dcf454c39aec24fce8198c5f349">LAB_NOT_EQUAL</a>(A[i * size + j], A[j * size + i])) {</div>
-<div class="line"><a id="l00089" name="l00089"></a><span class="lineno">   89</span>                fprintf(stderr, <span class="stringliteral">&quot;Error: Matrix is not symmetric in Cholesky_decomposition (A[%d][%d]=%g, A[%d][%d]=%g).\n&quot;</span>,</div>
-<div class="line"><a id="l00090" name="l00090"></a><span class="lineno">   90</span>                        i, j, A[i * size + j], j, i, A[j * size + i]);</div>
-<div class="line"><a id="l00091" name="l00091"></a><span class="lineno">   91</span>                <span class="keywordflow">return</span> NULL;</div>
-<div class="line"><a id="l00092" name="l00092"></a><span class="lineno">   92</span>            }</div>
-<div class="line"><a id="l00093" name="l00093"></a><span class="lineno">   93</span>        }</div>
-<div class="line"><a id="l00094" name="l00094"></a><span class="lineno">   94</span>        <span class="keywordflow">if</span> (A[i * size + i] &lt;= 0) {</div>
-<div class="line"><a id="l00095" name="l00095"></a><span class="lineno">   95</span>            fprintf(stderr, <span class="stringliteral">&quot;Error: Matrix is not positive definite in Cholesky_decomposition (A[%d][%d]=%g &lt;= 0).\n&quot;</span>, i, i, A[i * size + i]);</div>
-<div class="line"><a id="l00096" name="l00096"></a><span class="lineno">   96</span>            <span class="keywordflow">return</span> NULL;</div>
+<div class="line"><a id="l00086" name="l00086"></a><span class="lineno">   86</span>    <span class="comment">/* Scale of the relative tests below (see lab_max_abs in lab_internal.h). */</span></div>
+<div class="line"><a id="l00087" name="l00087"></a><span class="lineno">   87</span>    <span class="keywordtype">double</span> scale = lab_max_abs(A, (<span class="keywordtype">size_t</span>)size * size);</div>
+<div class="line"><a id="l00088" name="l00088"></a><span class="lineno">   88</span>    <span class="keywordtype">double</span> zero_threshold = <a class="code hl_define" href="LinearAlgebraBasics_8h.html#a5a6da53c54bd572f15635b4cc16bd73f">LAB_EPSILON</a> * scale;</div>
+<div class="line"><a id="l00089" name="l00089"></a><span class="lineno">   89</span> </div>
+<div class="line"><a id="l00090" name="l00090"></a><span class="lineno">   90</span>    <span class="keywordflow">for</span> (<span class="keywordtype">int</span> i = 0; i &lt; size; i++) {</div>
+<div class="line"><a id="l00091" name="l00091"></a><span class="lineno">   91</span>        <span class="keywordflow">for</span> (<span class="keywordtype">int</span> j = i + 1; j &lt; size; j++) {</div>
+<div class="line"><a id="l00092" name="l00092"></a><span class="lineno">   92</span>            <span class="keywordflow">if</span> (<a class="code hl_define" href="LinearAlgebraBasics_8h.html#acc6430da5a596fac9baea6fe6651ad4f">LAB_NOT_EQUAL</a>(A[i * size + j], A[j * size + i], scale)) {</div>
+<div class="line"><a id="l00093" name="l00093"></a><span class="lineno">   93</span>                fprintf(stderr, <span class="stringliteral">&quot;Error: Matrix is not symmetric in Cholesky_decomposition (A[%d][%d]=%g, A[%d][%d]=%g).\n&quot;</span>,</div>
+<div class="line"><a id="l00094" name="l00094"></a><span class="lineno">   94</span>                        i, j, A[i * size + j], j, i, A[j * size + i]);</div>
+<div class="line"><a id="l00095" name="l00095"></a><span class="lineno">   95</span>                <span class="keywordflow">return</span> NULL;</div>
+<div class="line"><a id="l00096" name="l00096"></a><span class="lineno">   96</span>            }</div>
 <div class="line"><a id="l00097" name="l00097"></a><span class="lineno">   97</span>        }</div>
-<div class="line"><a id="l00098" name="l00098"></a><span class="lineno">   98</span>    }</div>
-<div class="line"><a id="l00099" name="l00099"></a><span class="lineno">   99</span> </div>
-<div class="line"><a id="l00100" name="l00100"></a><span class="lineno">  100</span>    <a class="code hl_struct" href="structCholesky.html">Cholesky</a> *Cholesky_decomp = <a class="code hl_function" href="Cholesky__decomposition_8c.html#ac8d0dbf19dd187878637e336f87fc5c4">create_Cholesky</a>(A, size);</div>
-<div class="line"><a id="l00101" name="l00101"></a><span class="lineno">  101</span>    </div>
-<div class="line"><a id="l00102" name="l00102"></a><span class="lineno">  102</span>    <span class="keywordflow">if</span> (!Cholesky_decomp) {</div>
-<div class="line"><a id="l00103" name="l00103"></a><span class="lineno">  103</span>    fprintf(stderr, <span class="stringliteral">&quot;Error: Failed to create Cholesky decomposition structure.\n&quot;</span>);</div>
-<div class="line"><a id="l00104" name="l00104"></a><span class="lineno">  104</span>    <span class="keywordflow">return</span> NULL;</div>
-<div class="line"><a id="l00105" name="l00105"></a><span class="lineno">  105</span>    }</div>
-<div class="line"><a id="l00106" name="l00106"></a><span class="lineno">  106</span> </div>
-<div class="line"><a id="l00107" name="l00107"></a><span class="lineno">  107</span>    <span class="keywordflow">for</span> (<span class="keywordtype">int</span> i = 0; i &lt; size; i++) {</div>
-<div class="line"><a id="l00108" name="l00108"></a><span class="lineno">  108</span>        <span class="keywordflow">for</span> (<span class="keywordtype">int</span> j = 0; j &lt;= i; j++) {</div>
-<div class="line"><a id="l00109" name="l00109"></a><span class="lineno">  109</span>            <span class="keywordtype">double</span> sum = 0.0;</div>
+<div class="line"><a id="l00098" name="l00098"></a><span class="lineno">   98</span>        <span class="keywordflow">if</span> (A[i * size + i] &lt;= 0) {</div>
+<div class="line"><a id="l00099" name="l00099"></a><span class="lineno">   99</span>            fprintf(stderr, <span class="stringliteral">&quot;Error: Matrix is not positive definite in Cholesky_decomposition (A[%d][%d]=%g &lt;= 0).\n&quot;</span>, i, i, A[i * size + i]);</div>
+<div class="line"><a id="l00100" name="l00100"></a><span class="lineno">  100</span>            <span class="keywordflow">return</span> NULL;</div>
+<div class="line"><a id="l00101" name="l00101"></a><span class="lineno">  101</span>        }</div>
+<div class="line"><a id="l00102" name="l00102"></a><span class="lineno">  102</span>    }</div>
+<div class="line"><a id="l00103" name="l00103"></a><span class="lineno">  103</span> </div>
+<div class="line"><a id="l00104" name="l00104"></a><span class="lineno">  104</span>    <a class="code hl_struct" href="structCholesky.html">Cholesky</a> *Cholesky_decomp = <a class="code hl_function" href="Cholesky__decomposition_8c.html#ac8d0dbf19dd187878637e336f87fc5c4">create_Cholesky</a>(A, size);</div>
+<div class="line"><a id="l00105" name="l00105"></a><span class="lineno">  105</span>    </div>
+<div class="line"><a id="l00106" name="l00106"></a><span class="lineno">  106</span>    <span class="keywordflow">if</span> (!Cholesky_decomp) {</div>
+<div class="line"><a id="l00107" name="l00107"></a><span class="lineno">  107</span>    fprintf(stderr, <span class="stringliteral">&quot;Error: Failed to create Cholesky decomposition structure.\n&quot;</span>);</div>
+<div class="line"><a id="l00108" name="l00108"></a><span class="lineno">  108</span>    <span class="keywordflow">return</span> NULL;</div>
+<div class="line"><a id="l00109" name="l00109"></a><span class="lineno">  109</span>    }</div>
 <div class="line"><a id="l00110" name="l00110"></a><span class="lineno">  110</span> </div>
-<div class="line"><a id="l00111" name="l00111"></a><span class="lineno">  111</span>            <span class="keywordflow">if</span> (j == i) { </div>
-<div class="line"><a id="l00112" name="l00112"></a><span class="lineno">  112</span>                <span class="keywordflow">for</span> (<span class="keywordtype">int</span> k = 0; k &lt; j; k++)</div>
-<div class="line"><a id="l00113" name="l00113"></a><span class="lineno">  113</span>                    sum += Cholesky_decomp-&gt;<a class="code hl_variable" href="structCholesky.html#aff66d99e9e99b1dbca3935458c8341b7">L</a>[j * size + k] * Cholesky_decomp-&gt;<a class="code hl_variable" href="structCholesky.html#aff66d99e9e99b1dbca3935458c8341b7">L</a>[j * size + k];</div>
+<div class="line"><a id="l00111" name="l00111"></a><span class="lineno">  111</span>    <span class="keywordflow">for</span> (<span class="keywordtype">int</span> i = 0; i &lt; size; i++) {</div>
+<div class="line"><a id="l00112" name="l00112"></a><span class="lineno">  112</span>        <span class="keywordflow">for</span> (<span class="keywordtype">int</span> j = 0; j &lt;= i; j++) {</div>
+<div class="line"><a id="l00113" name="l00113"></a><span class="lineno">  113</span>            <span class="keywordtype">double</span> sum = 0.0;</div>
 <div class="line"><a id="l00114" name="l00114"></a><span class="lineno">  114</span> </div>
-<div class="line"><a id="l00115" name="l00115"></a><span class="lineno">  115</span>                <span class="keywordtype">double</span> diag_value = A[j * size + j] - sum;</div>
-<div class="line"><a id="l00116" name="l00116"></a><span class="lineno">  116</span>        </div>
-<div class="line"><a id="l00117" name="l00117"></a><span class="lineno">  117</span>                <span class="keywordflow">if</span> (diag_value &lt;= 0) {</div>
-<div class="line"><a id="l00118" name="l00118"></a><span class="lineno">  118</span>                    fprintf(stderr, <span class="stringliteral">&quot;Error: Matrix is not positive definite in Cholesky_decomposition (row %d).\n&quot;</span>, j);</div>
-<div class="line"><a id="l00119" name="l00119"></a><span class="lineno">  119</span>                    <a class="code hl_function" href="Cholesky__decomposition_8c.html#a036998e6f2bd5686fce1d60ea9ff42c5">Cholesky_free</a>(Cholesky_decomp);</div>
-<div class="line"><a id="l00120" name="l00120"></a><span class="lineno">  120</span>                    <span class="keywordflow">return</span> NULL;</div>
-<div class="line"><a id="l00121" name="l00121"></a><span class="lineno">  121</span>                }</div>
-<div class="line"><a id="l00122" name="l00122"></a><span class="lineno">  122</span> </div>
-<div class="line"><a id="l00123" name="l00123"></a><span class="lineno">  123</span>                Cholesky_decomp-&gt;<a class="code hl_variable" href="structCholesky.html#aff66d99e9e99b1dbca3935458c8341b7">L</a>[j * size + j] = sqrt(diag_value);</div>
-<div class="line"><a id="l00124" name="l00124"></a><span class="lineno">  124</span>            }</div>
-<div class="line"><a id="l00125" name="l00125"></a><span class="lineno">  125</span>        <span class="keywordflow">else</span> { </div>
-<div class="line"><a id="l00126" name="l00126"></a><span class="lineno">  126</span>                <span class="keywordflow">for</span> (<span class="keywordtype">int</span> k = 0; k &lt; j; k++)</div>
-<div class="line"><a id="l00127" name="l00127"></a><span class="lineno">  127</span>                    sum += Cholesky_decomp-&gt;<a class="code hl_variable" href="structCholesky.html#aff66d99e9e99b1dbca3935458c8341b7">L</a>[i * size + k] * Cholesky_decomp-&gt;<a class="code hl_variable" href="structCholesky.html#aff66d99e9e99b1dbca3935458c8341b7">L</a>[j * size + k];</div>
-<div class="line"><a id="l00128" name="l00128"></a><span class="lineno">  128</span> </div>
-<div class="line"><a id="l00129" name="l00129"></a><span class="lineno">  129</span>                Cholesky_decomp-&gt;<a class="code hl_variable" href="structCholesky.html#aff66d99e9e99b1dbca3935458c8341b7">L</a>[i * size + j] = (A[i * size + j] - sum) / Cholesky_decomp-&gt;<a class="code hl_variable" href="structCholesky.html#aff66d99e9e99b1dbca3935458c8341b7">L</a>[j * size + j];</div>
-<div class="line"><a id="l00130" name="l00130"></a><span class="lineno">  130</span>            }</div>
-<div class="line"><a id="l00131" name="l00131"></a><span class="lineno">  131</span>        }</div>
-<div class="line"><a id="l00132" name="l00132"></a><span class="lineno">  132</span>    }</div>
+<div class="line"><a id="l00115" name="l00115"></a><span class="lineno">  115</span>            <span class="keywordflow">if</span> (j == i) { </div>
+<div class="line"><a id="l00116" name="l00116"></a><span class="lineno">  116</span>                <span class="keywordflow">for</span> (<span class="keywordtype">int</span> k = 0; k &lt; j; k++)</div>
+<div class="line"><a id="l00117" name="l00117"></a><span class="lineno">  117</span>                    sum += Cholesky_decomp-&gt;<a class="code hl_variable" href="structCholesky.html#aff66d99e9e99b1dbca3935458c8341b7">L</a>[j * size + k] * Cholesky_decomp-&gt;<a class="code hl_variable" href="structCholesky.html#aff66d99e9e99b1dbca3935458c8341b7">L</a>[j * size + k];</div>
+<div class="line"><a id="l00118" name="l00118"></a><span class="lineno">  118</span> </div>
+<div class="line"><a id="l00119" name="l00119"></a><span class="lineno">  119</span>                <span class="keywordtype">double</span> diag_value = A[j * size + j] - sum;</div>
+<div class="line"><a id="l00120" name="l00120"></a><span class="lineno">  120</span>        </div>
+<div class="line"><a id="l00121" name="l00121"></a><span class="lineno">  121</span>                <span class="comment">/* Zero or negative up to rounding (relative to the scale of A): not positive definite. */</span></div>
+<div class="line"><a id="l00122" name="l00122"></a><span class="lineno">  122</span>                <span class="keywordflow">if</span> (diag_value &lt;= zero_threshold) {</div>
+<div class="line"><a id="l00123" name="l00123"></a><span class="lineno">  123</span>                    fprintf(stderr, <span class="stringliteral">&quot;Error: Matrix is not positive definite in Cholesky_decomposition (row %d).\n&quot;</span>, j);</div>
+<div class="line"><a id="l00124" name="l00124"></a><span class="lineno">  124</span>                    <a class="code hl_function" href="Cholesky__decomposition_8c.html#a036998e6f2bd5686fce1d60ea9ff42c5">Cholesky_free</a>(Cholesky_decomp);</div>
+<div class="line"><a id="l00125" name="l00125"></a><span class="lineno">  125</span>                    <span class="keywordflow">return</span> NULL;</div>
+<div class="line"><a id="l00126" name="l00126"></a><span class="lineno">  126</span>                }</div>
+<div class="line"><a id="l00127" name="l00127"></a><span class="lineno">  127</span> </div>
+<div class="line"><a id="l00128" name="l00128"></a><span class="lineno">  128</span>                Cholesky_decomp-&gt;<a class="code hl_variable" href="structCholesky.html#aff66d99e9e99b1dbca3935458c8341b7">L</a>[j * size + j] = sqrt(diag_value);</div>
+<div class="line"><a id="l00129" name="l00129"></a><span class="lineno">  129</span>            }</div>
+<div class="line"><a id="l00130" name="l00130"></a><span class="lineno">  130</span>        <span class="keywordflow">else</span> { </div>
+<div class="line"><a id="l00131" name="l00131"></a><span class="lineno">  131</span>                <span class="keywordflow">for</span> (<span class="keywordtype">int</span> k = 0; k &lt; j; k++)</div>
+<div class="line"><a id="l00132" name="l00132"></a><span class="lineno">  132</span>                    sum += Cholesky_decomp-&gt;<a class="code hl_variable" href="structCholesky.html#aff66d99e9e99b1dbca3935458c8341b7">L</a>[i * size + k] * Cholesky_decomp-&gt;<a class="code hl_variable" href="structCholesky.html#aff66d99e9e99b1dbca3935458c8341b7">L</a>[j * size + k];</div>
 <div class="line"><a id="l00133" name="l00133"></a><span class="lineno">  133</span> </div>
-<div class="line"><a id="l00134" name="l00134"></a><span class="lineno">  134</span>    <span class="keywordflow">for</span> (<span class="keywordtype">int</span> i = 0; i &lt; size; i++) {</div>
-<div class="line"><a id="l00135" name="l00135"></a><span class="lineno">  135</span>    <span class="keywordflow">for</span> (<span class="keywordtype">int</span> j = 0; j &lt; size; j++) {</div>
-<div class="line"><a id="l00136" name="l00136"></a><span class="lineno">  136</span>        Cholesky_decomp-&gt;<a class="code hl_variable" href="structCholesky.html#ad92150fd8517cedab474b8d3861ab48a">L_t</a>[j * size + i] = Cholesky_decomp-&gt;<a class="code hl_variable" href="structCholesky.html#aff66d99e9e99b1dbca3935458c8341b7">L</a>[i * size + j];</div>
+<div class="line"><a id="l00134" name="l00134"></a><span class="lineno">  134</span>                Cholesky_decomp-&gt;<a class="code hl_variable" href="structCholesky.html#aff66d99e9e99b1dbca3935458c8341b7">L</a>[i * size + j] = (A[i * size + j] - sum) / Cholesky_decomp-&gt;<a class="code hl_variable" href="structCholesky.html#aff66d99e9e99b1dbca3935458c8341b7">L</a>[j * size + j];</div>
+<div class="line"><a id="l00135" name="l00135"></a><span class="lineno">  135</span>            }</div>
+<div class="line"><a id="l00136" name="l00136"></a><span class="lineno">  136</span>        }</div>
 <div class="line"><a id="l00137" name="l00137"></a><span class="lineno">  137</span>    }</div>
-<div class="line"><a id="l00138" name="l00138"></a><span class="lineno">  138</span>    }</div>
-<div class="line"><a id="l00139" name="l00139"></a><span class="lineno">  139</span>    </div>
-<div class="line"><a id="l00140" name="l00140"></a><span class="lineno">  140</span>    <span class="keywordflow">return</span> Cholesky_decomp;</div>
-<div class="line"><a id="l00141" name="l00141"></a><span class="lineno">  141</span>}</div>
+<div class="line"><a id="l00138" name="l00138"></a><span class="lineno">  138</span> </div>
+<div class="line"><a id="l00139" name="l00139"></a><span class="lineno">  139</span>    <span class="keywordflow">for</span> (<span class="keywordtype">int</span> i = 0; i &lt; size; i++) {</div>
+<div class="line"><a id="l00140" name="l00140"></a><span class="lineno">  140</span>    <span class="keywordflow">for</span> (<span class="keywordtype">int</span> j = 0; j &lt; size; j++) {</div>
+<div class="line"><a id="l00141" name="l00141"></a><span class="lineno">  141</span>        Cholesky_decomp-&gt;<a class="code hl_variable" href="structCholesky.html#ad92150fd8517cedab474b8d3861ab48a">L_t</a>[j * size + i] = Cholesky_decomp-&gt;<a class="code hl_variable" href="structCholesky.html#aff66d99e9e99b1dbca3935458c8341b7">L</a>[i * size + j];</div>
+<div class="line"><a id="l00142" name="l00142"></a><span class="lineno">  142</span>    }</div>
+<div class="line"><a id="l00143" name="l00143"></a><span class="lineno">  143</span>    }</div>
+<div class="line"><a id="l00144" name="l00144"></a><span class="lineno">  144</span>    </div>
+<div class="line"><a id="l00145" name="l00145"></a><span class="lineno">  145</span>    <span class="keywordflow">return</span> Cholesky_decomp;</div>
+<div class="line"><a id="l00146" name="l00146"></a><span class="lineno">  146</span>}</div>
 </div>
-<div class="line"><a id="l00142" name="l00142"></a><span class="lineno">  142</span></div>
-<div class="line"><a id="l00151" name="l00151"></a><span class="lineno">  151</span> </div>
-<div class="foldopen" id="foldopen00152" data-start="{" data-end="}">
-<div class="line"><a id="l00152" name="l00152"></a><span class="lineno"><a class="line" href="Cholesky__decomposition_8c.html#a036998e6f2bd5686fce1d60ea9ff42c5">  152</a></span><span class="keywordtype">void</span> <a class="code hl_function" href="Cholesky__decomposition_8c.html#a036998e6f2bd5686fce1d60ea9ff42c5">Cholesky_free</a>(<a class="code hl_struct" href="structCholesky.html">Cholesky</a> *<a class="code hl_function" href="Cholesky__decomposition_8c.html#a350d06a55ab3d0dc99bb0ef6486dad4b">Cholesky_decomposition</a>) {</div>
-<div class="line"><a id="l00153" name="l00153"></a><span class="lineno">  153</span> </div>
-<div class="line"><a id="l00154" name="l00154"></a><span class="lineno">  154</span>    <span class="keywordflow">if</span> (!<a class="code hl_function" href="Cholesky__decomposition_8c.html#a350d06a55ab3d0dc99bb0ef6486dad4b">Cholesky_decomposition</a>) <span class="keywordflow">return</span>;</div>
-<div class="line"><a id="l00155" name="l00155"></a><span class="lineno">  155</span> </div>
-<div class="line"><a id="l00156" name="l00156"></a><span class="lineno">  156</span>    free(<a class="code hl_function" href="Cholesky__decomposition_8c.html#a350d06a55ab3d0dc99bb0ef6486dad4b">Cholesky_decomposition</a>-&gt;<a class="code hl_variable" href="structCholesky.html#a3ac58d3c22df830c76e939b8ea452b8d">A</a>);</div>
-<div class="line"><a id="l00157" name="l00157"></a><span class="lineno">  157</span>    free(<a class="code hl_function" href="Cholesky__decomposition_8c.html#a350d06a55ab3d0dc99bb0ef6486dad4b">Cholesky_decomposition</a>-&gt;<a class="code hl_variable" href="structCholesky.html#aff66d99e9e99b1dbca3935458c8341b7">L</a>);</div>
-<div class="line"><a id="l00158" name="l00158"></a><span class="lineno">  158</span>    free(<a class="code hl_function" href="Cholesky__decomposition_8c.html#a350d06a55ab3d0dc99bb0ef6486dad4b">Cholesky_decomposition</a>-&gt;<a class="code hl_variable" href="structCholesky.html#ad92150fd8517cedab474b8d3861ab48a">L_t</a>);</div>
-<div class="line"><a id="l00159" name="l00159"></a><span class="lineno">  159</span> </div>
-<div class="line"><a id="l00160" name="l00160"></a><span class="lineno">  160</span>    free(<a class="code hl_function" href="Cholesky__decomposition_8c.html#a350d06a55ab3d0dc99bb0ef6486dad4b">Cholesky_decomposition</a>);</div>
-<div class="line"><a id="l00161" name="l00161"></a><span class="lineno">  161</span> </div>
-<div class="line"><a id="l00162" name="l00162"></a><span class="lineno">  162</span>}</div>
+<div class="line"><a id="l00147" name="l00147"></a><span class="lineno">  147</span></div>
+<div class="line"><a id="l00156" name="l00156"></a><span class="lineno">  156</span> </div>
+<div class="foldopen" id="foldopen00157" data-start="{" data-end="}">
+<div class="line"><a id="l00157" name="l00157"></a><span class="lineno"><a class="line" href="Cholesky__decomposition_8c.html#a036998e6f2bd5686fce1d60ea9ff42c5">  157</a></span><span class="keywordtype">void</span> <a class="code hl_function" href="Cholesky__decomposition_8c.html#a036998e6f2bd5686fce1d60ea9ff42c5">Cholesky_free</a>(<a class="code hl_struct" href="structCholesky.html">Cholesky</a> *<a class="code hl_function" href="Cholesky__decomposition_8c.html#a350d06a55ab3d0dc99bb0ef6486dad4b">Cholesky_decomposition</a>) {</div>
+<div class="line"><a id="l00158" name="l00158"></a><span class="lineno">  158</span> </div>
+<div class="line"><a id="l00159" name="l00159"></a><span class="lineno">  159</span>    <span class="keywordflow">if</span> (!<a class="code hl_function" href="Cholesky__decomposition_8c.html#a350d06a55ab3d0dc99bb0ef6486dad4b">Cholesky_decomposition</a>) <span class="keywordflow">return</span>;</div>
+<div class="line"><a id="l00160" name="l00160"></a><span class="lineno">  160</span> </div>
+<div class="line"><a id="l00161" name="l00161"></a><span class="lineno">  161</span>    free(<a class="code hl_function" href="Cholesky__decomposition_8c.html#a350d06a55ab3d0dc99bb0ef6486dad4b">Cholesky_decomposition</a>-&gt;<a class="code hl_variable" href="structCholesky.html#a3ac58d3c22df830c76e939b8ea452b8d">A</a>);</div>
+<div class="line"><a id="l00162" name="l00162"></a><span class="lineno">  162</span>    free(<a class="code hl_function" href="Cholesky__decomposition_8c.html#a350d06a55ab3d0dc99bb0ef6486dad4b">Cholesky_decomposition</a>-&gt;<a class="code hl_variable" href="structCholesky.html#aff66d99e9e99b1dbca3935458c8341b7">L</a>);</div>
+<div class="line"><a id="l00163" name="l00163"></a><span class="lineno">  163</span>    free(<a class="code hl_function" href="Cholesky__decomposition_8c.html#a350d06a55ab3d0dc99bb0ef6486dad4b">Cholesky_decomposition</a>-&gt;<a class="code hl_variable" href="structCholesky.html#ad92150fd8517cedab474b8d3861ab48a">L_t</a>);</div>
+<div class="line"><a id="l00164" name="l00164"></a><span class="lineno">  164</span> </div>
+<div class="line"><a id="l00165" name="l00165"></a><span class="lineno">  165</span>    free(<a class="code hl_function" href="Cholesky__decomposition_8c.html#a350d06a55ab3d0dc99bb0ef6486dad4b">Cholesky_decomposition</a>);</div>
+<div class="line"><a id="l00166" name="l00166"></a><span class="lineno">  166</span> </div>
+<div class="line"><a id="l00167" name="l00167"></a><span class="lineno">  167</span>}</div>
 </div>
-<div class="line"><a id="l00163" name="l00163"></a><span class="lineno">  163</span>    </div>
-<div class="ttc" id="aCholesky__decomposition_8c_html_a036998e6f2bd5686fce1d60ea9ff42c5"><div class="ttname"><a href="Cholesky__decomposition_8c.html#a036998e6f2bd5686fce1d60ea9ff42c5">Cholesky_free</a></div><div class="ttdeci">void Cholesky_free(Cholesky *Cholesky_decomposition)</div><div class="ttdoc">Frees all memory associated with a Cholesky decomposition structure.</div><div class="ttdef"><b>Definition</b> <a href="#l00152">Cholesky_decomposition.c:152</a></div></div>
+<div class="line"><a id="l00168" name="l00168"></a><span class="lineno">  168</span>    </div>
+<div class="ttc" id="aCholesky__decomposition_8c_html_a036998e6f2bd5686fce1d60ea9ff42c5"><div class="ttname"><a href="Cholesky__decomposition_8c.html#a036998e6f2bd5686fce1d60ea9ff42c5">Cholesky_free</a></div><div class="ttdeci">void Cholesky_free(Cholesky *Cholesky_decomposition)</div><div class="ttdoc">Frees all memory associated with a Cholesky decomposition structure.</div><div class="ttdef"><b>Definition</b> <a href="#l00157">Cholesky_decomposition.c:157</a></div></div>
 <div class="ttc" id="aCholesky__decomposition_8c_html_a350d06a55ab3d0dc99bb0ef6486dad4b"><div class="ttname"><a href="Cholesky__decomposition_8c.html#a350d06a55ab3d0dc99bb0ef6486dad4b">Cholesky_decomposition</a></div><div class="ttdeci">Cholesky * Cholesky_decomposition(double *A, int size)</div><div class="ttdoc">Performs Cholesky decomposition on a symmetric positive-definite matrix.</div><div class="ttdef"><b>Definition</b> <a href="#l00071">Cholesky_decomposition.c:71</a></div></div>
 <div class="ttc" id="aCholesky__decomposition_8c_html_ac8d0dbf19dd187878637e336f87fc5c4"><div class="ttname"><a href="Cholesky__decomposition_8c.html#ac8d0dbf19dd187878637e336f87fc5c4">create_Cholesky</a></div><div class="ttdeci">Cholesky * create_Cholesky(double *A, int size)</div><div class="ttdoc">Allocates and initializes a Cholesky decomposition structure.</div><div class="ttdef"><b>Definition</b> <a href="#l00018">Cholesky_decomposition.c:18</a></div></div>
-<div class="ttc" id="aLinearAlgebraBasics_8h_html_a41653dcf454c39aec24fce8198c5f349"><div class="ttname"><a href="LinearAlgebraBasics_8h.html#a41653dcf454c39aec24fce8198c5f349">LAB_NOT_EQUAL</a></div><div class="ttdeci">#define LAB_NOT_EQUAL(a, b)</div><div class="ttdoc">Non-zero when a and b differ by more than LAB_EPSILON relative to their magnitude (absolute below 1),...</div><div class="ttdef"><b>Definition</b> <a href="LinearAlgebraBasics_8h_source.html#l00028">LinearAlgebraBasics.h:28</a></div></div>
+<div class="ttc" id="aLinearAlgebraBasics_8h_html_a5a6da53c54bd572f15635b4cc16bd73f"><div class="ttname"><a href="LinearAlgebraBasics_8h.html#a5a6da53c54bd572f15635b4cc16bd73f">LAB_EPSILON</a></div><div class="ttdeci">#define LAB_EPSILON</div><div class="ttdoc">Relative tolerance of every zero test in the library.</div><div class="ttdef"><b>Definition</b> <a href="LinearAlgebraBasics_8h_source.html#l00026">LinearAlgebraBasics.h:26</a></div></div>
+<div class="ttc" id="aLinearAlgebraBasics_8h_html_acc6430da5a596fac9baea6fe6651ad4f"><div class="ttname"><a href="LinearAlgebraBasics_8h.html#acc6430da5a596fac9baea6fe6651ad4f">LAB_NOT_EQUAL</a></div><div class="ttdeci">#define LAB_NOT_EQUAL(a, b, scale)</div><div class="ttdoc">Non-zero when a and b differ by more than LAB_EPSILON times scale, the largest absolute value of the ...</div><div class="ttdef"><b>Definition</b> <a href="LinearAlgebraBasics_8h_source.html#l00035">LinearAlgebraBasics.h:35</a></div></div>
 <div class="ttc" id="alab__internal_8h_html"><div class="ttname"><a href="lab__internal_8h.html">lab_internal.h</a></div></div>
-<div class="ttc" id="astructCholesky_html"><div class="ttname"><a href="structCholesky.html">Cholesky</a></div><div class="ttdoc">Represents the Cholesky decomposition of a matrix.</div><div class="ttdef"><b>Definition</b> <a href="LinearAlgebraBasics_8h_source.html#l00118">LinearAlgebraBasics.h:118</a></div></div>
-<div class="ttc" id="astructCholesky_html_a3ac58d3c22df830c76e939b8ea452b8d"><div class="ttname"><a href="structCholesky.html#a3ac58d3c22df830c76e939b8ea452b8d">Cholesky::A</a></div><div class="ttdeci">double * A</div><div class="ttdef"><b>Definition</b> <a href="LinearAlgebraBasics_8h_source.html#l00122">LinearAlgebraBasics.h:122</a></div></div>
-<div class="ttc" id="astructCholesky_html_a5cf16c697483e9ea855c41d19dc58496"><div class="ttname"><a href="structCholesky.html#a5cf16c697483e9ea855c41d19dc58496">Cholesky::size</a></div><div class="ttdeci">int size</div><div class="ttdef"><b>Definition</b> <a href="LinearAlgebraBasics_8h_source.html#l00120">LinearAlgebraBasics.h:120</a></div></div>
-<div class="ttc" id="astructCholesky_html_ad92150fd8517cedab474b8d3861ab48a"><div class="ttname"><a href="structCholesky.html#ad92150fd8517cedab474b8d3861ab48a">Cholesky::L_t</a></div><div class="ttdeci">double * L_t</div><div class="ttdef"><b>Definition</b> <a href="LinearAlgebraBasics_8h_source.html#l00124">LinearAlgebraBasics.h:124</a></div></div>
-<div class="ttc" id="astructCholesky_html_aff66d99e9e99b1dbca3935458c8341b7"><div class="ttname"><a href="structCholesky.html#aff66d99e9e99b1dbca3935458c8341b7">Cholesky::L</a></div><div class="ttdeci">double * L</div><div class="ttdef"><b>Definition</b> <a href="LinearAlgebraBasics_8h_source.html#l00123">LinearAlgebraBasics.h:123</a></div></div>
+<div class="ttc" id="astructCholesky_html"><div class="ttname"><a href="structCholesky.html">Cholesky</a></div><div class="ttdoc">Represents the Cholesky decomposition of a matrix.</div><div class="ttdef"><b>Definition</b> <a href="LinearAlgebraBasics_8h_source.html#l00125">LinearAlgebraBasics.h:125</a></div></div>
+<div class="ttc" id="astructCholesky_html_a3ac58d3c22df830c76e939b8ea452b8d"><div class="ttname"><a href="structCholesky.html#a3ac58d3c22df830c76e939b8ea452b8d">Cholesky::A</a></div><div class="ttdeci">double * A</div><div class="ttdef"><b>Definition</b> <a href="LinearAlgebraBasics_8h_source.html#l00129">LinearAlgebraBasics.h:129</a></div></div>
+<div class="ttc" id="astructCholesky_html_a5cf16c697483e9ea855c41d19dc58496"><div class="ttname"><a href="structCholesky.html#a5cf16c697483e9ea855c41d19dc58496">Cholesky::size</a></div><div class="ttdeci">int size</div><div class="ttdef"><b>Definition</b> <a href="LinearAlgebraBasics_8h_source.html#l00127">LinearAlgebraBasics.h:127</a></div></div>
+<div class="ttc" id="astructCholesky_html_ad92150fd8517cedab474b8d3861ab48a"><div class="ttname"><a href="structCholesky.html#ad92150fd8517cedab474b8d3861ab48a">Cholesky::L_t</a></div><div class="ttdeci">double * L_t</div><div class="ttdef"><b>Definition</b> <a href="LinearAlgebraBasics_8h_source.html#l00131">LinearAlgebraBasics.h:131</a></div></div>
+<div class="ttc" id="astructCholesky_html_aff66d99e9e99b1dbca3935458c8341b7"><div class="ttname"><a href="structCholesky.html#aff66d99e9e99b1dbca3935458c8341b7">Cholesky::L</a></div><div class="ttdeci">double * L</div><div class="ttdef"><b>Definition</b> <a href="LinearAlgebraBasics_8h_source.html#l00130">LinearAlgebraBasics.h:130</a></div></div>
 </div><!-- fragment --></div><!-- contents -->
 </div><!-- doc-content -->
 </div><!-- container -->

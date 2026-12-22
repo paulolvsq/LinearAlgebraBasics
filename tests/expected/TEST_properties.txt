@@ -26,5 +26,19 @@ ok   - parallel_vector_matrix_product: identical to sequential_vector_matrix_pro
 ##################################### EIGENVALUES #####################################
 ok   - matrix_eigenvalues: sum = trace
 ok   - matrix_eigenvalues: product = determinant
+##################################### SCALE INVARIANCE #####################################
+ok   - SPD matrix * 1e-12: Cholesky L * L^T = A and LDLT L * D * L^T = A
+ok   - triangular L * 1e-12: forward_substitution and backward_substitution succeed
+ok   - SPD matrix * 1e+12: Cholesky L * L^T = A and LDLT L * D * L^T = A
+ok   - triangular L * 1e+12: forward_substitution and backward_substitution succeed
+Error: Matrix is not positive definite in Cholesky_decomposition (row 3).
+Error: Matrix is nearly singular in LDLT_decomposition (|D[3][3]| <= LAB_EPSILON * max |A|).
+ok   - rank-3 6 x 6 B^T B * 1: Cholesky and LDLT -> NULL (singular)
+Error: Matrix is not positive definite in Cholesky_decomposition (row 3).
+Error: Matrix is nearly singular in LDLT_decomposition (|D[3][3]| <= LAB_EPSILON * max |A|).
+ok   - rank-3 6 x 6 B^T B * 1e+06: Cholesky and LDLT -> NULL (singular)
+Error: Matrix is not symmetric in Cholesky_decomposition (A[0][1]=1e-12, A[1][0]=2e-12).
+Error: Matrix is not symmetric in LDLT_decomposition (A[0][1]=1e-12, A[1][0]=2e-12).
+ok   - [[4, 1], [2, 3]] * 1e-12 (not symmetric): Cholesky and LDLT -> NULL
 ##################################### SUMMARY #####################################
 0 check(s) failed.

@@ -88,9 +88,13 @@ LDLT *LDLT_decomposition(double *A, int size) {
     if (!lab_all_finite(A, (size_t)size * size, size, __func__))
         return NULL;
 
+    /* Scale of the relative tests below (see lab_max_abs in lab_internal.h). */
+    double scale = lab_max_abs(A, (size_t)size * size);
+    double zero_threshold = LAB_EPSILON * scale;
+
     for (int i = 0; i < size; i++) {
 	for (int j = i + 1; j < size; j++) {
-	    if (LAB_NOT_EQUAL(A[i * size + j], A[j * size + i])) {
+	    if (LAB_NOT_EQUAL(A[i * size + j], A[j * size + i], scale)) {
 		fprintf(stderr, "Error: Matrix is not symmetric in LDLT_decomposition (A[%d][%d]=%g, A[%d][%d]=%g).\n",
 			i, j, A[i * size + j], j, i, A[j * size + i]);
 		return NULL;
@@ -120,8 +124,8 @@ LDLT *LDLT_decomposition(double *A, int size) {
 
 	LDLT_decomp->D[i * size + i] = LDLT_decomp->A[i * size + i] - sum;
 
-	if (fabs(LDLT_decomp->D[i * size + i]) < LAB_EPSILON) {
-	    fprintf(stderr, "Error: Matrix is nearly singular in LDLT_decomposition (D[%d][%d] below LAB_EPSILON).\n", i, i);
+	if (fabs(LDLT_decomp->D[i * size + i]) <= zero_threshold) {
+	    fprintf(stderr, "Error: Matrix is nearly singular in LDLT_decomposition (|D[%d][%d]| <= LAB_EPSILON * max |A|).\n", i, i);
 	    LDLT_free(LDLT_decomp);
 	    return NULL;
 	}

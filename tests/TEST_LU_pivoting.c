@@ -207,6 +207,56 @@ int main(void) {
     double *A_inverse = inverse ? sequential_matrix_product(A, n, n, inverse, n, n) : NULL;
     check(relative_difference(I, A_inverse, nn) < 1e-9, "matrix_inverse: A * A^-1 = I");
 
+    printf("##################################### SCALE INVARIANCE #####################################\n");
+
+    /* The zero test on pivots is relative to the largest |A[i][j]|: multiplying a matrix by
+       any nonzero factor must change neither which matrices are singular nor the results. */
+    double base[] = {4.0, 1.0, 1.0, 3.0};             /* invertible, det = 11 */
+    double scales[] = {1e-12, 1.0, 1e12};
+    double expected_x[] = {1.0 / 11.0, 7.0 / 11.0};    /* solution of base * x = [1, 2] */
+    double I2[] = {1.0, 0.0, 0.0, 1.0};
+    char description[160];
+    for (int t = 0; t < 3; t++) {
+        double s = scales[t], scaled[4], scaled_b[2] = {s, 2.0 * s};
+        for (int i = 0; i < 4; i++) scaled[i] = s * base[i];
+        double determinant = matrix_determinant(scaled, 2, 2);
+        double *xs = solve_LU_system(scaled, scaled_b, 2);
+        double *inverse_s = matrix_inverse(scaled, 2);
+        double *product = inverse_s ? sequential_matrix_product(scaled, 2, 2, inverse_s, 2, 2) : NULL;
+        snprintf(description, sizeof description, "[[4, 1], [1, 3]] * %g: determinant = 11 * %g^2", s, s);
+        check(fabs(determinant - 11.0 * s * s) <= TOLERANCE * 11.0 * s * s, description);
+        snprintf(description, sizeof description, "[[4, 1], [1, 3]] * %g: solve_LU_system and matrix_inverse succeed", s);
+        check(relative_difference(expected_x, xs, 2) < TOLERANCE && relative_difference(I2, product, 4) < TOLERANCE, description);
+        free(xs);
+        free(inverse_s);
+        free(product);
+    }
+
+    /* Rank 2 (sum of two outer products): rounding leaves tiny nonzero pivots, whose size
+       grows with the scale; an absolute threshold missed them at scale 1e6. */
+    int r = 6;
+    double *u = generate_matrix_double(r, 2);
+    double *w = generate_matrix_double(2, r);
+    double *rank_two = sequential_matrix_product(u, r, 2, w, 2, r);
+    double ones6[] = {1.0, 1.0, 1.0, 1.0, 1.0, 1.0};
+    double rank_scales[] = {1e-6, 1.0, 1e6};
+    for (int t = 0; rank_two && t < 3; t++) {
+        double scaled[36];
+        for (int i = 0; i < 36; i++) scaled[i] = rank_scales[t] * rank_two[i];
+        snprintf(description, sizeof description, "rank-2 6 x 6 matrix * %g: determinant = 0, solve_LU_system and matrix_inverse -> NULL", rank_scales[t]);
+        check(matrix_determinant(scaled, r, r) == 0.0 && solve_LU_system(scaled, ones6, r) == NULL
+              && matrix_inverse(scaled, r) == NULL, description);
+    }
+    free(u);
+    free(w);
+    free(rank_two);
+
+    double zero[9] = {0.0};
+    LU *zero_factors = LU_decomposition(zero, 3, 3);
+    check(valid_factors(zero_factors, 3) && factorisation_error(zero_factors, zero, 3) == 0.0 && matrix_determinant(zero, 3, 3) == 0.0,
+          "all-zero 3 x 3 matrix: decomposed (no division by zero), determinant = 0");
+    LU_free(zero_factors);
+
     printf("%d check(s) failed.\n", failures);
 
     free(A);

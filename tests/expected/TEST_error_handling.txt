@@ -127,7 +127,7 @@ ok   - create_LDLT: zero size -> NULL
 ok   - create_LDLT: valid matrix -> structure holding a copy of A
 Error: Matrix is not symmetric in LDLT_decomposition (A[0][1]=2, A[1][0]=1).
 ok   - LDLT_decomposition: not symmetric -> NULL
-Error: Matrix is nearly singular in LDLT_decomposition (D[1][1] below LAB_EPSILON).
+Error: Matrix is nearly singular in LDLT_decomposition (|D[1][1]| <= LAB_EPSILON * max |A|).
 ok   - LDLT_decomposition: singular (zero in D) -> NULL
 Error: Non-finite entry A[0][1] in LDLT_decomposition.
 ok   - LDLT_decomposition: NaN entry (symmetric) -> NULL

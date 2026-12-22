@@ -248,9 +248,10 @@ double frobenius_norm(double *A, int rows, int columns) {
  * @param rows Number of rows in the square matrix (must equal columns and be positive).
  * @param columns Number of columns in the square matrix (must equal rows and be positive).
  *
- * @return The determinant of the matrix on success, 0.0 if a diagonal entry of U is below
- *         LAB_EPSILON (singular matrix), or NAN on failure due to invalid dimensions, null pointers,
- *         or LU decomposition failure (e.g. a NaN or infinite entry). Test with isnan().
+ * @return The determinant of the matrix on success, 0.0 for a singular matrix (LU_decomposition
+ *         sets a pivot to exactly 0 when it is at most LAB_EPSILON times the largest |A[i][j]|),
+ *         or NAN on failure due to invalid dimensions, null pointers, or LU decomposition failure
+ *         (e.g. a NaN or infinite entry). Test with isnan().
  */
 
 double matrix_determinant(double *A, int rows, int columns) {
@@ -274,11 +275,13 @@ double matrix_determinant(double *A, int rows, int columns) {
 
     double determinant = LU_matrices->sign;
     
+    /* No threshold here: LU_decomposition has already set every negligible pivot
+       (relative to the scale of A) to exactly 0. */
     for (int i = 0; i < rows; i++) {
 
         double pivot = LU_matrices->U[i * columns + i];
 
-        if (fabs(pivot) < LAB_EPSILON) {
+        if (pivot == 0.0) {
             LU_free(LU_matrices);
             return 0.0;
         }
@@ -529,7 +532,8 @@ double *matrix_eigenvalues(double *A, int rows, int columns, int max_iter, doubl
  * @param b Pointer to the right-hand side vector b (size: d).
  *
  * @return Pointer to the solution vector c on success, or NULL on failure due to invalid dimensions,
- *         null pointers, singular matrix detection, or memory allocation errors.
+ *         null pointers, singular matrix detection (a diagonal entry at most LAB_EPSILON times
+ *         the largest absolute value of the matrix), or memory allocation errors.
  */
 
 double *forward_substitution(double *L, int d, double *b) {
@@ -554,8 +558,12 @@ double *forward_substitution(double *L, int d, double *b) {
     for (int i = 0; i < d; i++)
 	c[i] = 0.0;
 
+    /* A diagonal entry counts as zero when it is at most LAB_EPSILON times the
+       largest |L[i][j]| (relative test, see lab_max_abs in lab_internal.h). */
+    double zero_threshold = LAB_EPSILON * lab_max_abs(L, (size_t)d * d);
+
     for (int i = 0; i < d; i++) {
-	if (fabs(L[i * d + i]) < LAB_EPSILON) { 
+	if (fabs(L[i * d + i]) <= zero_threshold) {
             fprintf(stderr, "Error: Singular matrix detected in forward_substitution at row %d.\n", i);
             free(c);
             return NULL;
@@ -581,7 +589,8 @@ double *forward_substitution(double *L, int d, double *b) {
  * @param c Pointer to the right-hand side vector c (size: d).
  *
  * @return Pointer to the solution vector x on success, or NULL on failure due to invalid dimensions,
- *         null pointers, singular matrix detection, or memory allocation errors.
+ *         null pointers, singular matrix detection (a diagonal entry at most LAB_EPSILON times
+ *         the largest absolute value of the matrix), or memory allocation errors.
  */
 
 double *backward_substitution(double *U, int d, double *c) {
@@ -606,8 +615,12 @@ double *backward_substitution(double *U, int d, double *c) {
     for (int i = 0; i < d; i++)
 	x[i] = 0.0;
 
+    /* A diagonal entry counts as zero when it is at most LAB_EPSILON times the
+       largest |U[i][j]| (relative test, see lab_max_abs in lab_internal.h). */
+    double zero_threshold = LAB_EPSILON * lab_max_abs(U, (size_t)d * d);
+
     for (int i = d - 1; i >= 0; i--) {
-	if (fabs(U[i * d + i]) < LAB_EPSILON) { 
+	if (fabs(U[i * d + i]) <= zero_threshold) { 
             fprintf(stderr, "Error: Singular matrix detected in backward_substitution at row %d.\n", i);
             free(x);
             return NULL;

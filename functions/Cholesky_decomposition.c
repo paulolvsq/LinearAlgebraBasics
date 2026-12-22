@@ -83,9 +83,13 @@ Cholesky *Cholesky_decomposition(double *A, int size) {
     if (!lab_all_finite(A, (size_t)size * size, size, __func__))
         return NULL;
 
+    /* Scale of the relative tests below (see lab_max_abs in lab_internal.h). */
+    double scale = lab_max_abs(A, (size_t)size * size);
+    double zero_threshold = LAB_EPSILON * scale;
+
     for (int i = 0; i < size; i++) {
         for (int j = i + 1; j < size; j++) {
-            if (LAB_NOT_EQUAL(A[i * size + j], A[j * size + i])) {
+            if (LAB_NOT_EQUAL(A[i * size + j], A[j * size + i], scale)) {
                 fprintf(stderr, "Error: Matrix is not symmetric in Cholesky_decomposition (A[%d][%d]=%g, A[%d][%d]=%g).\n",
                         i, j, A[i * size + j], j, i, A[j * size + i]);
                 return NULL;
@@ -114,7 +118,8 @@ Cholesky *Cholesky_decomposition(double *A, int size) {
 
                 double diag_value = A[j * size + j] - sum;
 		
-                if (diag_value <= 0) {
+                /* Zero or negative up to rounding (relative to the scale of A): not positive definite. */
+                if (diag_value <= zero_threshold) {
                     fprintf(stderr, "Error: Matrix is not positive definite in Cholesky_decomposition (row %d).\n", j);
                     Cholesky_free(Cholesky_decomp);
                     return NULL;

@@ -24,6 +24,25 @@ static inline int lab_all_finite(const double *M, size_t n, int columns, const c
 }
 
 /*
+ * Largest absolute value among the n values of M (0 for an all-zero matrix).
+ *
+ * This is the scale of a matrix in the library's zero tests: a pivot or a
+ * diagonal entry x counts as zero when |x| <= LAB_EPSILON * lab_max_abs(M).
+ * A relative test does not depend on the units: multiplying a matrix by 1e-12
+ * or 1e12 changes neither which matrices are singular nor the results' digits.
+ * (An absolute test made a 2 x 2 invertible matrix "singular" at scale 1e-12,
+ * and missed a singular 6 x 6 matrix at scale 1e6.) "<=" rather than "<" keeps
+ * an all-zero matrix, whose threshold is 0, on the zero side.
+ */
+static inline double lab_max_abs(const double *M, size_t n) {
+    double largest = 0.0;
+    for (size_t i = 0; i < n; i++)
+        if (fabs(M[i]) > largest)
+            largest = fabs(M[i]);
+    return largest;
+}
+
+/*
  * ---------------------------------------------------------------------------
  * Householder reflections (used by QR_decomposition and matrix_eigenvalues)
  * ---------------------------------------------------------------------------
