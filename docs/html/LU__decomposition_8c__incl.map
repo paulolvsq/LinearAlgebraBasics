@@ -4,7 +4,7 @@
 <area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="207,29,182,68,178,65,204,33"/>
 <area shape="rect" id="Node000008" title=" " alt="" coords="235,79,300,105"/>
 <area shape="poly" id="edge7_Node000001_Node000008" title=" " alt="" coords="224,29,252,66,247,66,222,34"/>
-<area shape="rect" id="Node000003" href="$LinearAlgebraBasics_8h.html" title="Public API of the library: matrix and vector operations, products, solvers, eigenvalues,..." alt="" coords="86,153,238,178"/>
+<area shape="rect" id="Node000003" href="$LinearAlgebraBasics_8h.html" title="Public API of the library: matrix and vector operations, products, solvers, least squares,..." alt="" coords="86,153,238,178"/>
 <area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="164,103,165,138,160,136,161,107"/>
 <area shape="rect" id="Node000004" title=" " alt="" coords="5,226,66,252"/>
 <area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="142,181,71,221,69,216,139,177"/>

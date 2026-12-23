@@ -146,6 +146,56 @@ Error: Non-finite entry A[0][1] in SVD_decomposition_parallel.
 ok   - SVD_decomposition_parallel: NaN entry -> NULL
 Error: Singular value 0 is too large for a double in SVD_decomposition (overflow).
 ok   - SVD_decomposition: singular value too large for a double -> NULL
+##################################### RANK, CONDITION NUMBER, PSEUDO-INVERSE, LEAST SQUARES #####################################
+Error: Null pointer detected for input matrix in create_SVD.
+Error: Failed to create SVD structure in SVD_decomposition.
+Error: SVD decomposition failed in matrix_rank.
+ok   - matrix_rank: NULL matrix -> -1
+Error: Invalid dimensions for SVD decomposition (rows=0, columns=2). Both must be strictly positive.
+Error: Failed to create SVD structure in SVD_decomposition.
+Error: SVD decomposition failed in matrix_rank.
+ok   - matrix_rank: zero rows -> -1
+Error: Non-finite entry A[0][1] in SVD_decomposition.
+Error: SVD decomposition failed in matrix_rank.
+ok   - matrix_rank: NaN entry -> -1
+Error: Null pointer detected for input matrix in create_SVD.
+Error: Failed to create SVD structure in SVD_decomposition.
+Error: SVD decomposition failed in matrix_condition_number.
+ok   - matrix_condition_number: NULL matrix -> -1
+Error: Non-finite entry A[0][1] in SVD_decomposition.
+Error: SVD decomposition failed in matrix_condition_number.
+ok   - matrix_condition_number: NaN entry -> -1
+Error: Null pointer detected for input matrix in create_SVD.
+Error: Failed to create SVD structure in SVD_decomposition.
+Error: SVD decomposition failed in matrix_pseudo_inverse.
+ok   - matrix_pseudo_inverse: NULL matrix -> NULL
+Error: Invalid dimensions for SVD decomposition (rows=2, columns=-1). Both must be strictly positive.
+Error: Failed to create SVD structure in SVD_decomposition.
+Error: SVD decomposition failed in matrix_pseudo_inverse.
+ok   - matrix_pseudo_inverse: negative columns -> NULL
+Error: Non-finite entry A[0][1] in SVD_decomposition.
+Error: SVD decomposition failed in matrix_pseudo_inverse.
+ok   - matrix_pseudo_inverse: NaN entry -> NULL
+Error: Result too large for a double in matrix_pseudo_inverse (overflow).
+ok   - matrix_pseudo_inverse: 1 / 1e-310 is too large for a double -> NULL
+Error: Null pointer detected for input matrix in create_SVD.
+Error: Failed to create SVD structure in SVD_decomposition.
+Error: SVD decomposition failed in solve_least_squares.
+ok   - solve_least_squares: NULL matrix -> NULL
+Error: Null pointer detected for the right-hand side in solve_least_squares.
+ok   - solve_least_squares: NULL right-hand side -> NULL
+Error: Invalid dimensions for SVD decomposition (rows=2, columns=0). Both must be strictly positive.
+Error: Failed to create SVD structure in SVD_decomposition.
+Error: SVD decomposition failed in solve_least_squares.
+ok   - solve_least_squares: zero columns -> NULL
+Error: Non-finite entry A[0][1] in SVD_decomposition.
+Error: SVD decomposition failed in solve_least_squares.
+ok   - solve_least_squares: NaN in the matrix -> NULL
+Error: Non-finite entry b[1] in solve_least_squares.
+ok   - solve_least_squares: NaN in the right-hand side -> NULL
+Error: Result too large for a double in solve_least_squares (overflow).
+ok   - solve_least_squares: 1 / 1e-310 is too large for a double -> NULL
+##################################### FREE FUNCTIONS #####################################
 ok   - LU_free, QR_free, Cholesky_free, LDLT_free, SVD_free: NULL is accepted
 ##################################### SUMMARY #####################################
 0 check(s) failed.

@@ -19,6 +19,7 @@ TESTS := TEST_generate_matrix \
          TEST_LDLT \
          TEST_LDLT_pivoting \
          TEST_SVD \
+         TEST_SVD_applications \
          TEST_error_handling \
          TEST_properties
 

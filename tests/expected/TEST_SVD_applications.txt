@@ -1,0 +1,62 @@
+##################################### RANK #####################################
+ok   - zero matrix: rank 0
+ok   - [[1, 1], [1, 1]]: rank 1
+ok   - invertible 3 x 3: rank 3
+ok   - [[1, 2, 3], [4, 5, 6], [7, 8, 9]]: rank 2
+ok   - 9 x 6, S = 1, 1e-3, 1e-8, 1e-12, 0, 0: rank 3
+ok   - the same matrix * 1e-200: rank 3
+ok   - the same matrix * 1e-12: rank 3
+ok   - the same matrix * 1e+12: rank 3
+ok   - the same matrix * 1e+200: rank 3
+##################################### CONDITION NUMBER #####################################
+ok   - identity: 1 (the minimum)
+ok   - diag(0.5, -50): 100
+ok   - [[1, 0], [0, 0]]: INFINITY (singular)
+ok   - zero matrix: INFINITY
+ok   - [[1, 2, 3], [4, 5, 6], [7, 8, 9]] (singular): greater than 1 / LAB_EPSILON
+ok   - 8 x 3, S = 2, 1, 2e-6: 1e6
+ok   - its transpose (3 x 8): 1e6
+##################################### PSEUDO-INVERSE #####################################
+ok   - [[1, 1], [1, 1]] (singular): every entry is 1/4
+ok   - column (1, 2, 2): the row (1, 2, 2) / 9
+ok   - zero matrix: zero matrix
+ok   - invertible 3 x 3: equal to matrix_inverse
+ok   - 20 x 8, rank 8: the four Penrose conditions, A unchanged
+ok   - 8 x 20, rank 8: the four Penrose conditions, A unchanged
+ok   - 15 x 15, rank 15: the four Penrose conditions, A unchanged
+ok   - 15 x 15, rank 6: the four Penrose conditions, A unchanged
+ok   - 20 x 8, rank 3: the four Penrose conditions, A unchanged
+ok   - 8 x 20, rank 3: the four Penrose conditions, A unchanged
+ok   - 1 x 5, rank 1: the four Penrose conditions, A unchanged
+##################################### LEAST SQUARES #####################################
+ok   - line through (0, 6), (1, 0), (2, 0): 5 - 3 t
+ok   - x + 2 y + 2 z = 9: the shortest solution, (1, 2, 2)
+ok   - x + y = 1 and x + y = 3 (singular, no solution): (1, 1)
+ok   - zero matrix: x = 0
+ok   - invertible 3 x 3: same x as solve_LU_system
+ok   - 20 x 8, rank 8: residual orthogonal to the columns of A, b unchanged
+ok   - 20 x 8, rank 8: shortest solution (A^+ A x = x)
+ok   - 8 x 20, rank 8: residual orthogonal to the columns of A, b unchanged
+ok   - 8 x 20, rank 8: shortest solution (A^+ A x = x)
+ok   - 15 x 15, rank 15: residual orthogonal to the columns of A, b unchanged
+ok   - 15 x 15, rank 15: shortest solution (A^+ A x = x)
+ok   - 15 x 15, rank 6: residual orthogonal to the columns of A, b unchanged
+ok   - 15 x 15, rank 6: shortest solution (A^+ A x = x)
+ok   - 20 x 8, rank 3: residual orthogonal to the columns of A, b unchanged
+ok   - 20 x 8, rank 3: shortest solution (A^+ A x = x)
+ok   - 8 x 20, rank 3: residual orthogonal to the columns of A, b unchanged
+ok   - 8 x 20, rank 3: shortest solution (A^+ A x = x)
+ok   - 1 x 5, rank 1: residual orthogonal to the columns of A, b unchanged
+ok   - 1 x 5, rank 1: shortest solution (A^+ A x = x)
+ok   - nearly dependent columns (condition 1.4e9): x = (1, 2) to 1e-6
+ok   - nearly dependent columns: the computed A^T A is singular
+##################################### SCALE INVARIANCE #####################################
+ok   - line fit, A and b * 1e-200: same x
+ok   - [[1, 1], [1, 1]] * 1e-200: pseudo-inverse divided by 1e-200
+ok   - line fit, A and b * 1e-12: same x
+ok   - [[1, 1], [1, 1]] * 1e-12: pseudo-inverse divided by 1e-12
+ok   - line fit, A and b * 1e+12: same x
+ok   - [[1, 1], [1, 1]] * 1e+12: pseudo-inverse divided by 1e+12
+ok   - line fit, A and b * 1e+200: same x
+ok   - [[1, 1], [1, 1]] * 1e+200: pseudo-inverse divided by 1e+200
+0 check(s) failed.

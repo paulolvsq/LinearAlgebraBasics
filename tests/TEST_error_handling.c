@@ -134,6 +134,28 @@ int main(void) {
     double huge[] = {1.7e308, 1.7e308, 1.7e308, 1.7e308};
     check(SVD_decomposition(huge, 2, 2) == NULL, "SVD_decomposition: singular value too large for a double -> NULL");
 
+    printf("##################################### RANK, CONDITION NUMBER, PSEUDO-INVERSE, LEAST SQUARES #####################################\n");
+
+    check(matrix_rank(NULL, 2, 2) == -1, "matrix_rank: NULL matrix -> -1");
+    check(matrix_rank(A, 0, 2) == -1, "matrix_rank: zero rows -> -1");
+    check(matrix_rank(with_nan, 2, 2) == -1, "matrix_rank: NaN entry -> -1");
+    check(matrix_condition_number(NULL, 2, 2) == -1.0, "matrix_condition_number: NULL matrix -> -1");
+    check(matrix_condition_number(with_nan, 2, 2) == -1.0, "matrix_condition_number: NaN entry -> -1");
+    check(matrix_pseudo_inverse(NULL, 2, 2) == NULL, "matrix_pseudo_inverse: NULL matrix -> NULL");
+    check(matrix_pseudo_inverse(A, 2, -1) == NULL, "matrix_pseudo_inverse: negative columns -> NULL");
+    check(matrix_pseudo_inverse(with_nan, 2, 2) == NULL, "matrix_pseudo_inverse: NaN entry -> NULL");
+    double tiny[] = {1e-310};
+    check(matrix_pseudo_inverse(tiny, 1, 1) == NULL, "matrix_pseudo_inverse: 1 / 1e-310 is too large for a double -> NULL");
+    check(solve_least_squares(NULL, 2, 2, b) == NULL, "solve_least_squares: NULL matrix -> NULL");
+    check(solve_least_squares(A, 2, 2, NULL) == NULL, "solve_least_squares: NULL right-hand side -> NULL");
+    check(solve_least_squares(A, 2, 0, b) == NULL, "solve_least_squares: zero columns -> NULL");
+    check(solve_least_squares(with_nan, 2, 2, b) == NULL, "solve_least_squares: NaN in the matrix -> NULL");
+    double b_nan[] = {1.0, NAN};
+    check(solve_least_squares(A, 2, 2, b_nan) == NULL, "solve_least_squares: NaN in the right-hand side -> NULL");
+    check(solve_least_squares(tiny, 1, 1, b) == NULL, "solve_least_squares: 1 / 1e-310 is too large for a double -> NULL");
+
+    printf("##################################### FREE FUNCTIONS #####################################\n");
+
     LU_free(NULL);
     QR_free(NULL);
     Cholesky_free(NULL);

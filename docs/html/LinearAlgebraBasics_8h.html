@@ -113,7 +113,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('LinearAlgebraB
 </div><!--header-->
 <div class="contents">
 
-<p>Public API of the library: matrix and vector operations, products, solvers, eigenvalues, and the <a class="el" href="structLU.html" title="Represents the LU decomposition with partial pivoting of a matrix: P * A = L * U.">LU</a>, <a class="el" href="structQR.html" title="Represents the (thin) QR decomposition of a matrix: A = Q * R.">QR</a>, <a class="el" href="structCholesky.html" title="Represents the Cholesky decomposition of a matrix.">Cholesky</a>, <a class="el" href="structLDLT.html" title="Represents the LDLT decomposition with Bunch-Kaufman pivoting of a symmetric square matrix: P * A * P...">LDLT</a> and <a class="el" href="structSVD.html" title="Represents the (thin) singular value decomposition of a matrix: A = U * diag(S) * V_t.">SVD</a> decompositions.  
+<p>Public API of the library: matrix and vector operations, products, solvers, least squares, pseudo-inverse, rank, eigenvalues, and the <a class="el" href="structLU.html" title="Represents the LU decomposition with partial pivoting of a matrix: P * A = L * U.">LU</a>, <a class="el" href="structQR.html" title="Represents the (thin) QR decomposition of a matrix: A = Q * R.">QR</a>, <a class="el" href="structCholesky.html" title="Represents the Cholesky decomposition of a matrix.">Cholesky</a>, <a class="el" href="structLDLT.html" title="Represents the LDLT decomposition with Bunch-Kaufman pivoting of a symmetric square matrix: P * A * P...">LDLT</a> and <a class="el" href="structSVD.html" title="Represents the (thin) singular value decomposition of a matrix: A = U * diag(S) * V_t.">SVD</a> decompositions.  
 <a href="#details">More...</a></p>
 <div class="textblock"><code>#include &lt;stdio.h&gt;</code><br />
 <code>#include &lt;stdlib.h&gt;</code><br />
@@ -124,7 +124,7 @@ Include dependency graph for LinearAlgebraBasics.h:</div>
 <div class="dyncontent">
 <div class="center"><img src="LinearAlgebraBasics_8h__incl.png" border="0" usemap="#afunctions_2LinearAlgebraBasics_8h" loading="lazy" alt=""/></div>
 <map name="afunctions_2LinearAlgebraBasics_8h" id="afunctions_2LinearAlgebraBasics_8h">
-<area shape="rect" title="Public API of the library: matrix and vector operations, products, solvers, eigenvalues,..." alt="" coords="58,5,266,31"/>
+<area shape="rect" title="Public API of the library: matrix and vector operations, products, solvers, least squares,..." alt="" coords="58,5,266,31"/>
 <area shape="rect" title=" " alt="" coords="5,79,66,105"/>
 <area shape="poly" title=" " alt="" coords="142,34,71,73,69,69,139,29"/>
 <area shape="rect" title=" " alt="" coords="89,79,152,105"/>
@@ -140,33 +140,35 @@ This graph shows which files directly or indirectly include this file:</div>
 <div class="dyncontent">
 <div class="center"><img src="LinearAlgebraBasics_8h__dep__incl.png" border="0" usemap="#afunctions_2LinearAlgebraBasics_8hdep" loading="lazy" alt=""/></div>
 <map name="afunctions_2LinearAlgebraBasics_8hdep" id="afunctions_2LinearAlgebraBasics_8hdep">
-<area shape="rect" title="Public API of the library: matrix and vector operations, products, solvers, eigenvalues,..." alt="" coords="840,5,1048,31"/>
-<area shape="rect" href="generate__matrix_8c.html" title=" " alt="" coords="380,79,508,120"/>
-<area shape="poly" title=" " alt="" coords="822,33,679,55,520,82,509,84,508,79,520,76,678,50,827,32"/>
-<area shape="rect" href="lab__internal_8h.html" title=" " alt="" coords="532,86,687,112"/>
-<area shape="poly" title=" " alt="" coords="880,35,662,88,660,83,875,36"/>
-<area shape="rect" href="parallel__matrix__product_8c.html" title=" " alt="" coords="711,79,836,120"/>
-<area shape="poly" title=" " alt="" coords="907,37,817,81,815,76,901,39"/>
-<area shape="rect" href="parallel__vector__matrix__product_8c.html" title=" " alt="" coords="860,79,1028,120"/>
-<area shape="poly" title=" " alt="" coords="946,44,946,80,942,77,942,48"/>
-<area shape="rect" href="sequential__matrix__product_8c.html" title=" " alt="" coords="1053,79,1190,120"/>
-<area shape="poly" title=" " alt="" coords="986,35,1080,79,1074,78,985,40"/>
-<area shape="rect" href="sequential__vector__matrix__product_8c.html" title=" " alt="" coords="1214,79,1383,120"/>
-<area shape="poly" title=" " alt="" coords="1014,32,1217,79,1211,79,1013,38"/>
-<area shape="rect" href="vector__operations_8c.html" title=" " alt="" coords="1406,86,1599,112"/>
-<area shape="poly" title=" " alt="" coords="1060,31,1395,76,1439,86,1434,86,1394,82,1060,36"/>
+<area shape="rect" title="Public API of the library: matrix and vector operations, products, solvers, least squares,..." alt="" coords="952,5,1160,31"/>
+<area shape="rect" href="generate__matrix_8c.html" title=" " alt="" coords="492,79,620,120"/>
+<area shape="poly" title=" " alt="" coords="934,33,791,55,632,82,621,84,620,79,632,76,790,50,939,32"/>
+<area shape="rect" href="lab__internal_8h.html" title=" " alt="" coords="644,86,799,112"/>
+<area shape="poly" title=" " alt="" coords="992,35,773,89,772,83,987,36"/>
+<area shape="rect" href="parallel__matrix__product_8c.html" title=" " alt="" coords="823,79,948,120"/>
+<area shape="poly" title=" " alt="" coords="1019,37,929,81,927,76,1013,39"/>
+<area shape="rect" href="parallel__vector__matrix__product_8c.html" title=" " alt="" coords="972,79,1140,120"/>
+<area shape="poly" title=" " alt="" coords="1058,44,1058,80,1054,77,1054,48"/>
+<area shape="rect" href="sequential__matrix__product_8c.html" title=" " alt="" coords="1165,79,1302,120"/>
+<area shape="poly" title=" " alt="" coords="1098,35,1192,79,1186,78,1097,40"/>
+<area shape="rect" href="sequential__vector__matrix__product_8c.html" title=" " alt="" coords="1326,79,1495,120"/>
+<area shape="poly" title=" " alt="" coords="1126,32,1329,79,1323,79,1125,38"/>
+<area shape="rect" href="vector__operations_8c.html" title=" " alt="" coords="1518,86,1711,112"/>
+<area shape="poly" title=" " alt="" coords="1172,31,1507,76,1551,86,1546,86,1506,82,1172,36"/>
 <area shape="rect" href="Cholesky__decomposition_8c.html" title=" " alt="" coords="5,168,139,208"/>
-<area shape="poly" title=" " alt="" coords="544,115,520,122,417,137,335,145,254,154,151,170,140,173,139,167,150,165,254,149,335,140,416,132,520,117,539,116"/>
+<area shape="poly" title=" " alt="" coords="657,115,632,122,497,139,391,145,286,152,151,170,140,172,139,167,150,165,285,147,391,140,497,133,632,117,651,116"/>
 <area shape="rect" href="LDLT__decomposition_8c.html" title=" " alt="" coords="163,175,376,201"/>
-<area shape="poly" title=" " alt="" coords="549,117,318,177,317,172,544,116"/>
+<area shape="poly" title=" " alt="" coords="653,115,633,122,338,177,338,172,631,117,648,116"/>
 <area shape="rect" href="LU__decomposition_8c.html" title=" " alt="" coords="400,175,597,201"/>
-<area shape="poly" title=" " alt="" coords="585,121,515,177,513,172,580,122"/>
+<area shape="poly" title=" " alt="" coords="679,118,531,177,529,172,673,119"/>
 <area shape="rect" href="QR__decomposition_8c.html" title=" " alt="" coords="621,175,822,201"/>
-<area shape="poly" title=" " alt="" coords="637,119,708,175,703,174,636,124"/>
-<area shape="rect" href="SVD__decomposition_8c.html" title=" " alt="" coords="845,175,1054,201"/>
-<area shape="poly" title=" " alt="" coords="672,114,904,174,899,175,672,119"/>
-<area shape="rect" href="matrix__operations_8c.html" title=" " alt="" coords="1077,175,1270,201"/>
-<area shape="poly" title=" " alt="" coords="678,113,699,117,802,133,882,142,1066,165,1110,175,1104,174,1065,170,882,147,801,138,698,122,677,118"/>
+<area shape="poly" title=" " alt="" coords="723,126,723,177,719,173,719,130"/>
+<area shape="rect" href="SVD__applications_8c.html" title=" " alt="" coords="846,175,1039,201"/>
+<area shape="poly" title=" " alt="" coords="767,116,914,175,909,174,766,121"/>
+<area shape="rect" href="SVD__decomposition_8c.html" title=" " alt="" coords="1064,175,1272,201"/>
+<area shape="poly" title=" " alt="" coords="792,113,811,117,1103,174,1098,175,810,122,792,118"/>
+<area shape="rect" href="matrix__operations_8c.html" title=" " alt="" coords="1296,175,1488,201"/>
+<area shape="poly" title=" " alt="" coords="789,113,811,117,944,134,1047,142,1151,150,1284,165,1330,175,1325,174,1284,170,1151,155,1047,148,943,140,810,122,789,118"/>
 </map>
 </div>
 </div>
@@ -286,9 +288,17 @@ Functions</h2></td></tr>
 <tr class="memdesc:aafccf13f5b968eb84dc04c5f580a1536"><td class="mdescLeft">&#160;</td><td class="mdescRight">Computes the (thin) singular value decomposition using OpenMP.  <br /></td></tr>
 <tr class="memitem:aa7f807e3fe4852cbe6fff6bcad3b6d1a" id="r_aa7f807e3fe4852cbe6fff6bcad3b6d1a"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#aa7f807e3fe4852cbe6fff6bcad3b6d1a">SVD_free</a> (<a class="el" href="structSVD.html">SVD</a> *SVD_decomposition)</td></tr>
 <tr class="memdesc:aa7f807e3fe4852cbe6fff6bcad3b6d1a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Frees all memory associated with an <a class="el" href="structSVD.html" title="Represents the (thin) singular value decomposition of a matrix: A = U * diag(S) * V_t.">SVD</a> structure.  <br /></td></tr>
+<tr class="memitem:a6bdc4ba76be2e4315f0e7fd69e0c4a50" id="r_a6bdc4ba76be2e4315f0e7fd69e0c4a50"><td class="memItemLeft">int&#160;</td><td class="memItemRight"><a class="el" href="#a6bdc4ba76be2e4315f0e7fd69e0c4a50">matrix_rank</a> (double *A, int rows, int columns)</td></tr>
+<tr class="memdesc:a6bdc4ba76be2e4315f0e7fd69e0c4a50"><td class="mdescLeft">&#160;</td><td class="mdescRight">Computes the numerical rank of a matrix.  <br /></td></tr>
+<tr class="memitem:a6ebb2cc12b4df68e1f3ade4b759700ef" id="r_a6ebb2cc12b4df68e1f3ade4b759700ef"><td class="memItemLeft">double&#160;</td><td class="memItemRight"><a class="el" href="#a6ebb2cc12b4df68e1f3ade4b759700ef">matrix_condition_number</a> (double *A, int rows, int columns)</td></tr>
+<tr class="memdesc:a6ebb2cc12b4df68e1f3ade4b759700ef"><td class="mdescLeft">&#160;</td><td class="mdescRight">Computes the condition number of a matrix in the 2-norm.  <br /></td></tr>
+<tr class="memitem:a8628557511237cd483283b2676816c4a" id="r_a8628557511237cd483283b2676816c4a"><td class="memItemLeft">double *&#160;</td><td class="memItemRight"><a class="el" href="#a8628557511237cd483283b2676816c4a">matrix_pseudo_inverse</a> (double *A, int rows, int columns)</td></tr>
+<tr class="memdesc:a8628557511237cd483283b2676816c4a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Computes the (Moore-Penrose) pseudo-inverse of a matrix.  <br /></td></tr>
+<tr class="memitem:a694238c8df2455deaaeae55e8f516f34" id="r_a694238c8df2455deaaeae55e8f516f34"><td class="memItemLeft">double *&#160;</td><td class="memItemRight"><a class="el" href="#a694238c8df2455deaaeae55e8f516f34">solve_least_squares</a> (double *A, int rows, int columns, double *b)</td></tr>
+<tr class="memdesc:a694238c8df2455deaaeae55e8f516f34"><td class="mdescLeft">&#160;</td><td class="mdescRight">Solves A * x = b in the least squares sense: finds the x that minimises the 2-norm of A * x - b.  <br /></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
-<div class="textblock"><p>Public API of the library: matrix and vector operations, products, solvers, eigenvalues, and the <a class="el" href="structLU.html" title="Represents the LU decomposition with partial pivoting of a matrix: P * A = L * U.">LU</a>, <a class="el" href="structQR.html" title="Represents the (thin) QR decomposition of a matrix: A = Q * R.">QR</a>, <a class="el" href="structCholesky.html" title="Represents the Cholesky decomposition of a matrix.">Cholesky</a>, <a class="el" href="structLDLT.html" title="Represents the LDLT decomposition with Bunch-Kaufman pivoting of a symmetric square matrix: P * A * P...">LDLT</a> and <a class="el" href="structSVD.html" title="Represents the (thin) singular value decomposition of a matrix: A = U * diag(S) * V_t.">SVD</a> decompositions. </p>
+<div class="textblock"><p>Public API of the library: matrix and vector operations, products, solvers, least squares, pseudo-inverse, rank, eigenvalues, and the <a class="el" href="structLU.html" title="Represents the LU decomposition with partial pivoting of a matrix: P * A = L * U.">LU</a>, <a class="el" href="structQR.html" title="Represents the (thin) QR decomposition of a matrix: A = Q * R.">QR</a>, <a class="el" href="structCholesky.html" title="Represents the Cholesky decomposition of a matrix.">Cholesky</a>, <a class="el" href="structLDLT.html" title="Represents the LDLT decomposition with Bunch-Kaufman pivoting of a symmetric square matrix: P * A * P...">LDLT</a> and <a class="el" href="structSVD.html" title="Represents the (thin) singular value decomposition of a matrix: A = U * diag(S) * V_t.">SVD</a> decompositions. </p>
 <p>Maximum size of a matrix: rows * columns must not exceed 2147483647 (INT_MAX, 2^31 - 1), i.e. 46340 x 46340 for a square matrix, which already takes 17 GB. The position of an entry, i * columns + j, is computed as an int in most functions: in a larger matrix it overflows, which is undefined behaviour (most likely a crash). The library does not check this limit and prints no error message.</p>
 <dl class="todo"><dt><b><a class="el" href="todo.html#_todo000001">Todo</a></b></dt><dd>Compute the indexes as size_t to remove this limit. </dd></dl>
 
@@ -1932,6 +1942,63 @@ Functions</h2></td></tr>
 </div><!-- fragment -->
 </div>
 </div>
+<a id="a6ebb2cc12b4df68e1f3ade4b759700ef" name="a6ebb2cc12b4df68e1f3ade4b759700ef"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a6ebb2cc12b4df68e1f3ade4b759700ef">&#9670;&#160;</a></span>matrix_condition_number()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">double matrix_condition_number </td>
+          <td>(</td>
+          <td class="paramtype">double *</td>          <td class="paramname"><span class="paramname"><em>A</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>rows</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>columns</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Computes the condition number of a matrix in the 2-norm. </p>
+<p>This is the ratio between the largest and the smallest singular values. It is at least 1, and tells how much solving A * x = b can amplify errors: with a condition number of 10^k, about k of the 16 digits of a double are lost.</p>
+<p>No threshold is applied. A singular matrix gives INFINITY if its smallest singular value is exactly 0, but rounding errors usually make it a huge finite number (about 1e16) instead. Beyond 1 / LAB_EPSILON, matrix_rank considers that A does not have full rank.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">A</td><td>Pointer to the input matrix (size: rows x columns). </td></tr>
+    <tr><td class="paramname">rows</td><td>Number of rows in the matrix (must be positive). </td></tr>
+    <tr><td class="paramname">columns</td><td>Number of columns in the matrix (must be positive).</td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>The condition number (INFINITY if the smallest singular value is 0), or -1.0 on failure due to invalid dimensions, a null pointer, a NaN or infinite entry, or a failure of the <a class="el" href="structSVD.html" title="Represents the (thin) singular value decomposition of a matrix: A = U * diag(S) * V_t.">SVD</a>. </dd></dl>
+
+<p class="definition">Definition at line <a class="el" href="SVD__applications_8c_source.html#l00116">116</a> of file <a class="el" href="SVD__applications_8c_source.html">SVD_applications.c</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">  116</span>                                                                 {</div>
+<div class="line"><span class="lineno">  117</span> </div>
+<div class="line"><span class="lineno">  118</span>    <a class="code hl_struct" href="structSVD.html">SVD</a> *svd = <a class="code hl_function" href="#a4ceb7efcea47e72d555df0bc754a29f0">SVD_decomposition</a>(A, rows, columns);</div>
+<div class="line"><span class="lineno">  119</span> </div>
+<div class="line"><span class="lineno">  120</span>    <span class="keywordflow">if</span> (!svd) {</div>
+<div class="line"><span class="lineno">  121</span>        fprintf(stderr, <span class="stringliteral">&quot;Error: SVD decomposition failed in matrix_condition_number.\n&quot;</span>);</div>
+<div class="line"><span class="lineno">  122</span>        <span class="keywordflow">return</span> -1.0;</div>
+<div class="line"><span class="lineno">  123</span>    }</div>
+<div class="line"><span class="lineno">  124</span> </div>
+<div class="line"><span class="lineno">  125</span>    <span class="keywordtype">double</span> largest = svd-&gt;<a class="code hl_variable" href="structSVD.html#af7e7829e88757a5ef4efeab57c0c8586">S</a>[0], smallest = svd-&gt;<a class="code hl_variable" href="structSVD.html#af7e7829e88757a5ef4efeab57c0c8586">S</a>[svd-&gt;<a class="code hl_variable" href="structSVD.html#a177a5b8c0b8f6f046da97e510aae31b6">size</a> - 1];</div>
+<div class="line"><span class="lineno">  126</span> </div>
+<div class="line"><span class="lineno">  127</span>    <a class="code hl_function" href="#aa7f807e3fe4852cbe6fff6bcad3b6d1a">SVD_free</a>(svd);</div>
+<div class="line"><span class="lineno">  128</span> </div>
+<div class="line"><span class="lineno">  129</span>    <span class="keywordflow">return</span> smallest == 0.0 ? INFINITY : largest / smallest;</div>
+<div class="line"><span class="lineno">  130</span> </div>
+<div class="line"><span class="lineno">  131</span>}</div>
+</div><!-- fragment -->
+</div>
+</div>
 <a id="a0c2ac7dd4bb64505df6e81cb8cfd0b8b" name="a0c2ac7dd4bb64505df6e81cb8cfd0b8b"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a0c2ac7dd4bb64505df6e81cb8cfd0b8b">&#9670;&#160;</a></span>matrix_determinant()</h2>
 
@@ -2376,6 +2443,140 @@ Functions</h2></td></tr>
 <div class="line"><span class="lineno">  200</span>    <span class="keywordflow">return</span> max;</div>
 <div class="line"><span class="lineno">  201</span>    </div>
 <div class="line"><span class="lineno">  202</span>}</div>
+</div><!-- fragment -->
+</div>
+</div>
+<a id="a8628557511237cd483283b2676816c4a" name="a8628557511237cd483283b2676816c4a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a8628557511237cd483283b2676816c4a">&#9670;&#160;</a></span>matrix_pseudo_inverse()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">double * matrix_pseudo_inverse </td>
+          <td>(</td>
+          <td class="paramtype">double *</td>          <td class="paramname"><span class="paramname"><em>A</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>rows</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>columns</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Computes the (Moore-Penrose) pseudo-inverse of a matrix. </p>
+<p>The pseudo-inverse exists for a matrix of any shape and rank, and is the inverse when A is invertible. A^+ * b is the least squares solution of A * x = b (to solve a single system, solve_least_squares does it without building A^+).</p>
+<p>Singular values at most LAB_EPSILON times the largest one count as zero.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">A</td><td>Pointer to the input matrix (size: rows x columns). </td></tr>
+    <tr><td class="paramname">rows</td><td>Number of rows in the matrix (must be positive). </td></tr>
+    <tr><td class="paramname">columns</td><td>Number of columns in the matrix (must be positive).</td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>Pointer to the pseudo-inverse (size: columns x rows), to be freed by the caller, or NULL on failure due to invalid dimensions, a null pointer, a NaN or infinite entry, a failure of the <a class="el" href="structSVD.html" title="Represents the (thin) singular value decomposition of a matrix: A = U * diag(S) * V_t.">SVD</a>, a result too large for a double, or memory allocation errors. </dd></dl>
+
+<p class="definition">Definition at line <a class="el" href="SVD__applications_8c_source.html#l00152">152</a> of file <a class="el" href="SVD__applications_8c_source.html">SVD_applications.c</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">  152</span>                                                                {</div>
+<div class="line"><span class="lineno">  153</span> </div>
+<div class="line"><span class="lineno">  154</span>    <a class="code hl_struct" href="structSVD.html">SVD</a> *svd = <a class="code hl_function" href="#a4ceb7efcea47e72d555df0bc754a29f0">SVD_decomposition</a>(A, rows, columns);</div>
+<div class="line"><span class="lineno">  155</span> </div>
+<div class="line"><span class="lineno">  156</span>    <span class="keywordflow">if</span> (!svd) {</div>
+<div class="line"><span class="lineno">  157</span>        fprintf(stderr, <span class="stringliteral">&quot;Error: SVD decomposition failed in matrix_pseudo_inverse.\n&quot;</span>);</div>
+<div class="line"><span class="lineno">  158</span>        <span class="keywordflow">return</span> NULL;</div>
+<div class="line"><span class="lineno">  159</span>    }</div>
+<div class="line"><span class="lineno">  160</span> </div>
+<div class="line"><span class="lineno">  161</span>    <span class="keywordtype">double</span> *inverse = calloc((<span class="keywordtype">size_t</span>)columns * rows, <span class="keyword">sizeof</span>(<span class="keywordtype">double</span>));</div>
+<div class="line"><span class="lineno">  162</span> </div>
+<div class="line"><span class="lineno">  163</span>    <span class="keywordflow">if</span> (!inverse) {</div>
+<div class="line"><span class="lineno">  164</span>        fprintf(stderr, <span class="stringliteral">&quot;Error: Memory allocation failed in matrix_pseudo_inverse.\n&quot;</span>);</div>
+<div class="line"><span class="lineno">  165</span>        <a class="code hl_function" href="#aa7f807e3fe4852cbe6fff6bcad3b6d1a">SVD_free</a>(svd);</div>
+<div class="line"><span class="lineno">  166</span>        <span class="keywordflow">return</span> NULL;</div>
+<div class="line"><span class="lineno">  167</span>    }</div>
+<div class="line"><span class="lineno">  168</span> </div>
+<div class="line"><span class="lineno">  169</span>    <span class="keywordtype">int</span> size = svd-&gt;<a class="code hl_variable" href="structSVD.html#a177a5b8c0b8f6f046da97e510aae31b6">size</a>;</div>
+<div class="line"><span class="lineno">  170</span>    <span class="keywordtype">int</span> rank = rank_from_SVD(svd);</div>
+<div class="line"><span class="lineno">  171</span> </div>
+<div class="line"><span class="lineno">  172</span>    <span class="comment">/* A^+[i][j] = sum over k &lt; rank of V_t[k][i] * U[j][k] / S[k] */</span></div>
+<div class="line"><span class="lineno">  173</span>    <span class="keywordflow">for</span> (<span class="keywordtype">int</span> i = 0; i &lt; columns; i++)</div>
+<div class="line"><span class="lineno">  174</span>        <span class="keywordflow">for</span> (<span class="keywordtype">int</span> j = 0; j &lt; rows; j++)</div>
+<div class="line"><span class="lineno">  175</span>            <span class="keywordflow">for</span> (<span class="keywordtype">int</span> k = 0; k &lt; rank; k++)</div>
+<div class="line"><span class="lineno">  176</span>                inverse[(<span class="keywordtype">size_t</span>)i * rows + j] += svd-&gt;<a class="code hl_variable" href="structSVD.html#a24d5149122ef9557d0366966cb0d3efc">V_t</a>[(size_t)k * columns + i]</div>
+<div class="line"><span class="lineno">  177</span>                                               * (svd-&gt;<a class="code hl_variable" href="structSVD.html#af58e0eb776e63265e8c39e20d1168b48">U</a>[(<span class="keywordtype">size_t</span>)j * size + k] / svd-&gt;<a class="code hl_variable" href="structSVD.html#af7e7829e88757a5ef4efeab57c0c8586">S</a>[k]);</div>
+<div class="line"><span class="lineno">  178</span> </div>
+<div class="line"><span class="lineno">  179</span>    <a class="code hl_function" href="#aa7f807e3fe4852cbe6fff6bcad3b6d1a">SVD_free</a>(svd);</div>
+<div class="line"><span class="lineno">  180</span> </div>
+<div class="line"><span class="lineno">  181</span>    <span class="keywordflow">if</span> (!no_overflow(inverse, (<span class="keywordtype">size_t</span>)columns * rows, __func__)) {</div>
+<div class="line"><span class="lineno">  182</span>        free(inverse);</div>
+<div class="line"><span class="lineno">  183</span>        <span class="keywordflow">return</span> NULL;</div>
+<div class="line"><span class="lineno">  184</span>    }</div>
+<div class="line"><span class="lineno">  185</span> </div>
+<div class="line"><span class="lineno">  186</span>    <span class="keywordflow">return</span> inverse;</div>
+<div class="line"><span class="lineno">  187</span> </div>
+<div class="line"><span class="lineno">  188</span>}</div>
+</div><!-- fragment -->
+</div>
+</div>
+<a id="a6bdc4ba76be2e4315f0e7fd69e0c4a50" name="a6bdc4ba76be2e4315f0e7fd69e0c4a50"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a6bdc4ba76be2e4315f0e7fd69e0c4a50">&#9670;&#160;</a></span>matrix_rank()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int matrix_rank </td>
+          <td>(</td>
+          <td class="paramtype">double *</td>          <td class="paramname"><span class="paramname"><em>A</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>rows</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>columns</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Computes the numerical rank of a matrix. </p>
+<p>The rank is the number of singular values greater than LAB_EPSILON times the largest one. The result does not depend on the scale of the matrix.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">A</td><td>Pointer to the input matrix (size: rows x columns). </td></tr>
+    <tr><td class="paramname">rows</td><td>Number of rows in the matrix (must be positive). </td></tr>
+    <tr><td class="paramname">columns</td><td>Number of columns in the matrix (must be positive).</td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>The rank, between 0 (all-zero matrix) and min(rows, columns), or -1 on failure due to invalid dimensions, a null pointer, a NaN or infinite entry, or a failure of the <a class="el" href="structSVD.html" title="Represents the (thin) singular value decomposition of a matrix: A = U * diag(S) * V_t.">SVD</a>. </dd></dl>
+
+<p class="definition">Definition at line <a class="el" href="SVD__applications_8c_source.html#l00078">78</a> of file <a class="el" href="SVD__applications_8c_source.html">SVD_applications.c</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">   78</span>                                                  {</div>
+<div class="line"><span class="lineno">   79</span> </div>
+<div class="line"><span class="lineno">   80</span>    <a class="code hl_struct" href="structSVD.html">SVD</a> *svd = <a class="code hl_function" href="#a4ceb7efcea47e72d555df0bc754a29f0">SVD_decomposition</a>(A, rows, columns);</div>
+<div class="line"><span class="lineno">   81</span> </div>
+<div class="line"><span class="lineno">   82</span>    <span class="keywordflow">if</span> (!svd) {</div>
+<div class="line"><span class="lineno">   83</span>        fprintf(stderr, <span class="stringliteral">&quot;Error: SVD decomposition failed in matrix_rank.\n&quot;</span>);</div>
+<div class="line"><span class="lineno">   84</span>        <span class="keywordflow">return</span> -1;</div>
+<div class="line"><span class="lineno">   85</span>    }</div>
+<div class="line"><span class="lineno">   86</span> </div>
+<div class="line"><span class="lineno">   87</span>    <span class="keywordtype">int</span> rank = rank_from_SVD(svd);</div>
+<div class="line"><span class="lineno">   88</span> </div>
+<div class="line"><span class="lineno">   89</span>    <a class="code hl_function" href="#aa7f807e3fe4852cbe6fff6bcad3b6d1a">SVD_free</a>(svd);</div>
+<div class="line"><span class="lineno">   90</span> </div>
+<div class="line"><span class="lineno">   91</span>    <span class="keywordflow">return</span> rank;</div>
+<div class="line"><span class="lineno">   92</span> </div>
+<div class="line"><span class="lineno">   93</span>}</div>
 </div><!-- fragment -->
 </div>
 </div>
@@ -3080,6 +3281,116 @@ Functions</h2></td></tr>
 <div class="line"><span class="lineno">   55</span>    <span class="keywordflow">return</span> vector;</div>
 <div class="line"><span class="lineno">   56</span> </div>
 <div class="line"><span class="lineno">   57</span>}</div>
+</div><!-- fragment -->
+</div>
+</div>
+<a id="a694238c8df2455deaaeae55e8f516f34" name="a694238c8df2455deaaeae55e8f516f34"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a694238c8df2455deaaeae55e8f516f34">&#9670;&#160;</a></span>solve_least_squares()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">double * solve_least_squares </td>
+          <td>(</td>
+          <td class="paramtype">double *</td>          <td class="paramname"><span class="paramname"><em>A</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>rows</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>columns</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">double *</td>          <td class="paramname"><span class="paramname"><em>b</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Solves A * x = b in the least squares sense: finds the x that minimises the 2-norm of A * x - b. </p>
+<p>A can have any shape and rank:</p><ul>
+<li>more equations than unknowns (rows &gt; columns, e.g. fitting a line to points): x is the best compromise, since there is usually no exact solution;</li>
+<li>A invertible: x is the solution, as with solve_LU_system (which is faster);</li>
+<li>several x reach the minimum (rows &lt; columns, or dependent columns): x is the one with the smallest 2-norm.</li>
+</ul>
+<p>Singular values at most LAB_EPSILON times the largest one count as zero. The method uses the <a class="el" href="structSVD.html" title="Represents the (thin) singular value decomposition of a matrix: A = U * diag(S) * V_t.">SVD</a> of A and never forms A^T * A, which would square the condition number.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">A</td><td>Pointer to the input matrix (size: rows x columns). </td></tr>
+    <tr><td class="paramname">rows</td><td>Number of rows in the matrix, i.e. of equations (must be positive). </td></tr>
+    <tr><td class="paramname">columns</td><td>Number of columns in the matrix, i.e. of unknowns (must be positive). </td></tr>
+    <tr><td class="paramname">b</td><td>Pointer to the right-hand side (size: rows).</td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>Pointer to the solution x (size: columns), to be freed by the caller, or NULL on failure due to invalid dimensions, a null pointer, a NaN or infinite entry in A or b, a failure of the <a class="el" href="structSVD.html" title="Represents the (thin) singular value decomposition of a matrix: A = U * diag(S) * V_t.">SVD</a>, a result too large for a double, or memory allocation errors. </dd></dl>
+
+<p class="definition">Definition at line <a class="el" href="SVD__applications_8c_source.html#l00216">216</a> of file <a class="el" href="SVD__applications_8c_source.html">SVD_applications.c</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">  216</span>                                                                         {</div>
+<div class="line"><span class="lineno">  217</span> </div>
+<div class="line"><span class="lineno">  218</span>    <span class="keywordflow">if</span> (!b) {</div>
+<div class="line"><span class="lineno">  219</span>        fprintf(stderr, <span class="stringliteral">&quot;Error: Null pointer detected for the right-hand side in solve_least_squares.\n&quot;</span>);</div>
+<div class="line"><span class="lineno">  220</span>        <span class="keywordflow">return</span> NULL;</div>
+<div class="line"><span class="lineno">  221</span>    }</div>
+<div class="line"><span class="lineno">  222</span> </div>
+<div class="line"><span class="lineno">  223</span>    <span class="comment">/* Checks A, rows and columns too: rows can be trusted below. */</span></div>
+<div class="line"><span class="lineno">  224</span>    <a class="code hl_struct" href="structSVD.html">SVD</a> *svd = <a class="code hl_function" href="#a4ceb7efcea47e72d555df0bc754a29f0">SVD_decomposition</a>(A, rows, columns);</div>
+<div class="line"><span class="lineno">  225</span> </div>
+<div class="line"><span class="lineno">  226</span>    <span class="keywordflow">if</span> (!svd) {</div>
+<div class="line"><span class="lineno">  227</span>        fprintf(stderr, <span class="stringliteral">&quot;Error: SVD decomposition failed in solve_least_squares.\n&quot;</span>);</div>
+<div class="line"><span class="lineno">  228</span>        <span class="keywordflow">return</span> NULL;</div>
+<div class="line"><span class="lineno">  229</span>    }</div>
+<div class="line"><span class="lineno">  230</span> </div>
+<div class="line"><span class="lineno">  231</span>    <span class="keywordflow">for</span> (<span class="keywordtype">int</span> i = 0; i &lt; rows; i++) {</div>
+<div class="line"><span class="lineno">  232</span>        <span class="keywordflow">if</span> (!isfinite(b[i])) {</div>
+<div class="line"><span class="lineno">  233</span>            fprintf(stderr, <span class="stringliteral">&quot;Error: Non-finite entry b[%d] in solve_least_squares.\n&quot;</span>, i);</div>
+<div class="line"><span class="lineno">  234</span>            <a class="code hl_function" href="#aa7f807e3fe4852cbe6fff6bcad3b6d1a">SVD_free</a>(svd);</div>
+<div class="line"><span class="lineno">  235</span>            <span class="keywordflow">return</span> NULL;</div>
+<div class="line"><span class="lineno">  236</span>        }</div>
+<div class="line"><span class="lineno">  237</span>    }</div>
+<div class="line"><span class="lineno">  238</span> </div>
+<div class="line"><span class="lineno">  239</span>    <span class="keywordtype">double</span> *x = calloc(columns, <span class="keyword">sizeof</span>(<span class="keywordtype">double</span>));</div>
+<div class="line"><span class="lineno">  240</span> </div>
+<div class="line"><span class="lineno">  241</span>    <span class="keywordflow">if</span> (!x) {</div>
+<div class="line"><span class="lineno">  242</span>        fprintf(stderr, <span class="stringliteral">&quot;Error: Memory allocation failed in solve_least_squares.\n&quot;</span>);</div>
+<div class="line"><span class="lineno">  243</span>        <a class="code hl_function" href="#aa7f807e3fe4852cbe6fff6bcad3b6d1a">SVD_free</a>(svd);</div>
+<div class="line"><span class="lineno">  244</span>        <span class="keywordflow">return</span> NULL;</div>
+<div class="line"><span class="lineno">  245</span>    }</div>
+<div class="line"><span class="lineno">  246</span> </div>
+<div class="line"><span class="lineno">  247</span>    <span class="keywordtype">int</span> size = svd-&gt;<a class="code hl_variable" href="structSVD.html#a177a5b8c0b8f6f046da97e510aae31b6">size</a>;</div>
+<div class="line"><span class="lineno">  248</span>    <span class="keywordtype">int</span> rank = rank_from_SVD(svd);</div>
+<div class="line"><span class="lineno">  249</span> </div>
+<div class="line"><span class="lineno">  250</span>    <span class="comment">/* x = sum over k &lt; rank of ((u_k . b) / S[k]) * v_k */</span></div>
+<div class="line"><span class="lineno">  251</span>    <span class="keywordflow">for</span> (<span class="keywordtype">int</span> k = 0; k &lt; rank; k++) {</div>
+<div class="line"><span class="lineno">  252</span> </div>
+<div class="line"><span class="lineno">  253</span>        <span class="keywordtype">double</span> coefficient = 0.0;</div>
+<div class="line"><span class="lineno">  254</span> </div>
+<div class="line"><span class="lineno">  255</span>        <span class="keywordflow">for</span> (<span class="keywordtype">int</span> i = 0; i &lt; rows; i++)</div>
+<div class="line"><span class="lineno">  256</span>            coefficient += svd-&gt;<a class="code hl_variable" href="structSVD.html#af58e0eb776e63265e8c39e20d1168b48">U</a>[(<span class="keywordtype">size_t</span>)i * size + k] * b[i];</div>
+<div class="line"><span class="lineno">  257</span> </div>
+<div class="line"><span class="lineno">  258</span>        coefficient /= svd-&gt;<a class="code hl_variable" href="structSVD.html#af7e7829e88757a5ef4efeab57c0c8586">S</a>[k];</div>
+<div class="line"><span class="lineno">  259</span> </div>
+<div class="line"><span class="lineno">  260</span>        <span class="keywordflow">for</span> (<span class="keywordtype">int</span> j = 0; j &lt; columns; j++)</div>
+<div class="line"><span class="lineno">  261</span>            x[j] += coefficient * svd-&gt;<a class="code hl_variable" href="structSVD.html#a24d5149122ef9557d0366966cb0d3efc">V_t</a>[(<span class="keywordtype">size_t</span>)k * columns + j];</div>
+<div class="line"><span class="lineno">  262</span> </div>
+<div class="line"><span class="lineno">  263</span>    }</div>
+<div class="line"><span class="lineno">  264</span> </div>
+<div class="line"><span class="lineno">  265</span>    <a class="code hl_function" href="#aa7f807e3fe4852cbe6fff6bcad3b6d1a">SVD_free</a>(svd);</div>
+<div class="line"><span class="lineno">  266</span> </div>
+<div class="line"><span class="lineno">  267</span>    <span class="keywordflow">if</span> (!no_overflow(x, columns, __func__)) {</div>
+<div class="line"><span class="lineno">  268</span>        free(x);</div>
+<div class="line"><span class="lineno">  269</span>        <span class="keywordflow">return</span> NULL;</div>
+<div class="line"><span class="lineno">  270</span>    }</div>
+<div class="line"><span class="lineno">  271</span> </div>
+<div class="line"><span class="lineno">  272</span>    <span class="keywordflow">return</span> x;</div>
+<div class="line"><span class="lineno">  273</span> </div>
+<div class="line"><span class="lineno">  274</span>}</div>
 </div><!-- fragment -->
 </div>
 </div>

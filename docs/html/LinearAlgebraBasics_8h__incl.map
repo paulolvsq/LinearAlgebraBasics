@@ -1,5 +1,5 @@
 <map id="functions/LinearAlgebraBasics.h" name="functions/LinearAlgebraBasics.h">
-<area shape="rect" id="Node000001" title="Public API of the library: matrix and vector operations, products, solvers, eigenvalues,..." alt="" coords="58,5,266,31"/>
+<area shape="rect" id="Node000001" title="Public API of the library: matrix and vector operations, products, solvers, least squares,..." alt="" coords="58,5,266,31"/>
 <area shape="rect" id="Node000002" title=" " alt="" coords="5,79,66,105"/>
 <area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="142,34,71,73,69,69,139,29"/>
 <area shape="rect" id="Node000003" title=" " alt="" coords="89,79,152,105"/>

@@ -1,6 +1,6 @@
 <map id="functions/generate_matrix.c" name="functions/generate_matrix.c">
 <area shape="rect" id="Node000001" title=" " alt="" coords="163,5,292,46"/>
-<area shape="rect" id="Node000002" href="$LinearAlgebraBasics_8h.html" title="Public API of the library: matrix and vector operations, products, solvers, eigenvalues,..." alt="" coords="86,94,238,120"/>
+<area shape="rect" id="Node000002" href="$LinearAlgebraBasics_8h.html" title="Public API of the library: matrix and vector operations, products, solvers, least squares,..." alt="" coords="86,94,238,120"/>
 <area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="213,45,184,84,180,80,209,48"/>
 <area shape="rect" id="Node000007" title=" " alt="" coords="262,94,326,120"/>
 <area shape="poly" id="edge6_Node000001_Node000007" title=" " alt="" coords="245,44,277,82,271,82,243,49"/>

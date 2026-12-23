@@ -1,7 +1,7 @@
 /**
  * @file LinearAlgebraBasics.h
  * @brief Public API of the library: matrix and vector operations, products,
- * solvers, eigenvalues, and the LU, QR, Cholesky, LDLT and SVD
+ * solvers, least squares, pseudo-inverse, rank, eigenvalues, and the LU, QR, Cholesky, LDLT and SVD
  * decompositions.
  *
  * Maximum size of a matrix: rows * columns must not exceed 2147483647 (INT_MAX,
@@ -1003,5 +1003,96 @@ SVD *SVD_decomposition_parallel(double *A, int rows, int columns);
  */
 
 void SVD_free(SVD *SVD_decomposition);
+
+/* SVD_applications.c */
+
+/**
+ * @brief Computes the numerical rank of a matrix.
+ *
+ * The rank is the number of singular values greater than LAB_EPSILON times the
+ * largest one. The result does not depend on the scale of the matrix.
+ *
+ * @param A Pointer to the input matrix (size: rows x columns).
+ * @param rows Number of rows in the matrix (must be positive).
+ * @param columns Number of columns in the matrix (must be positive).
+ *
+ * @return The rank, between 0 (all-zero matrix) and min(rows, columns), or -1 on
+ *         failure due to invalid dimensions, a null pointer, a NaN or infinite
+ *         entry, or a failure of the SVD.
+ */
+
+int matrix_rank(double *A, int rows, int columns);
+
+/**
+ * @brief Computes the condition number of a matrix in the 2-norm.
+ *
+ * This is the ratio between the largest and the smallest singular values. It is at
+ * least 1, and tells how much solving A * x = b can amplify errors: with a condition
+ * number of 10^k, about k of the 16 digits of a double are lost.
+ *
+ * No threshold is applied. A singular matrix gives INFINITY if its smallest singular
+ * value is exactly 0, but rounding errors usually make it a huge finite number (about
+ * 1e16) instead. Beyond 1 / LAB_EPSILON, matrix_rank considers that A does not have
+ * full rank.
+ *
+ * @param A Pointer to the input matrix (size: rows x columns).
+ * @param rows Number of rows in the matrix (must be positive).
+ * @param columns Number of columns in the matrix (must be positive).
+ *
+ * @return The condition number (INFINITY if the smallest singular value is 0), or
+ *         -1.0 on failure due to invalid dimensions, a null pointer, a NaN or
+ *         infinite entry, or a failure of the SVD.
+ */
+
+double matrix_condition_number(double *A, int rows, int columns);
+
+/**
+ * @brief Computes the (Moore-Penrose) pseudo-inverse of a matrix.
+ *
+ * The pseudo-inverse exists for a matrix of any shape and rank, and is the inverse
+ * when A is invertible. A^+ * b is the least squares solution of A * x = b (to solve
+ * a single system, solve_least_squares does it without building A^+).
+ *
+ * Singular values at most LAB_EPSILON times the largest one count as zero.
+ *
+ * @param A Pointer to the input matrix (size: rows x columns).
+ * @param rows Number of rows in the matrix (must be positive).
+ * @param columns Number of columns in the matrix (must be positive).
+ *
+ * @return Pointer to the pseudo-inverse (size: columns x rows), to be freed by the
+ *         caller, or NULL on failure due to invalid dimensions, a null pointer, a NaN
+ *         or infinite entry, a failure of the SVD, a result too large for a double,
+ *         or memory allocation errors.
+ */
+
+double *matrix_pseudo_inverse(double *A, int rows, int columns);
+
+/**
+ * @brief Solves A * x = b in the least squares sense: finds the x that minimises
+ * the 2-norm of A * x - b.
+ *
+ * A can have any shape and rank:
+ * - more equations than unknowns (rows > columns, e.g. fitting a line to points): x
+ *   is the best compromise, since there is usually no exact solution;
+ * - A invertible: x is the solution, as with solve_LU_system (which is faster);
+ * - several x reach the minimum (rows < columns, or dependent columns): x is the
+ *   one with the smallest 2-norm.
+ *
+ * Singular values at most LAB_EPSILON times the largest one count as zero. The
+ * method uses the SVD of A and never forms A^T * A, which would square the
+ * condition number.
+ *
+ * @param A Pointer to the input matrix (size: rows x columns).
+ * @param rows Number of rows in the matrix, i.e. of equations (must be positive).
+ * @param columns Number of columns in the matrix, i.e. of unknowns (must be positive).
+ * @param b Pointer to the right-hand side (size: rows).
+ *
+ * @return Pointer to the solution x (size: columns), to be freed by the caller, or
+ *         NULL on failure due to invalid dimensions, a null pointer, a NaN or infinite
+ *         entry in A or b, a failure of the SVD, a result too large for a double, or
+ *         memory allocation errors.
+ */
+
+double *solve_least_squares(double *A, int rows, int columns, double *b);
 
 #endif /* LINEAR_ALGEBRA_BASICS_H */
