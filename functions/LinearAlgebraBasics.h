@@ -42,8 +42,11 @@
  * beyond about 1e308 or below about 1e-308: it becomes infinite or zero. Out of
  * this range these functions may return wrong values (NaN, infinity, a zero
  * norm, the diagonal instead of the eigenvalues) without an error message.
- * LU, Cholesky and the solvers are not affected. Neither is the SVD, which
- * rescales the matrix first (only the ratio between its entries matters).
+ * LU, Cholesky and the solvers are not affected. The SVD
+ * divides the matrix by its largest entry first, so the scale of the whole matrix
+ * does not matter, but the ratio between its entries does: with nonzero entries
+ * more than about 1e150 times smaller than the largest one, the columns of U (or
+ * the rows of V_t for a wide matrix) may not be orthonormal.
  *
  * The library must be rebuilt for a new value to take effect, e.g.
  * make CFLAGS+=-DLAB_EPSILON=1e-12
