@@ -18,6 +18,7 @@ TESTS := TEST_generate_matrix \
          TEST_Cholesky \
          TEST_LDLT \
          TEST_LDLT_pivoting \
+         TEST_SVD \
          TEST_error_handling \
          TEST_properties
 

@@ -4,6 +4,7 @@ CFLAGS += $(WARNINGS)
 
 PERFS := PERF_LU_decomposition \
          PERF_QR_decomposition \
+         PERF_SVD_decomposition \
          PERF_vector_matrix_product \
          PERF_matrix_product
 

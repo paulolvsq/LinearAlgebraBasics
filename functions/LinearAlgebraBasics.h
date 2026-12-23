@@ -1,7 +1,8 @@
 /**
  * @file LinearAlgebraBasics.h
  * @brief Public API of the library: matrix and vector operations, products,
- * solvers, eigenvalues, and the LU, QR, Cholesky and LDLT decompositions.
+ * solvers, eigenvalues, and the LU, QR, Cholesky, LDLT and SVD
+ * decompositions.
  *
  * Maximum size of a matrix: rows * columns must not exceed 2147483647 (INT_MAX,
  * 2^31 - 1), i.e. 46340 x 46340 for a square matrix, which already takes 17 GB.
@@ -41,7 +42,8 @@
  * beyond about 1e308 or below about 1e-308: it becomes infinite or zero. Out of
  * this range these functions may return wrong values (NaN, infinity, a zero
  * norm, the diagonal instead of the eigenvalues) without an error message.
- * LU, Cholesky and the solvers are not affected.
+ * LU, Cholesky and the solvers are not affected. Neither is the SVD, which
+ * rescales the matrix first (only the ratio between its entries matters).
  *
  * The library must be rebuilt for a new value to take effect, e.g.
  * make CFLAGS+=-DLAB_EPSILON=1e-12
@@ -196,6 +198,45 @@ typedef struct LDLT {
     int *P;
 
 } LDLT;
+
+/**
+ * @brief Represents the (thin) singular value decomposition of a matrix:
+ * A = U * diag(S) * V_t.
+ *
+ * This structure stores the components of an SVD, where:
+ * - A is the original matrix, of any shape,
+ * - U has orthonormal columns (U^T * U = I), the left singular vectors,
+ * - S holds the singular values, non-negative and in decreasing order,
+ * - V_t is the transpose of V and has orthonormal rows (V_t * V_t^T = I), the
+ *   right singular vectors.
+ *
+ * @struct SVD
+ * @var SVD::rows
+ * Number of rows in the matrix.
+ * @var SVD::columns
+ * Number of columns in the matrix.
+ * @var SVD::size
+ * Number of singular values: min(rows, columns).
+ * @var SVD::A
+ * Pointer to a copy of the original matrix, unchanged by the decomposition (size: rows x columns).
+ * @var SVD::U
+ * Pointer to the matrix of left singular vectors, one per column (size: rows x size).
+ * @var SVD::S
+ * Pointer to the singular values (a vector of size values, not a matrix).
+ * @var SVD::V_t
+ * Pointer to the matrix of right singular vectors, one per row (size: size x columns).
+ */
+
+typedef struct SVD {
+
+    int rows, columns, size;
+
+    double *A;
+    double *U;
+    double *S;
+    double *V_t;
+
+} SVD;
 
 /* LDLT_decomposition.c */
 
@@ -883,5 +924,81 @@ QR *QR_decomposition_parallel(double *A, int rows, int columns);
  */
 
 void QR_free(QR *QR_decomposition);
+
+/* SVD_decomposition.c */
+
+/**
+ * @brief Allocates and initializes an SVD structure.
+ *
+ * This function creates an SVD structure for a given matrix A of any shape. It
+ * allocates memory for U, S and V_t and copies the input matrix A into the
+ * structure. U, S and V_t are filled by SVD_decomposition, not here.
+ *
+ * @param A Pointer to the input matrix (size: rows x columns).
+ * @param rows Number of rows in the matrix (must be positive).
+ * @param columns Number of columns in the matrix (must be positive).
+ *
+ * @return Pointer to the SVD structure on success, or NULL on failure due to
+ *         invalid dimensions, a null pointer, or memory allocation errors.
+ */
+
+SVD *create_SVD(double *A, int rows, int columns);
+
+/**
+ * @brief Computes the (thin) singular value decomposition A = U * diag(S) * V_t.
+ *
+ * A can have any shape and any rank. With size = min(rows, columns), U has
+ * orthonormal columns, V_t has orthonormal rows, and the singular values S are
+ * non-negative and sorted in decreasing order. The method is a Householder QR
+ * decomposition followed by one-sided Jacobi rotations.
+ *
+ * The singular values are returned as computed: those of a singular matrix are
+ * zero or of the order of the rounding errors (about 1e-16 * S[0]). The rank of A is
+ * the number of singular values greater than LAB_EPSILON * S[0], its condition
+ * number is S[0] / S[size - 1], and its 2-norm is S[0]. The singular vectors are
+ * unique only up to their signs (and up to a rotation when singular values are
+ * equal). SVD->A keeps the original matrix.
+ *
+ * @param A Pointer to the input matrix (size: rows x columns).
+ * @param rows Number of rows in the matrix (must be positive).
+ * @param columns Number of columns in the matrix (must be positive).
+ *
+ * @return Pointer to the SVD structure containing U, S and V_t on success, or NULL
+ *         on failure due to invalid dimensions, a null pointer, a NaN or infinite
+ *         entry, a singular value too large for a double, no convergence (not
+ *         expected in practice), or memory allocation errors.
+ */
+
+SVD *SVD_decomposition(double *A, int rows, int columns);
+
+/**
+ * @brief Computes the (thin) singular value decomposition using OpenMP.
+ *
+ * Same decomposition as SVD_decomposition (A = U * diag(S) * V_t, any shape and any
+ * rank), with the rotations of independent pairs of rows shared between threads. The
+ * result is bit-identical to SVD_decomposition.
+ *
+ * @param A Pointer to the input matrix (size: rows x columns).
+ * @param rows Number of rows in the matrix (must be positive).
+ * @param columns Number of columns in the matrix (must be positive).
+ *
+ * @return Pointer to the SVD structure containing U, S and V_t on success, or NULL
+ *         on failure due to invalid dimensions, a null pointer, a NaN or infinite
+ *         entry, a singular value too large for a double, no convergence (not
+ *         expected in practice), or memory allocation errors.
+ */
+
+SVD *SVD_decomposition_parallel(double *A, int rows, int columns);
+
+/**
+ * @brief Frees all memory associated with an SVD structure.
+ *
+ * This function releases the memory allocated for A, U, S and V_t, as well as
+ * the SVD structure itself.
+ *
+ * @param SVD_decomposition Pointer to the SVD structure to free (NULL is accepted).
+ */
+
+void SVD_free(SVD *SVD_decomposition);
 
 #endif /* LINEAR_ALGEBRA_BASICS_H */

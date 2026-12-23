@@ -122,11 +122,24 @@ int main(void) {
     check(LDLT_decomposition(not_symmetric, 2) == NULL, "LDLT_decomposition: not symmetric -> NULL");
     check(LDLT_decomposition(symmetric_nan, 2) == NULL, "LDLT_decomposition: NaN entry (symmetric) -> NULL");
 
+    check(create_SVD(NULL, 2, 2) == NULL, "create_SVD: NULL matrix -> NULL");
+    check(create_SVD(A, 2, 0) == NULL, "create_SVD: zero columns -> NULL");
+    SVD *SVD_valid = create_SVD(A, 2, 2);
+    check(SVD_valid && SVD_valid->A[3] == A[3], "create_SVD: valid matrix -> structure holding a copy of A");
+    SVD_free(SVD_valid);
+    check(SVD_decomposition(NULL, 2, 2) == NULL, "SVD_decomposition: NULL matrix -> NULL");
+    check(SVD_decomposition_parallel(A, -1, 2) == NULL, "SVD_decomposition_parallel: negative rows -> NULL");
+    check(SVD_decomposition(with_nan, 2, 2) == NULL, "SVD_decomposition: NaN entry -> NULL");
+    check(SVD_decomposition_parallel(with_nan, 2, 2) == NULL, "SVD_decomposition_parallel: NaN entry -> NULL");
+    double huge[] = {1.7e308, 1.7e308, 1.7e308, 1.7e308};
+    check(SVD_decomposition(huge, 2, 2) == NULL, "SVD_decomposition: singular value too large for a double -> NULL");
+
     LU_free(NULL);
     QR_free(NULL);
     Cholesky_free(NULL);
     LDLT_free(NULL);
-    check(1, "LU_free, QR_free, Cholesky_free, LDLT_free: NULL is accepted");
+    SVD_free(NULL);
+    check(1, "LU_free, QR_free, Cholesky_free, LDLT_free, SVD_free: NULL is accepted");
 
     printf("##################################### SUMMARY #####################################\n");
     printf("%d check(s) failed.\n", failures);

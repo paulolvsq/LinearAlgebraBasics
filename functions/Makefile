@@ -12,7 +12,8 @@ OBJECTS := generate_matrix.o \
            LU_decomposition.o \
            QR_decomposition.o \
            Cholesky_decomposition.o \
-           LDLT_decomposition.o
+           LDLT_decomposition.o \
+           SVD_decomposition.o
 
 # Directories that receive a copy of the library and the header.
 DESTINATIONS := .. ../tests ../performances

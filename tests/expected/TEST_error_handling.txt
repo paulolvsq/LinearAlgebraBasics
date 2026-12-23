@@ -129,6 +129,23 @@ Error: Matrix is not symmetric in LDLT_decomposition (A[0][1]=2, A[1][0]=1).
 ok   - LDLT_decomposition: not symmetric -> NULL
 Error: Non-finite entry A[0][1] in LDLT_decomposition.
 ok   - LDLT_decomposition: NaN entry (symmetric) -> NULL
-ok   - LU_free, QR_free, Cholesky_free, LDLT_free: NULL is accepted
+Error: Null pointer detected for input matrix in create_SVD.
+ok   - create_SVD: NULL matrix -> NULL
+Error: Invalid dimensions for SVD decomposition (rows=2, columns=0). Both must be strictly positive.
+ok   - create_SVD: zero columns -> NULL
+ok   - create_SVD: valid matrix -> structure holding a copy of A
+Error: Null pointer detected for input matrix in create_SVD.
+Error: Failed to create SVD structure in SVD_decomposition.
+ok   - SVD_decomposition: NULL matrix -> NULL
+Error: Invalid dimensions for SVD decomposition (rows=-1, columns=2). Both must be strictly positive.
+Error: Failed to create SVD structure in SVD_decomposition_parallel.
+ok   - SVD_decomposition_parallel: negative rows -> NULL
+Error: Non-finite entry A[0][1] in SVD_decomposition.
+ok   - SVD_decomposition: NaN entry -> NULL
+Error: Non-finite entry A[0][1] in SVD_decomposition_parallel.
+ok   - SVD_decomposition_parallel: NaN entry -> NULL
+Error: Singular value 0 is too large for a double in SVD_decomposition (overflow).
+ok   - SVD_decomposition: singular value too large for a double -> NULL
+ok   - LU_free, QR_free, Cholesky_free, LDLT_free, SVD_free: NULL is accepted
 ##################################### SUMMARY #####################################
 0 check(s) failed.

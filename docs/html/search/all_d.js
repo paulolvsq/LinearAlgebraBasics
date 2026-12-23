@@ -1,4 +1,16 @@
 var searchData=
 [
-  ['todo_20list_0',['Todo List',['../todo.html',1,'']]]
+  ['s_0',['S',['../structSVD.html#af7e7829e88757a5ef4efeab57c0c8586',1,'SVD']]],
+  ['sequential_5fmatrix_5fproduct_1',['sequential_matrix_product',['../LinearAlgebraBasics_8h.html#a0e55e27347a0ff7830ef1a67836e8450',1,'sequential_matrix_product(double *P, int P_rows, int P_columns, double *Q, int Q_rows, int Q_columns):&#160;sequential_matrix_product.c'],['../sequential__matrix__product_8c.html#a0e55e27347a0ff7830ef1a67836e8450',1,'sequential_matrix_product(double *P, int P_rows, int P_columns, double *Q, int Q_rows, int Q_columns):&#160;sequential_matrix_product.c']]],
+  ['sequential_5fmatrix_5fproduct_2ec_2',['sequential_matrix_product.c',['../sequential__matrix__product_8c.html',1,'']]],
+  ['sequential_5fvector_5fmatrix_5fproduct_3',['sequential_vector_matrix_product',['../LinearAlgebraBasics_8h.html#a99a52647408b2a06b3e6e6067b0888d9',1,'sequential_vector_matrix_product(double *A, int A_rows, int A_columns, double *X, int dimension):&#160;sequential_vector_matrix_product.c'],['../sequential__vector__matrix__product_8c.html#a99a52647408b2a06b3e6e6067b0888d9',1,'sequential_vector_matrix_product(double *A, int A_rows, int A_columns, double *X, int dimension):&#160;sequential_vector_matrix_product.c']]],
+  ['sequential_5fvector_5fmatrix_5fproduct_2ec_4',['sequential_vector_matrix_product.c',['../sequential__vector__matrix__product_8c.html',1,'']]],
+  ['sign_5',['sign',['../structLU.html#a6241712205c2d90b43221a2f0d268d43',1,'LU']]],
+  ['size_6',['size',['../structCholesky.html#a5cf16c697483e9ea855c41d19dc58496',1,'Cholesky::size'],['../structLDLT.html#a770d8ded43a1da667102dd7a388876ea',1,'LDLT::size'],['../structSVD.html#a177a5b8c0b8f6f046da97e510aae31b6',1,'SVD::size']]],
+  ['solve_5flu_5fsystem_7',['solve_LU_system',['../LinearAlgebraBasics_8h.html#a1ffd72a697959b35a429a46ca13bc97f',1,'solve_LU_system(double *A, double *b, int d):&#160;matrix_operations.c'],['../matrix__operations_8c.html#a1ffd72a697959b35a429a46ca13bc97f',1,'solve_LU_system(double *A, double *b, int d):&#160;matrix_operations.c']]],
+  ['svd_8',['SVD',['../structSVD.html',1,'SVD'],['../LinearAlgebraBasics_8h.html#a929f7ea6dfc7c966a201be00a6299192',1,'SVD:&#160;LinearAlgebraBasics.h']]],
+  ['svd_5fdecomposition_9',['SVD_decomposition',['../LinearAlgebraBasics_8h.html#a4ceb7efcea47e72d555df0bc754a29f0',1,'SVD_decomposition(double *A, int rows, int columns):&#160;SVD_decomposition.c'],['../SVD__decomposition_8c.html#a4ceb7efcea47e72d555df0bc754a29f0',1,'SVD_decomposition(double *A, int rows, int columns):&#160;SVD_decomposition.c']]],
+  ['svd_5fdecomposition_2ec_10',['SVD_decomposition.c',['../SVD__decomposition_8c.html',1,'']]],
+  ['svd_5fdecomposition_5fparallel_11',['SVD_decomposition_parallel',['../LinearAlgebraBasics_8h.html#aafccf13f5b968eb84dc04c5f580a1536',1,'SVD_decomposition_parallel(double *A, int rows, int columns):&#160;SVD_decomposition.c'],['../SVD__decomposition_8c.html#aafccf13f5b968eb84dc04c5f580a1536',1,'SVD_decomposition_parallel(double *A, int rows, int columns):&#160;SVD_decomposition.c']]],
+  ['svd_5ffree_12',['SVD_free',['../LinearAlgebraBasics_8h.html#aa7f807e3fe4852cbe6fff6bcad3b6d1a',1,'SVD_free(SVD *SVD_decomposition):&#160;SVD_decomposition.c'],['../SVD__decomposition_8c.html#aa7f807e3fe4852cbe6fff6bcad3b6d1a',1,'SVD_free(SVD *SVD_decomposition):&#160;SVD_decomposition.c']]]
 ];
