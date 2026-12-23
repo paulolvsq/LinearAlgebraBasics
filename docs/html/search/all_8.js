@@ -12,10 +12,9 @@ var searchData=
   ['ldlt_5fdecomposition_2ec_9',['LDLT_decomposition.c',['../LDLT__decomposition_8c.html',1,'']]],
   ['ldlt_5ffree_10',['LDLT_free',['../LDLT__decomposition_8c.html#ac304bb97638d7c08f8b3312770890754',1,'LDLT_free(LDLT *LDLT_decomposition):&#160;LDLT_decomposition.c'],['../LinearAlgebraBasics_8h.html#ac304bb97638d7c08f8b3312770890754',1,'LDLT_free(LDLT *LDLT_decomposition):&#160;LDLT_decomposition.c']]],
   ['linearalgebrabasics_2eh_11',['LinearAlgebraBasics.h',['../LinearAlgebraBasics_8h.html',1,'']]],
-  ['list_12',['Todo List',['../todo.html',1,'']]],
-  ['lu_13',['LU',['../structLU.html',1,'LU'],['../LinearAlgebraBasics_8h.html#aeadb2fe9dee42e406aff22cb63905d02',1,'LU:&#160;LinearAlgebraBasics.h']]],
-  ['lu_5fdecomposition_14',['LU_decomposition',['../LinearAlgebraBasics_8h.html#a1f6ed70ab3ea41666ce5119c1c7fc888',1,'LU_decomposition(double *A, int rows, int columns):&#160;LU_decomposition.c'],['../LU__decomposition_8c.html#a1f6ed70ab3ea41666ce5119c1c7fc888',1,'LU_decomposition(double *A, int rows, int columns):&#160;LU_decomposition.c']]],
-  ['lu_5fdecomposition_2ec_15',['LU_decomposition.c',['../LU__decomposition_8c.html',1,'']]],
-  ['lu_5fdecomposition_5fparallel_16',['LU_decomposition_parallel',['../LinearAlgebraBasics_8h.html#a4ed399d64cf97cc003108c6e4fca58db',1,'LU_decomposition_parallel(double *A, int rows, int columns):&#160;LU_decomposition.c'],['../LU__decomposition_8c.html#a4ed399d64cf97cc003108c6e4fca58db',1,'LU_decomposition_parallel(double *A, int rows, int columns):&#160;LU_decomposition.c']]],
-  ['lu_5ffree_17',['LU_free',['../LinearAlgebraBasics_8h.html#a4578cd04c124fd535888b31da4b4fb30',1,'LU_free(LU *LU_decomposition):&#160;LU_decomposition.c'],['../LU__decomposition_8c.html#a4578cd04c124fd535888b31da4b4fb30',1,'LU_free(LU *LU_decomposition):&#160;LU_decomposition.c']]]
+  ['lu_12',['LU',['../structLU.html',1,'LU'],['../LinearAlgebraBasics_8h.html#aeadb2fe9dee42e406aff22cb63905d02',1,'LU:&#160;LinearAlgebraBasics.h']]],
+  ['lu_5fdecomposition_13',['LU_decomposition',['../LinearAlgebraBasics_8h.html#a1f6ed70ab3ea41666ce5119c1c7fc888',1,'LU_decomposition(double *A, int rows, int columns):&#160;LU_decomposition.c'],['../LU__decomposition_8c.html#a1f6ed70ab3ea41666ce5119c1c7fc888',1,'LU_decomposition(double *A, int rows, int columns):&#160;LU_decomposition.c']]],
+  ['lu_5fdecomposition_2ec_14',['LU_decomposition.c',['../LU__decomposition_8c.html',1,'']]],
+  ['lu_5fdecomposition_5fparallel_15',['LU_decomposition_parallel',['../LinearAlgebraBasics_8h.html#a4ed399d64cf97cc003108c6e4fca58db',1,'LU_decomposition_parallel(double *A, int rows, int columns):&#160;LU_decomposition.c'],['../LU__decomposition_8c.html#a4ed399d64cf97cc003108c6e4fca58db',1,'LU_decomposition_parallel(double *A, int rows, int columns):&#160;LU_decomposition.c']]],
+  ['lu_5ffree_16',['LU_free',['../LinearAlgebraBasics_8h.html#a4578cd04c124fd535888b31da4b4fb30',1,'LU_free(LU *LU_decomposition):&#160;LU_decomposition.c'],['../LU__decomposition_8c.html#a4578cd04c124fd535888b31da4b4fb30',1,'LU_free(LU *LU_decomposition):&#160;LU_decomposition.c']]]
 ];

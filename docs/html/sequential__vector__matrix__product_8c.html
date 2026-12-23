@@ -220,7 +220,7 @@ Functions</h2></td></tr>
 <div class="line"><span class="lineno">   47</span>    <span class="keywordflow">for</span> (<span class="keywordtype">int</span> i = 0; i &lt; A_rows; i++) {</div>
 <div class="line"><span class="lineno">   48</span>    value = 0.0;</div>
 <div class="line"><span class="lineno">   49</span>    <span class="keywordflow">for</span> (<span class="keywordtype">int</span> j = 0; j &lt; A_columns; j++) {</div>
-<div class="line"><span class="lineno">   50</span>        value += A[i * A_columns + j] * X[j];</div>
+<div class="line"><span class="lineno">   50</span>        value += A[(size_t)i * A_columns + j] * X[j];</div>
 <div class="line"><span class="lineno">   51</span>    }</div>
 <div class="line"><span class="lineno">   52</span>    vector[i] = value;</div>
 <div class="line"><span class="lineno">   53</span>    }</div>

@@ -113,21 +113,21 @@ LDLT *create_LDLT(double *A, int size) {
 static void symmetric_swap(double *W, double *L, int *P, int n, int k, int p, int q) {
 
     for (int j = 0; j < n; j++) {               /* rows p and q */
-        double t = W[p * n + j];
-        W[p * n + j] = W[q * n + j];
-        W[q * n + j] = t;
+        double t = W[(size_t)p * n + j];
+        W[(size_t)p * n + j] = W[(size_t)q * n + j];
+        W[(size_t)q * n + j] = t;
     }
 
     for (int i = 0; i < n; i++) {               /* columns p and q */
-        double t = W[i * n + p];
-        W[i * n + p] = W[i * n + q];
-        W[i * n + q] = t;
+        double t = W[(size_t)i * n + p];
+        W[(size_t)i * n + p] = W[(size_t)i * n + q];
+        W[(size_t)i * n + q] = t;
     }
 
     for (int j = 0; j < k; j++) {
-        double t = L[p * n + j];
-        L[p * n + j] = L[q * n + j];
-        L[q * n + j] = t;
+        double t = L[(size_t)p * n + j];
+        L[(size_t)p * n + j] = L[(size_t)q * n + j];
+        L[(size_t)q * n + j] = t;
     }
 
     int t = P[p];
@@ -185,9 +185,9 @@ LDLT *LDLT_decomposition(double *A, int size) {
 
     for (int i = 0; i < size; i++) {
         for (int j = i + 1; j < size; j++) {
-            if (LAB_NOT_EQUAL(A[i * size + j], A[j * size + i], scale)) {
+            if (LAB_NOT_EQUAL(A[(size_t)i * size + j], A[(size_t)j * size + i], scale)) {
                 fprintf(stderr, "Error: Matrix is not symmetric in LDLT_decomposition (A[%d][%d]=%g, A[%d][%d]=%g).\n",
-                        i, j, A[i * size + j], j, i, A[j * size + i]);
+                        i, j, A[(size_t)i * size + j], j, i, A[(size_t)j * size + i]);
                 return NULL;
             }
         }
@@ -215,23 +215,23 @@ LDLT *LDLT_decomposition(double *A, int size) {
        A is symmetric only up to LAB_NOT_EQUAL. */
     for (int i = 0; i < n; i++)
         for (int j = 0; j <= i; j++)
-            W[i * n + j] = W[j * n + i] = A[i * n + j];
+            W[(size_t)i * n + j] = W[(size_t)j * n + i] = A[(size_t)i * n + j];
 
     for (int i = 0; i < n; i++)
-        L[i * n + i] = 1.0;
+        L[(size_t)i * n + i] = 1.0;
 
     int k = 0;
 
     while (k < n) {
 
         /* Pivot choice (see the comment above). */
-        double diagonal = fabs(W[k * n + k]);
+        double diagonal = fabs(W[(size_t)k * n + k]);
         double colmax = 0.0;
         int imax = k;
 
         for (int i = k + 1; i < n; i++) {
-            if (fabs(W[i * n + k]) > colmax) {
-                colmax = fabs(W[i * n + k]);
+            if (fabs(W[(size_t)i * n + k]) > colmax) {
+                colmax = fabs(W[(size_t)i * n + k]);
                 imax = i;
             }
         }
@@ -239,8 +239,8 @@ LDLT *LDLT_decomposition(double *A, int size) {
         if (fmax(diagonal, colmax) <= zero_threshold) {
             /* Negligible column: singular matrix, zero 1 x 1 block. */
             for (int i = k; i < n; i++)
-                W[i * n + k] = W[k * n + i] = 0.0;
-            D[k * n + k] = 0.0;
+                W[(size_t)i * n + k] = W[(size_t)k * n + i] = 0.0;
+            D[(size_t)k * n + k] = 0.0;
             k++;
             continue;
         }
@@ -253,12 +253,12 @@ LDLT *LDLT_decomposition(double *A, int size) {
             double rowmax = 0.0;
 
             for (int j = k; j < n; j++)
-                if (j != imax && fabs(W[imax * n + j]) > rowmax)
-                    rowmax = fabs(W[imax * n + j]);
+                if (j != imax && fabs(W[(size_t)imax * n + j]) > rowmax)
+                    rowmax = fabs(W[(size_t)imax * n + j]);
 
             if (diagonal * rowmax >= BUNCH_KAUFMAN_ALPHA * colmax * colmax) {
                 /* case 2: W[k][k] is still a good pivot */
-            } else if (fabs(W[imax * n + imax]) >= BUNCH_KAUFMAN_ALPHA * rowmax) {
+            } else if (fabs(W[(size_t)imax * n + imax]) >= BUNCH_KAUFMAN_ALPHA * rowmax) {
                 swap_with = imax;           /* case 3 */
             } else {
                 step = 2;                   /* case 4 */
@@ -274,37 +274,37 @@ LDLT *LDLT_decomposition(double *A, int size) {
 
         if (step == 1) {
 
-            double d = W[k * n + k];
+            double d = W[(size_t)k * n + k];
 
             for (int i = k + 1; i < n; i++)
-                L[i * n + k] = W[i * n + k] / d;
+                L[(size_t)i * n + k] = W[(size_t)i * n + k] / d;
 
             for (int i = k + 1; i < n; i++)
                 for (int j = k + 1; j <= i; j++)
-                    W[i * n + j] = W[j * n + i] = W[i * n + j] - L[i * n + k] * W[j * n + k];
+                    W[(size_t)i * n + j] = W[(size_t)j * n + i] = W[(size_t)i * n + j] - L[(size_t)i * n + k] * W[(size_t)j * n + k];
 
-            D[k * n + k] = d;
+            D[(size_t)k * n + k] = d;
 
         } else {
 
-            double a = W[k * n + k], b = W[(k + 1) * n + k], c = W[(k + 1) * n + (k + 1)];
+            double a = W[(size_t)k * n + k], b = W[(size_t)(k + 1) * n + k], c = W[(size_t)(k + 1) * n + (k + 1)];
             double det = a * c - b * b;     /* < 0, see the comment above */
 
             /* [L[i][k], L[i][k+1]] = [W[i][k], W[i][k+1]] E^-1, E^-1 = [[c, -b], [-b, a]] / det */
             for (int i = k + 2; i < n; i++) {
-                double w0 = W[i * n + k], w1 = W[i * n + (k + 1)];
-                L[i * n + k] = (c * w0 - b * w1) / det;
-                L[i * n + (k + 1)] = (a * w1 - b * w0) / det;
+                double w0 = W[(size_t)i * n + k], w1 = W[(size_t)i * n + (k + 1)];
+                L[(size_t)i * n + k] = (c * w0 - b * w1) / det;
+                L[(size_t)i * n + (k + 1)] = (a * w1 - b * w0) / det;
             }
 
             for (int i = k + 2; i < n; i++)
                 for (int j = k + 2; j <= i; j++)
-                    W[i * n + j] = W[j * n + i] = W[i * n + j]
-                        - L[i * n + k] * W[j * n + k] - L[i * n + (k + 1)] * W[j * n + (k + 1)];
+                    W[(size_t)i * n + j] = W[(size_t)j * n + i] = W[(size_t)i * n + j]
+                        - L[(size_t)i * n + k] * W[(size_t)j * n + k] - L[(size_t)i * n + (k + 1)] * W[(size_t)j * n + (k + 1)];
 
-            D[k * n + k] = a;
-            D[k * n + (k + 1)] = D[(k + 1) * n + k] = b;
-            D[(k + 1) * n + (k + 1)] = c;
+            D[(size_t)k * n + k] = a;
+            D[(size_t)k * n + (k + 1)] = D[(size_t)(k + 1) * n + k] = b;
+            D[(size_t)(k + 1) * n + (k + 1)] = c;
 
         }
 
@@ -314,7 +314,7 @@ LDLT *LDLT_decomposition(double *A, int size) {
 
     for (int i = 0; i < n; i++)
         for (int j = 0; j < n; j++)
-            LDLT_decomp->L_t[j * n + i] = L[i * n + j];
+            LDLT_decomp->L_t[(size_t)j * n + i] = L[(size_t)i * n + j];
 
     free(W);
 

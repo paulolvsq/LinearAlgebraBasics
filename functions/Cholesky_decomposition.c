@@ -89,14 +89,14 @@ Cholesky *Cholesky_decomposition(double *A, int size) {
 
     for (int i = 0; i < size; i++) {
         for (int j = i + 1; j < size; j++) {
-            if (LAB_NOT_EQUAL(A[i * size + j], A[j * size + i], scale)) {
+            if (LAB_NOT_EQUAL(A[(size_t)i * size + j], A[(size_t)j * size + i], scale)) {
                 fprintf(stderr, "Error: Matrix is not symmetric in Cholesky_decomposition (A[%d][%d]=%g, A[%d][%d]=%g).\n",
-                        i, j, A[i * size + j], j, i, A[j * size + i]);
+                        i, j, A[(size_t)i * size + j], j, i, A[(size_t)j * size + i]);
                 return NULL;
             }
         }
-        if (A[i * size + i] <= 0) {
-            fprintf(stderr, "Error: Matrix is not positive definite in Cholesky_decomposition (A[%d][%d]=%g <= 0).\n", i, i, A[i * size + i]);
+        if (A[(size_t)i * size + i] <= 0) {
+            fprintf(stderr, "Error: Matrix is not positive definite in Cholesky_decomposition (A[%d][%d]=%g <= 0).\n", i, i, A[(size_t)i * size + i]);
             return NULL;
         }
     }
@@ -114,9 +114,9 @@ Cholesky *Cholesky_decomposition(double *A, int size) {
 
             if (j == i) { 
                 for (int k = 0; k < j; k++)
-                    sum += Cholesky_decomp->L[j * size + k] * Cholesky_decomp->L[j * size + k];
+                    sum += Cholesky_decomp->L[(size_t)j * size + k] * Cholesky_decomp->L[(size_t)j * size + k];
 
-                double diag_value = A[j * size + j] - sum;
+                double diag_value = A[(size_t)j * size + j] - sum;
 		
                 /* Zero or negative up to rounding (relative to the scale of A): not positive definite. */
                 if (diag_value <= zero_threshold) {
@@ -125,20 +125,20 @@ Cholesky *Cholesky_decomposition(double *A, int size) {
                     return NULL;
                 }
 
-                Cholesky_decomp->L[j * size + j] = sqrt(diag_value);
+                Cholesky_decomp->L[(size_t)j * size + j] = sqrt(diag_value);
             }
 	    else { 
                 for (int k = 0; k < j; k++)
-                    sum += Cholesky_decomp->L[i * size + k] * Cholesky_decomp->L[j * size + k];
+                    sum += Cholesky_decomp->L[(size_t)i * size + k] * Cholesky_decomp->L[(size_t)j * size + k];
 
-                Cholesky_decomp->L[i * size + j] = (A[i * size + j] - sum) / Cholesky_decomp->L[j * size + j];
+                Cholesky_decomp->L[(size_t)i * size + j] = (A[(size_t)i * size + j] - sum) / Cholesky_decomp->L[(size_t)j * size + j];
             }
         }
     }
 
     for (int i = 0; i < size; i++) {
 	for (int j = 0; j < size; j++) {
-	    Cholesky_decomp->L_t[j * size + i] = Cholesky_decomp->L[i * size + j];
+	    Cholesky_decomp->L_t[(size_t)j * size + i] = Cholesky_decomp->L[(size_t)i * size + j];
 	}
     }
     

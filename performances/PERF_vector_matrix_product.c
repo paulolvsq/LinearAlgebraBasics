@@ -26,7 +26,7 @@ static int report(double sequential, double parallel, const char *label, double 
 
 int main(void) {
 
-    /* 20000 x 20000 doubles = 3.2 GB. Indexes are int, so rows * columns must stay below 2^31. */
+    /* 20000 x 20000 doubles = 3.2 GB. */
     int A_rows = 20000;
     int A_columns = 20000;
     int dimension = 20000;

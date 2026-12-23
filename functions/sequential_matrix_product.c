@@ -52,9 +52,9 @@ double *sequential_matrix_product(double *P, int P_rows, int P_columns, double *
 	for (int j = 0; j < Q_columns; j++) {
 	    value = 0;
 	    for (int k = 0; k < P_columns; k++) {
-		value += P[i * P_columns + k] * Q[k * Q_columns + j];
+		value += P[(size_t)i * P_columns + k] * Q[(size_t)k * Q_columns + j];
 	    }
-	    matrix[i * Q_columns + j] = value;
+	    matrix[(size_t)i * Q_columns + j] = value;
 	}
     }
 

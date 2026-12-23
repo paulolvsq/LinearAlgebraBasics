@@ -215,21 +215,21 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('LDLT__decompos
 <div class="line"><a id="l00113" name="l00113"></a><span class="lineno">  113</span><span class="keyword">static</span> <span class="keywordtype">void</span> symmetric_swap(<span class="keywordtype">double</span> *W, <span class="keywordtype">double</span> *L, <span class="keywordtype">int</span> *P, <span class="keywordtype">int</span> n, <span class="keywordtype">int</span> k, <span class="keywordtype">int</span> p, <span class="keywordtype">int</span> q) {</div>
 <div class="line"><a id="l00114" name="l00114"></a><span class="lineno">  114</span> </div>
 <div class="line"><a id="l00115" name="l00115"></a><span class="lineno">  115</span>    <span class="keywordflow">for</span> (<span class="keywordtype">int</span> j = 0; j &lt; n; j++) {               <span class="comment">/* rows p and q */</span></div>
-<div class="line"><a id="l00116" name="l00116"></a><span class="lineno">  116</span>        <span class="keywordtype">double</span> t = W[p * n + j];</div>
-<div class="line"><a id="l00117" name="l00117"></a><span class="lineno">  117</span>        W[p * n + j] = W[q * n + j];</div>
-<div class="line"><a id="l00118" name="l00118"></a><span class="lineno">  118</span>        W[q * n + j] = t;</div>
+<div class="line"><a id="l00116" name="l00116"></a><span class="lineno">  116</span>        <span class="keywordtype">double</span> t = W[(size_t)p * n + j];</div>
+<div class="line"><a id="l00117" name="l00117"></a><span class="lineno">  117</span>        W[(size_t)p * n + j] = W[(<span class="keywordtype">size_t</span>)q * n + j];</div>
+<div class="line"><a id="l00118" name="l00118"></a><span class="lineno">  118</span>        W[(size_t)q * n + j] = t;</div>
 <div class="line"><a id="l00119" name="l00119"></a><span class="lineno">  119</span>    }</div>
 <div class="line"><a id="l00120" name="l00120"></a><span class="lineno">  120</span> </div>
 <div class="line"><a id="l00121" name="l00121"></a><span class="lineno">  121</span>    <span class="keywordflow">for</span> (<span class="keywordtype">int</span> i = 0; i &lt; n; i++) {               <span class="comment">/* columns p and q */</span></div>
-<div class="line"><a id="l00122" name="l00122"></a><span class="lineno">  122</span>        <span class="keywordtype">double</span> t = W[i * n + p];</div>
-<div class="line"><a id="l00123" name="l00123"></a><span class="lineno">  123</span>        W[i * n + p] = W[i * n + q];</div>
-<div class="line"><a id="l00124" name="l00124"></a><span class="lineno">  124</span>        W[i * n + q] = t;</div>
+<div class="line"><a id="l00122" name="l00122"></a><span class="lineno">  122</span>        <span class="keywordtype">double</span> t = W[(size_t)i * n + p];</div>
+<div class="line"><a id="l00123" name="l00123"></a><span class="lineno">  123</span>        W[(size_t)i * n + p] = W[(<span class="keywordtype">size_t</span>)i * n + q];</div>
+<div class="line"><a id="l00124" name="l00124"></a><span class="lineno">  124</span>        W[(size_t)i * n + q] = t;</div>
 <div class="line"><a id="l00125" name="l00125"></a><span class="lineno">  125</span>    }</div>
 <div class="line"><a id="l00126" name="l00126"></a><span class="lineno">  126</span> </div>
 <div class="line"><a id="l00127" name="l00127"></a><span class="lineno">  127</span>    <span class="keywordflow">for</span> (<span class="keywordtype">int</span> j = 0; j &lt; k; j++) {</div>
-<div class="line"><a id="l00128" name="l00128"></a><span class="lineno">  128</span>        <span class="keywordtype">double</span> t = L[p * n + j];</div>
-<div class="line"><a id="l00129" name="l00129"></a><span class="lineno">  129</span>        L[p * n + j] = L[q * n + j];</div>
-<div class="line"><a id="l00130" name="l00130"></a><span class="lineno">  130</span>        L[q * n + j] = t;</div>
+<div class="line"><a id="l00128" name="l00128"></a><span class="lineno">  128</span>        <span class="keywordtype">double</span> t = L[(size_t)p * n + j];</div>
+<div class="line"><a id="l00129" name="l00129"></a><span class="lineno">  129</span>        L[(size_t)p * n + j] = L[(<span class="keywordtype">size_t</span>)q * n + j];</div>
+<div class="line"><a id="l00130" name="l00130"></a><span class="lineno">  130</span>        L[(size_t)q * n + j] = t;</div>
 <div class="line"><a id="l00131" name="l00131"></a><span class="lineno">  131</span>    }</div>
 <div class="line"><a id="l00132" name="l00132"></a><span class="lineno">  132</span> </div>
 <div class="line"><a id="l00133" name="l00133"></a><span class="lineno">  133</span>    <span class="keywordtype">int</span> t = P[p];</div>
@@ -261,9 +261,9 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('LDLT__decompos
 <div class="line"><a id="l00185" name="l00185"></a><span class="lineno">  185</span> </div>
 <div class="line"><a id="l00186" name="l00186"></a><span class="lineno">  186</span>    <span class="keywordflow">for</span> (<span class="keywordtype">int</span> i = 0; i &lt; size; i++) {</div>
 <div class="line"><a id="l00187" name="l00187"></a><span class="lineno">  187</span>        <span class="keywordflow">for</span> (<span class="keywordtype">int</span> j = i + 1; j &lt; size; j++) {</div>
-<div class="line"><a id="l00188" name="l00188"></a><span class="lineno">  188</span>            <span class="keywordflow">if</span> (<a class="code hl_define" href="LinearAlgebraBasics_8h.html#acc6430da5a596fac9baea6fe6651ad4f">LAB_NOT_EQUAL</a>(A[i * size + j], A[j * size + i], scale)) {</div>
+<div class="line"><a id="l00188" name="l00188"></a><span class="lineno">  188</span>            <span class="keywordflow">if</span> (<a class="code hl_define" href="LinearAlgebraBasics_8h.html#acc6430da5a596fac9baea6fe6651ad4f">LAB_NOT_EQUAL</a>(A[(<span class="keywordtype">size_t</span>)i * size + j], A[(<span class="keywordtype">size_t</span>)j * size + i], scale)) {</div>
 <div class="line"><a id="l00189" name="l00189"></a><span class="lineno">  189</span>                fprintf(stderr, <span class="stringliteral">&quot;Error: Matrix is not symmetric in LDLT_decomposition (A[%d][%d]=%g, A[%d][%d]=%g).\n&quot;</span>,</div>
-<div class="line"><a id="l00190" name="l00190"></a><span class="lineno">  190</span>                        i, j, A[i * size + j], j, i, A[j * size + i]);</div>
+<div class="line"><a id="l00190" name="l00190"></a><span class="lineno">  190</span>                        i, j, A[(<span class="keywordtype">size_t</span>)i * size + j], j, i, A[(<span class="keywordtype">size_t</span>)j * size + i]);</div>
 <div class="line"><a id="l00191" name="l00191"></a><span class="lineno">  191</span>                <span class="keywordflow">return</span> NULL;</div>
 <div class="line"><a id="l00192" name="l00192"></a><span class="lineno">  192</span>            }</div>
 <div class="line"><a id="l00193" name="l00193"></a><span class="lineno">  193</span>        }</div>
@@ -291,23 +291,23 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('LDLT__decompos
 <div class="line"><a id="l00215" name="l00215"></a><span class="lineno">  215</span><span class="comment">       A is symmetric only up to LAB_NOT_EQUAL. */</span></div>
 <div class="line"><a id="l00216" name="l00216"></a><span class="lineno">  216</span>    <span class="keywordflow">for</span> (<span class="keywordtype">int</span> i = 0; i &lt; n; i++)</div>
 <div class="line"><a id="l00217" name="l00217"></a><span class="lineno">  217</span>        <span class="keywordflow">for</span> (<span class="keywordtype">int</span> j = 0; j &lt;= i; j++)</div>
-<div class="line"><a id="l00218" name="l00218"></a><span class="lineno">  218</span>            W[i * n + j] = W[j * n + i] = A[i * n + j];</div>
+<div class="line"><a id="l00218" name="l00218"></a><span class="lineno">  218</span>            W[(<span class="keywordtype">size_t</span>)i * n + j] = W[(size_t)j * n + i] = A[(<span class="keywordtype">size_t</span>)i * n + j];</div>
 <div class="line"><a id="l00219" name="l00219"></a><span class="lineno">  219</span> </div>
 <div class="line"><a id="l00220" name="l00220"></a><span class="lineno">  220</span>    <span class="keywordflow">for</span> (<span class="keywordtype">int</span> i = 0; i &lt; n; i++)</div>
-<div class="line"><a id="l00221" name="l00221"></a><span class="lineno">  221</span>        L[i * n + i] = 1.0;</div>
+<div class="line"><a id="l00221" name="l00221"></a><span class="lineno">  221</span>        L[(<span class="keywordtype">size_t</span>)i * n + i] = 1.0;</div>
 <div class="line"><a id="l00222" name="l00222"></a><span class="lineno">  222</span> </div>
 <div class="line"><a id="l00223" name="l00223"></a><span class="lineno">  223</span>    <span class="keywordtype">int</span> k = 0;</div>
 <div class="line"><a id="l00224" name="l00224"></a><span class="lineno">  224</span> </div>
 <div class="line"><a id="l00225" name="l00225"></a><span class="lineno">  225</span>    <span class="keywordflow">while</span> (k &lt; n) {</div>
 <div class="line"><a id="l00226" name="l00226"></a><span class="lineno">  226</span> </div>
 <div class="line"><a id="l00227" name="l00227"></a><span class="lineno">  227</span>        <span class="comment">/* Pivot choice (see the comment above). */</span></div>
-<div class="line"><a id="l00228" name="l00228"></a><span class="lineno">  228</span>        <span class="keywordtype">double</span> diagonal = fabs(W[k * n + k]);</div>
+<div class="line"><a id="l00228" name="l00228"></a><span class="lineno">  228</span>        <span class="keywordtype">double</span> diagonal = fabs(W[(<span class="keywordtype">size_t</span>)k * n + k]);</div>
 <div class="line"><a id="l00229" name="l00229"></a><span class="lineno">  229</span>        <span class="keywordtype">double</span> colmax = 0.0;</div>
 <div class="line"><a id="l00230" name="l00230"></a><span class="lineno">  230</span>        <span class="keywordtype">int</span> imax = k;</div>
 <div class="line"><a id="l00231" name="l00231"></a><span class="lineno">  231</span> </div>
 <div class="line"><a id="l00232" name="l00232"></a><span class="lineno">  232</span>        <span class="keywordflow">for</span> (<span class="keywordtype">int</span> i = k + 1; i &lt; n; i++) {</div>
-<div class="line"><a id="l00233" name="l00233"></a><span class="lineno">  233</span>            <span class="keywordflow">if</span> (fabs(W[i * n + k]) &gt; colmax) {</div>
-<div class="line"><a id="l00234" name="l00234"></a><span class="lineno">  234</span>                colmax = fabs(W[i * n + k]);</div>
+<div class="line"><a id="l00233" name="l00233"></a><span class="lineno">  233</span>            <span class="keywordflow">if</span> (fabs(W[(<span class="keywordtype">size_t</span>)i * n + k]) &gt; colmax) {</div>
+<div class="line"><a id="l00234" name="l00234"></a><span class="lineno">  234</span>                colmax = fabs(W[(<span class="keywordtype">size_t</span>)i * n + k]);</div>
 <div class="line"><a id="l00235" name="l00235"></a><span class="lineno">  235</span>                imax = i;</div>
 <div class="line"><a id="l00236" name="l00236"></a><span class="lineno">  236</span>            }</div>
 <div class="line"><a id="l00237" name="l00237"></a><span class="lineno">  237</span>        }</div>
@@ -315,8 +315,8 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('LDLT__decompos
 <div class="line"><a id="l00239" name="l00239"></a><span class="lineno">  239</span>        <span class="keywordflow">if</span> (fmax(diagonal, colmax) &lt;= zero_threshold) {</div>
 <div class="line"><a id="l00240" name="l00240"></a><span class="lineno">  240</span>            <span class="comment">/* Negligible column: singular matrix, zero 1 x 1 block. */</span></div>
 <div class="line"><a id="l00241" name="l00241"></a><span class="lineno">  241</span>            <span class="keywordflow">for</span> (<span class="keywordtype">int</span> i = k; i &lt; n; i++)</div>
-<div class="line"><a id="l00242" name="l00242"></a><span class="lineno">  242</span>                W[i * n + k] = W[k * n + i] = 0.0;</div>
-<div class="line"><a id="l00243" name="l00243"></a><span class="lineno">  243</span>            D[k * n + k] = 0.0;</div>
+<div class="line"><a id="l00242" name="l00242"></a><span class="lineno">  242</span>                W[(<span class="keywordtype">size_t</span>)i * n + k] = W[(size_t)k * n + i] = 0.0;</div>
+<div class="line"><a id="l00243" name="l00243"></a><span class="lineno">  243</span>            D[(size_t)k * n + k] = 0.0;</div>
 <div class="line"><a id="l00244" name="l00244"></a><span class="lineno">  244</span>            k++;</div>
 <div class="line"><a id="l00245" name="l00245"></a><span class="lineno">  245</span>            <span class="keywordflow">continue</span>;</div>
 <div class="line"><a id="l00246" name="l00246"></a><span class="lineno">  246</span>        }</div>
@@ -329,12 +329,12 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('LDLT__decompos
 <div class="line"><a id="l00253" name="l00253"></a><span class="lineno">  253</span>            <span class="keywordtype">double</span> rowmax = 0.0;</div>
 <div class="line"><a id="l00254" name="l00254"></a><span class="lineno">  254</span> </div>
 <div class="line"><a id="l00255" name="l00255"></a><span class="lineno">  255</span>            <span class="keywordflow">for</span> (<span class="keywordtype">int</span> j = k; j &lt; n; j++)</div>
-<div class="line"><a id="l00256" name="l00256"></a><span class="lineno">  256</span>                <span class="keywordflow">if</span> (j != imax &amp;&amp; fabs(W[imax * n + j]) &gt; rowmax)</div>
-<div class="line"><a id="l00257" name="l00257"></a><span class="lineno">  257</span>                    rowmax = fabs(W[imax * n + j]);</div>
+<div class="line"><a id="l00256" name="l00256"></a><span class="lineno">  256</span>                <span class="keywordflow">if</span> (j != imax &amp;&amp; fabs(W[(<span class="keywordtype">size_t</span>)imax * n + j]) &gt; rowmax)</div>
+<div class="line"><a id="l00257" name="l00257"></a><span class="lineno">  257</span>                    rowmax = fabs(W[(<span class="keywordtype">size_t</span>)imax * n + j]);</div>
 <div class="line"><a id="l00258" name="l00258"></a><span class="lineno">  258</span> </div>
 <div class="line"><a id="l00259" name="l00259"></a><span class="lineno">  259</span>            <span class="keywordflow">if</span> (diagonal * rowmax &gt;= <a class="code hl_define" href="LDLT__decomposition_8c.html#a04c3aa62bfbe920c4f85c3358db17fe0">BUNCH_KAUFMAN_ALPHA</a> * colmax * colmax) {</div>
 <div class="line"><a id="l00260" name="l00260"></a><span class="lineno">  260</span>                <span class="comment">/* case 2: W[k][k] is still a good pivot */</span></div>
-<div class="line"><a id="l00261" name="l00261"></a><span class="lineno">  261</span>            } <span class="keywordflow">else</span> <span class="keywordflow">if</span> (fabs(W[imax * n + imax]) &gt;= <a class="code hl_define" href="LDLT__decomposition_8c.html#a04c3aa62bfbe920c4f85c3358db17fe0">BUNCH_KAUFMAN_ALPHA</a> * rowmax) {</div>
+<div class="line"><a id="l00261" name="l00261"></a><span class="lineno">  261</span>            } <span class="keywordflow">else</span> <span class="keywordflow">if</span> (fabs(W[(<span class="keywordtype">size_t</span>)imax * n + imax]) &gt;= <a class="code hl_define" href="LDLT__decomposition_8c.html#a04c3aa62bfbe920c4f85c3358db17fe0">BUNCH_KAUFMAN_ALPHA</a> * rowmax) {</div>
 <div class="line"><a id="l00262" name="l00262"></a><span class="lineno">  262</span>                swap_with = imax;           <span class="comment">/* case 3 */</span></div>
 <div class="line"><a id="l00263" name="l00263"></a><span class="lineno">  263</span>            } <span class="keywordflow">else</span> {</div>
 <div class="line"><a id="l00264" name="l00264"></a><span class="lineno">  264</span>                step = 2;                   <span class="comment">/* case 4 */</span></div>
@@ -350,37 +350,37 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('LDLT__decompos
 <div class="line"><a id="l00274" name="l00274"></a><span class="lineno">  274</span> </div>
 <div class="line"><a id="l00275" name="l00275"></a><span class="lineno">  275</span>        <span class="keywordflow">if</span> (step == 1) {</div>
 <div class="line"><a id="l00276" name="l00276"></a><span class="lineno">  276</span> </div>
-<div class="line"><a id="l00277" name="l00277"></a><span class="lineno">  277</span>            <span class="keywordtype">double</span> d = W[k * n + k];</div>
+<div class="line"><a id="l00277" name="l00277"></a><span class="lineno">  277</span>            <span class="keywordtype">double</span> d = W[(size_t)k * n + k];</div>
 <div class="line"><a id="l00278" name="l00278"></a><span class="lineno">  278</span> </div>
 <div class="line"><a id="l00279" name="l00279"></a><span class="lineno">  279</span>            <span class="keywordflow">for</span> (<span class="keywordtype">int</span> i = k + 1; i &lt; n; i++)</div>
-<div class="line"><a id="l00280" name="l00280"></a><span class="lineno">  280</span>                L[i * n + k] = W[i * n + k] / d;</div>
+<div class="line"><a id="l00280" name="l00280"></a><span class="lineno">  280</span>                L[(<span class="keywordtype">size_t</span>)i * n + k] = W[(size_t)i * n + k] / d;</div>
 <div class="line"><a id="l00281" name="l00281"></a><span class="lineno">  281</span> </div>
 <div class="line"><a id="l00282" name="l00282"></a><span class="lineno">  282</span>            <span class="keywordflow">for</span> (<span class="keywordtype">int</span> i = k + 1; i &lt; n; i++)</div>
 <div class="line"><a id="l00283" name="l00283"></a><span class="lineno">  283</span>                <span class="keywordflow">for</span> (<span class="keywordtype">int</span> j = k + 1; j &lt;= i; j++)</div>
-<div class="line"><a id="l00284" name="l00284"></a><span class="lineno">  284</span>                    W[i * n + j] = W[j * n + i] = W[i * n + j] - L[i * n + k] * W[j * n + k];</div>
+<div class="line"><a id="l00284" name="l00284"></a><span class="lineno">  284</span>                    W[(<span class="keywordtype">size_t</span>)i * n + j] = W[(size_t)j * n + i] = W[(<span class="keywordtype">size_t</span>)i * n + j] - L[(size_t)i * n + k] * W[(<span class="keywordtype">size_t</span>)j * n + k];</div>
 <div class="line"><a id="l00285" name="l00285"></a><span class="lineno">  285</span> </div>
-<div class="line"><a id="l00286" name="l00286"></a><span class="lineno">  286</span>            D[k * n + k] = d;</div>
+<div class="line"><a id="l00286" name="l00286"></a><span class="lineno">  286</span>            D[(size_t)k * n + k] = d;</div>
 <div class="line"><a id="l00287" name="l00287"></a><span class="lineno">  287</span> </div>
 <div class="line"><a id="l00288" name="l00288"></a><span class="lineno">  288</span>        } <span class="keywordflow">else</span> {</div>
 <div class="line"><a id="l00289" name="l00289"></a><span class="lineno">  289</span> </div>
-<div class="line"><a id="l00290" name="l00290"></a><span class="lineno">  290</span>            <span class="keywordtype">double</span> a = W[k * n + k], b = W[(k + 1) * n + k], c = W[(k + 1) * n + (k + 1)];</div>
+<div class="line"><a id="l00290" name="l00290"></a><span class="lineno">  290</span>            <span class="keywordtype">double</span> a = W[(size_t)k * n + k], b = W[(<span class="keywordtype">size_t</span>)(k + 1) * n + k], c = W[(<span class="keywordtype">size_t</span>)(k + 1) * n + (k + 1)];</div>
 <div class="line"><a id="l00291" name="l00291"></a><span class="lineno">  291</span>            <span class="keywordtype">double</span> det = a * c - b * b;     <span class="comment">/* &lt; 0, see the comment above */</span></div>
 <div class="line"><a id="l00292" name="l00292"></a><span class="lineno">  292</span> </div>
 <div class="line"><a id="l00293" name="l00293"></a><span class="lineno">  293</span>            <span class="comment">/* [L[i][k], L[i][k+1]] = [W[i][k], W[i][k+1]] E^-1, E^-1 = [[c, -b], [-b, a]] / det */</span></div>
 <div class="line"><a id="l00294" name="l00294"></a><span class="lineno">  294</span>            <span class="keywordflow">for</span> (<span class="keywordtype">int</span> i = k + 2; i &lt; n; i++) {</div>
-<div class="line"><a id="l00295" name="l00295"></a><span class="lineno">  295</span>                <span class="keywordtype">double</span> w0 = W[i * n + k], w1 = W[i * n + (k + 1)];</div>
-<div class="line"><a id="l00296" name="l00296"></a><span class="lineno">  296</span>                L[i * n + k] = (c * w0 - b * w1) / det;</div>
-<div class="line"><a id="l00297" name="l00297"></a><span class="lineno">  297</span>                L[i * n + (k + 1)] = (a * w1 - b * w0) / det;</div>
+<div class="line"><a id="l00295" name="l00295"></a><span class="lineno">  295</span>                <span class="keywordtype">double</span> w0 = W[(size_t)i * n + k], w1 = W[(<span class="keywordtype">size_t</span>)i * n + (k + 1)];</div>
+<div class="line"><a id="l00296" name="l00296"></a><span class="lineno">  296</span>                L[(size_t)i * n + k] = (c * w0 - b * w1) / det;</div>
+<div class="line"><a id="l00297" name="l00297"></a><span class="lineno">  297</span>                L[(size_t)i * n + (k + 1)] = (a * w1 - b * w0) / det;</div>
 <div class="line"><a id="l00298" name="l00298"></a><span class="lineno">  298</span>            }</div>
 <div class="line"><a id="l00299" name="l00299"></a><span class="lineno">  299</span> </div>
 <div class="line"><a id="l00300" name="l00300"></a><span class="lineno">  300</span>            <span class="keywordflow">for</span> (<span class="keywordtype">int</span> i = k + 2; i &lt; n; i++)</div>
 <div class="line"><a id="l00301" name="l00301"></a><span class="lineno">  301</span>                <span class="keywordflow">for</span> (<span class="keywordtype">int</span> j = k + 2; j &lt;= i; j++)</div>
-<div class="line"><a id="l00302" name="l00302"></a><span class="lineno">  302</span>                    W[i * n + j] = W[j * n + i] = W[i * n + j]</div>
-<div class="line"><a id="l00303" name="l00303"></a><span class="lineno">  303</span>                        - L[i * n + k] * W[j * n + k] - L[i * n + (k + 1)] * W[j * n + (k + 1)];</div>
+<div class="line"><a id="l00302" name="l00302"></a><span class="lineno">  302</span>                    W[(<span class="keywordtype">size_t</span>)i * n + j] = W[(size_t)j * n + i] = W[(<span class="keywordtype">size_t</span>)i * n + j]</div>
+<div class="line"><a id="l00303" name="l00303"></a><span class="lineno">  303</span>                        - L[(size_t)i * n + k] * W[(<span class="keywordtype">size_t</span>)j * n + k] - L[(size_t)i * n + (k + 1)] * W[(size_t)j * n + (k + 1)];</div>
 <div class="line"><a id="l00304" name="l00304"></a><span class="lineno">  304</span> </div>
-<div class="line"><a id="l00305" name="l00305"></a><span class="lineno">  305</span>            D[k * n + k] = a;</div>
-<div class="line"><a id="l00306" name="l00306"></a><span class="lineno">  306</span>            D[k * n + (k + 1)] = D[(k + 1) * n + k] = b;</div>
-<div class="line"><a id="l00307" name="l00307"></a><span class="lineno">  307</span>            D[(k + 1) * n + (k + 1)] = c;</div>
+<div class="line"><a id="l00305" name="l00305"></a><span class="lineno">  305</span>            D[(size_t)k * n + k] = a;</div>
+<div class="line"><a id="l00306" name="l00306"></a><span class="lineno">  306</span>            D[(size_t)k * n + (k + 1)] = D[(size_t)(k + 1) * n + k] = b;</div>
+<div class="line"><a id="l00307" name="l00307"></a><span class="lineno">  307</span>            D[(size_t)(k + 1) * n + (k + 1)] = c;</div>
 <div class="line"><a id="l00308" name="l00308"></a><span class="lineno">  308</span> </div>
 <div class="line"><a id="l00309" name="l00309"></a><span class="lineno">  309</span>        }</div>
 <div class="line"><a id="l00310" name="l00310"></a><span class="lineno">  310</span> </div>
@@ -390,7 +390,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('LDLT__decompos
 <div class="line"><a id="l00314" name="l00314"></a><span class="lineno">  314</span> </div>
 <div class="line"><a id="l00315" name="l00315"></a><span class="lineno">  315</span>    <span class="keywordflow">for</span> (<span class="keywordtype">int</span> i = 0; i &lt; n; i++)</div>
 <div class="line"><a id="l00316" name="l00316"></a><span class="lineno">  316</span>        <span class="keywordflow">for</span> (<span class="keywordtype">int</span> j = 0; j &lt; n; j++)</div>
-<div class="line"><a id="l00317" name="l00317"></a><span class="lineno">  317</span>            LDLT_decomp-&gt;<a class="code hl_variable" href="structLDLT.html#a568193135fdc089c3513e8623b7b78a4">L_t</a>[j * n + i] = L[i * n + j];</div>
+<div class="line"><a id="l00317" name="l00317"></a><span class="lineno">  317</span>            LDLT_decomp-&gt;<a class="code hl_variable" href="structLDLT.html#a568193135fdc089c3513e8623b7b78a4">L_t</a>[(<span class="keywordtype">size_t</span>)j * n + i] = L[(size_t)i * n + j];</div>
 <div class="line"><a id="l00318" name="l00318"></a><span class="lineno">  318</span> </div>
 <div class="line"><a id="l00319" name="l00319"></a><span class="lineno">  319</span>    free(W);</div>
 <div class="line"><a id="l00320" name="l00320"></a><span class="lineno">  320</span> </div>
@@ -420,16 +420,16 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('LDLT__decompos
 <div class="ttc" id="aLDLT__decomposition_8c_html_a3622119e46c48977b2f6585298aef240"><div class="ttname"><a href="LDLT__decomposition_8c.html#a3622119e46c48977b2f6585298aef240">LDLT_decomposition</a></div><div class="ttdeci">LDLT * LDLT_decomposition(double *A, int size)</div><div class="ttdoc">Performs LDLT decomposition with Bunch-Kaufman pivoting: P * A * Pᵀ = L * D * Lᵀ.</div><div class="ttdef"><b>Definition</b> <a href="#l00167">LDLT_decomposition.c:167</a></div></div>
 <div class="ttc" id="aLDLT__decomposition_8c_html_a725b6b2a17ae379e310d0f00629a25da"><div class="ttname"><a href="LDLT__decomposition_8c.html#a725b6b2a17ae379e310d0f00629a25da">create_LDLT</a></div><div class="ttdeci">LDLT * create_LDLT(double *A, int size)</div><div class="ttdoc">Allocates and initializes an LDLT decomposition structure.</div><div class="ttdef"><b>Definition</b> <a href="#l00019">LDLT_decomposition.c:19</a></div></div>
 <div class="ttc" id="aLDLT__decomposition_8c_html_ac304bb97638d7c08f8b3312770890754"><div class="ttname"><a href="LDLT__decomposition_8c.html#ac304bb97638d7c08f8b3312770890754">LDLT_free</a></div><div class="ttdeci">void LDLT_free(LDLT *LDLT_decomposition)</div><div class="ttdoc">Frees all memory associated with an LDLT decomposition structure.</div><div class="ttdef"><b>Definition</b> <a href="#l00334">LDLT_decomposition.c:334</a></div></div>
-<div class="ttc" id="aLinearAlgebraBasics_8h_html_a5a6da53c54bd572f15635b4cc16bd73f"><div class="ttname"><a href="LinearAlgebraBasics_8h.html#a5a6da53c54bd572f15635b4cc16bd73f">LAB_EPSILON</a></div><div class="ttdeci">#define LAB_EPSILON</div><div class="ttdoc">Relative tolerance of every zero test in the library.</div><div class="ttdef"><b>Definition</b> <a href="LinearAlgebraBasics_8h_source.html#l00056">LinearAlgebraBasics.h:56</a></div></div>
-<div class="ttc" id="aLinearAlgebraBasics_8h_html_acc6430da5a596fac9baea6fe6651ad4f"><div class="ttname"><a href="LinearAlgebraBasics_8h.html#acc6430da5a596fac9baea6fe6651ad4f">LAB_NOT_EQUAL</a></div><div class="ttdeci">#define LAB_NOT_EQUAL(a, b, scale)</div><div class="ttdoc">Non-zero when a and b differ by more than LAB_EPSILON times scale, the largest absolute value of the ...</div><div class="ttdef"><b>Definition</b> <a href="LinearAlgebraBasics_8h_source.html#l00065">LinearAlgebraBasics.h:65</a></div></div>
+<div class="ttc" id="aLinearAlgebraBasics_8h_html_a5a6da53c54bd572f15635b4cc16bd73f"><div class="ttname"><a href="LinearAlgebraBasics_8h.html#a5a6da53c54bd572f15635b4cc16bd73f">LAB_EPSILON</a></div><div class="ttdeci">#define LAB_EPSILON</div><div class="ttdoc">Relative tolerance of every zero test in the library.</div><div class="ttdef"><b>Definition</b> <a href="LinearAlgebraBasics_8h_source.html#l00053">LinearAlgebraBasics.h:53</a></div></div>
+<div class="ttc" id="aLinearAlgebraBasics_8h_html_acc6430da5a596fac9baea6fe6651ad4f"><div class="ttname"><a href="LinearAlgebraBasics_8h.html#acc6430da5a596fac9baea6fe6651ad4f">LAB_NOT_EQUAL</a></div><div class="ttdeci">#define LAB_NOT_EQUAL(a, b, scale)</div><div class="ttdoc">Non-zero when a and b differ by more than LAB_EPSILON times scale, the largest absolute value of the ...</div><div class="ttdef"><b>Definition</b> <a href="LinearAlgebraBasics_8h_source.html#l00062">LinearAlgebraBasics.h:62</a></div></div>
 <div class="ttc" id="alab__internal_8h_html"><div class="ttname"><a href="lab__internal_8h.html">lab_internal.h</a></div></div>
-<div class="ttc" id="astructLDLT_html"><div class="ttname"><a href="structLDLT.html">LDLT</a></div><div class="ttdoc">Represents the LDLT decomposition with Bunch-Kaufman pivoting of a symmetric square matrix: P * A * P...</div><div class="ttdef"><b>Definition</b> <a href="LinearAlgebraBasics_8h_source.html#l00193">LinearAlgebraBasics.h:193</a></div></div>
-<div class="ttc" id="astructLDLT_html_a0ed688c6562ea5adadcb43b9f03a6eae"><div class="ttname"><a href="structLDLT.html#a0ed688c6562ea5adadcb43b9f03a6eae">LDLT::L</a></div><div class="ttdeci">double * L</div><div class="ttdef"><b>Definition</b> <a href="LinearAlgebraBasics_8h_source.html#l00198">LinearAlgebraBasics.h:198</a></div></div>
-<div class="ttc" id="astructLDLT_html_a32c52aa87ce494c055d7757ed0a0334d"><div class="ttname"><a href="structLDLT.html#a32c52aa87ce494c055d7757ed0a0334d">LDLT::A</a></div><div class="ttdeci">double * A</div><div class="ttdef"><b>Definition</b> <a href="LinearAlgebraBasics_8h_source.html#l00197">LinearAlgebraBasics.h:197</a></div></div>
-<div class="ttc" id="astructLDLT_html_a53aa38236cdc15fdc8871e489b6a74ee"><div class="ttname"><a href="structLDLT.html#a53aa38236cdc15fdc8871e489b6a74ee">LDLT::D</a></div><div class="ttdeci">double * D</div><div class="ttdef"><b>Definition</b> <a href="LinearAlgebraBasics_8h_source.html#l00199">LinearAlgebraBasics.h:199</a></div></div>
-<div class="ttc" id="astructLDLT_html_a568193135fdc089c3513e8623b7b78a4"><div class="ttname"><a href="structLDLT.html#a568193135fdc089c3513e8623b7b78a4">LDLT::L_t</a></div><div class="ttdeci">double * L_t</div><div class="ttdef"><b>Definition</b> <a href="LinearAlgebraBasics_8h_source.html#l00200">LinearAlgebraBasics.h:200</a></div></div>
-<div class="ttc" id="astructLDLT_html_a770d8ded43a1da667102dd7a388876ea"><div class="ttname"><a href="structLDLT.html#a770d8ded43a1da667102dd7a388876ea">LDLT::size</a></div><div class="ttdeci">int size</div><div class="ttdef"><b>Definition</b> <a href="LinearAlgebraBasics_8h_source.html#l00195">LinearAlgebraBasics.h:195</a></div></div>
-<div class="ttc" id="astructLDLT_html_a944af8047e6dbaa8f5ab72593fbea027"><div class="ttname"><a href="structLDLT.html#a944af8047e6dbaa8f5ab72593fbea027">LDLT::P</a></div><div class="ttdeci">int * P</div><div class="ttdef"><b>Definition</b> <a href="LinearAlgebraBasics_8h_source.html#l00201">LinearAlgebraBasics.h:201</a></div></div>
+<div class="ttc" id="astructLDLT_html"><div class="ttname"><a href="structLDLT.html">LDLT</a></div><div class="ttdoc">Represents the LDLT decomposition with Bunch-Kaufman pivoting of a symmetric square matrix: P * A * P...</div><div class="ttdef"><b>Definition</b> <a href="LinearAlgebraBasics_8h_source.html#l00190">LinearAlgebraBasics.h:190</a></div></div>
+<div class="ttc" id="astructLDLT_html_a0ed688c6562ea5adadcb43b9f03a6eae"><div class="ttname"><a href="structLDLT.html#a0ed688c6562ea5adadcb43b9f03a6eae">LDLT::L</a></div><div class="ttdeci">double * L</div><div class="ttdef"><b>Definition</b> <a href="LinearAlgebraBasics_8h_source.html#l00195">LinearAlgebraBasics.h:195</a></div></div>
+<div class="ttc" id="astructLDLT_html_a32c52aa87ce494c055d7757ed0a0334d"><div class="ttname"><a href="structLDLT.html#a32c52aa87ce494c055d7757ed0a0334d">LDLT::A</a></div><div class="ttdeci">double * A</div><div class="ttdef"><b>Definition</b> <a href="LinearAlgebraBasics_8h_source.html#l00194">LinearAlgebraBasics.h:194</a></div></div>
+<div class="ttc" id="astructLDLT_html_a53aa38236cdc15fdc8871e489b6a74ee"><div class="ttname"><a href="structLDLT.html#a53aa38236cdc15fdc8871e489b6a74ee">LDLT::D</a></div><div class="ttdeci">double * D</div><div class="ttdef"><b>Definition</b> <a href="LinearAlgebraBasics_8h_source.html#l00196">LinearAlgebraBasics.h:196</a></div></div>
+<div class="ttc" id="astructLDLT_html_a568193135fdc089c3513e8623b7b78a4"><div class="ttname"><a href="structLDLT.html#a568193135fdc089c3513e8623b7b78a4">LDLT::L_t</a></div><div class="ttdeci">double * L_t</div><div class="ttdef"><b>Definition</b> <a href="LinearAlgebraBasics_8h_source.html#l00197">LinearAlgebraBasics.h:197</a></div></div>
+<div class="ttc" id="astructLDLT_html_a770d8ded43a1da667102dd7a388876ea"><div class="ttname"><a href="structLDLT.html#a770d8ded43a1da667102dd7a388876ea">LDLT::size</a></div><div class="ttdeci">int size</div><div class="ttdef"><b>Definition</b> <a href="LinearAlgebraBasics_8h_source.html#l00192">LinearAlgebraBasics.h:192</a></div></div>
+<div class="ttc" id="astructLDLT_html_a944af8047e6dbaa8f5ab72593fbea027"><div class="ttname"><a href="structLDLT.html#a944af8047e6dbaa8f5ab72593fbea027">LDLT::P</a></div><div class="ttdeci">int * P</div><div class="ttdef"><b>Definition</b> <a href="LinearAlgebraBasics_8h_source.html#l00198">LinearAlgebraBasics.h:198</a></div></div>
 </div><!-- fragment --></div><!-- contents -->
 </div><!-- doc-content -->
 </div><!-- container -->

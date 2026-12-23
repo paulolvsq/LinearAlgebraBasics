@@ -6,7 +6,7 @@
 #   ./run_tests.sh --update TEST_a TEST_b ...  (re)record the references
 #
 # NO_REFERENCE: list of tests whose output is not reproducible
-# (random values); only their exit code is checked.
+# (random values, or a test skipped on some machines); only their exit code is checked.
 # TEST_TIMEOUT: seconds a test may run before it is killed (default 60).
 
 EXPECTED_DIR=expected
@@ -76,7 +76,7 @@ for test in "$@"; do
             status="${RED}NOT RECORDED${RESET} ($(describe_exit $rc))"
             FAILED_TESTS+=("$test")
         elif is_unchecked "$test"; then
-            status="${YELLOW}SKIPPED${RESET} (random output)"
+            status="${YELLOW}SKIPPED${RESET} (no reference)"
             PASSED=$((PASSED + 1))
         else
             cp "$actual" "$expected"

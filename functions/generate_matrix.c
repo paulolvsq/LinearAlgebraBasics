@@ -106,8 +106,8 @@ double *generate_identity_matrix (int dimension) {
 
     for (int i = 0; i < dimension; i++) {
 	for (int j = 0; j < dimension; j++) {
-	    if (i == j) matrix[i * dimension + j] = 1.0;
-	    else matrix[i * dimension + j] = 0.0;
+	    if (i == j) matrix[(size_t)i * dimension + j] = 1.0;
+	    else matrix[(size_t)i * dimension + j] = 0.0;
 	}
     }
     

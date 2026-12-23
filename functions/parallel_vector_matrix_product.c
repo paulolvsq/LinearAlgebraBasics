@@ -47,7 +47,7 @@ double *parallel_vector_matrix_product(double *A, int A_rows, int A_columns, dou
     for (int i = 0; i < A_rows; i++) {
 	double value = 0.0;
 	for (int j = 0; j < A_columns; j++) {
-	    value += A[i * A_columns + j] * X[j];
+	    value += A[(size_t)i * A_columns + j] * X[j];
 	}
 	vector[i] = value;
     }

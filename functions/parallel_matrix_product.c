@@ -50,9 +50,9 @@ double *parallel_matrix_product(double *P, int P_rows, int P_columns, double *Q,
 	for (int j = 0; j < Q_columns; j++) {
 	    double value = 0.0;
 	    for (int k = 0; k < P_columns; k++) {
-		value += P[i * P_columns + k] * Q[k * Q_columns + j];
+		value += P[(size_t)i * P_columns + k] * Q[(size_t)k * Q_columns + j];
 	    }
-	    matrix[i * Q_columns + j] = value;
+	    matrix[(size_t)i * Q_columns + j] = value;
 	}
     }
 

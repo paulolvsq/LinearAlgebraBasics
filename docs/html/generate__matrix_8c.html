@@ -208,8 +208,8 @@ Functions</h2></td></tr>
 <div class="line"><span class="lineno">  106</span> </div>
 <div class="line"><span class="lineno">  107</span>    <span class="keywordflow">for</span> (<span class="keywordtype">int</span> i = 0; i &lt; dimension; i++) {</div>
 <div class="line"><span class="lineno">  108</span>    <span class="keywordflow">for</span> (<span class="keywordtype">int</span> j = 0; j &lt; dimension; j++) {</div>
-<div class="line"><span class="lineno">  109</span>        <span class="keywordflow">if</span> (i == j) matrix[i * dimension + j] = 1.0;</div>
-<div class="line"><span class="lineno">  110</span>        <span class="keywordflow">else</span> matrix[i * dimension + j] = 0.0;</div>
+<div class="line"><span class="lineno">  109</span>        <span class="keywordflow">if</span> (i == j) matrix[(size_t)i * dimension + j] = 1.0;</div>
+<div class="line"><span class="lineno">  110</span>        <span class="keywordflow">else</span> matrix[(size_t)i * dimension + j] = 0.0;</div>
 <div class="line"><span class="lineno">  111</span>    }</div>
 <div class="line"><span class="lineno">  112</span>    }</div>
 <div class="line"><span class="lineno">  113</span>    </div>

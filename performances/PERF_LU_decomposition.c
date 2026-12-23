@@ -26,7 +26,7 @@ static double residual(const LU *factors, const double *A, int n) {
     double value = INFINITY;
     if (product && PA) {
         for (int i = 0; i < n; i++)
-            for (int j = 0; j < n; j++) PA[i * n + j] = A[(size_t)factors->P[i] * n + j];
+            for (int j = 0; j < n; j++) PA[(size_t)i * n + j] = A[(size_t)factors->P[i] * n + j];
         value = relative_difference(PA, product, (size_t)n * n);
     }
     free(product);

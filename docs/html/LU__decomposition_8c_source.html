@@ -207,17 +207,17 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('LU__decomposit
 <div class="line"><a id="l00105" name="l00105"></a><span class="lineno">  105</span> </div>
 <div class="line"><a id="l00106" name="l00106"></a><span class="lineno">  106</span>    <span class="keywordflow">for</span> (<span class="keywordtype">int</span> i = 0; i &lt; n; i++)</div>
 <div class="line"><a id="l00107" name="l00107"></a><span class="lineno">  107</span>        <span class="keywordflow">for</span> (<span class="keywordtype">int</span> j = 0; j &lt; n; j++)</div>
-<div class="line"><a id="l00108" name="l00108"></a><span class="lineno">  108</span>            L[i * n + j] = (i == j) ? 1.0 : 0.0;</div>
+<div class="line"><a id="l00108" name="l00108"></a><span class="lineno">  108</span>            L[(<span class="keywordtype">size_t</span>)i * n + j] = (i == j) ? 1.0 : 0.0;</div>
 <div class="line"><a id="l00109" name="l00109"></a><span class="lineno">  109</span> </div>
 <div class="line"><a id="l00110" name="l00110"></a><span class="lineno">  110</span>    <span class="keywordflow">for</span> (<span class="keywordtype">int</span> k = 0; k &lt; n; k++) {</div>
 <div class="line"><a id="l00111" name="l00111"></a><span class="lineno">  111</span> </div>
 <div class="line"><a id="l00112" name="l00112"></a><span class="lineno">  112</span>        <span class="comment">/* Partial pivoting: the largest entry of column k (rows k..n-1) becomes the pivot. */</span></div>
 <div class="line"><a id="l00113" name="l00113"></a><span class="lineno">  113</span>        <span class="keywordtype">int</span> pivot_row = k;</div>
-<div class="line"><a id="l00114" name="l00114"></a><span class="lineno">  114</span>        <span class="keywordtype">double</span> largest = fabs(U[k * n + k]);</div>
+<div class="line"><a id="l00114" name="l00114"></a><span class="lineno">  114</span>        <span class="keywordtype">double</span> largest = fabs(U[(<span class="keywordtype">size_t</span>)k * n + k]);</div>
 <div class="line"><a id="l00115" name="l00115"></a><span class="lineno">  115</span> </div>
 <div class="line"><a id="l00116" name="l00116"></a><span class="lineno">  116</span>        <span class="keywordflow">for</span> (<span class="keywordtype">int</span> i = k + 1; i &lt; n; i++) {</div>
-<div class="line"><a id="l00117" name="l00117"></a><span class="lineno">  117</span>            <span class="keywordflow">if</span> (fabs(U[i * n + k]) &gt; largest) {</div>
-<div class="line"><a id="l00118" name="l00118"></a><span class="lineno">  118</span>                largest = fabs(U[i * n + k]);</div>
+<div class="line"><a id="l00117" name="l00117"></a><span class="lineno">  117</span>            <span class="keywordflow">if</span> (fabs(U[(<span class="keywordtype">size_t</span>)i * n + k]) &gt; largest) {</div>
+<div class="line"><a id="l00118" name="l00118"></a><span class="lineno">  118</span>                largest = fabs(U[(<span class="keywordtype">size_t</span>)i * n + k]);</div>
 <div class="line"><a id="l00119" name="l00119"></a><span class="lineno">  119</span>                pivot_row = i;</div>
 <div class="line"><a id="l00120" name="l00120"></a><span class="lineno">  120</span>            }</div>
 <div class="line"><a id="l00121" name="l00121"></a><span class="lineno">  121</span>        }</div>
@@ -225,16 +225,16 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('LU__decomposit
 <div class="line"><a id="l00123" name="l00123"></a><span class="lineno">  123</span>        <span class="keywordflow">if</span> (pivot_row != k) {</div>
 <div class="line"><a id="l00124" name="l00124"></a><span class="lineno">  124</span> </div>
 <div class="line"><a id="l00125" name="l00125"></a><span class="lineno">  125</span>            <span class="keywordflow">for</span> (<span class="keywordtype">int</span> j = 0; j &lt; n; j++) {</div>
-<div class="line"><a id="l00126" name="l00126"></a><span class="lineno">  126</span>                <span class="keywordtype">double</span> swap = U[k * n + j];</div>
-<div class="line"><a id="l00127" name="l00127"></a><span class="lineno">  127</span>                U[k * n + j] = U[pivot_row * n + j];</div>
-<div class="line"><a id="l00128" name="l00128"></a><span class="lineno">  128</span>                U[pivot_row * n + j] = swap;</div>
+<div class="line"><a id="l00126" name="l00126"></a><span class="lineno">  126</span>                <span class="keywordtype">double</span> swap = U[(size_t)k * n + j];</div>
+<div class="line"><a id="l00127" name="l00127"></a><span class="lineno">  127</span>                U[(size_t)k * n + j] = U[(<span class="keywordtype">size_t</span>)pivot_row * n + j];</div>
+<div class="line"><a id="l00128" name="l00128"></a><span class="lineno">  128</span>                U[(size_t)pivot_row * n + j] = swap;</div>
 <div class="line"><a id="l00129" name="l00129"></a><span class="lineno">  129</span>            }</div>
 <div class="line"><a id="l00130" name="l00130"></a><span class="lineno">  130</span> </div>
 <div class="line"><a id="l00131" name="l00131"></a><span class="lineno">  131</span>            <span class="comment">/* The multipliers already computed (columns &lt; k) follow their rows. */</span></div>
 <div class="line"><a id="l00132" name="l00132"></a><span class="lineno">  132</span>            <span class="keywordflow">for</span> (<span class="keywordtype">int</span> j = 0; j &lt; k; j++) {</div>
-<div class="line"><a id="l00133" name="l00133"></a><span class="lineno">  133</span>                <span class="keywordtype">double</span> swap = L[k * n + j];</div>
-<div class="line"><a id="l00134" name="l00134"></a><span class="lineno">  134</span>                L[k * n + j] = L[pivot_row * n + j];</div>
-<div class="line"><a id="l00135" name="l00135"></a><span class="lineno">  135</span>                L[pivot_row * n + j] = swap;</div>
+<div class="line"><a id="l00133" name="l00133"></a><span class="lineno">  133</span>                <span class="keywordtype">double</span> swap = L[(size_t)k * n + j];</div>
+<div class="line"><a id="l00134" name="l00134"></a><span class="lineno">  134</span>                L[(size_t)k * n + j] = L[(<span class="keywordtype">size_t</span>)pivot_row * n + j];</div>
+<div class="line"><a id="l00135" name="l00135"></a><span class="lineno">  135</span>                L[(size_t)pivot_row * n + j] = swap;</div>
 <div class="line"><a id="l00136" name="l00136"></a><span class="lineno">  136</span>            }</div>
 <div class="line"><a id="l00137" name="l00137"></a><span class="lineno">  137</span> </div>
 <div class="line"><a id="l00138" name="l00138"></a><span class="lineno">  138</span>            <span class="keywordtype">int</span> swap = P[k];</div>
@@ -252,19 +252,19 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('LU__decomposit
 <div class="line"><a id="l00150" name="l00150"></a><span class="lineno">  150</span><span class="comment">           whatever their own scale. */</span></div>
 <div class="line"><a id="l00151" name="l00151"></a><span class="lineno">  151</span>        <span class="keywordflow">if</span> (largest &lt;= zero_threshold) {</div>
 <div class="line"><a id="l00152" name="l00152"></a><span class="lineno">  152</span>            <span class="keywordflow">for</span> (<span class="keywordtype">int</span> i = k; i &lt; n; i++)</div>
-<div class="line"><a id="l00153" name="l00153"></a><span class="lineno">  153</span>                U[i * n + k] = 0.0;</div>
+<div class="line"><a id="l00153" name="l00153"></a><span class="lineno">  153</span>                U[(<span class="keywordtype">size_t</span>)i * n + k] = 0.0;</div>
 <div class="line"><a id="l00154" name="l00154"></a><span class="lineno">  154</span>            <span class="keywordflow">continue</span>;</div>
 <div class="line"><a id="l00155" name="l00155"></a><span class="lineno">  155</span>        }</div>
 <div class="line"><a id="l00156" name="l00156"></a><span class="lineno">  156</span> </div>
-<div class="line"><a id="l00157" name="l00157"></a><span class="lineno">  157</span>        <span class="keywordtype">double</span> pivot = U[k * n + k];</div>
+<div class="line"><a id="l00157" name="l00157"></a><span class="lineno">  157</span>        <span class="keywordtype">double</span> pivot = U[(size_t)k * n + k];</div>
 <div class="line"><a id="l00158" name="l00158"></a><span class="lineno">  158</span> </div>
 <div class="line"><a id="l00159" name="l00159"></a><span class="lineno">  159</span><span class="preprocessor">#pragma omp parallel for schedule(static) if(parallel)</span></div>
 <div class="line"><a id="l00160" name="l00160"></a><span class="lineno">  160</span>        <span class="keywordflow">for</span> (<span class="keywordtype">int</span> i = k + 1; i &lt; n; i++) {</div>
-<div class="line"><a id="l00161" name="l00161"></a><span class="lineno">  161</span>            <span class="keywordtype">double</span> factor = U[i * n + k] / pivot;</div>
-<div class="line"><a id="l00162" name="l00162"></a><span class="lineno">  162</span>            L[i * n + k] = factor;</div>
-<div class="line"><a id="l00163" name="l00163"></a><span class="lineno">  163</span>            U[i * n + k] = 0.0;</div>
+<div class="line"><a id="l00161" name="l00161"></a><span class="lineno">  161</span>            <span class="keywordtype">double</span> factor = U[(size_t)i * n + k] / pivot;</div>
+<div class="line"><a id="l00162" name="l00162"></a><span class="lineno">  162</span>            L[(size_t)i * n + k] = factor;</div>
+<div class="line"><a id="l00163" name="l00163"></a><span class="lineno">  163</span>            U[(size_t)i * n + k] = 0.0;</div>
 <div class="line"><a id="l00164" name="l00164"></a><span class="lineno">  164</span>            <span class="keywordflow">for</span> (<span class="keywordtype">int</span> j = k + 1; j &lt; n; j++)</div>
-<div class="line"><a id="l00165" name="l00165"></a><span class="lineno">  165</span>                U[i * n + j] -= factor * U[k * n + j];</div>
+<div class="line"><a id="l00165" name="l00165"></a><span class="lineno">  165</span>                U[(<span class="keywordtype">size_t</span>)i * n + j] -= factor * U[(size_t)k * n + j];</div>
 <div class="line"><a id="l00166" name="l00166"></a><span class="lineno">  166</span>        }</div>
 <div class="line"><a id="l00167" name="l00167"></a><span class="lineno">  167</span> </div>
 <div class="line"><a id="l00168" name="l00168"></a><span class="lineno">  168</span>    }</div>
@@ -317,17 +317,17 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('LU__decomposit
 <div class="ttc" id="aLinearAlgebraBasics_8h_html_a1f6ed70ab3ea41666ce5119c1c7fc888"><div class="ttname"><a href="LinearAlgebraBasics_8h.html#a1f6ed70ab3ea41666ce5119c1c7fc888">LU_decomposition</a></div><div class="ttdeci">LU * LU_decomposition(double *A, int rows, int columns)</div><div class="ttdoc">Performs LU decomposition with partial pivoting: P * A = L * U.</div><div class="ttdef"><b>Definition</b> <a href="#l00205">LU_decomposition.c:205</a></div></div>
 <div class="ttc" id="aLinearAlgebraBasics_8h_html_a4578cd04c124fd535888b31da4b4fb30"><div class="ttname"><a href="LinearAlgebraBasics_8h.html#a4578cd04c124fd535888b31da4b4fb30">LU_free</a></div><div class="ttdeci">void LU_free(LU *LU_decomposition)</div><div class="ttdoc">Frees all memory associated with an LU decomposition structure.</div><div class="ttdef"><b>Definition</b> <a href="#l00241">LU_decomposition.c:241</a></div></div>
 <div class="ttc" id="aLinearAlgebraBasics_8h_html_a4ed399d64cf97cc003108c6e4fca58db"><div class="ttname"><a href="LinearAlgebraBasics_8h.html#a4ed399d64cf97cc003108c6e4fca58db">LU_decomposition_parallel</a></div><div class="ttdeci">LU * LU_decomposition_parallel(double *A, int rows, int columns)</div><div class="ttdoc">Performs LU decomposition with partial pivoting (P * A = L * U) using OpenMP.</div><div class="ttdef"><b>Definition</b> <a href="#l00226">LU_decomposition.c:226</a></div></div>
-<div class="ttc" id="aLinearAlgebraBasics_8h_html_a5a6da53c54bd572f15635b4cc16bd73f"><div class="ttname"><a href="LinearAlgebraBasics_8h.html#a5a6da53c54bd572f15635b4cc16bd73f">LAB_EPSILON</a></div><div class="ttdeci">#define LAB_EPSILON</div><div class="ttdoc">Relative tolerance of every zero test in the library.</div><div class="ttdef"><b>Definition</b> <a href="LinearAlgebraBasics_8h_source.html#l00056">LinearAlgebraBasics.h:56</a></div></div>
+<div class="ttc" id="aLinearAlgebraBasics_8h_html_a5a6da53c54bd572f15635b4cc16bd73f"><div class="ttname"><a href="LinearAlgebraBasics_8h.html#a5a6da53c54bd572f15635b4cc16bd73f">LAB_EPSILON</a></div><div class="ttdeci">#define LAB_EPSILON</div><div class="ttdoc">Relative tolerance of every zero test in the library.</div><div class="ttdef"><b>Definition</b> <a href="LinearAlgebraBasics_8h_source.html#l00053">LinearAlgebraBasics.h:53</a></div></div>
 <div class="ttc" id="aLinearAlgebraBasics_8h_html_acf5298e7555b47573be8d1fe056ef476"><div class="ttname"><a href="LinearAlgebraBasics_8h.html#acf5298e7555b47573be8d1fe056ef476">create_LU</a></div><div class="ttdeci">LU * create_LU(double *A, int rows, int columns)</div><div class="ttdoc">Allocates and initializes an LU decomposition structure.</div><div class="ttdef"><b>Definition</b> <a href="#l00019">LU_decomposition.c:19</a></div></div>
 <div class="ttc" id="alab__internal_8h_html"><div class="ttname"><a href="lab__internal_8h.html">lab_internal.h</a></div></div>
-<div class="ttc" id="astructLU_html"><div class="ttname"><a href="structLU.html">LU</a></div><div class="ttdoc">Represents the LU decomposition with partial pivoting of a matrix: P * A = L * U.</div><div class="ttdef"><b>Definition</b> <a href="LinearAlgebraBasics_8h_source.html#l00093">LinearAlgebraBasics.h:93</a></div></div>
-<div class="ttc" id="astructLU_html_a6241712205c2d90b43221a2f0d268d43"><div class="ttname"><a href="structLU.html#a6241712205c2d90b43221a2f0d268d43">LU::sign</a></div><div class="ttdeci">int sign</div><div class="ttdef"><b>Definition</b> <a href="LinearAlgebraBasics_8h_source.html#l00101">LinearAlgebraBasics.h:101</a></div></div>
-<div class="ttc" id="astructLU_html_a76f96ea23ee32ce142502116de25dd0b"><div class="ttname"><a href="structLU.html#a76f96ea23ee32ce142502116de25dd0b">LU::A</a></div><div class="ttdeci">double * A</div><div class="ttdef"><b>Definition</b> <a href="LinearAlgebraBasics_8h_source.html#l00097">LinearAlgebraBasics.h:97</a></div></div>
-<div class="ttc" id="astructLU_html_a9b9f8070fedacd7c80f3c91eaff473ed"><div class="ttname"><a href="structLU.html#a9b9f8070fedacd7c80f3c91eaff473ed">LU::columns</a></div><div class="ttdeci">int columns</div><div class="ttdef"><b>Definition</b> <a href="LinearAlgebraBasics_8h_source.html#l00095">LinearAlgebraBasics.h:95</a></div></div>
-<div class="ttc" id="astructLU_html_aa473c05632b50ea44d007900c18a266a"><div class="ttname"><a href="structLU.html#aa473c05632b50ea44d007900c18a266a">LU::P</a></div><div class="ttdeci">int * P</div><div class="ttdef"><b>Definition</b> <a href="LinearAlgebraBasics_8h_source.html#l00100">LinearAlgebraBasics.h:100</a></div></div>
-<div class="ttc" id="astructLU_html_ac8d2009f85e2aee2a595864bc5a2bf82"><div class="ttname"><a href="structLU.html#ac8d2009f85e2aee2a595864bc5a2bf82">LU::U</a></div><div class="ttdeci">double * U</div><div class="ttdef"><b>Definition</b> <a href="LinearAlgebraBasics_8h_source.html#l00099">LinearAlgebraBasics.h:99</a></div></div>
-<div class="ttc" id="astructLU_html_ad1b87bc6e8e06cb4c0ab4716372cff00"><div class="ttname"><a href="structLU.html#ad1b87bc6e8e06cb4c0ab4716372cff00">LU::L</a></div><div class="ttdeci">double * L</div><div class="ttdef"><b>Definition</b> <a href="LinearAlgebraBasics_8h_source.html#l00098">LinearAlgebraBasics.h:98</a></div></div>
-<div class="ttc" id="astructLU_html_af6128e9fb0fbbb732d4f6c7465a1b150"><div class="ttname"><a href="structLU.html#af6128e9fb0fbbb732d4f6c7465a1b150">LU::rows</a></div><div class="ttdeci">int rows</div><div class="ttdef"><b>Definition</b> <a href="LinearAlgebraBasics_8h_source.html#l00095">LinearAlgebraBasics.h:95</a></div></div>
+<div class="ttc" id="astructLU_html"><div class="ttname"><a href="structLU.html">LU</a></div><div class="ttdoc">Represents the LU decomposition with partial pivoting of a matrix: P * A = L * U.</div><div class="ttdef"><b>Definition</b> <a href="LinearAlgebraBasics_8h_source.html#l00090">LinearAlgebraBasics.h:90</a></div></div>
+<div class="ttc" id="astructLU_html_a6241712205c2d90b43221a2f0d268d43"><div class="ttname"><a href="structLU.html#a6241712205c2d90b43221a2f0d268d43">LU::sign</a></div><div class="ttdeci">int sign</div><div class="ttdef"><b>Definition</b> <a href="LinearAlgebraBasics_8h_source.html#l00098">LinearAlgebraBasics.h:98</a></div></div>
+<div class="ttc" id="astructLU_html_a76f96ea23ee32ce142502116de25dd0b"><div class="ttname"><a href="structLU.html#a76f96ea23ee32ce142502116de25dd0b">LU::A</a></div><div class="ttdeci">double * A</div><div class="ttdef"><b>Definition</b> <a href="LinearAlgebraBasics_8h_source.html#l00094">LinearAlgebraBasics.h:94</a></div></div>
+<div class="ttc" id="astructLU_html_a9b9f8070fedacd7c80f3c91eaff473ed"><div class="ttname"><a href="structLU.html#a9b9f8070fedacd7c80f3c91eaff473ed">LU::columns</a></div><div class="ttdeci">int columns</div><div class="ttdef"><b>Definition</b> <a href="LinearAlgebraBasics_8h_source.html#l00092">LinearAlgebraBasics.h:92</a></div></div>
+<div class="ttc" id="astructLU_html_aa473c05632b50ea44d007900c18a266a"><div class="ttname"><a href="structLU.html#aa473c05632b50ea44d007900c18a266a">LU::P</a></div><div class="ttdeci">int * P</div><div class="ttdef"><b>Definition</b> <a href="LinearAlgebraBasics_8h_source.html#l00097">LinearAlgebraBasics.h:97</a></div></div>
+<div class="ttc" id="astructLU_html_ac8d2009f85e2aee2a595864bc5a2bf82"><div class="ttname"><a href="structLU.html#ac8d2009f85e2aee2a595864bc5a2bf82">LU::U</a></div><div class="ttdeci">double * U</div><div class="ttdef"><b>Definition</b> <a href="LinearAlgebraBasics_8h_source.html#l00096">LinearAlgebraBasics.h:96</a></div></div>
+<div class="ttc" id="astructLU_html_ad1b87bc6e8e06cb4c0ab4716372cff00"><div class="ttname"><a href="structLU.html#ad1b87bc6e8e06cb4c0ab4716372cff00">LU::L</a></div><div class="ttdeci">double * L</div><div class="ttdef"><b>Definition</b> <a href="LinearAlgebraBasics_8h_source.html#l00095">LinearAlgebraBasics.h:95</a></div></div>
+<div class="ttc" id="astructLU_html_af6128e9fb0fbbb732d4f6c7465a1b150"><div class="ttname"><a href="structLU.html#af6128e9fb0fbbb732d4f6c7465a1b150">LU::rows</a></div><div class="ttdeci">int rows</div><div class="ttdef"><b>Definition</b> <a href="LinearAlgebraBasics_8h_source.html#l00092">LinearAlgebraBasics.h:92</a></div></div>
 </div><!-- fragment --></div><!-- contents -->
 </div><!-- doc-content -->
 </div><!-- container -->

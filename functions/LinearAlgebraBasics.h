@@ -4,14 +4,11 @@
  * solvers, least squares, pseudo-inverse, rank, eigenvalues, and the LU, QR, Cholesky, LDLT and SVD
  * decompositions.
  *
- * Maximum size of a matrix: rows * columns must not exceed 2147483647 (INT_MAX,
- * 2^31 - 1), i.e. 46340 x 46340 for a square matrix, which already takes 17 GB.
- * The position of an entry, i * columns + j, is computed as an int in most
- * functions: in a larger matrix it overflows, which is undefined behaviour
- * (most likely a crash). The library does not check this limit and prints no
- * error message.
- *
- * @todo Compute the indexes as size_t to remove this limit.
+ * Size of a matrix: rows and columns are int, but the position of an entry is
+ * computed as a size_t, so rows * columns may exceed INT_MAX (46340 x 46340 for a
+ * square matrix). Only the memory limits the size: 8 * rows * columns bytes. Write
+ * A[(size_t)i * columns + j] in your own code too: with int variables,
+ * i * columns + j overflows beyond INT_MAX.
  */
 
 #ifndef LINEAR_ALGEBRA_BASICS_H

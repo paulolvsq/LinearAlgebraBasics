@@ -105,17 +105,17 @@ static LU *LU_factorise(double *A, int rows, int columns, int parallel, const ch
 
     for (int i = 0; i < n; i++)
         for (int j = 0; j < n; j++)
-            L[i * n + j] = (i == j) ? 1.0 : 0.0;
+            L[(size_t)i * n + j] = (i == j) ? 1.0 : 0.0;
 
     for (int k = 0; k < n; k++) {
 
         /* Partial pivoting: the largest entry of column k (rows k..n-1) becomes the pivot. */
         int pivot_row = k;
-        double largest = fabs(U[k * n + k]);
+        double largest = fabs(U[(size_t)k * n + k]);
 
         for (int i = k + 1; i < n; i++) {
-            if (fabs(U[i * n + k]) > largest) {
-                largest = fabs(U[i * n + k]);
+            if (fabs(U[(size_t)i * n + k]) > largest) {
+                largest = fabs(U[(size_t)i * n + k]);
                 pivot_row = i;
             }
         }
@@ -123,16 +123,16 @@ static LU *LU_factorise(double *A, int rows, int columns, int parallel, const ch
         if (pivot_row != k) {
 
             for (int j = 0; j < n; j++) {
-                double swap = U[k * n + j];
-                U[k * n + j] = U[pivot_row * n + j];
-                U[pivot_row * n + j] = swap;
+                double swap = U[(size_t)k * n + j];
+                U[(size_t)k * n + j] = U[(size_t)pivot_row * n + j];
+                U[(size_t)pivot_row * n + j] = swap;
             }
 
             /* The multipliers already computed (columns < k) follow their rows. */
             for (int j = 0; j < k; j++) {
-                double swap = L[k * n + j];
-                L[k * n + j] = L[pivot_row * n + j];
-                L[pivot_row * n + j] = swap;
+                double swap = L[(size_t)k * n + j];
+                L[(size_t)k * n + j] = L[(size_t)pivot_row * n + j];
+                L[(size_t)pivot_row * n + j] = swap;
             }
 
             int swap = P[k];
@@ -150,19 +150,19 @@ static LU *LU_factorise(double *A, int rows, int columns, int parallel, const ch
            whatever their own scale. */
         if (largest <= zero_threshold) {
             for (int i = k; i < n; i++)
-                U[i * n + k] = 0.0;
+                U[(size_t)i * n + k] = 0.0;
             continue;
         }
 
-        double pivot = U[k * n + k];
+        double pivot = U[(size_t)k * n + k];
 
 #pragma omp parallel for schedule(static) if(parallel)
         for (int i = k + 1; i < n; i++) {
-            double factor = U[i * n + k] / pivot;
-            L[i * n + k] = factor;
-            U[i * n + k] = 0.0;
+            double factor = U[(size_t)i * n + k] / pivot;
+            L[(size_t)i * n + k] = factor;
+            U[(size_t)i * n + k] = 0.0;
             for (int j = k + 1; j < n; j++)
-                U[i * n + j] -= factor * U[k * n + j];
+                U[(size_t)i * n + j] -= factor * U[(size_t)k * n + j];
         }
 
     }

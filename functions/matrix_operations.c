@@ -39,7 +39,7 @@ double *matrices_addition(double *A, double *B, int rows, int columns) {
 
     for (int i = 0; i < rows; i++)
 	for (int j = 0; j < columns; j++)
-	    matrix[i * columns + j] = A[i * columns + j] + B[i * columns + j];
+	    matrix[(size_t)i * columns + j] = A[(size_t)i * columns + j] + B[(size_t)i * columns + j];
 
     return matrix;
 
@@ -81,7 +81,7 @@ double *matrix_scalar_multiplication(double *A, int rows, int columns, double sc
     
     for (int i = 0; i < rows; i++)
 	for (int j = 0; j < columns; j++)
-	    matrix[i * columns + j] = scalar * A[i * columns + j];
+	    matrix[(size_t)i * columns + j] = scalar * A[(size_t)i * columns + j];
 
     return matrix;
 	       
@@ -121,7 +121,7 @@ double *matrix_transpose(double *A, int rows, int columns) {
     
     for (int i = 0; i < columns; i++)
 	for (int j = 0; j < rows; j++)
-	    matrix[i * rows + j] = A[j * columns + i];
+	    matrix[(size_t)i * rows + j] = A[(size_t)j * columns + i];
 
     return matrix;
 
@@ -154,7 +154,7 @@ double matrix_trace(double *A, int dimension) {
     double trace = 0.0;
 
     for (int i = 0; i < dimension; i++) 
-        trace += A[i * dimension + i];
+        trace += A[(size_t)i * dimension + i];
 	
     return trace;
     
@@ -192,7 +192,7 @@ double matrix_norm(double *A, int rows, int columns) {
     for (int j = 0; j < columns; j++) {
 	double sum = 0.0;
 	for (int i = 0; i < rows; i++) {
-	    sum += fabs(A[i * columns + j]);
+	    sum += fabs(A[(size_t)i * columns + j]);
 	}
 	if (sum > max) max = sum;
     }
@@ -231,7 +231,7 @@ double frobenius_norm(double *A, int rows, int columns) {
 
     for (int i = 0; i < rows; i++)
 	for (int j = 0; j < columns; j++)
-	    frobenius += pow(A[i * columns + j], 2.0);
+	    frobenius += pow(A[(size_t)i * columns + j], 2.0);
     
     return sqrt(frobenius);
     
@@ -279,7 +279,7 @@ double matrix_determinant(double *A, int rows, int columns) {
        (relative to the scale of A) to exactly 0. */
     for (int i = 0; i < rows; i++) {
 
-        double pivot = LU_matrices->U[i * columns + i];
+        double pivot = LU_matrices->U[(size_t)i * columns + i];
 
         if (pivot == 0.0) {
             LU_free(LU_matrices);
@@ -333,7 +333,7 @@ int has_converged(double *H, int n, double tol) {
 
     for (int i = 1; i < n; i++) {
         for (int j = 0; j < i; j++) {
-            if (fabs(H[i * n + j]) > tol) {
+            if (fabs(H[(size_t)i * n + j]) > tol) {
                 return 0;
             }
         }
@@ -367,7 +367,7 @@ static void hessenberg_reduction(double *H, int n, double *v, double *w) {
         int length = n - k - 1;                     /* rows k+1 .. n-1 */
 
         for (int i = 0; i < length; i++)
-            v[i] = H[(k + 1 + i) * n + k];
+            v[i] = H[(size_t)(k + 1 + i) * n + k];
 
         lab_householder_vector(v, length);       /* v = 0 if the column is already zero */
         lab_reflect_rows(H, n, k + 1, n, k, n, v, w, 0);
@@ -375,7 +375,7 @@ static void hessenberg_reduction(double *H, int n, double *v, double *w) {
 
         /* What the reflection made zero up to rounding is set to exactly zero. */
         for (int i = k + 2; i < n; i++)
-            H[i * n + k] = 0.0;
+            H[(size_t)i * n + k] = 0.0;
 
     }
 
@@ -404,19 +404,19 @@ static void hessenberg_reduction(double *H, int n, double *v, double *w) {
 static void shifted_QR_step(double *H, int n, int k, double mu, double *V, double *w) {
 
     for (int i = 0; i < k; i++)
-        H[i * n + i] -= mu;
+        H[(size_t)i * n + i] -= mu;
 
     /* B <- H_{k-2} ... H_0 B = R: reflection j zeroes B[j+1][j]. */
     for (int j = 0; j < k - 1; j++) {
 
         double *v = V + 2 * j;
 
-        v[0] = H[j * n + j];
-        v[1] = H[(j + 1) * n + j];
+        v[0] = H[(size_t)j * n + j];
+        v[1] = H[(size_t)(j + 1) * n + j];
 
         lab_householder_vector(v, 2);
         lab_reflect_rows(H, n, j, j + 2, j, k, v, w, 0);
-        H[(j + 1) * n + j] = 0.0;                   /* zero up to rounding: made exact */
+        H[(size_t)(j + 1) * n + j] = 0.0;                   /* zero up to rounding: made exact */
 
     }
 
@@ -427,7 +427,7 @@ static void shifted_QR_step(double *H, int n, int k, double mu, double *V, doubl
     }
 
     for (int i = 0; i < k; i++)
-        H[i * n + i] += mu;
+        H[(size_t)i * n + i] += mu;
 
 }
 
@@ -439,8 +439,8 @@ static void shifted_QR_step(double *H, int n, int k, double mu, double *V, doubl
 
 static double wilkinson_shift(const double *H, int n, int m) {
 
-    double a = H[(m - 1) * n + (m - 1)], b = H[(m - 1) * n + m];
-    double c = H[m * n + (m - 1)], d = H[m * n + m];
+    double a = H[(size_t)(m - 1) * n + (m - 1)], b = H[(size_t)(m - 1) * n + m];
+    double c = H[(size_t)m * n + (m - 1)], d = H[(size_t)m * n + m];
     double half = (a - d) / 2.0;
     double discriminant = half * half + b * c;
 
@@ -548,7 +548,7 @@ double *matrix_eigenvalues(double *A, int rows, int columns, int max_iter, doubl
     while (m > 0) {
 
         /* H is Hessenberg: the only entry left of the diagonal in row m is H[m][m-1]. */
-        double largest = fabs(H[m * n + (m - 1)]);
+        double largest = fabs(H[(size_t)m * n + (m - 1)]);
 
         if (largest <= deflation_threshold) {
             m--;                    /* H[m][m] is an eigenvalue */
@@ -567,7 +567,7 @@ double *matrix_eigenvalues(double *A, int rows, int columns, int max_iter, doubl
 
         /* Every 10 steps without deflation, an exceptional shift breaks a possible cycle. */
         double mu = (since_deflation > 0 && since_deflation % 10 == 0)
-            ? H[m * n + m] + 0.75 * largest
+            ? H[(size_t)m * n + m] + 0.75 * largest
             : wilkinson_shift(H, n, m);
 
         shifted_QR_step(H, n, m + 1, mu, V, w);
@@ -577,7 +577,7 @@ double *matrix_eigenvalues(double *A, int rows, int columns, int max_iter, doubl
     }
 
     for (int i = 0; i < n; i++)
-        eigenvalues[i] = H[i * n + i];
+        eigenvalues[i] = H[(size_t)i * n + i];
 
     free(H);
     free(V);
@@ -628,16 +628,16 @@ double *forward_substitution(double *L, int d, double *b) {
     double zero_threshold = LAB_EPSILON * lab_max_abs(L, (size_t)d * d);
 
     for (int i = 0; i < d; i++) {
-	if (fabs(L[i * d + i]) <= zero_threshold) {
+	if (fabs(L[(size_t)i * d + i]) <= zero_threshold) {
             fprintf(stderr, "Error: Singular matrix detected in forward_substitution at row %d.\n", i);
             free(c);
             return NULL;
         }
 	c[i] = b[i];
 	for (int j = 0; j < i; j++) {
-	    c[i] = c[i] - L[i * d + j] * c[j];
+	    c[i] = c[i] - L[(size_t)i * d + j] * c[j];
 	}
-	c[i] = c[i] / L[i * d + i];
+	c[i] = c[i] / L[(size_t)i * d + i];
     }
 
     return c;
@@ -685,16 +685,16 @@ double *backward_substitution(double *U, int d, double *c) {
     double zero_threshold = LAB_EPSILON * lab_max_abs(U, (size_t)d * d);
 
     for (int i = d - 1; i >= 0; i--) {
-	if (fabs(U[i * d + i]) <= zero_threshold) { 
+	if (fabs(U[(size_t)i * d + i]) <= zero_threshold) { 
             fprintf(stderr, "Error: Singular matrix detected in backward_substitution at row %d.\n", i);
             free(x);
             return NULL;
         }
 	x[i] = c[i];
 	for (int j = i + 1; j < d; j++) {
-	    x[i] = x[i] - U[i * d + j] * x[j];
+	    x[i] = x[i] - U[(size_t)i * d + j] * x[j];
 	}
-	x[i] = x[i] / U[i * d + i];
+	x[i] = x[i] / U[(size_t)i * d + i];
     }
 
     return x;
@@ -836,7 +836,7 @@ double *matrix_inverse(double *A, int d) {
 
 	// Column i of P * I: Ax_i = e_i becomes L(Ux_i) = Pe_i
 	for (int j = 0; j < d; j++) {
-	    b_i[j] = I[LU_matrix->P[j] * d + i];
+	    b_i[j] = I[(size_t)LU_matrix->P[j] * d + i];
 	}
 	
 	c_i = forward_substitution(LU_matrix->L, d, b_i);
@@ -853,7 +853,7 @@ double *matrix_inverse(double *A, int d) {
 	}
 	
 	for (int j = 0; j < d; j++) {
-	    C[j * d + i] = c_i[j];
+	    C[(size_t)j * d + i] = c_i[j];
 	}
 	
 	free(c_i);
@@ -863,7 +863,7 @@ double *matrix_inverse(double *A, int d) {
     for (int i = 0; i < d; i++) {
 
 	for (int j = 0; j < d; j++) {
-	    b_i[j] = C[j * d + i];
+	    b_i[j] = C[(size_t)j * d + i];
 
 	}
 
@@ -880,7 +880,7 @@ double *matrix_inverse(double *A, int d) {
 
 	}
 	for (int j = 0; j < d; j++) {
-	    inverse[j * d + i] = x_i[j];
+	    inverse[(size_t)j * d + i] = x_i[j];
 	}
 
 	free(x_i);

@@ -20,11 +20,12 @@ TESTS := TEST_generate_matrix \
          TEST_LDLT_pivoting \
          TEST_SVD \
          TEST_SVD_applications \
+         TEST_large_matrix \
          TEST_error_handling \
          TEST_properties
 
-# Tests with random output: only their exit code is checked.
-NO_REFERENCE := TEST_generate_matrix
+# Tests whose output is random or depends on the machine: only their exit code is checked.
+NO_REFERENCE := TEST_generate_matrix TEST_large_matrix
 
 export NO_REFERENCE
 

@@ -227,9 +227,9 @@ Functions</h2></td></tr>
 <div class="line"><span class="lineno">   50</span>    <span class="keywordflow">for</span> (<span class="keywordtype">int</span> j = 0; j &lt; Q_columns; j++) {</div>
 <div class="line"><span class="lineno">   51</span>        <span class="keywordtype">double</span> value = 0.0;</div>
 <div class="line"><span class="lineno">   52</span>        <span class="keywordflow">for</span> (<span class="keywordtype">int</span> k = 0; k &lt; P_columns; k++) {</div>
-<div class="line"><span class="lineno">   53</span>        value += P[i * P_columns + k] * Q[k * Q_columns + j];</div>
+<div class="line"><span class="lineno">   53</span>        value += P[(size_t)i * P_columns + k] * Q[(<span class="keywordtype">size_t</span>)k * Q_columns + j];</div>
 <div class="line"><span class="lineno">   54</span>        }</div>
-<div class="line"><span class="lineno">   55</span>        matrix[i * Q_columns + j] = value;</div>
+<div class="line"><span class="lineno">   55</span>        matrix[(size_t)i * Q_columns + j] = value;</div>
 <div class="line"><span class="lineno">   56</span>    }</div>
 <div class="line"><span class="lineno">   57</span>    }</div>
 <div class="line"><span class="lineno">   58</span> </div>
