@@ -1,3 +1,18 @@
+/**
+ * @file LinearAlgebraBasics.h
+ * @brief Public API of the library: matrix and vector operations, products,
+ * solvers, eigenvalues, and the LU, QR, Cholesky and LDLT decompositions.
+ *
+ * Maximum size of a matrix: rows * columns must not exceed 2147483647 (INT_MAX,
+ * 2^31 - 1), i.e. 46340 x 46340 for a square matrix, which already takes 17 GB.
+ * The position of an entry, i * columns + j, is computed as an int in most
+ * functions: in a larger matrix it overflows, which is undefined behaviour
+ * (most likely a crash). The library does not check this limit and prints no
+ * error message.
+ *
+ * @todo Compute the indexes as size_t to remove this limit.
+ */
+
 #ifndef LINEAR_ALGEBRA_BASICS_H
 #define LINEAR_ALGEBRA_BASICS_H
 

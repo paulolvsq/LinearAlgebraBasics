@@ -1,0 +1,13 @@
+<map id="functions/parallel_matrix_product.c" name="functions/parallel_matrix_product.c">
+<area shape="rect" id="Node000001" title=" " alt="" coords="100,5,225,46"/>
+<area shape="rect" id="Node000002" href="$LinearAlgebraBasics_8h.html" title="Public API of the library: matrix and vector operations, products, solvers, eigenvalues,..." alt="" coords="86,94,238,120"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="164,44,165,79,160,77,161,49"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="5,168,66,193"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="142,122,71,162,69,157,139,118"/>
+<area shape="rect" id="Node000004" title=" " alt="" coords="89,168,152,193"/>
+<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="158,119,137,156,133,152,153,121"/>
+<area shape="rect" id="Node000005" title=" " alt="" coords="176,168,234,193"/>
+<area shape="poly" id="edge4_Node000002_Node000005" title=" " alt="" coords="170,118,192,155,187,154,168,122"/>
+<area shape="rect" id="Node000006" title=" " alt="" coords="258,168,320,193"/>
+<area shape="poly" id="edge5_Node000002_Node000006" title=" " alt="" coords="184,118,257,159,252,160,183,123"/>
+</map>

@@ -112,216 +112,218 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('LinearAlgebraB
   <div class="headertitle"><div class="title">LinearAlgebraBasics.h</div></div>
 </div><!--header-->
 <div class="contents">
-<a href="LinearAlgebraBasics_8h.html">Go to the documentation of this file.</a><div class="fragment"><div class="line"><a id="l00001" name="l00001"></a><span class="lineno">    1</span><span class="preprocessor">#ifndef LINEAR_ALGEBRA_BASICS_H</span></div>
-<div class="line"><a id="l00002" name="l00002"></a><span class="lineno">    2</span><span class="preprocessor">#define LINEAR_ALGEBRA_BASICS_H</span></div>
-<div class="line"><a id="l00003" name="l00003"></a><span class="lineno">    3</span> </div>
-<div class="line"><a id="l00004" name="l00004"></a><span class="lineno">    4</span><span class="preprocessor">#include &lt;stdio.h&gt;</span></div>
-<div class="line"><a id="l00005" name="l00005"></a><span class="lineno">    5</span><span class="preprocessor">#include &lt;stdlib.h&gt;</span></div>
-<div class="line"><a id="l00006" name="l00006"></a><span class="lineno">    6</span><span class="preprocessor">#include &lt;time.h&gt;</span></div>
-<div class="line"><a id="l00007" name="l00007"></a><span class="lineno">    7</span> </div>
-<div class="line"><a id="l00008" name="l00008"></a><span class="lineno">    8</span><span class="preprocessor">#include &lt;math.h&gt;</span></div>
-<div class="line"><a id="l00009" name="l00009"></a><span class="lineno">    9</span></div>
-<div class="line"><a id="l00034" name="l00034"></a><span class="lineno">   34</span> </div>
-<div class="line"><a id="l00035" name="l00035"></a><span class="lineno">   35</span><span class="preprocessor">#ifndef LAB_EPSILON</span></div>
-<div class="line"><a id="l00036" name="l00036"></a><span class="lineno"><a class="line" href="LinearAlgebraBasics_8h.html#a5a6da53c54bd572f15635b4cc16bd73f">   36</a></span><span class="preprocessor">#define LAB_EPSILON 1e-10</span></div>
-<div class="line"><a id="l00037" name="l00037"></a><span class="lineno">   37</span><span class="preprocessor">#endif</span></div>
-<div class="line"><a id="l00038" name="l00038"></a><span class="lineno">   38</span></div>
-<div class="line"><a id="l00044" name="l00044"></a><span class="lineno">   44</span> </div>
-<div class="line"><a id="l00045" name="l00045"></a><span class="lineno"><a class="line" href="LinearAlgebraBasics_8h.html#acc6430da5a596fac9baea6fe6651ad4f">   45</a></span><span class="preprocessor">#define LAB_NOT_EQUAL(a, b, scale) (fabs((a) - (b)) &gt; LAB_EPSILON * (scale))</span></div>
-<div class="line"><a id="l00046" name="l00046"></a><span class="lineno">   46</span></div>
-<div class="line"><a id="l00072" name="l00072"></a><span class="lineno">   72</span> </div>
-<div class="foldopen" id="foldopen00073" data-start="{" data-end="};">
-<div class="line"><a id="l00073" name="l00073"></a><span class="lineno"><a class="line" href="structLU.html">   73</a></span><span class="keyword">typedef</span> <span class="keyword">struct </span><a class="code hl_struct" href="structLU.html">LU</a> {</div>
-<div class="line"><a id="l00074" name="l00074"></a><span class="lineno">   74</span> </div>
-<div class="line"><a id="l00075" name="l00075"></a><span class="lineno"><a class="line" href="structLU.html#a9b9f8070fedacd7c80f3c91eaff473ed">   75</a></span>    <span class="keywordtype">int</span> <a class="code hl_variable" href="structLU.html#af6128e9fb0fbbb732d4f6c7465a1b150">rows</a>, <a class="code hl_variable" href="structLU.html#a9b9f8070fedacd7c80f3c91eaff473ed">columns</a>;</div>
-<div class="line"><a id="l00076" name="l00076"></a><span class="lineno">   76</span> </div>
-<div class="line"><a id="l00077" name="l00077"></a><span class="lineno"><a class="line" href="structLU.html#a76f96ea23ee32ce142502116de25dd0b">   77</a></span>    <span class="keywordtype">double</span> *<a class="code hl_variable" href="structLU.html#a76f96ea23ee32ce142502116de25dd0b">A</a>;</div>
-<div class="line"><a id="l00078" name="l00078"></a><span class="lineno"><a class="line" href="structLU.html#ad1b87bc6e8e06cb4c0ab4716372cff00">   78</a></span>    <span class="keywordtype">double</span> *<a class="code hl_variable" href="structLU.html#ad1b87bc6e8e06cb4c0ab4716372cff00">L</a>;</div>
-<div class="line"><a id="l00079" name="l00079"></a><span class="lineno"><a class="line" href="structLU.html#ac8d2009f85e2aee2a595864bc5a2bf82">   79</a></span>    <span class="keywordtype">double</span> *<a class="code hl_variable" href="structLU.html#ac8d2009f85e2aee2a595864bc5a2bf82">U</a>;</div>
-<div class="line"><a id="l00080" name="l00080"></a><span class="lineno"><a class="line" href="structLU.html#aa473c05632b50ea44d007900c18a266a">   80</a></span>    <span class="keywordtype">int</span> *<a class="code hl_variable" href="structLU.html#aa473c05632b50ea44d007900c18a266a">P</a>;</div>
-<div class="line"><a id="l00081" name="l00081"></a><span class="lineno"><a class="line" href="structLU.html#a6241712205c2d90b43221a2f0d268d43">   81</a></span>    <span class="keywordtype">int</span> <a class="code hl_variable" href="structLU.html#a6241712205c2d90b43221a2f0d268d43">sign</a>;</div>
-<div class="line"><a id="l00082" name="l00082"></a><span class="lineno">   82</span> </div>
-<div class="line"><a id="l00083" name="l00083"></a><span class="lineno"><a class="line" href="LinearAlgebraBasics_8h.html#aeadb2fe9dee42e406aff22cb63905d02">   83</a></span>} <a class="code hl_struct" href="structLU.html">LU</a>;</div>
+<a href="LinearAlgebraBasics_8h.html">Go to the documentation of this file.</a><div class="fragment"><div class="line"><a id="l00001" name="l00001"></a><span class="lineno">    1</span></div>
+<div class="line"><a id="l00015" name="l00015"></a><span class="lineno">   15</span> </div>
+<div class="line"><a id="l00016" name="l00016"></a><span class="lineno">   16</span><span class="preprocessor">#ifndef LINEAR_ALGEBRA_BASICS_H</span></div>
+<div class="line"><a id="l00017" name="l00017"></a><span class="lineno">   17</span><span class="preprocessor">#define LINEAR_ALGEBRA_BASICS_H</span></div>
+<div class="line"><a id="l00018" name="l00018"></a><span class="lineno">   18</span> </div>
+<div class="line"><a id="l00019" name="l00019"></a><span class="lineno">   19</span><span class="preprocessor">#include &lt;stdio.h&gt;</span></div>
+<div class="line"><a id="l00020" name="l00020"></a><span class="lineno">   20</span><span class="preprocessor">#include &lt;stdlib.h&gt;</span></div>
+<div class="line"><a id="l00021" name="l00021"></a><span class="lineno">   21</span><span class="preprocessor">#include &lt;time.h&gt;</span></div>
+<div class="line"><a id="l00022" name="l00022"></a><span class="lineno">   22</span> </div>
+<div class="line"><a id="l00023" name="l00023"></a><span class="lineno">   23</span><span class="preprocessor">#include &lt;math.h&gt;</span></div>
+<div class="line"><a id="l00024" name="l00024"></a><span class="lineno">   24</span></div>
+<div class="line"><a id="l00049" name="l00049"></a><span class="lineno">   49</span> </div>
+<div class="line"><a id="l00050" name="l00050"></a><span class="lineno">   50</span><span class="preprocessor">#ifndef LAB_EPSILON</span></div>
+<div class="line"><a id="l00051" name="l00051"></a><span class="lineno"><a class="line" href="LinearAlgebraBasics_8h.html#a5a6da53c54bd572f15635b4cc16bd73f">   51</a></span><span class="preprocessor">#define LAB_EPSILON 1e-10</span></div>
+<div class="line"><a id="l00052" name="l00052"></a><span class="lineno">   52</span><span class="preprocessor">#endif</span></div>
+<div class="line"><a id="l00053" name="l00053"></a><span class="lineno">   53</span></div>
+<div class="line"><a id="l00059" name="l00059"></a><span class="lineno">   59</span> </div>
+<div class="line"><a id="l00060" name="l00060"></a><span class="lineno"><a class="line" href="LinearAlgebraBasics_8h.html#acc6430da5a596fac9baea6fe6651ad4f">   60</a></span><span class="preprocessor">#define LAB_NOT_EQUAL(a, b, scale) (fabs((a) - (b)) &gt; LAB_EPSILON * (scale))</span></div>
+<div class="line"><a id="l00061" name="l00061"></a><span class="lineno">   61</span></div>
+<div class="line"><a id="l00087" name="l00087"></a><span class="lineno">   87</span> </div>
+<div class="foldopen" id="foldopen00088" data-start="{" data-end="};">
+<div class="line"><a id="l00088" name="l00088"></a><span class="lineno"><a class="line" href="structLU.html">   88</a></span><span class="keyword">typedef</span> <span class="keyword">struct </span><a class="code hl_struct" href="structLU.html">LU</a> {</div>
+<div class="line"><a id="l00089" name="l00089"></a><span class="lineno">   89</span> </div>
+<div class="line"><a id="l00090" name="l00090"></a><span class="lineno"><a class="line" href="structLU.html#a9b9f8070fedacd7c80f3c91eaff473ed">   90</a></span>    <span class="keywordtype">int</span> <a class="code hl_variable" href="structLU.html#af6128e9fb0fbbb732d4f6c7465a1b150">rows</a>, <a class="code hl_variable" href="structLU.html#a9b9f8070fedacd7c80f3c91eaff473ed">columns</a>;</div>
+<div class="line"><a id="l00091" name="l00091"></a><span class="lineno">   91</span> </div>
+<div class="line"><a id="l00092" name="l00092"></a><span class="lineno"><a class="line" href="structLU.html#a76f96ea23ee32ce142502116de25dd0b">   92</a></span>    <span class="keywordtype">double</span> *<a class="code hl_variable" href="structLU.html#a76f96ea23ee32ce142502116de25dd0b">A</a>;</div>
+<div class="line"><a id="l00093" name="l00093"></a><span class="lineno"><a class="line" href="structLU.html#ad1b87bc6e8e06cb4c0ab4716372cff00">   93</a></span>    <span class="keywordtype">double</span> *<a class="code hl_variable" href="structLU.html#ad1b87bc6e8e06cb4c0ab4716372cff00">L</a>;</div>
+<div class="line"><a id="l00094" name="l00094"></a><span class="lineno"><a class="line" href="structLU.html#ac8d2009f85e2aee2a595864bc5a2bf82">   94</a></span>    <span class="keywordtype">double</span> *<a class="code hl_variable" href="structLU.html#ac8d2009f85e2aee2a595864bc5a2bf82">U</a>;</div>
+<div class="line"><a id="l00095" name="l00095"></a><span class="lineno"><a class="line" href="structLU.html#aa473c05632b50ea44d007900c18a266a">   95</a></span>    <span class="keywordtype">int</span> *<a class="code hl_variable" href="structLU.html#aa473c05632b50ea44d007900c18a266a">P</a>;</div>
+<div class="line"><a id="l00096" name="l00096"></a><span class="lineno"><a class="line" href="structLU.html#a6241712205c2d90b43221a2f0d268d43">   96</a></span>    <span class="keywordtype">int</span> <a class="code hl_variable" href="structLU.html#a6241712205c2d90b43221a2f0d268d43">sign</a>;</div>
+<div class="line"><a id="l00097" name="l00097"></a><span class="lineno">   97</span> </div>
+<div class="line"><a id="l00098" name="l00098"></a><span class="lineno"><a class="line" href="LinearAlgebraBasics_8h.html#aeadb2fe9dee42e406aff22cb63905d02">   98</a></span>} <a class="code hl_struct" href="structLU.html">LU</a>;</div>
 </div>
-<div class="line"><a id="l00084" name="l00084"></a><span class="lineno">   84</span></div>
-<div class="line"><a id="l00105" name="l00105"></a><span class="lineno">  105</span> </div>
-<div class="foldopen" id="foldopen00106" data-start="{" data-end="};">
-<div class="line"><a id="l00106" name="l00106"></a><span class="lineno"><a class="line" href="structQR.html">  106</a></span><span class="keyword">typedef</span> <span class="keyword">struct </span><a class="code hl_struct" href="structQR.html">QR</a> {</div>
-<div class="line"><a id="l00107" name="l00107"></a><span class="lineno">  107</span> </div>
-<div class="line"><a id="l00108" name="l00108"></a><span class="lineno"><a class="line" href="structQR.html#aff637fa6b2594e52fcd731aef14f5df3">  108</a></span>    <span class="keywordtype">int</span> <a class="code hl_variable" href="structQR.html#ae216e9e9e3b93dcf9b28662cae7670e8">rows</a>, <a class="code hl_variable" href="structQR.html#aff637fa6b2594e52fcd731aef14f5df3">columns</a>;</div>
-<div class="line"><a id="l00109" name="l00109"></a><span class="lineno">  109</span> </div>
-<div class="line"><a id="l00110" name="l00110"></a><span class="lineno"><a class="line" href="structQR.html#aef0776f462feff137b1df51d9a2a3f84">  110</a></span>    <span class="keywordtype">double</span> *<a class="code hl_variable" href="structQR.html#aef0776f462feff137b1df51d9a2a3f84">A</a>;</div>
-<div class="line"><a id="l00111" name="l00111"></a><span class="lineno"><a class="line" href="structQR.html#a6b126d73bb5992dbaff12077b743cef0">  111</a></span>    <span class="keywordtype">double</span> *<a class="code hl_variable" href="structQR.html#a6b126d73bb5992dbaff12077b743cef0">Q</a>;</div>
-<div class="line"><a id="l00112" name="l00112"></a><span class="lineno"><a class="line" href="structQR.html#a799246360ab329021c325148e3f049cc">  112</a></span>    <span class="keywordtype">double</span> *<a class="code hl_variable" href="structQR.html#a799246360ab329021c325148e3f049cc">R</a>;</div>
-<div class="line"><a id="l00113" name="l00113"></a><span class="lineno">  113</span> </div>
-<div class="line"><a id="l00114" name="l00114"></a><span class="lineno"><a class="line" href="LinearAlgebraBasics_8h.html#af7d5ddd30836f7afbb88d5887b96548e">  114</a></span>} <a class="code hl_struct" href="structQR.html">QR</a>;</div>
+<div class="line"><a id="l00099" name="l00099"></a><span class="lineno">   99</span></div>
+<div class="line"><a id="l00120" name="l00120"></a><span class="lineno">  120</span> </div>
+<div class="foldopen" id="foldopen00121" data-start="{" data-end="};">
+<div class="line"><a id="l00121" name="l00121"></a><span class="lineno"><a class="line" href="structQR.html">  121</a></span><span class="keyword">typedef</span> <span class="keyword">struct </span><a class="code hl_struct" href="structQR.html">QR</a> {</div>
+<div class="line"><a id="l00122" name="l00122"></a><span class="lineno">  122</span> </div>
+<div class="line"><a id="l00123" name="l00123"></a><span class="lineno"><a class="line" href="structQR.html#aff637fa6b2594e52fcd731aef14f5df3">  123</a></span>    <span class="keywordtype">int</span> <a class="code hl_variable" href="structQR.html#ae216e9e9e3b93dcf9b28662cae7670e8">rows</a>, <a class="code hl_variable" href="structQR.html#aff637fa6b2594e52fcd731aef14f5df3">columns</a>;</div>
+<div class="line"><a id="l00124" name="l00124"></a><span class="lineno">  124</span> </div>
+<div class="line"><a id="l00125" name="l00125"></a><span class="lineno"><a class="line" href="structQR.html#aef0776f462feff137b1df51d9a2a3f84">  125</a></span>    <span class="keywordtype">double</span> *<a class="code hl_variable" href="structQR.html#aef0776f462feff137b1df51d9a2a3f84">A</a>;</div>
+<div class="line"><a id="l00126" name="l00126"></a><span class="lineno"><a class="line" href="structQR.html#a6b126d73bb5992dbaff12077b743cef0">  126</a></span>    <span class="keywordtype">double</span> *<a class="code hl_variable" href="structQR.html#a6b126d73bb5992dbaff12077b743cef0">Q</a>;</div>
+<div class="line"><a id="l00127" name="l00127"></a><span class="lineno"><a class="line" href="structQR.html#a799246360ab329021c325148e3f049cc">  127</a></span>    <span class="keywordtype">double</span> *<a class="code hl_variable" href="structQR.html#a799246360ab329021c325148e3f049cc">R</a>;</div>
+<div class="line"><a id="l00128" name="l00128"></a><span class="lineno">  128</span> </div>
+<div class="line"><a id="l00129" name="l00129"></a><span class="lineno"><a class="line" href="LinearAlgebraBasics_8h.html#af7d5ddd30836f7afbb88d5887b96548e">  129</a></span>} <a class="code hl_struct" href="structQR.html">QR</a>;</div>
 </div>
-<div class="line"><a id="l00115" name="l00115"></a><span class="lineno">  115</span></div>
-<div class="line"><a id="l00134" name="l00134"></a><span class="lineno">  134</span> </div>
-<div class="foldopen" id="foldopen00135" data-start="{" data-end="};">
-<div class="line"><a id="l00135" name="l00135"></a><span class="lineno"><a class="line" href="structCholesky.html">  135</a></span><span class="keyword">typedef</span> <span class="keyword">struct </span><a class="code hl_struct" href="structCholesky.html">Cholesky</a> {</div>
-<div class="line"><a id="l00136" name="l00136"></a><span class="lineno">  136</span> </div>
-<div class="line"><a id="l00137" name="l00137"></a><span class="lineno"><a class="line" href="structCholesky.html#a5cf16c697483e9ea855c41d19dc58496">  137</a></span>    <span class="keywordtype">int</span> <a class="code hl_variable" href="structCholesky.html#a5cf16c697483e9ea855c41d19dc58496">size</a>;</div>
-<div class="line"><a id="l00138" name="l00138"></a><span class="lineno">  138</span> </div>
-<div class="line"><a id="l00139" name="l00139"></a><span class="lineno"><a class="line" href="structCholesky.html#a3ac58d3c22df830c76e939b8ea452b8d">  139</a></span>    <span class="keywordtype">double</span> *<a class="code hl_variable" href="structCholesky.html#a3ac58d3c22df830c76e939b8ea452b8d">A</a>;</div>
-<div class="line"><a id="l00140" name="l00140"></a><span class="lineno"><a class="line" href="structCholesky.html#aff66d99e9e99b1dbca3935458c8341b7">  140</a></span>    <span class="keywordtype">double</span> *<a class="code hl_variable" href="structCholesky.html#aff66d99e9e99b1dbca3935458c8341b7">L</a>;</div>
-<div class="line"><a id="l00141" name="l00141"></a><span class="lineno"><a class="line" href="structCholesky.html#ad92150fd8517cedab474b8d3861ab48a">  141</a></span>    <span class="keywordtype">double</span> *<a class="code hl_variable" href="structCholesky.html#ad92150fd8517cedab474b8d3861ab48a">L_t</a>;</div>
-<div class="line"><a id="l00142" name="l00142"></a><span class="lineno">  142</span> </div>
-<div class="line"><a id="l00143" name="l00143"></a><span class="lineno"><a class="line" href="LinearAlgebraBasics_8h.html#ae4ffdeb565e34e7c92667e450d6ad4c6">  143</a></span>} <a class="code hl_struct" href="structCholesky.html">Cholesky</a>;</div>
+<div class="line"><a id="l00130" name="l00130"></a><span class="lineno">  130</span></div>
+<div class="line"><a id="l00149" name="l00149"></a><span class="lineno">  149</span> </div>
+<div class="foldopen" id="foldopen00150" data-start="{" data-end="};">
+<div class="line"><a id="l00150" name="l00150"></a><span class="lineno"><a class="line" href="structCholesky.html">  150</a></span><span class="keyword">typedef</span> <span class="keyword">struct </span><a class="code hl_struct" href="structCholesky.html">Cholesky</a> {</div>
+<div class="line"><a id="l00151" name="l00151"></a><span class="lineno">  151</span> </div>
+<div class="line"><a id="l00152" name="l00152"></a><span class="lineno"><a class="line" href="structCholesky.html#a5cf16c697483e9ea855c41d19dc58496">  152</a></span>    <span class="keywordtype">int</span> <a class="code hl_variable" href="structCholesky.html#a5cf16c697483e9ea855c41d19dc58496">size</a>;</div>
+<div class="line"><a id="l00153" name="l00153"></a><span class="lineno">  153</span> </div>
+<div class="line"><a id="l00154" name="l00154"></a><span class="lineno"><a class="line" href="structCholesky.html#a3ac58d3c22df830c76e939b8ea452b8d">  154</a></span>    <span class="keywordtype">double</span> *<a class="code hl_variable" href="structCholesky.html#a3ac58d3c22df830c76e939b8ea452b8d">A</a>;</div>
+<div class="line"><a id="l00155" name="l00155"></a><span class="lineno"><a class="line" href="structCholesky.html#aff66d99e9e99b1dbca3935458c8341b7">  155</a></span>    <span class="keywordtype">double</span> *<a class="code hl_variable" href="structCholesky.html#aff66d99e9e99b1dbca3935458c8341b7">L</a>;</div>
+<div class="line"><a id="l00156" name="l00156"></a><span class="lineno"><a class="line" href="structCholesky.html#ad92150fd8517cedab474b8d3861ab48a">  156</a></span>    <span class="keywordtype">double</span> *<a class="code hl_variable" href="structCholesky.html#ad92150fd8517cedab474b8d3861ab48a">L_t</a>;</div>
+<div class="line"><a id="l00157" name="l00157"></a><span class="lineno">  157</span> </div>
+<div class="line"><a id="l00158" name="l00158"></a><span class="lineno"><a class="line" href="LinearAlgebraBasics_8h.html#ae4ffdeb565e34e7c92667e450d6ad4c6">  158</a></span>} <a class="code hl_struct" href="structCholesky.html">Cholesky</a>;</div>
 </div>
-<div class="line"><a id="l00144" name="l00144"></a><span class="lineno">  144</span></div>
-<div class="line"><a id="l00172" name="l00172"></a><span class="lineno">  172</span> </div>
-<div class="foldopen" id="foldopen00173" data-start="{" data-end="};">
-<div class="line"><a id="l00173" name="l00173"></a><span class="lineno"><a class="line" href="structLDLT.html">  173</a></span><span class="keyword">typedef</span> <span class="keyword">struct </span><a class="code hl_struct" href="structLDLT.html">LDLT</a> {</div>
-<div class="line"><a id="l00174" name="l00174"></a><span class="lineno">  174</span> </div>
-<div class="line"><a id="l00175" name="l00175"></a><span class="lineno"><a class="line" href="structLDLT.html#a770d8ded43a1da667102dd7a388876ea">  175</a></span>    <span class="keywordtype">int</span> <a class="code hl_variable" href="structLDLT.html#a770d8ded43a1da667102dd7a388876ea">size</a>;</div>
-<div class="line"><a id="l00176" name="l00176"></a><span class="lineno">  176</span> </div>
-<div class="line"><a id="l00177" name="l00177"></a><span class="lineno"><a class="line" href="structLDLT.html#a32c52aa87ce494c055d7757ed0a0334d">  177</a></span>    <span class="keywordtype">double</span> *<a class="code hl_variable" href="structLDLT.html#a32c52aa87ce494c055d7757ed0a0334d">A</a>;</div>
-<div class="line"><a id="l00178" name="l00178"></a><span class="lineno"><a class="line" href="structLDLT.html#a0ed688c6562ea5adadcb43b9f03a6eae">  178</a></span>    <span class="keywordtype">double</span> *<a class="code hl_variable" href="structLDLT.html#a0ed688c6562ea5adadcb43b9f03a6eae">L</a>;</div>
-<div class="line"><a id="l00179" name="l00179"></a><span class="lineno"><a class="line" href="structLDLT.html#a53aa38236cdc15fdc8871e489b6a74ee">  179</a></span>    <span class="keywordtype">double</span> *<a class="code hl_variable" href="structLDLT.html#a53aa38236cdc15fdc8871e489b6a74ee">D</a>;</div>
-<div class="line"><a id="l00180" name="l00180"></a><span class="lineno"><a class="line" href="structLDLT.html#a568193135fdc089c3513e8623b7b78a4">  180</a></span>    <span class="keywordtype">double</span> *<a class="code hl_variable" href="structLDLT.html#a568193135fdc089c3513e8623b7b78a4">L_t</a>;</div>
-<div class="line"><a id="l00181" name="l00181"></a><span class="lineno"><a class="line" href="structLDLT.html#a944af8047e6dbaa8f5ab72593fbea027">  181</a></span>    <span class="keywordtype">int</span> *<a class="code hl_variable" href="structLDLT.html#a944af8047e6dbaa8f5ab72593fbea027">P</a>;</div>
-<div class="line"><a id="l00182" name="l00182"></a><span class="lineno">  182</span> </div>
-<div class="line"><a id="l00183" name="l00183"></a><span class="lineno"><a class="line" href="LinearAlgebraBasics_8h.html#a2574f568754f251ebf2406eec193028b">  183</a></span>} <a class="code hl_struct" href="structLDLT.html">LDLT</a>;</div>
+<div class="line"><a id="l00159" name="l00159"></a><span class="lineno">  159</span></div>
+<div class="line"><a id="l00187" name="l00187"></a><span class="lineno">  187</span> </div>
+<div class="foldopen" id="foldopen00188" data-start="{" data-end="};">
+<div class="line"><a id="l00188" name="l00188"></a><span class="lineno"><a class="line" href="structLDLT.html">  188</a></span><span class="keyword">typedef</span> <span class="keyword">struct </span><a class="code hl_struct" href="structLDLT.html">LDLT</a> {</div>
+<div class="line"><a id="l00189" name="l00189"></a><span class="lineno">  189</span> </div>
+<div class="line"><a id="l00190" name="l00190"></a><span class="lineno"><a class="line" href="structLDLT.html#a770d8ded43a1da667102dd7a388876ea">  190</a></span>    <span class="keywordtype">int</span> <a class="code hl_variable" href="structLDLT.html#a770d8ded43a1da667102dd7a388876ea">size</a>;</div>
+<div class="line"><a id="l00191" name="l00191"></a><span class="lineno">  191</span> </div>
+<div class="line"><a id="l00192" name="l00192"></a><span class="lineno"><a class="line" href="structLDLT.html#a32c52aa87ce494c055d7757ed0a0334d">  192</a></span>    <span class="keywordtype">double</span> *<a class="code hl_variable" href="structLDLT.html#a32c52aa87ce494c055d7757ed0a0334d">A</a>;</div>
+<div class="line"><a id="l00193" name="l00193"></a><span class="lineno"><a class="line" href="structLDLT.html#a0ed688c6562ea5adadcb43b9f03a6eae">  193</a></span>    <span class="keywordtype">double</span> *<a class="code hl_variable" href="structLDLT.html#a0ed688c6562ea5adadcb43b9f03a6eae">L</a>;</div>
+<div class="line"><a id="l00194" name="l00194"></a><span class="lineno"><a class="line" href="structLDLT.html#a53aa38236cdc15fdc8871e489b6a74ee">  194</a></span>    <span class="keywordtype">double</span> *<a class="code hl_variable" href="structLDLT.html#a53aa38236cdc15fdc8871e489b6a74ee">D</a>;</div>
+<div class="line"><a id="l00195" name="l00195"></a><span class="lineno"><a class="line" href="structLDLT.html#a568193135fdc089c3513e8623b7b78a4">  195</a></span>    <span class="keywordtype">double</span> *<a class="code hl_variable" href="structLDLT.html#a568193135fdc089c3513e8623b7b78a4">L_t</a>;</div>
+<div class="line"><a id="l00196" name="l00196"></a><span class="lineno"><a class="line" href="structLDLT.html#a944af8047e6dbaa8f5ab72593fbea027">  196</a></span>    <span class="keywordtype">int</span> *<a class="code hl_variable" href="structLDLT.html#a944af8047e6dbaa8f5ab72593fbea027">P</a>;</div>
+<div class="line"><a id="l00197" name="l00197"></a><span class="lineno">  197</span> </div>
+<div class="line"><a id="l00198" name="l00198"></a><span class="lineno"><a class="line" href="LinearAlgebraBasics_8h.html#a2574f568754f251ebf2406eec193028b">  198</a></span>} <a class="code hl_struct" href="structLDLT.html">LDLT</a>;</div>
 </div>
-<div class="line"><a id="l00184" name="l00184"></a><span class="lineno">  184</span> </div>
-<div class="line"><a id="l00185" name="l00185"></a><span class="lineno">  185</span><span class="comment">/* LDLT_decomposition.c */</span></div>
-<div class="line"><a id="l00186" name="l00186"></a><span class="lineno">  186</span></div>
-<div class="line"><a id="l00201" name="l00201"></a><span class="lineno">  201</span> </div>
-<div class="line"><a id="l00202" name="l00202"></a><span class="lineno">  202</span><a class="code hl_struct" href="structLDLT.html">LDLT</a> *<a class="code hl_function" href="LDLT__decomposition_8c.html#a725b6b2a17ae379e310d0f00629a25da">create_LDLT</a>(<span class="keywordtype">double</span> *A, <span class="keywordtype">int</span> size);</div>
-<div class="line"><a id="l00203" name="l00203"></a><span class="lineno">  203</span></div>
-<div class="line"><a id="l00231" name="l00231"></a><span class="lineno">  231</span> </div>
-<div class="line"><a id="l00232" name="l00232"></a><span class="lineno">  232</span><a class="code hl_struct" href="structLDLT.html">LDLT</a> *<a class="code hl_function" href="LDLT__decomposition_8c.html#a3622119e46c48977b2f6585298aef240">LDLT_decomposition</a>(<span class="keywordtype">double</span> *A, <span class="keywordtype">int</span> size);</div>
-<div class="line"><a id="l00233" name="l00233"></a><span class="lineno">  233</span></div>
-<div class="line"><a id="l00242" name="l00242"></a><span class="lineno">  242</span> </div>
-<div class="line"><a id="l00243" name="l00243"></a><span class="lineno">  243</span><span class="keywordtype">void</span> <a class="code hl_function" href="LDLT__decomposition_8c.html#ac304bb97638d7c08f8b3312770890754">LDLT_free</a>(<a class="code hl_struct" href="structLDLT.html">LDLT</a> *<a class="code hl_function" href="LDLT__decomposition_8c.html#a3622119e46c48977b2f6585298aef240">LDLT_decomposition</a>);</div>
-<div class="line"><a id="l00244" name="l00244"></a><span class="lineno">  244</span> </div>
-<div class="line"><a id="l00245" name="l00245"></a><span class="lineno">  245</span><span class="comment">/* Cholesky_decomposition.c */</span></div>
-<div class="line"><a id="l00246" name="l00246"></a><span class="lineno">  246</span></div>
-<div class="line"><a id="l00260" name="l00260"></a><span class="lineno">  260</span> </div>
-<div class="line"><a id="l00261" name="l00261"></a><span class="lineno">  261</span><a class="code hl_struct" href="structCholesky.html">Cholesky</a> *<a class="code hl_function" href="Cholesky__decomposition_8c.html#ac8d0dbf19dd187878637e336f87fc5c4">create_Cholesky</a>(<span class="keywordtype">double</span> *A, <span class="keywordtype">int</span> size);</div>
-<div class="line"><a id="l00262" name="l00262"></a><span class="lineno">  262</span></div>
-<div class="line"><a id="l00278" name="l00278"></a><span class="lineno">  278</span> </div>
-<div class="line"><a id="l00279" name="l00279"></a><span class="lineno">  279</span><a class="code hl_struct" href="structCholesky.html">Cholesky</a> *<a class="code hl_function" href="Cholesky__decomposition_8c.html#a350d06a55ab3d0dc99bb0ef6486dad4b">Cholesky_decomposition</a>(<span class="keywordtype">double</span> *A, <span class="keywordtype">int</span> size);</div>
-<div class="line"><a id="l00280" name="l00280"></a><span class="lineno">  280</span></div>
-<div class="line"><a id="l00289" name="l00289"></a><span class="lineno">  289</span> </div>
-<div class="line"><a id="l00290" name="l00290"></a><span class="lineno">  290</span><span class="keywordtype">void</span> <a class="code hl_function" href="Cholesky__decomposition_8c.html#a036998e6f2bd5686fce1d60ea9ff42c5">Cholesky_free</a>(<a class="code hl_struct" href="structCholesky.html">Cholesky</a> *<a class="code hl_function" href="Cholesky__decomposition_8c.html#a350d06a55ab3d0dc99bb0ef6486dad4b">Cholesky_decomposition</a>);</div>
-<div class="line"><a id="l00291" name="l00291"></a><span class="lineno">  291</span>    </div>
-<div class="line"><a id="l00292" name="l00292"></a><span class="lineno">  292</span><span class="comment">/* generate_matrix.c */</span></div>
-<div class="line"><a id="l00293" name="l00293"></a><span class="lineno">  293</span></div>
-<div class="line"><a id="l00316" name="l00316"></a><span class="lineno">  316</span> </div>
-<div class="line"><a id="l00317" name="l00317"></a><span class="lineno">  317</span><span class="keywordtype">double</span> *<a class="code hl_function" href="generate__matrix_8c.html#a49d0df43249b94d1bbf8becb47fe655b">generate_matrix_double</a> (<span class="keywordtype">int</span> rows, <span class="keywordtype">int</span> columns);</div>
-<div class="line"><a id="l00318" name="l00318"></a><span class="lineno">  318</span></div>
-<div class="line"><a id="l00330" name="l00330"></a><span class="lineno">  330</span> </div>
-<div class="line"><a id="l00331" name="l00331"></a><span class="lineno">  331</span><span class="keywordtype">double</span> *<a class="code hl_function" href="generate__matrix_8c.html#a83f8e5e3bd6682c07fa62217cf56f35c">generate_identity_matrix</a> (<span class="keywordtype">int</span> dimension);</div>
-<div class="line"><a id="l00332" name="l00332"></a><span class="lineno">  332</span> </div>
-<div class="line"><a id="l00333" name="l00333"></a><span class="lineno">  333</span><span class="comment">/* sequential_matrix_product.c */</span></div>
-<div class="line"><a id="l00334" name="l00334"></a><span class="lineno">  334</span></div>
-<div class="line"><a id="l00352" name="l00352"></a><span class="lineno">  352</span> </div>
-<div class="line"><a id="l00353" name="l00353"></a><span class="lineno">  353</span><span class="keywordtype">double</span> *<a class="code hl_function" href="LinearAlgebraBasics_8h.html#a0e55e27347a0ff7830ef1a67836e8450">sequential_matrix_product</a>(<span class="keywordtype">double</span> *P, <span class="keywordtype">int</span> P_rows, <span class="keywordtype">int</span> P_columns, <span class="keywordtype">double</span> *Q, <span class="keywordtype">int</span> Q_rows, <span class="keywordtype">int</span> Q_columns);</div>
-<div class="line"><a id="l00354" name="l00354"></a><span class="lineno">  354</span> </div>
-<div class="line"><a id="l00355" name="l00355"></a><span class="lineno">  355</span><span class="comment">/* sequential_vector_matrix_product.c */</span></div>
-<div class="line"><a id="l00356" name="l00356"></a><span class="lineno">  356</span></div>
-<div class="line"><a id="l00372" name="l00372"></a><span class="lineno">  372</span> </div>
-<div class="line"><a id="l00373" name="l00373"></a><span class="lineno">  373</span><span class="keywordtype">double</span> *<a class="code hl_function" href="LinearAlgebraBasics_8h.html#a99a52647408b2a06b3e6e6067b0888d9">sequential_vector_matrix_product</a>(<span class="keywordtype">double</span> *A, <span class="keywordtype">int</span> A_rows, <span class="keywordtype">int</span> A_columns, <span class="keywordtype">double</span> *X, <span class="keywordtype">int</span> dimension); </div>
-<div class="line"><a id="l00374" name="l00374"></a><span class="lineno">  374</span> </div>
-<div class="line"><a id="l00375" name="l00375"></a><span class="lineno">  375</span><span class="comment">/* parallel_vector_matrix_product.c */</span></div>
-<div class="line"><a id="l00376" name="l00376"></a><span class="lineno">  376</span></div>
-<div class="line"><a id="l00392" name="l00392"></a><span class="lineno">  392</span> </div>
-<div class="line"><a id="l00393" name="l00393"></a><span class="lineno">  393</span><span class="keywordtype">double</span> *<a class="code hl_function" href="LinearAlgebraBasics_8h.html#a41e80f648cde0565d5c6d676bbf2496a">parallel_vector_matrix_product</a>(<span class="keywordtype">double</span> *A, <span class="keywordtype">int</span> A_rows, <span class="keywordtype">int</span> A_columns, <span class="keywordtype">double</span> *X, <span class="keywordtype">int</span> dimension);</div>
-<div class="line"><a id="l00394" name="l00394"></a><span class="lineno">  394</span> </div>
-<div class="line"><a id="l00395" name="l00395"></a><span class="lineno">  395</span><span class="comment">/* parallel_matrix_product.c */</span></div>
-<div class="line"><a id="l00396" name="l00396"></a><span class="lineno">  396</span></div>
-<div class="line"><a id="l00414" name="l00414"></a><span class="lineno">  414</span> </div>
-<div class="line"><a id="l00415" name="l00415"></a><span class="lineno">  415</span><span class="keywordtype">double</span> *<a class="code hl_function" href="LinearAlgebraBasics_8h.html#a646e8495da310365ae2c1e9a1d1e9914">parallel_matrix_product</a>(<span class="keywordtype">double</span> *P, <span class="keywordtype">int</span> P_rows, <span class="keywordtype">int</span> P_columns, <span class="keywordtype">double</span> *Q, <span class="keywordtype">int</span> Q_rows, <span class="keywordtype">int</span> Q_columns);</div>
-<div class="line"><a id="l00416" name="l00416"></a><span class="lineno">  416</span> </div>
-<div class="line"><a id="l00417" name="l00417"></a><span class="lineno">  417</span><span class="comment">/* vector_operations.c */</span></div>
-<div class="line"><a id="l00418" name="l00418"></a><span class="lineno">  418</span></div>
-<div class="line"><a id="l00432" name="l00432"></a><span class="lineno">  432</span> </div>
-<div class="line"><a id="l00433" name="l00433"></a><span class="lineno">  433</span><span class="keywordtype">double</span> *<a class="code hl_function" href="LinearAlgebraBasics_8h.html#a2d0e981ea7a5e7f5b726ad6d99877b26">vectors_addition</a>(<span class="keywordtype">double</span> *X, <span class="keywordtype">double</span> *Y, <span class="keywordtype">int</span> dimension);</div>
-<div class="line"><a id="l00434" name="l00434"></a><span class="lineno">  434</span></div>
-<div class="line"><a id="l00449" name="l00449"></a><span class="lineno">  449</span> </div>
-<div class="line"><a id="l00450" name="l00450"></a><span class="lineno">  450</span><span class="keywordtype">double</span> *<a class="code hl_function" href="LinearAlgebraBasics_8h.html#a63f8155bf2b440655f2861f260a50fce">vectors_hadamard_product</a>(<span class="keywordtype">double</span> *X, <span class="keywordtype">double</span> *Y, <span class="keywordtype">int</span> dimension);</div>
-<div class="line"><a id="l00451" name="l00451"></a><span class="lineno">  451</span></div>
-<div class="line"><a id="l00465" name="l00465"></a><span class="lineno">  465</span> </div>
-<div class="line"><a id="l00466" name="l00466"></a><span class="lineno">  466</span><span class="keywordtype">double</span> <a class="code hl_function" href="LinearAlgebraBasics_8h.html#af56b03f18c3acbc139a4d84e0ed6825c">dot_product</a>(<span class="keywordtype">double</span> *X, <span class="keywordtype">double</span> *Y, <span class="keywordtype">int</span> dimension);</div>
-<div class="line"><a id="l00467" name="l00467"></a><span class="lineno">  467</span></div>
+<div class="line"><a id="l00199" name="l00199"></a><span class="lineno">  199</span> </div>
+<div class="line"><a id="l00200" name="l00200"></a><span class="lineno">  200</span><span class="comment">/* LDLT_decomposition.c */</span></div>
+<div class="line"><a id="l00201" name="l00201"></a><span class="lineno">  201</span></div>
+<div class="line"><a id="l00216" name="l00216"></a><span class="lineno">  216</span> </div>
+<div class="line"><a id="l00217" name="l00217"></a><span class="lineno">  217</span><a class="code hl_struct" href="structLDLT.html">LDLT</a> *<a class="code hl_function" href="LDLT__decomposition_8c.html#a725b6b2a17ae379e310d0f00629a25da">create_LDLT</a>(<span class="keywordtype">double</span> *A, <span class="keywordtype">int</span> size);</div>
+<div class="line"><a id="l00218" name="l00218"></a><span class="lineno">  218</span></div>
+<div class="line"><a id="l00246" name="l00246"></a><span class="lineno">  246</span> </div>
+<div class="line"><a id="l00247" name="l00247"></a><span class="lineno">  247</span><a class="code hl_struct" href="structLDLT.html">LDLT</a> *<a class="code hl_function" href="LDLT__decomposition_8c.html#a3622119e46c48977b2f6585298aef240">LDLT_decomposition</a>(<span class="keywordtype">double</span> *A, <span class="keywordtype">int</span> size);</div>
+<div class="line"><a id="l00248" name="l00248"></a><span class="lineno">  248</span></div>
+<div class="line"><a id="l00257" name="l00257"></a><span class="lineno">  257</span> </div>
+<div class="line"><a id="l00258" name="l00258"></a><span class="lineno">  258</span><span class="keywordtype">void</span> <a class="code hl_function" href="LDLT__decomposition_8c.html#ac304bb97638d7c08f8b3312770890754">LDLT_free</a>(<a class="code hl_struct" href="structLDLT.html">LDLT</a> *<a class="code hl_function" href="LDLT__decomposition_8c.html#a3622119e46c48977b2f6585298aef240">LDLT_decomposition</a>);</div>
+<div class="line"><a id="l00259" name="l00259"></a><span class="lineno">  259</span> </div>
+<div class="line"><a id="l00260" name="l00260"></a><span class="lineno">  260</span><span class="comment">/* Cholesky_decomposition.c */</span></div>
+<div class="line"><a id="l00261" name="l00261"></a><span class="lineno">  261</span></div>
+<div class="line"><a id="l00275" name="l00275"></a><span class="lineno">  275</span> </div>
+<div class="line"><a id="l00276" name="l00276"></a><span class="lineno">  276</span><a class="code hl_struct" href="structCholesky.html">Cholesky</a> *<a class="code hl_function" href="Cholesky__decomposition_8c.html#ac8d0dbf19dd187878637e336f87fc5c4">create_Cholesky</a>(<span class="keywordtype">double</span> *A, <span class="keywordtype">int</span> size);</div>
+<div class="line"><a id="l00277" name="l00277"></a><span class="lineno">  277</span></div>
+<div class="line"><a id="l00293" name="l00293"></a><span class="lineno">  293</span> </div>
+<div class="line"><a id="l00294" name="l00294"></a><span class="lineno">  294</span><a class="code hl_struct" href="structCholesky.html">Cholesky</a> *<a class="code hl_function" href="Cholesky__decomposition_8c.html#a350d06a55ab3d0dc99bb0ef6486dad4b">Cholesky_decomposition</a>(<span class="keywordtype">double</span> *A, <span class="keywordtype">int</span> size);</div>
+<div class="line"><a id="l00295" name="l00295"></a><span class="lineno">  295</span></div>
+<div class="line"><a id="l00304" name="l00304"></a><span class="lineno">  304</span> </div>
+<div class="line"><a id="l00305" name="l00305"></a><span class="lineno">  305</span><span class="keywordtype">void</span> <a class="code hl_function" href="Cholesky__decomposition_8c.html#a036998e6f2bd5686fce1d60ea9ff42c5">Cholesky_free</a>(<a class="code hl_struct" href="structCholesky.html">Cholesky</a> *<a class="code hl_function" href="Cholesky__decomposition_8c.html#a350d06a55ab3d0dc99bb0ef6486dad4b">Cholesky_decomposition</a>);</div>
+<div class="line"><a id="l00306" name="l00306"></a><span class="lineno">  306</span>    </div>
+<div class="line"><a id="l00307" name="l00307"></a><span class="lineno">  307</span><span class="comment">/* generate_matrix.c */</span></div>
+<div class="line"><a id="l00308" name="l00308"></a><span class="lineno">  308</span></div>
+<div class="line"><a id="l00331" name="l00331"></a><span class="lineno">  331</span> </div>
+<div class="line"><a id="l00332" name="l00332"></a><span class="lineno">  332</span><span class="keywordtype">double</span> *<a class="code hl_function" href="generate__matrix_8c.html#a49d0df43249b94d1bbf8becb47fe655b">generate_matrix_double</a> (<span class="keywordtype">int</span> rows, <span class="keywordtype">int</span> columns);</div>
+<div class="line"><a id="l00333" name="l00333"></a><span class="lineno">  333</span></div>
+<div class="line"><a id="l00345" name="l00345"></a><span class="lineno">  345</span> </div>
+<div class="line"><a id="l00346" name="l00346"></a><span class="lineno">  346</span><span class="keywordtype">double</span> *<a class="code hl_function" href="generate__matrix_8c.html#a83f8e5e3bd6682c07fa62217cf56f35c">generate_identity_matrix</a> (<span class="keywordtype">int</span> dimension);</div>
+<div class="line"><a id="l00347" name="l00347"></a><span class="lineno">  347</span> </div>
+<div class="line"><a id="l00348" name="l00348"></a><span class="lineno">  348</span><span class="comment">/* sequential_matrix_product.c */</span></div>
+<div class="line"><a id="l00349" name="l00349"></a><span class="lineno">  349</span></div>
+<div class="line"><a id="l00367" name="l00367"></a><span class="lineno">  367</span> </div>
+<div class="line"><a id="l00368" name="l00368"></a><span class="lineno">  368</span><span class="keywordtype">double</span> *<a class="code hl_function" href="LinearAlgebraBasics_8h.html#a0e55e27347a0ff7830ef1a67836e8450">sequential_matrix_product</a>(<span class="keywordtype">double</span> *P, <span class="keywordtype">int</span> P_rows, <span class="keywordtype">int</span> P_columns, <span class="keywordtype">double</span> *Q, <span class="keywordtype">int</span> Q_rows, <span class="keywordtype">int</span> Q_columns);</div>
+<div class="line"><a id="l00369" name="l00369"></a><span class="lineno">  369</span> </div>
+<div class="line"><a id="l00370" name="l00370"></a><span class="lineno">  370</span><span class="comment">/* sequential_vector_matrix_product.c */</span></div>
+<div class="line"><a id="l00371" name="l00371"></a><span class="lineno">  371</span></div>
+<div class="line"><a id="l00387" name="l00387"></a><span class="lineno">  387</span> </div>
+<div class="line"><a id="l00388" name="l00388"></a><span class="lineno">  388</span><span class="keywordtype">double</span> *<a class="code hl_function" href="LinearAlgebraBasics_8h.html#a99a52647408b2a06b3e6e6067b0888d9">sequential_vector_matrix_product</a>(<span class="keywordtype">double</span> *A, <span class="keywordtype">int</span> A_rows, <span class="keywordtype">int</span> A_columns, <span class="keywordtype">double</span> *X, <span class="keywordtype">int</span> dimension); </div>
+<div class="line"><a id="l00389" name="l00389"></a><span class="lineno">  389</span> </div>
+<div class="line"><a id="l00390" name="l00390"></a><span class="lineno">  390</span><span class="comment">/* parallel_vector_matrix_product.c */</span></div>
+<div class="line"><a id="l00391" name="l00391"></a><span class="lineno">  391</span></div>
+<div class="line"><a id="l00407" name="l00407"></a><span class="lineno">  407</span> </div>
+<div class="line"><a id="l00408" name="l00408"></a><span class="lineno">  408</span><span class="keywordtype">double</span> *<a class="code hl_function" href="LinearAlgebraBasics_8h.html#a41e80f648cde0565d5c6d676bbf2496a">parallel_vector_matrix_product</a>(<span class="keywordtype">double</span> *A, <span class="keywordtype">int</span> A_rows, <span class="keywordtype">int</span> A_columns, <span class="keywordtype">double</span> *X, <span class="keywordtype">int</span> dimension);</div>
+<div class="line"><a id="l00409" name="l00409"></a><span class="lineno">  409</span> </div>
+<div class="line"><a id="l00410" name="l00410"></a><span class="lineno">  410</span><span class="comment">/* parallel_matrix_product.c */</span></div>
+<div class="line"><a id="l00411" name="l00411"></a><span class="lineno">  411</span></div>
+<div class="line"><a id="l00429" name="l00429"></a><span class="lineno">  429</span> </div>
+<div class="line"><a id="l00430" name="l00430"></a><span class="lineno">  430</span><span class="keywordtype">double</span> *<a class="code hl_function" href="LinearAlgebraBasics_8h.html#a646e8495da310365ae2c1e9a1d1e9914">parallel_matrix_product</a>(<span class="keywordtype">double</span> *P, <span class="keywordtype">int</span> P_rows, <span class="keywordtype">int</span> P_columns, <span class="keywordtype">double</span> *Q, <span class="keywordtype">int</span> Q_rows, <span class="keywordtype">int</span> Q_columns);</div>
+<div class="line"><a id="l00431" name="l00431"></a><span class="lineno">  431</span> </div>
+<div class="line"><a id="l00432" name="l00432"></a><span class="lineno">  432</span><span class="comment">/* vector_operations.c */</span></div>
+<div class="line"><a id="l00433" name="l00433"></a><span class="lineno">  433</span></div>
+<div class="line"><a id="l00447" name="l00447"></a><span class="lineno">  447</span> </div>
+<div class="line"><a id="l00448" name="l00448"></a><span class="lineno">  448</span><span class="keywordtype">double</span> *<a class="code hl_function" href="LinearAlgebraBasics_8h.html#a2d0e981ea7a5e7f5b726ad6d99877b26">vectors_addition</a>(<span class="keywordtype">double</span> *X, <span class="keywordtype">double</span> *Y, <span class="keywordtype">int</span> dimension);</div>
+<div class="line"><a id="l00449" name="l00449"></a><span class="lineno">  449</span></div>
+<div class="line"><a id="l00464" name="l00464"></a><span class="lineno">  464</span> </div>
+<div class="line"><a id="l00465" name="l00465"></a><span class="lineno">  465</span><span class="keywordtype">double</span> *<a class="code hl_function" href="LinearAlgebraBasics_8h.html#a63f8155bf2b440655f2861f260a50fce">vectors_hadamard_product</a>(<span class="keywordtype">double</span> *X, <span class="keywordtype">double</span> *Y, <span class="keywordtype">int</span> dimension);</div>
+<div class="line"><a id="l00466" name="l00466"></a><span class="lineno">  466</span></div>
 <div class="line"><a id="l00480" name="l00480"></a><span class="lineno">  480</span> </div>
-<div class="line"><a id="l00481" name="l00481"></a><span class="lineno">  481</span><span class="keywordtype">double</span> *<a class="code hl_function" href="LinearAlgebraBasics_8h.html#adb297e4c3090b7f799045850fa55cd55">vector_product</a>(<span class="keywordtype">double</span> *X, <span class="keywordtype">double</span> *Y);</div>
+<div class="line"><a id="l00481" name="l00481"></a><span class="lineno">  481</span><span class="keywordtype">double</span> <a class="code hl_function" href="LinearAlgebraBasics_8h.html#af56b03f18c3acbc139a4d84e0ed6825c">dot_product</a>(<span class="keywordtype">double</span> *X, <span class="keywordtype">double</span> *Y, <span class="keywordtype">int</span> dimension);</div>
 <div class="line"><a id="l00482" name="l00482"></a><span class="lineno">  482</span></div>
 <div class="line"><a id="l00495" name="l00495"></a><span class="lineno">  495</span> </div>
-<div class="line"><a id="l00496" name="l00496"></a><span class="lineno">  496</span><span class="keywordtype">double</span> <a class="code hl_function" href="LinearAlgebraBasics_8h.html#adcaeb6a1daa74680eb005e8f241b2895">vector_norm</a>(<span class="keywordtype">double</span> *X, <span class="keywordtype">int</span> dimension);</div>
-<div class="line"><a id="l00497" name="l00497"></a><span class="lineno">  497</span> </div>
-<div class="line"><a id="l00498" name="l00498"></a><span class="lineno">  498</span><span class="comment">/* matrix_operations.c */</span></div>
-<div class="line"><a id="l00499" name="l00499"></a><span class="lineno">  499</span></div>
-<div class="line"><a id="l00514" name="l00514"></a><span class="lineno">  514</span> </div>
-<div class="line"><a id="l00515" name="l00515"></a><span class="lineno">  515</span><span class="keywordtype">double</span> *<a class="code hl_function" href="LinearAlgebraBasics_8h.html#a20f69f060861a6011d31e8d0222bab85">matrices_addition</a>(<span class="keywordtype">double</span> *A, <span class="keywordtype">double</span> *B, <span class="keywordtype">int</span> rows, <span class="keywordtype">int</span> columns);</div>
-<div class="line"><a id="l00516" name="l00516"></a><span class="lineno">  516</span></div>
-<div class="line"><a id="l00531" name="l00531"></a><span class="lineno">  531</span> </div>
-<div class="line"><a id="l00532" name="l00532"></a><span class="lineno">  532</span><span class="keywordtype">double</span> *<a class="code hl_function" href="LinearAlgebraBasics_8h.html#a98629fba3248d9f0553c14f28335a2ce">matrix_scalar_multiplication</a>(<span class="keywordtype">double</span> *A, <span class="keywordtype">int</span> rows, <span class="keywordtype">int</span> columns, <span class="keywordtype">double</span> scalar);</div>
-<div class="line"><a id="l00533" name="l00533"></a><span class="lineno">  533</span></div>
+<div class="line"><a id="l00496" name="l00496"></a><span class="lineno">  496</span><span class="keywordtype">double</span> *<a class="code hl_function" href="LinearAlgebraBasics_8h.html#adb297e4c3090b7f799045850fa55cd55">vector_product</a>(<span class="keywordtype">double</span> *X, <span class="keywordtype">double</span> *Y);</div>
+<div class="line"><a id="l00497" name="l00497"></a><span class="lineno">  497</span></div>
+<div class="line"><a id="l00510" name="l00510"></a><span class="lineno">  510</span> </div>
+<div class="line"><a id="l00511" name="l00511"></a><span class="lineno">  511</span><span class="keywordtype">double</span> <a class="code hl_function" href="LinearAlgebraBasics_8h.html#adcaeb6a1daa74680eb005e8f241b2895">vector_norm</a>(<span class="keywordtype">double</span> *X, <span class="keywordtype">int</span> dimension);</div>
+<div class="line"><a id="l00512" name="l00512"></a><span class="lineno">  512</span> </div>
+<div class="line"><a id="l00513" name="l00513"></a><span class="lineno">  513</span><span class="comment">/* matrix_operations.c */</span></div>
+<div class="line"><a id="l00514" name="l00514"></a><span class="lineno">  514</span></div>
+<div class="line"><a id="l00529" name="l00529"></a><span class="lineno">  529</span> </div>
+<div class="line"><a id="l00530" name="l00530"></a><span class="lineno">  530</span><span class="keywordtype">double</span> *<a class="code hl_function" href="LinearAlgebraBasics_8h.html#a20f69f060861a6011d31e8d0222bab85">matrices_addition</a>(<span class="keywordtype">double</span> *A, <span class="keywordtype">double</span> *B, <span class="keywordtype">int</span> rows, <span class="keywordtype">int</span> columns);</div>
+<div class="line"><a id="l00531" name="l00531"></a><span class="lineno">  531</span></div>
 <div class="line"><a id="l00546" name="l00546"></a><span class="lineno">  546</span> </div>
-<div class="line"><a id="l00547" name="l00547"></a><span class="lineno">  547</span><span class="keywordtype">double</span> *<a class="code hl_function" href="LinearAlgebraBasics_8h.html#a6d20788b9a3764d23bc14360d66b669b">matrix_transpose</a>(<span class="keywordtype">double</span> *A, <span class="keywordtype">int</span> rows, <span class="keywordtype">int</span> columns);</div>
+<div class="line"><a id="l00547" name="l00547"></a><span class="lineno">  547</span><span class="keywordtype">double</span> *<a class="code hl_function" href="LinearAlgebraBasics_8h.html#a98629fba3248d9f0553c14f28335a2ce">matrix_scalar_multiplication</a>(<span class="keywordtype">double</span> *A, <span class="keywordtype">int</span> rows, <span class="keywordtype">int</span> columns, <span class="keywordtype">double</span> scalar);</div>
 <div class="line"><a id="l00548" name="l00548"></a><span class="lineno">  548</span></div>
-<div class="line"><a id="l00560" name="l00560"></a><span class="lineno">  560</span> </div>
-<div class="line"><a id="l00561" name="l00561"></a><span class="lineno">  561</span><span class="keywordtype">double</span> <a class="code hl_function" href="LinearAlgebraBasics_8h.html#a1870a542d753a4e8fc5fa4a769e3a5bd">matrix_trace</a>(<span class="keywordtype">double</span> *A, <span class="keywordtype">int</span> dimension);</div>
-<div class="line"><a id="l00562" name="l00562"></a><span class="lineno">  562</span></div>
+<div class="line"><a id="l00561" name="l00561"></a><span class="lineno">  561</span> </div>
+<div class="line"><a id="l00562" name="l00562"></a><span class="lineno">  562</span><span class="keywordtype">double</span> *<a class="code hl_function" href="LinearAlgebraBasics_8h.html#a6d20788b9a3764d23bc14360d66b669b">matrix_transpose</a>(<span class="keywordtype">double</span> *A, <span class="keywordtype">int</span> rows, <span class="keywordtype">int</span> columns);</div>
+<div class="line"><a id="l00563" name="l00563"></a><span class="lineno">  563</span></div>
 <div class="line"><a id="l00575" name="l00575"></a><span class="lineno">  575</span> </div>
-<div class="line"><a id="l00576" name="l00576"></a><span class="lineno">  576</span><span class="keywordtype">double</span> <a class="code hl_function" href="LinearAlgebraBasics_8h.html#ae79612b979605ceec60dee127c450fc9">matrix_norm</a>(<span class="keywordtype">double</span> *A, <span class="keywordtype">int</span> rows, <span class="keywordtype">int</span> columns);</div>
+<div class="line"><a id="l00576" name="l00576"></a><span class="lineno">  576</span><span class="keywordtype">double</span> <a class="code hl_function" href="LinearAlgebraBasics_8h.html#a1870a542d753a4e8fc5fa4a769e3a5bd">matrix_trace</a>(<span class="keywordtype">double</span> *A, <span class="keywordtype">int</span> dimension);</div>
 <div class="line"><a id="l00577" name="l00577"></a><span class="lineno">  577</span></div>
-<div class="line"><a id="l00591" name="l00591"></a><span class="lineno">  591</span> </div>
-<div class="line"><a id="l00592" name="l00592"></a><span class="lineno">  592</span><span class="keywordtype">double</span> <a class="code hl_function" href="LinearAlgebraBasics_8h.html#ad61c10c1bd0c988b38e58a7e3b15d21d">frobenius_norm</a>(<span class="keywordtype">double</span> *A, <span class="keywordtype">int</span> rows, <span class="keywordtype">int</span> columns);</div>
-<div class="line"><a id="l00593" name="l00593"></a><span class="lineno">  593</span></div>
-<div class="line"><a id="l00610" name="l00610"></a><span class="lineno">  610</span> </div>
-<div class="line"><a id="l00611" name="l00611"></a><span class="lineno">  611</span><span class="keywordtype">double</span> <a class="code hl_function" href="LinearAlgebraBasics_8h.html#a0c2ac7dd4bb64505df6e81cb8cfd0b8b">matrix_determinant</a>(<span class="keywordtype">double</span> *A, <span class="keywordtype">int</span> rows, <span class="keywordtype">int</span> columns);</div>
-<div class="line"><a id="l00612" name="l00612"></a><span class="lineno">  612</span></div>
-<div class="line"><a id="l00644" name="l00644"></a><span class="lineno">  644</span> </div>
-<div class="line"><a id="l00645" name="l00645"></a><span class="lineno">  645</span><span class="keywordtype">double</span> *<a class="code hl_function" href="LinearAlgebraBasics_8h.html#a9e19bec82ef96c9822e633d00f04390c">matrix_eigenvalues</a>(<span class="keywordtype">double</span> *A, <span class="keywordtype">int</span> rows, <span class="keywordtype">int</span> columns, <span class="keywordtype">int</span> max_iter, <span class="keywordtype">double</span> tol);</div>
-<div class="line"><a id="l00646" name="l00646"></a><span class="lineno">  646</span></div>
-<div class="line"><a id="l00660" name="l00660"></a><span class="lineno">  660</span> </div>
-<div class="line"><a id="l00661" name="l00661"></a><span class="lineno">  661</span><span class="keywordtype">double</span> *<a class="code hl_function" href="LinearAlgebraBasics_8h.html#ae84896641166c83b819eb9c4cf9000d6">forward_substitution</a>(<span class="keywordtype">double</span> *L, <span class="keywordtype">int</span> d, <span class="keywordtype">double</span> *b);</div>
-<div class="line"><a id="l00662" name="l00662"></a><span class="lineno">  662</span></div>
-<div class="line"><a id="l00676" name="l00676"></a><span class="lineno">  676</span> </div>
-<div class="line"><a id="l00677" name="l00677"></a><span class="lineno">  677</span><span class="keywordtype">double</span> *<a class="code hl_function" href="LinearAlgebraBasics_8h.html#ae9a151d14ba2126ede532166086c1e3e">backward_substitution</a>(<span class="keywordtype">double</span> *U, <span class="keywordtype">int</span> d, <span class="keywordtype">double</span> *c);</div>
-<div class="line"><a id="l00678" name="l00678"></a><span class="lineno">  678</span></div>
-<div class="line"><a id="l00692" name="l00692"></a><span class="lineno">  692</span> </div>
-<div class="line"><a id="l00693" name="l00693"></a><span class="lineno">  693</span><span class="keywordtype">double</span> *<a class="code hl_function" href="LinearAlgebraBasics_8h.html#a1ffd72a697959b35a429a46ca13bc97f">solve_LU_system</a>(<span class="keywordtype">double</span> *A, <span class="keywordtype">double</span> *b, <span class="keywordtype">int</span> d);</div>
-<div class="line"><a id="l00694" name="l00694"></a><span class="lineno">  694</span></div>
+<div class="line"><a id="l00590" name="l00590"></a><span class="lineno">  590</span> </div>
+<div class="line"><a id="l00591" name="l00591"></a><span class="lineno">  591</span><span class="keywordtype">double</span> <a class="code hl_function" href="LinearAlgebraBasics_8h.html#ae79612b979605ceec60dee127c450fc9">matrix_norm</a>(<span class="keywordtype">double</span> *A, <span class="keywordtype">int</span> rows, <span class="keywordtype">int</span> columns);</div>
+<div class="line"><a id="l00592" name="l00592"></a><span class="lineno">  592</span></div>
+<div class="line"><a id="l00606" name="l00606"></a><span class="lineno">  606</span> </div>
+<div class="line"><a id="l00607" name="l00607"></a><span class="lineno">  607</span><span class="keywordtype">double</span> <a class="code hl_function" href="LinearAlgebraBasics_8h.html#ad61c10c1bd0c988b38e58a7e3b15d21d">frobenius_norm</a>(<span class="keywordtype">double</span> *A, <span class="keywordtype">int</span> rows, <span class="keywordtype">int</span> columns);</div>
+<div class="line"><a id="l00608" name="l00608"></a><span class="lineno">  608</span></div>
+<div class="line"><a id="l00625" name="l00625"></a><span class="lineno">  625</span> </div>
+<div class="line"><a id="l00626" name="l00626"></a><span class="lineno">  626</span><span class="keywordtype">double</span> <a class="code hl_function" href="LinearAlgebraBasics_8h.html#a0c2ac7dd4bb64505df6e81cb8cfd0b8b">matrix_determinant</a>(<span class="keywordtype">double</span> *A, <span class="keywordtype">int</span> rows, <span class="keywordtype">int</span> columns);</div>
+<div class="line"><a id="l00627" name="l00627"></a><span class="lineno">  627</span></div>
+<div class="line"><a id="l00659" name="l00659"></a><span class="lineno">  659</span> </div>
+<div class="line"><a id="l00660" name="l00660"></a><span class="lineno">  660</span><span class="keywordtype">double</span> *<a class="code hl_function" href="LinearAlgebraBasics_8h.html#a9e19bec82ef96c9822e633d00f04390c">matrix_eigenvalues</a>(<span class="keywordtype">double</span> *A, <span class="keywordtype">int</span> rows, <span class="keywordtype">int</span> columns, <span class="keywordtype">int</span> max_iter, <span class="keywordtype">double</span> tol);</div>
+<div class="line"><a id="l00661" name="l00661"></a><span class="lineno">  661</span></div>
+<div class="line"><a id="l00675" name="l00675"></a><span class="lineno">  675</span> </div>
+<div class="line"><a id="l00676" name="l00676"></a><span class="lineno">  676</span><span class="keywordtype">double</span> *<a class="code hl_function" href="LinearAlgebraBasics_8h.html#ae84896641166c83b819eb9c4cf9000d6">forward_substitution</a>(<span class="keywordtype">double</span> *L, <span class="keywordtype">int</span> d, <span class="keywordtype">double</span> *b);</div>
+<div class="line"><a id="l00677" name="l00677"></a><span class="lineno">  677</span></div>
+<div class="line"><a id="l00691" name="l00691"></a><span class="lineno">  691</span> </div>
+<div class="line"><a id="l00692" name="l00692"></a><span class="lineno">  692</span><span class="keywordtype">double</span> *<a class="code hl_function" href="LinearAlgebraBasics_8h.html#ae9a151d14ba2126ede532166086c1e3e">backward_substitution</a>(<span class="keywordtype">double</span> *U, <span class="keywordtype">int</span> d, <span class="keywordtype">double</span> *c);</div>
+<div class="line"><a id="l00693" name="l00693"></a><span class="lineno">  693</span></div>
 <div class="line"><a id="l00707" name="l00707"></a><span class="lineno">  707</span> </div>
-<div class="line"><a id="l00708" name="l00708"></a><span class="lineno">  708</span><span class="keywordtype">double</span> *<a class="code hl_function" href="LinearAlgebraBasics_8h.html#af58754ea4dd0244686944ac88defac7f">matrix_inverse</a>(<span class="keywordtype">double</span> *A, <span class="keywordtype">int</span> d);</div>
+<div class="line"><a id="l00708" name="l00708"></a><span class="lineno">  708</span><span class="keywordtype">double</span> *<a class="code hl_function" href="LinearAlgebraBasics_8h.html#a1ffd72a697959b35a429a46ca13bc97f">solve_LU_system</a>(<span class="keywordtype">double</span> *A, <span class="keywordtype">double</span> *b, <span class="keywordtype">int</span> d);</div>
 <div class="line"><a id="l00709" name="l00709"></a><span class="lineno">  709</span></div>
-<div class="line"><a id="l00725" name="l00725"></a><span class="lineno">  725</span> </div>
-<div class="line"><a id="l00726" name="l00726"></a><span class="lineno">  726</span><span class="keywordtype">int</span> <a class="code hl_function" href="LinearAlgebraBasics_8h.html#aeceb9f5fa19848d656c57ea20af474da">has_converged</a>(<span class="keywordtype">double</span> *H, <span class="keywordtype">int</span> n, <span class="keywordtype">double</span> tol);</div>
-<div class="line"><a id="l00727" name="l00727"></a><span class="lineno">  727</span> </div>
-<div class="line"><a id="l00728" name="l00728"></a><span class="lineno">  728</span><span class="comment">/* LU_decomposition.c */</span></div>
-<div class="line"><a id="l00729" name="l00729"></a><span class="lineno">  729</span></div>
-<div class="line"><a id="l00744" name="l00744"></a><span class="lineno">  744</span> </div>
-<div class="line"><a id="l00745" name="l00745"></a><span class="lineno">  745</span><a class="code hl_struct" href="structLU.html">LU</a> *<a class="code hl_function" href="LinearAlgebraBasics_8h.html#acf5298e7555b47573be8d1fe056ef476">create_LU</a>(<span class="keywordtype">double</span> *A, <span class="keywordtype">int</span> rows, <span class="keywordtype">int</span> columns);</div>
-<div class="line"><a id="l00746" name="l00746"></a><span class="lineno">  746</span></div>
-<div class="line"><a id="l00769" name="l00769"></a><span class="lineno">  769</span> </div>
-<div class="line"><a id="l00770" name="l00770"></a><span class="lineno">  770</span><a class="code hl_struct" href="structLU.html">LU</a> *<a class="code hl_function" href="LinearAlgebraBasics_8h.html#a1f6ed70ab3ea41666ce5119c1c7fc888">LU_decomposition</a>(<span class="keywordtype">double</span> *A, <span class="keywordtype">int</span> rows, <span class="keywordtype">int</span> columns);</div>
-<div class="line"><a id="l00771" name="l00771"></a><span class="lineno">  771</span></div>
-<div class="line"><a id="l00786" name="l00786"></a><span class="lineno">  786</span> </div>
-<div class="line"><a id="l00787" name="l00787"></a><span class="lineno">  787</span><a class="code hl_struct" href="structLU.html">LU</a> *<a class="code hl_function" href="LinearAlgebraBasics_8h.html#a4ed399d64cf97cc003108c6e4fca58db">LU_decomposition_parallel</a>(<span class="keywordtype">double</span> *A, <span class="keywordtype">int</span> rows, <span class="keywordtype">int</span> columns);</div>
-<div class="line"><a id="l00788" name="l00788"></a><span class="lineno">  788</span></div>
-<div class="line"><a id="l00797" name="l00797"></a><span class="lineno">  797</span> </div>
-<div class="line"><a id="l00798" name="l00798"></a><span class="lineno">  798</span><span class="keywordtype">void</span> <a class="code hl_function" href="LinearAlgebraBasics_8h.html#a4578cd04c124fd535888b31da4b4fb30">LU_free</a>(<a class="code hl_struct" href="structLU.html">LU</a> *<a class="code hl_function" href="LinearAlgebraBasics_8h.html#a1f6ed70ab3ea41666ce5119c1c7fc888">LU_decomposition</a>);</div>
-<div class="line"><a id="l00799" name="l00799"></a><span class="lineno">  799</span> </div>
-<div class="line"><a id="l00800" name="l00800"></a><span class="lineno">  800</span><span class="comment">/* QR_decomposition.c */</span></div>
-<div class="line"><a id="l00801" name="l00801"></a><span class="lineno">  801</span></div>
-<div class="line"><a id="l00816" name="l00816"></a><span class="lineno">  816</span> </div>
-<div class="line"><a id="l00817" name="l00817"></a><span class="lineno">  817</span><a class="code hl_struct" href="structQR.html">QR</a> *<a class="code hl_function" href="LinearAlgebraBasics_8h.html#ac39bbe14b32561a2a25097701fbe67f8">create_QR</a>(<span class="keywordtype">double</span> *A, <span class="keywordtype">int</span> rows, <span class="keywordtype">int</span> columns);</div>
-<div class="line"><a id="l00818" name="l00818"></a><span class="lineno">  818</span></div>
-<div class="line"><a id="l00839" name="l00839"></a><span class="lineno">  839</span> </div>
-<div class="line"><a id="l00840" name="l00840"></a><span class="lineno">  840</span><a class="code hl_struct" href="structQR.html">QR</a> *<a class="code hl_function" href="LinearAlgebraBasics_8h.html#a6754f4559d8bec5abef16e288288af6b">QR_decomposition</a>(<span class="keywordtype">double</span> *A, <span class="keywordtype">int</span> rows, <span class="keywordtype">int</span> columns);</div>
-<div class="line"><a id="l00841" name="l00841"></a><span class="lineno">  841</span></div>
-<div class="line"><a id="l00858" name="l00858"></a><span class="lineno">  858</span> </div>
-<div class="line"><a id="l00859" name="l00859"></a><span class="lineno">  859</span><a class="code hl_struct" href="structQR.html">QR</a> *<a class="code hl_function" href="LinearAlgebraBasics_8h.html#aa92f22e6f2eccdd68c7cee48c192002b">QR_decomposition_parallel</a>(<span class="keywordtype">double</span> *A, <span class="keywordtype">int</span> rows, <span class="keywordtype">int</span> columns);</div>
-<div class="line"><a id="l00860" name="l00860"></a><span class="lineno">  860</span></div>
-<div class="line"><a id="l00869" name="l00869"></a><span class="lineno">  869</span> </div>
-<div class="line"><a id="l00870" name="l00870"></a><span class="lineno">  870</span><span class="keywordtype">void</span> <a class="code hl_function" href="LinearAlgebraBasics_8h.html#ae266b1eaa592ab695cd19e7ef485ec46">QR_free</a>(<a class="code hl_struct" href="structQR.html">QR</a> *<a class="code hl_function" href="LinearAlgebraBasics_8h.html#a6754f4559d8bec5abef16e288288af6b">QR_decomposition</a>);</div>
-<div class="line"><a id="l00871" name="l00871"></a><span class="lineno">  871</span> </div>
-<div class="line"><a id="l00872" name="l00872"></a><span class="lineno">  872</span><span class="preprocessor">#endif </span><span class="comment">/* LINEAR_ALGEBRA_BASICS_H */</span><span class="preprocessor"></span></div>
+<div class="line"><a id="l00722" name="l00722"></a><span class="lineno">  722</span> </div>
+<div class="line"><a id="l00723" name="l00723"></a><span class="lineno">  723</span><span class="keywordtype">double</span> *<a class="code hl_function" href="LinearAlgebraBasics_8h.html#af58754ea4dd0244686944ac88defac7f">matrix_inverse</a>(<span class="keywordtype">double</span> *A, <span class="keywordtype">int</span> d);</div>
+<div class="line"><a id="l00724" name="l00724"></a><span class="lineno">  724</span></div>
+<div class="line"><a id="l00740" name="l00740"></a><span class="lineno">  740</span> </div>
+<div class="line"><a id="l00741" name="l00741"></a><span class="lineno">  741</span><span class="keywordtype">int</span> <a class="code hl_function" href="LinearAlgebraBasics_8h.html#aeceb9f5fa19848d656c57ea20af474da">has_converged</a>(<span class="keywordtype">double</span> *H, <span class="keywordtype">int</span> n, <span class="keywordtype">double</span> tol);</div>
+<div class="line"><a id="l00742" name="l00742"></a><span class="lineno">  742</span> </div>
+<div class="line"><a id="l00743" name="l00743"></a><span class="lineno">  743</span><span class="comment">/* LU_decomposition.c */</span></div>
+<div class="line"><a id="l00744" name="l00744"></a><span class="lineno">  744</span></div>
+<div class="line"><a id="l00759" name="l00759"></a><span class="lineno">  759</span> </div>
+<div class="line"><a id="l00760" name="l00760"></a><span class="lineno">  760</span><a class="code hl_struct" href="structLU.html">LU</a> *<a class="code hl_function" href="LinearAlgebraBasics_8h.html#acf5298e7555b47573be8d1fe056ef476">create_LU</a>(<span class="keywordtype">double</span> *A, <span class="keywordtype">int</span> rows, <span class="keywordtype">int</span> columns);</div>
+<div class="line"><a id="l00761" name="l00761"></a><span class="lineno">  761</span></div>
+<div class="line"><a id="l00784" name="l00784"></a><span class="lineno">  784</span> </div>
+<div class="line"><a id="l00785" name="l00785"></a><span class="lineno">  785</span><a class="code hl_struct" href="structLU.html">LU</a> *<a class="code hl_function" href="LinearAlgebraBasics_8h.html#a1f6ed70ab3ea41666ce5119c1c7fc888">LU_decomposition</a>(<span class="keywordtype">double</span> *A, <span class="keywordtype">int</span> rows, <span class="keywordtype">int</span> columns);</div>
+<div class="line"><a id="l00786" name="l00786"></a><span class="lineno">  786</span></div>
+<div class="line"><a id="l00801" name="l00801"></a><span class="lineno">  801</span> </div>
+<div class="line"><a id="l00802" name="l00802"></a><span class="lineno">  802</span><a class="code hl_struct" href="structLU.html">LU</a> *<a class="code hl_function" href="LinearAlgebraBasics_8h.html#a4ed399d64cf97cc003108c6e4fca58db">LU_decomposition_parallel</a>(<span class="keywordtype">double</span> *A, <span class="keywordtype">int</span> rows, <span class="keywordtype">int</span> columns);</div>
+<div class="line"><a id="l00803" name="l00803"></a><span class="lineno">  803</span></div>
+<div class="line"><a id="l00812" name="l00812"></a><span class="lineno">  812</span> </div>
+<div class="line"><a id="l00813" name="l00813"></a><span class="lineno">  813</span><span class="keywordtype">void</span> <a class="code hl_function" href="LinearAlgebraBasics_8h.html#a4578cd04c124fd535888b31da4b4fb30">LU_free</a>(<a class="code hl_struct" href="structLU.html">LU</a> *<a class="code hl_function" href="LinearAlgebraBasics_8h.html#a1f6ed70ab3ea41666ce5119c1c7fc888">LU_decomposition</a>);</div>
+<div class="line"><a id="l00814" name="l00814"></a><span class="lineno">  814</span> </div>
+<div class="line"><a id="l00815" name="l00815"></a><span class="lineno">  815</span><span class="comment">/* QR_decomposition.c */</span></div>
+<div class="line"><a id="l00816" name="l00816"></a><span class="lineno">  816</span></div>
+<div class="line"><a id="l00831" name="l00831"></a><span class="lineno">  831</span> </div>
+<div class="line"><a id="l00832" name="l00832"></a><span class="lineno">  832</span><a class="code hl_struct" href="structQR.html">QR</a> *<a class="code hl_function" href="LinearAlgebraBasics_8h.html#ac39bbe14b32561a2a25097701fbe67f8">create_QR</a>(<span class="keywordtype">double</span> *A, <span class="keywordtype">int</span> rows, <span class="keywordtype">int</span> columns);</div>
+<div class="line"><a id="l00833" name="l00833"></a><span class="lineno">  833</span></div>
+<div class="line"><a id="l00854" name="l00854"></a><span class="lineno">  854</span> </div>
+<div class="line"><a id="l00855" name="l00855"></a><span class="lineno">  855</span><a class="code hl_struct" href="structQR.html">QR</a> *<a class="code hl_function" href="LinearAlgebraBasics_8h.html#a6754f4559d8bec5abef16e288288af6b">QR_decomposition</a>(<span class="keywordtype">double</span> *A, <span class="keywordtype">int</span> rows, <span class="keywordtype">int</span> columns);</div>
+<div class="line"><a id="l00856" name="l00856"></a><span class="lineno">  856</span></div>
+<div class="line"><a id="l00873" name="l00873"></a><span class="lineno">  873</span> </div>
+<div class="line"><a id="l00874" name="l00874"></a><span class="lineno">  874</span><a class="code hl_struct" href="structQR.html">QR</a> *<a class="code hl_function" href="LinearAlgebraBasics_8h.html#aa92f22e6f2eccdd68c7cee48c192002b">QR_decomposition_parallel</a>(<span class="keywordtype">double</span> *A, <span class="keywordtype">int</span> rows, <span class="keywordtype">int</span> columns);</div>
+<div class="line"><a id="l00875" name="l00875"></a><span class="lineno">  875</span></div>
+<div class="line"><a id="l00884" name="l00884"></a><span class="lineno">  884</span> </div>
+<div class="line"><a id="l00885" name="l00885"></a><span class="lineno">  885</span><span class="keywordtype">void</span> <a class="code hl_function" href="LinearAlgebraBasics_8h.html#ae266b1eaa592ab695cd19e7ef485ec46">QR_free</a>(<a class="code hl_struct" href="structQR.html">QR</a> *<a class="code hl_function" href="LinearAlgebraBasics_8h.html#a6754f4559d8bec5abef16e288288af6b">QR_decomposition</a>);</div>
+<div class="line"><a id="l00886" name="l00886"></a><span class="lineno">  886</span> </div>
+<div class="line"><a id="l00887" name="l00887"></a><span class="lineno">  887</span><span class="preprocessor">#endif </span><span class="comment">/* LINEAR_ALGEBRA_BASICS_H */</span><span class="preprocessor"></span></div>
 <div class="ttc" id="aCholesky__decomposition_8c_html_a036998e6f2bd5686fce1d60ea9ff42c5"><div class="ttname"><a href="Cholesky__decomposition_8c.html#a036998e6f2bd5686fce1d60ea9ff42c5">Cholesky_free</a></div><div class="ttdeci">void Cholesky_free(Cholesky *Cholesky_decomposition)</div><div class="ttdoc">Frees all memory associated with a Cholesky decomposition structure.</div><div class="ttdef"><b>Definition</b> <a href="Cholesky__decomposition_8c_source.html#l00157">Cholesky_decomposition.c:157</a></div></div>
 <div class="ttc" id="aCholesky__decomposition_8c_html_a350d06a55ab3d0dc99bb0ef6486dad4b"><div class="ttname"><a href="Cholesky__decomposition_8c.html#a350d06a55ab3d0dc99bb0ef6486dad4b">Cholesky_decomposition</a></div><div class="ttdeci">Cholesky * Cholesky_decomposition(double *A, int size)</div><div class="ttdoc">Performs Cholesky decomposition on a symmetric positive-definite matrix.</div><div class="ttdef"><b>Definition</b> <a href="Cholesky__decomposition_8c_source.html#l00071">Cholesky_decomposition.c:71</a></div></div>
 <div class="ttc" id="aCholesky__decomposition_8c_html_ac8d0dbf19dd187878637e336f87fc5c4"><div class="ttname"><a href="Cholesky__decomposition_8c.html#ac8d0dbf19dd187878637e336f87fc5c4">create_Cholesky</a></div><div class="ttdeci">Cholesky * create_Cholesky(double *A, int size)</div><div class="ttdoc">Allocates and initializes a Cholesky decomposition structure.</div><div class="ttdef"><b>Definition</b> <a href="Cholesky__decomposition_8c_source.html#l00018">Cholesky_decomposition.c:18</a></div></div>
@@ -360,32 +362,32 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('LinearAlgebraB
 <div class="ttc" id="aLinearAlgebraBasics_8h_html_af58754ea4dd0244686944ac88defac7f"><div class="ttname"><a href="LinearAlgebraBasics_8h.html#af58754ea4dd0244686944ac88defac7f">matrix_inverse</a></div><div class="ttdeci">double * matrix_inverse(double *A, int d)</div><div class="ttdoc">Computes the inverse of a square matrix A using LU decomposition.</div><div class="ttdef"><b>Definition</b> <a href="matrix__operations_8c_source.html#l00791">matrix_operations.c:791</a></div></div>
 <div class="ttc" id="agenerate__matrix_8c_html_a49d0df43249b94d1bbf8becb47fe655b"><div class="ttname"><a href="generate__matrix_8c.html#a49d0df43249b94d1bbf8becb47fe655b">generate_matrix_double</a></div><div class="ttdeci">double * generate_matrix_double(int rows, int columns)</div><div class="ttdoc">Generates a matrix with random double values in [0, 100).</div><div class="ttdef"><b>Definition</b> <a href="generate__matrix_8c_source.html#l00052">generate_matrix.c:52</a></div></div>
 <div class="ttc" id="agenerate__matrix_8c_html_a83f8e5e3bd6682c07fa62217cf56f35c"><div class="ttname"><a href="generate__matrix_8c.html#a83f8e5e3bd6682c07fa62217cf56f35c">generate_identity_matrix</a></div><div class="ttdeci">double * generate_identity_matrix(int dimension)</div><div class="ttdoc">Generates an identity matrix of given dimension.</div><div class="ttdef"><b>Definition</b> <a href="generate__matrix_8c_source.html#l00093">generate_matrix.c:93</a></div></div>
-<div class="ttc" id="astructCholesky_html"><div class="ttname"><a href="structCholesky.html">Cholesky</a></div><div class="ttdoc">Represents the Cholesky decomposition of a matrix.</div><div class="ttdef"><b>Definition</b> <a href="#l00135">LinearAlgebraBasics.h:135</a></div></div>
-<div class="ttc" id="astructCholesky_html_a3ac58d3c22df830c76e939b8ea452b8d"><div class="ttname"><a href="structCholesky.html#a3ac58d3c22df830c76e939b8ea452b8d">Cholesky::A</a></div><div class="ttdeci">double * A</div><div class="ttdef"><b>Definition</b> <a href="#l00139">LinearAlgebraBasics.h:139</a></div></div>
-<div class="ttc" id="astructCholesky_html_a5cf16c697483e9ea855c41d19dc58496"><div class="ttname"><a href="structCholesky.html#a5cf16c697483e9ea855c41d19dc58496">Cholesky::size</a></div><div class="ttdeci">int size</div><div class="ttdef"><b>Definition</b> <a href="#l00137">LinearAlgebraBasics.h:137</a></div></div>
-<div class="ttc" id="astructCholesky_html_ad92150fd8517cedab474b8d3861ab48a"><div class="ttname"><a href="structCholesky.html#ad92150fd8517cedab474b8d3861ab48a">Cholesky::L_t</a></div><div class="ttdeci">double * L_t</div><div class="ttdef"><b>Definition</b> <a href="#l00141">LinearAlgebraBasics.h:141</a></div></div>
-<div class="ttc" id="astructCholesky_html_aff66d99e9e99b1dbca3935458c8341b7"><div class="ttname"><a href="structCholesky.html#aff66d99e9e99b1dbca3935458c8341b7">Cholesky::L</a></div><div class="ttdeci">double * L</div><div class="ttdef"><b>Definition</b> <a href="#l00140">LinearAlgebraBasics.h:140</a></div></div>
-<div class="ttc" id="astructLDLT_html"><div class="ttname"><a href="structLDLT.html">LDLT</a></div><div class="ttdoc">Represents the LDLT decomposition with Bunch-Kaufman pivoting of a symmetric square matrix: P * A * P...</div><div class="ttdef"><b>Definition</b> <a href="#l00173">LinearAlgebraBasics.h:173</a></div></div>
-<div class="ttc" id="astructLDLT_html_a0ed688c6562ea5adadcb43b9f03a6eae"><div class="ttname"><a href="structLDLT.html#a0ed688c6562ea5adadcb43b9f03a6eae">LDLT::L</a></div><div class="ttdeci">double * L</div><div class="ttdef"><b>Definition</b> <a href="#l00178">LinearAlgebraBasics.h:178</a></div></div>
-<div class="ttc" id="astructLDLT_html_a32c52aa87ce494c055d7757ed0a0334d"><div class="ttname"><a href="structLDLT.html#a32c52aa87ce494c055d7757ed0a0334d">LDLT::A</a></div><div class="ttdeci">double * A</div><div class="ttdef"><b>Definition</b> <a href="#l00177">LinearAlgebraBasics.h:177</a></div></div>
-<div class="ttc" id="astructLDLT_html_a53aa38236cdc15fdc8871e489b6a74ee"><div class="ttname"><a href="structLDLT.html#a53aa38236cdc15fdc8871e489b6a74ee">LDLT::D</a></div><div class="ttdeci">double * D</div><div class="ttdef"><b>Definition</b> <a href="#l00179">LinearAlgebraBasics.h:179</a></div></div>
-<div class="ttc" id="astructLDLT_html_a568193135fdc089c3513e8623b7b78a4"><div class="ttname"><a href="structLDLT.html#a568193135fdc089c3513e8623b7b78a4">LDLT::L_t</a></div><div class="ttdeci">double * L_t</div><div class="ttdef"><b>Definition</b> <a href="#l00180">LinearAlgebraBasics.h:180</a></div></div>
-<div class="ttc" id="astructLDLT_html_a770d8ded43a1da667102dd7a388876ea"><div class="ttname"><a href="structLDLT.html#a770d8ded43a1da667102dd7a388876ea">LDLT::size</a></div><div class="ttdeci">int size</div><div class="ttdef"><b>Definition</b> <a href="#l00175">LinearAlgebraBasics.h:175</a></div></div>
-<div class="ttc" id="astructLDLT_html_a944af8047e6dbaa8f5ab72593fbea027"><div class="ttname"><a href="structLDLT.html#a944af8047e6dbaa8f5ab72593fbea027">LDLT::P</a></div><div class="ttdeci">int * P</div><div class="ttdef"><b>Definition</b> <a href="#l00181">LinearAlgebraBasics.h:181</a></div></div>
-<div class="ttc" id="astructLU_html"><div class="ttname"><a href="structLU.html">LU</a></div><div class="ttdoc">Represents the LU decomposition with partial pivoting of a matrix: P * A = L * U.</div><div class="ttdef"><b>Definition</b> <a href="#l00073">LinearAlgebraBasics.h:73</a></div></div>
-<div class="ttc" id="astructLU_html_a6241712205c2d90b43221a2f0d268d43"><div class="ttname"><a href="structLU.html#a6241712205c2d90b43221a2f0d268d43">LU::sign</a></div><div class="ttdeci">int sign</div><div class="ttdef"><b>Definition</b> <a href="#l00081">LinearAlgebraBasics.h:81</a></div></div>
-<div class="ttc" id="astructLU_html_a76f96ea23ee32ce142502116de25dd0b"><div class="ttname"><a href="structLU.html#a76f96ea23ee32ce142502116de25dd0b">LU::A</a></div><div class="ttdeci">double * A</div><div class="ttdef"><b>Definition</b> <a href="#l00077">LinearAlgebraBasics.h:77</a></div></div>
-<div class="ttc" id="astructLU_html_a9b9f8070fedacd7c80f3c91eaff473ed"><div class="ttname"><a href="structLU.html#a9b9f8070fedacd7c80f3c91eaff473ed">LU::columns</a></div><div class="ttdeci">int columns</div><div class="ttdef"><b>Definition</b> <a href="#l00075">LinearAlgebraBasics.h:75</a></div></div>
-<div class="ttc" id="astructLU_html_aa473c05632b50ea44d007900c18a266a"><div class="ttname"><a href="structLU.html#aa473c05632b50ea44d007900c18a266a">LU::P</a></div><div class="ttdeci">int * P</div><div class="ttdef"><b>Definition</b> <a href="#l00080">LinearAlgebraBasics.h:80</a></div></div>
-<div class="ttc" id="astructLU_html_ac8d2009f85e2aee2a595864bc5a2bf82"><div class="ttname"><a href="structLU.html#ac8d2009f85e2aee2a595864bc5a2bf82">LU::U</a></div><div class="ttdeci">double * U</div><div class="ttdef"><b>Definition</b> <a href="#l00079">LinearAlgebraBasics.h:79</a></div></div>
-<div class="ttc" id="astructLU_html_ad1b87bc6e8e06cb4c0ab4716372cff00"><div class="ttname"><a href="structLU.html#ad1b87bc6e8e06cb4c0ab4716372cff00">LU::L</a></div><div class="ttdeci">double * L</div><div class="ttdef"><b>Definition</b> <a href="#l00078">LinearAlgebraBasics.h:78</a></div></div>
-<div class="ttc" id="astructLU_html_af6128e9fb0fbbb732d4f6c7465a1b150"><div class="ttname"><a href="structLU.html#af6128e9fb0fbbb732d4f6c7465a1b150">LU::rows</a></div><div class="ttdeci">int rows</div><div class="ttdef"><b>Definition</b> <a href="#l00075">LinearAlgebraBasics.h:75</a></div></div>
-<div class="ttc" id="astructQR_html"><div class="ttname"><a href="structQR.html">QR</a></div><div class="ttdoc">Represents the (thin) QR decomposition of a matrix: A = Q * R.</div><div class="ttdef"><b>Definition</b> <a href="#l00106">LinearAlgebraBasics.h:106</a></div></div>
-<div class="ttc" id="astructQR_html_a6b126d73bb5992dbaff12077b743cef0"><div class="ttname"><a href="structQR.html#a6b126d73bb5992dbaff12077b743cef0">QR::Q</a></div><div class="ttdeci">double * Q</div><div class="ttdef"><b>Definition</b> <a href="#l00111">LinearAlgebraBasics.h:111</a></div></div>
-<div class="ttc" id="astructQR_html_a799246360ab329021c325148e3f049cc"><div class="ttname"><a href="structQR.html#a799246360ab329021c325148e3f049cc">QR::R</a></div><div class="ttdeci">double * R</div><div class="ttdef"><b>Definition</b> <a href="#l00112">LinearAlgebraBasics.h:112</a></div></div>
-<div class="ttc" id="astructQR_html_ae216e9e9e3b93dcf9b28662cae7670e8"><div class="ttname"><a href="structQR.html#ae216e9e9e3b93dcf9b28662cae7670e8">QR::rows</a></div><div class="ttdeci">int rows</div><div class="ttdef"><b>Definition</b> <a href="#l00108">LinearAlgebraBasics.h:108</a></div></div>
-<div class="ttc" id="astructQR_html_aef0776f462feff137b1df51d9a2a3f84"><div class="ttname"><a href="structQR.html#aef0776f462feff137b1df51d9a2a3f84">QR::A</a></div><div class="ttdeci">double * A</div><div class="ttdef"><b>Definition</b> <a href="#l00110">LinearAlgebraBasics.h:110</a></div></div>
-<div class="ttc" id="astructQR_html_aff637fa6b2594e52fcd731aef14f5df3"><div class="ttname"><a href="structQR.html#aff637fa6b2594e52fcd731aef14f5df3">QR::columns</a></div><div class="ttdeci">int columns</div><div class="ttdef"><b>Definition</b> <a href="#l00108">LinearAlgebraBasics.h:108</a></div></div>
+<div class="ttc" id="astructCholesky_html"><div class="ttname"><a href="structCholesky.html">Cholesky</a></div><div class="ttdoc">Represents the Cholesky decomposition of a matrix.</div><div class="ttdef"><b>Definition</b> <a href="#l00150">LinearAlgebraBasics.h:150</a></div></div>
+<div class="ttc" id="astructCholesky_html_a3ac58d3c22df830c76e939b8ea452b8d"><div class="ttname"><a href="structCholesky.html#a3ac58d3c22df830c76e939b8ea452b8d">Cholesky::A</a></div><div class="ttdeci">double * A</div><div class="ttdef"><b>Definition</b> <a href="#l00154">LinearAlgebraBasics.h:154</a></div></div>
+<div class="ttc" id="astructCholesky_html_a5cf16c697483e9ea855c41d19dc58496"><div class="ttname"><a href="structCholesky.html#a5cf16c697483e9ea855c41d19dc58496">Cholesky::size</a></div><div class="ttdeci">int size</div><div class="ttdef"><b>Definition</b> <a href="#l00152">LinearAlgebraBasics.h:152</a></div></div>
+<div class="ttc" id="astructCholesky_html_ad92150fd8517cedab474b8d3861ab48a"><div class="ttname"><a href="structCholesky.html#ad92150fd8517cedab474b8d3861ab48a">Cholesky::L_t</a></div><div class="ttdeci">double * L_t</div><div class="ttdef"><b>Definition</b> <a href="#l00156">LinearAlgebraBasics.h:156</a></div></div>
+<div class="ttc" id="astructCholesky_html_aff66d99e9e99b1dbca3935458c8341b7"><div class="ttname"><a href="structCholesky.html#aff66d99e9e99b1dbca3935458c8341b7">Cholesky::L</a></div><div class="ttdeci">double * L</div><div class="ttdef"><b>Definition</b> <a href="#l00155">LinearAlgebraBasics.h:155</a></div></div>
+<div class="ttc" id="astructLDLT_html"><div class="ttname"><a href="structLDLT.html">LDLT</a></div><div class="ttdoc">Represents the LDLT decomposition with Bunch-Kaufman pivoting of a symmetric square matrix: P * A * P...</div><div class="ttdef"><b>Definition</b> <a href="#l00188">LinearAlgebraBasics.h:188</a></div></div>
+<div class="ttc" id="astructLDLT_html_a0ed688c6562ea5adadcb43b9f03a6eae"><div class="ttname"><a href="structLDLT.html#a0ed688c6562ea5adadcb43b9f03a6eae">LDLT::L</a></div><div class="ttdeci">double * L</div><div class="ttdef"><b>Definition</b> <a href="#l00193">LinearAlgebraBasics.h:193</a></div></div>
+<div class="ttc" id="astructLDLT_html_a32c52aa87ce494c055d7757ed0a0334d"><div class="ttname"><a href="structLDLT.html#a32c52aa87ce494c055d7757ed0a0334d">LDLT::A</a></div><div class="ttdeci">double * A</div><div class="ttdef"><b>Definition</b> <a href="#l00192">LinearAlgebraBasics.h:192</a></div></div>
+<div class="ttc" id="astructLDLT_html_a53aa38236cdc15fdc8871e489b6a74ee"><div class="ttname"><a href="structLDLT.html#a53aa38236cdc15fdc8871e489b6a74ee">LDLT::D</a></div><div class="ttdeci">double * D</div><div class="ttdef"><b>Definition</b> <a href="#l00194">LinearAlgebraBasics.h:194</a></div></div>
+<div class="ttc" id="astructLDLT_html_a568193135fdc089c3513e8623b7b78a4"><div class="ttname"><a href="structLDLT.html#a568193135fdc089c3513e8623b7b78a4">LDLT::L_t</a></div><div class="ttdeci">double * L_t</div><div class="ttdef"><b>Definition</b> <a href="#l00195">LinearAlgebraBasics.h:195</a></div></div>
+<div class="ttc" id="astructLDLT_html_a770d8ded43a1da667102dd7a388876ea"><div class="ttname"><a href="structLDLT.html#a770d8ded43a1da667102dd7a388876ea">LDLT::size</a></div><div class="ttdeci">int size</div><div class="ttdef"><b>Definition</b> <a href="#l00190">LinearAlgebraBasics.h:190</a></div></div>
+<div class="ttc" id="astructLDLT_html_a944af8047e6dbaa8f5ab72593fbea027"><div class="ttname"><a href="structLDLT.html#a944af8047e6dbaa8f5ab72593fbea027">LDLT::P</a></div><div class="ttdeci">int * P</div><div class="ttdef"><b>Definition</b> <a href="#l00196">LinearAlgebraBasics.h:196</a></div></div>
+<div class="ttc" id="astructLU_html"><div class="ttname"><a href="structLU.html">LU</a></div><div class="ttdoc">Represents the LU decomposition with partial pivoting of a matrix: P * A = L * U.</div><div class="ttdef"><b>Definition</b> <a href="#l00088">LinearAlgebraBasics.h:88</a></div></div>
+<div class="ttc" id="astructLU_html_a6241712205c2d90b43221a2f0d268d43"><div class="ttname"><a href="structLU.html#a6241712205c2d90b43221a2f0d268d43">LU::sign</a></div><div class="ttdeci">int sign</div><div class="ttdef"><b>Definition</b> <a href="#l00096">LinearAlgebraBasics.h:96</a></div></div>
+<div class="ttc" id="astructLU_html_a76f96ea23ee32ce142502116de25dd0b"><div class="ttname"><a href="structLU.html#a76f96ea23ee32ce142502116de25dd0b">LU::A</a></div><div class="ttdeci">double * A</div><div class="ttdef"><b>Definition</b> <a href="#l00092">LinearAlgebraBasics.h:92</a></div></div>
+<div class="ttc" id="astructLU_html_a9b9f8070fedacd7c80f3c91eaff473ed"><div class="ttname"><a href="structLU.html#a9b9f8070fedacd7c80f3c91eaff473ed">LU::columns</a></div><div class="ttdeci">int columns</div><div class="ttdef"><b>Definition</b> <a href="#l00090">LinearAlgebraBasics.h:90</a></div></div>
+<div class="ttc" id="astructLU_html_aa473c05632b50ea44d007900c18a266a"><div class="ttname"><a href="structLU.html#aa473c05632b50ea44d007900c18a266a">LU::P</a></div><div class="ttdeci">int * P</div><div class="ttdef"><b>Definition</b> <a href="#l00095">LinearAlgebraBasics.h:95</a></div></div>
+<div class="ttc" id="astructLU_html_ac8d2009f85e2aee2a595864bc5a2bf82"><div class="ttname"><a href="structLU.html#ac8d2009f85e2aee2a595864bc5a2bf82">LU::U</a></div><div class="ttdeci">double * U</div><div class="ttdef"><b>Definition</b> <a href="#l00094">LinearAlgebraBasics.h:94</a></div></div>
+<div class="ttc" id="astructLU_html_ad1b87bc6e8e06cb4c0ab4716372cff00"><div class="ttname"><a href="structLU.html#ad1b87bc6e8e06cb4c0ab4716372cff00">LU::L</a></div><div class="ttdeci">double * L</div><div class="ttdef"><b>Definition</b> <a href="#l00093">LinearAlgebraBasics.h:93</a></div></div>
+<div class="ttc" id="astructLU_html_af6128e9fb0fbbb732d4f6c7465a1b150"><div class="ttname"><a href="structLU.html#af6128e9fb0fbbb732d4f6c7465a1b150">LU::rows</a></div><div class="ttdeci">int rows</div><div class="ttdef"><b>Definition</b> <a href="#l00090">LinearAlgebraBasics.h:90</a></div></div>
+<div class="ttc" id="astructQR_html"><div class="ttname"><a href="structQR.html">QR</a></div><div class="ttdoc">Represents the (thin) QR decomposition of a matrix: A = Q * R.</div><div class="ttdef"><b>Definition</b> <a href="#l00121">LinearAlgebraBasics.h:121</a></div></div>
+<div class="ttc" id="astructQR_html_a6b126d73bb5992dbaff12077b743cef0"><div class="ttname"><a href="structQR.html#a6b126d73bb5992dbaff12077b743cef0">QR::Q</a></div><div class="ttdeci">double * Q</div><div class="ttdef"><b>Definition</b> <a href="#l00126">LinearAlgebraBasics.h:126</a></div></div>
+<div class="ttc" id="astructQR_html_a799246360ab329021c325148e3f049cc"><div class="ttname"><a href="structQR.html#a799246360ab329021c325148e3f049cc">QR::R</a></div><div class="ttdeci">double * R</div><div class="ttdef"><b>Definition</b> <a href="#l00127">LinearAlgebraBasics.h:127</a></div></div>
+<div class="ttc" id="astructQR_html_ae216e9e9e3b93dcf9b28662cae7670e8"><div class="ttname"><a href="structQR.html#ae216e9e9e3b93dcf9b28662cae7670e8">QR::rows</a></div><div class="ttdeci">int rows</div><div class="ttdef"><b>Definition</b> <a href="#l00123">LinearAlgebraBasics.h:123</a></div></div>
+<div class="ttc" id="astructQR_html_aef0776f462feff137b1df51d9a2a3f84"><div class="ttname"><a href="structQR.html#aef0776f462feff137b1df51d9a2a3f84">QR::A</a></div><div class="ttdeci">double * A</div><div class="ttdef"><b>Definition</b> <a href="#l00125">LinearAlgebraBasics.h:125</a></div></div>
+<div class="ttc" id="astructQR_html_aff637fa6b2594e52fcd731aef14f5df3"><div class="ttname"><a href="structQR.html#aff637fa6b2594e52fcd731aef14f5df3">QR::columns</a></div><div class="ttdeci">int columns</div><div class="ttdef"><b>Definition</b> <a href="#l00123">LinearAlgebraBasics.h:123</a></div></div>
 </div><!-- fragment --></div><!-- contents -->
 </div><!-- doc-content -->
 </div><!-- container -->
