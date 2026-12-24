@@ -31,9 +31,13 @@ ok   - matrix_rank
 ok   - matrix_condition_number
 ##################################### DECOMPOSITIONS #####################################
 ok   - LU
+ok   - LU_solve
 ok   - QR
+ok   - QR_solve
 ok   - Cholesky
+ok   - Cholesky_solve
 ok   - LDLT
+ok   - LDLT_solve
 ok   - SVD
 ok   - SymmetricEigen
 0 check(s) failed.

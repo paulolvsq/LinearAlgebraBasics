@@ -21,6 +21,7 @@ TESTS := TEST_generate_matrix \
          TEST_SVD \
          TEST_SVD_applications \
          TEST_symmetric_eigen \
+         TEST_solve \
          TEST_const_inputs \
          TEST_large_matrix \
          TEST_error_handling \

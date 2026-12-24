@@ -399,27 +399,116 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('LDLT__decompos
 <div class="line"><a id="l00323" name="l00323"></a><span class="lineno">  323</span>}</div>
 </div>
 <div class="line"><a id="l00324" name="l00324"></a><span class="lineno">  324</span></div>
-<div class="line"><a id="l00333" name="l00333"></a><span class="lineno">  333</span> </div>
-<div class="foldopen" id="foldopen00334" data-start="{" data-end="}">
-<div class="line"><a id="l00334" name="l00334"></a><span class="lineno"><a class="line" href="LDLT__decomposition_8c.html#ac304bb97638d7c08f8b3312770890754">  334</a></span><span class="keywordtype">void</span> <a class="code hl_function" href="LDLT__decomposition_8c.html#ac304bb97638d7c08f8b3312770890754">LDLT_free</a>(<a class="code hl_struct" href="structLDLT.html">LDLT</a> *<a class="code hl_function" href="LDLT__decomposition_8c.html#a5c5614c925d49edabfb611b3eafb2ed9">LDLT_decomposition</a>) {</div>
-<div class="line"><a id="l00335" name="l00335"></a><span class="lineno">  335</span> </div>
-<div class="line"><a id="l00336" name="l00336"></a><span class="lineno">  336</span>    <span class="keywordflow">if</span> (!<a class="code hl_function" href="LDLT__decomposition_8c.html#a5c5614c925d49edabfb611b3eafb2ed9">LDLT_decomposition</a>) <span class="keywordflow">return</span>;</div>
-<div class="line"><a id="l00337" name="l00337"></a><span class="lineno">  337</span> </div>
-<div class="line"><a id="l00338" name="l00338"></a><span class="lineno">  338</span>    free(<a class="code hl_function" href="LDLT__decomposition_8c.html#a5c5614c925d49edabfb611b3eafb2ed9">LDLT_decomposition</a>-&gt;<a class="code hl_variable" href="structLDLT.html#a32c52aa87ce494c055d7757ed0a0334d">A</a>);</div>
-<div class="line"><a id="l00339" name="l00339"></a><span class="lineno">  339</span>    free(<a class="code hl_function" href="LDLT__decomposition_8c.html#a5c5614c925d49edabfb611b3eafb2ed9">LDLT_decomposition</a>-&gt;<a class="code hl_variable" href="structLDLT.html#a0ed688c6562ea5adadcb43b9f03a6eae">L</a>);</div>
-<div class="line"><a id="l00340" name="l00340"></a><span class="lineno">  340</span>    free(<a class="code hl_function" href="LDLT__decomposition_8c.html#a5c5614c925d49edabfb611b3eafb2ed9">LDLT_decomposition</a>-&gt;<a class="code hl_variable" href="structLDLT.html#a568193135fdc089c3513e8623b7b78a4">L_t</a>);</div>
-<div class="line"><a id="l00341" name="l00341"></a><span class="lineno">  341</span>    free(<a class="code hl_function" href="LDLT__decomposition_8c.html#a5c5614c925d49edabfb611b3eafb2ed9">LDLT_decomposition</a>-&gt;<a class="code hl_variable" href="structLDLT.html#a53aa38236cdc15fdc8871e489b6a74ee">D</a>);</div>
-<div class="line"><a id="l00342" name="l00342"></a><span class="lineno">  342</span>    free(<a class="code hl_function" href="LDLT__decomposition_8c.html#a5c5614c925d49edabfb611b3eafb2ed9">LDLT_decomposition</a>-&gt;<a class="code hl_variable" href="structLDLT.html#a944af8047e6dbaa8f5ab72593fbea027">P</a>);</div>
-<div class="line"><a id="l00343" name="l00343"></a><span class="lineno">  343</span>    </div>
-<div class="line"><a id="l00344" name="l00344"></a><span class="lineno">  344</span>    free(<a class="code hl_function" href="LDLT__decomposition_8c.html#a5c5614c925d49edabfb611b3eafb2ed9">LDLT_decomposition</a>);</div>
 <div class="line"><a id="l00345" name="l00345"></a><span class="lineno">  345</span> </div>
-<div class="line"><a id="l00346" name="l00346"></a><span class="lineno">  346</span>}</div>
-</div>
+<div class="foldopen" id="foldopen00346" data-start="{" data-end="}">
+<div class="line"><a id="l00346" name="l00346"></a><span class="lineno"><a class="line" href="LDLT__decomposition_8c.html#a4713cc101baa8a38aa233b640aa3c419">  346</a></span><span class="keywordtype">double</span> *<a class="code hl_function" href="LDLT__decomposition_8c.html#a4713cc101baa8a38aa233b640aa3c419">LDLT_solve</a>(<span class="keyword">const</span> <a class="code hl_struct" href="structLDLT.html">LDLT</a> *factors, <span class="keyword">const</span> <span class="keywordtype">double</span> *b) {</div>
 <div class="line"><a id="l00347" name="l00347"></a><span class="lineno">  347</span> </div>
+<div class="line"><a id="l00348" name="l00348"></a><span class="lineno">  348</span>    <span class="keywordflow">if</span> (!factors || !b) {</div>
+<div class="line"><a id="l00349" name="l00349"></a><span class="lineno">  349</span>        fprintf(stderr, <span class="stringliteral">&quot;Error: Null pointer detected in LDLT_solve.\n&quot;</span>);</div>
+<div class="line"><a id="l00350" name="l00350"></a><span class="lineno">  350</span>        <span class="keywordflow">return</span> NULL;</div>
+<div class="line"><a id="l00351" name="l00351"></a><span class="lineno">  351</span>    }</div>
+<div class="line"><a id="l00352" name="l00352"></a><span class="lineno">  352</span> </div>
+<div class="line"><a id="l00353" name="l00353"></a><span class="lineno">  353</span>    <span class="keywordflow">if</span> (!lab_finite_b(b, factors-&gt;<a class="code hl_variable" href="structLDLT.html#a770d8ded43a1da667102dd7a388876ea">size</a>, __func__))</div>
+<div class="line"><a id="l00354" name="l00354"></a><span class="lineno">  354</span>        <span class="keywordflow">return</span> NULL;</div>
+<div class="line"><a id="l00355" name="l00355"></a><span class="lineno">  355</span> </div>
+<div class="line"><a id="l00356" name="l00356"></a><span class="lineno">  356</span>    <span class="keywordtype">int</span> n = factors-&gt;<a class="code hl_variable" href="structLDLT.html#a770d8ded43a1da667102dd7a388876ea">size</a>;</div>
+<div class="line"><a id="l00357" name="l00357"></a><span class="lineno">  357</span>    <span class="keyword">const</span> <span class="keywordtype">double</span> *L = factors-&gt;<a class="code hl_variable" href="structLDLT.html#a0ed688c6562ea5adadcb43b9f03a6eae">L</a>, *D = factors-&gt;<a class="code hl_variable" href="structLDLT.html#a53aa38236cdc15fdc8871e489b6a74ee">D</a>;</div>
+<div class="line"><a id="l00358" name="l00358"></a><span class="lineno">  358</span>    <span class="keyword">const</span> <span class="keywordtype">int</span> *P = factors-&gt;<a class="code hl_variable" href="structLDLT.html#a944af8047e6dbaa8f5ab72593fbea027">P</a>;</div>
+<div class="line"><a id="l00359" name="l00359"></a><span class="lineno">  359</span>    <span class="keywordtype">double</span> *y = malloc(n * <span class="keyword">sizeof</span>(<span class="keywordtype">double</span>));             <span class="comment">/* holds P * b, z, w, then y */</span></div>
+<div class="line"><a id="l00360" name="l00360"></a><span class="lineno">  360</span>    <span class="keywordtype">double</span> *x = malloc(n * <span class="keyword">sizeof</span>(<span class="keywordtype">double</span>));</div>
+<div class="line"><a id="l00361" name="l00361"></a><span class="lineno">  361</span> </div>
+<div class="line"><a id="l00362" name="l00362"></a><span class="lineno">  362</span>    <span class="keywordflow">if</span> (!y || !x) {</div>
+<div class="line"><a id="l00363" name="l00363"></a><span class="lineno">  363</span>        fprintf(stderr, <span class="stringliteral">&quot;Error: Memory allocation failed in LDLT_solve.\n&quot;</span>);</div>
+<div class="line"><a id="l00364" name="l00364"></a><span class="lineno">  364</span>        free(y);</div>
+<div class="line"><a id="l00365" name="l00365"></a><span class="lineno">  365</span>        free(x);</div>
+<div class="line"><a id="l00366" name="l00366"></a><span class="lineno">  366</span>        <span class="keywordflow">return</span> NULL;</div>
+<div class="line"><a id="l00367" name="l00367"></a><span class="lineno">  367</span>    }</div>
+<div class="line"><a id="l00368" name="l00368"></a><span class="lineno">  368</span> </div>
+<div class="line"><a id="l00369" name="l00369"></a><span class="lineno">  369</span>    <span class="keywordflow">for</span> (<span class="keywordtype">int</span> i = 0; i &lt; n; i++)</div>
+<div class="line"><a id="l00370" name="l00370"></a><span class="lineno">  370</span>        y[i] = b[P[i]];</div>
+<div class="line"><a id="l00371" name="l00371"></a><span class="lineno">  371</span> </div>
+<div class="line"><a id="l00372" name="l00372"></a><span class="lineno">  372</span>    <span class="comment">/* L * z = P * b. L has ones on its diagonal, so there is no division, and nothing to</span></div>
+<div class="line"><a id="l00373" name="l00373"></a><span class="lineno">  373</span><span class="comment">       compare with a threshold as forward_substitution does: Bunch-Kaufman does not</span></div>
+<div class="line"><a id="l00374" name="l00374"></a><span class="lineno">  374</span><span class="comment">       bound the other entries of L. */</span></div>
+<div class="line"><a id="l00375" name="l00375"></a><span class="lineno">  375</span>    <span class="keywordflow">for</span> (<span class="keywordtype">int</span> i = 0; i &lt; n; i++)</div>
+<div class="line"><a id="l00376" name="l00376"></a><span class="lineno">  376</span>        <span class="keywordflow">for</span> (<span class="keywordtype">int</span> j = 0; j &lt; i; j++)</div>
+<div class="line"><a id="l00377" name="l00377"></a><span class="lineno">  377</span>            y[i] -= L[(<span class="keywordtype">size_t</span>)i * n + j] * y[j];</div>
+<div class="line"><a id="l00378" name="l00378"></a><span class="lineno">  378</span> </div>
+<div class="line"><a id="l00379" name="l00379"></a><span class="lineno">  379</span>    <span class="comment">/* D * w = z */</span></div>
+<div class="line"><a id="l00380" name="l00380"></a><span class="lineno">  380</span>    <span class="keywordflow">for</span> (<span class="keywordtype">int</span> k = 0; k &lt; n; k++) {</div>
+<div class="line"><a id="l00381" name="l00381"></a><span class="lineno">  381</span> </div>
+<div class="line"><a id="l00382" name="l00382"></a><span class="lineno">  382</span>        <span class="keywordtype">double</span> a = D[(size_t)k * n + k];</div>
+<div class="line"><a id="l00383" name="l00383"></a><span class="lineno">  383</span> </div>
+<div class="line"><a id="l00384" name="l00384"></a><span class="lineno">  384</span>        <span class="keywordflow">if</span> (k + 1 &lt; n &amp;&amp; D[(<span class="keywordtype">size_t</span>)(k + 1) * n + k] != 0.0) {</div>
+<div class="line"><a id="l00385" name="l00385"></a><span class="lineno">  385</span> </div>
+<div class="line"><a id="l00386" name="l00386"></a><span class="lineno">  386</span>            <span class="comment">/* 2 x 2 block [[a, b], [b, c]]. Both equations are divided by b (never 0 here), so</span></div>
+<div class="line"><a id="l00387" name="l00387"></a><span class="lineno">  387</span><span class="comment">               that the determinant cannot overflow: [[a / b, 1], [1, c / b]] * w = z / b.</span></div>
+<div class="line"><a id="l00388" name="l00388"></a><span class="lineno">  388</span><span class="comment">               That determinant is never 0: it is between -1.42 and -0.58, because the</span></div>
+<div class="line"><a id="l00389" name="l00389"></a><span class="lineno">  389</span><span class="comment">               pivoting ensures |a * c| &lt; 0.42 b^2. */</span></div>
+<div class="line"><a id="l00390" name="l00390"></a><span class="lineno">  390</span>            <span class="keywordtype">double</span> off = D[(size_t)(k + 1) * n + k];</div>
+<div class="line"><a id="l00391" name="l00391"></a><span class="lineno">  391</span>            <span class="keywordtype">double</span> p = a / off, q = D[(size_t)(k + 1) * n + (k + 1)] / off;</div>
+<div class="line"><a id="l00392" name="l00392"></a><span class="lineno">  392</span>            <span class="keywordtype">double</span> z0 = y[k] / off, z1 = y[k + 1] / off;</div>
+<div class="line"><a id="l00393" name="l00393"></a><span class="lineno">  393</span>            <span class="keywordtype">double</span> det = p * q - 1.0;</div>
+<div class="line"><a id="l00394" name="l00394"></a><span class="lineno">  394</span>            y[k] = (q * z0 - z1) / det;</div>
+<div class="line"><a id="l00395" name="l00395"></a><span class="lineno">  395</span>            y[k + 1] = (p * z1 - z0) / det;</div>
+<div class="line"><a id="l00396" name="l00396"></a><span class="lineno">  396</span>            k++;</div>
+<div class="line"><a id="l00397" name="l00397"></a><span class="lineno">  397</span> </div>
+<div class="line"><a id="l00398" name="l00398"></a><span class="lineno">  398</span>        } <span class="keywordflow">else</span> <span class="keywordflow">if</span> (a == 0.0) {</div>
+<div class="line"><a id="l00399" name="l00399"></a><span class="lineno">  399</span> </div>
+<div class="line"><a id="l00400" name="l00400"></a><span class="lineno">  400</span>            <span class="comment">/* LDLT_decomposition sets negligible pivots to exactly 0. */</span></div>
+<div class="line"><a id="l00401" name="l00401"></a><span class="lineno">  401</span>            fprintf(stderr, <span class="stringliteral">&quot;Error: Singular matrix detected in LDLT_solve (zero block %d in D).\n&quot;</span>, k);</div>
+<div class="line"><a id="l00402" name="l00402"></a><span class="lineno">  402</span>            free(y);</div>
+<div class="line"><a id="l00403" name="l00403"></a><span class="lineno">  403</span>            free(x);</div>
+<div class="line"><a id="l00404" name="l00404"></a><span class="lineno">  404</span>            <span class="keywordflow">return</span> NULL;</div>
+<div class="line"><a id="l00405" name="l00405"></a><span class="lineno">  405</span> </div>
+<div class="line"><a id="l00406" name="l00406"></a><span class="lineno">  406</span>        } <span class="keywordflow">else</span> {</div>
+<div class="line"><a id="l00407" name="l00407"></a><span class="lineno">  407</span>            y[k] /= a;</div>
+<div class="line"><a id="l00408" name="l00408"></a><span class="lineno">  408</span>        }</div>
+<div class="line"><a id="l00409" name="l00409"></a><span class="lineno">  409</span> </div>
+<div class="line"><a id="l00410" name="l00410"></a><span class="lineno">  410</span>    }</div>
+<div class="line"><a id="l00411" name="l00411"></a><span class="lineno">  411</span> </div>
+<div class="line"><a id="l00412" name="l00412"></a><span class="lineno">  412</span>    <span class="comment">/* L^T * y = w */</span></div>
+<div class="line"><a id="l00413" name="l00413"></a><span class="lineno">  413</span>    <span class="keywordflow">for</span> (<span class="keywordtype">int</span> i = n - 1; i &gt;= 0; i--)</div>
+<div class="line"><a id="l00414" name="l00414"></a><span class="lineno">  414</span>        <span class="keywordflow">for</span> (<span class="keywordtype">int</span> j = i + 1; j &lt; n; j++)</div>
+<div class="line"><a id="l00415" name="l00415"></a><span class="lineno">  415</span>            y[i] -= factors-&gt;<a class="code hl_variable" href="structLDLT.html#a568193135fdc089c3513e8623b7b78a4">L_t</a>[(<span class="keywordtype">size_t</span>)i * n + j] * y[j];</div>
+<div class="line"><a id="l00416" name="l00416"></a><span class="lineno">  416</span> </div>
+<div class="line"><a id="l00417" name="l00417"></a><span class="lineno">  417</span>    <span class="keywordflow">for</span> (<span class="keywordtype">int</span> i = 0; i &lt; n; i++)</div>
+<div class="line"><a id="l00418" name="l00418"></a><span class="lineno">  418</span>        x[P[i]] = y[i];</div>
+<div class="line"><a id="l00419" name="l00419"></a><span class="lineno">  419</span> </div>
+<div class="line"><a id="l00420" name="l00420"></a><span class="lineno">  420</span>    free(y);</div>
+<div class="line"><a id="l00421" name="l00421"></a><span class="lineno">  421</span> </div>
+<div class="line"><a id="l00422" name="l00422"></a><span class="lineno">  422</span>    <span class="keywordflow">if</span> (!lab_no_overflow(x, n, __func__)) {</div>
+<div class="line"><a id="l00423" name="l00423"></a><span class="lineno">  423</span>        free(x);</div>
+<div class="line"><a id="l00424" name="l00424"></a><span class="lineno">  424</span>        <span class="keywordflow">return</span> NULL;</div>
+<div class="line"><a id="l00425" name="l00425"></a><span class="lineno">  425</span>    }</div>
+<div class="line"><a id="l00426" name="l00426"></a><span class="lineno">  426</span> </div>
+<div class="line"><a id="l00427" name="l00427"></a><span class="lineno">  427</span>    <span class="keywordflow">return</span> x;</div>
+<div class="line"><a id="l00428" name="l00428"></a><span class="lineno">  428</span> </div>
+<div class="line"><a id="l00429" name="l00429"></a><span class="lineno">  429</span>}</div>
+</div>
+<div class="line"><a id="l00430" name="l00430"></a><span class="lineno">  430</span></div>
+<div class="line"><a id="l00439" name="l00439"></a><span class="lineno">  439</span> </div>
+<div class="foldopen" id="foldopen00440" data-start="{" data-end="}">
+<div class="line"><a id="l00440" name="l00440"></a><span class="lineno"><a class="line" href="LDLT__decomposition_8c.html#ac304bb97638d7c08f8b3312770890754">  440</a></span><span class="keywordtype">void</span> <a class="code hl_function" href="LDLT__decomposition_8c.html#ac304bb97638d7c08f8b3312770890754">LDLT_free</a>(<a class="code hl_struct" href="structLDLT.html">LDLT</a> *<a class="code hl_function" href="LDLT__decomposition_8c.html#a5c5614c925d49edabfb611b3eafb2ed9">LDLT_decomposition</a>) {</div>
+<div class="line"><a id="l00441" name="l00441"></a><span class="lineno">  441</span> </div>
+<div class="line"><a id="l00442" name="l00442"></a><span class="lineno">  442</span>    <span class="keywordflow">if</span> (!<a class="code hl_function" href="LDLT__decomposition_8c.html#a5c5614c925d49edabfb611b3eafb2ed9">LDLT_decomposition</a>) <span class="keywordflow">return</span>;</div>
+<div class="line"><a id="l00443" name="l00443"></a><span class="lineno">  443</span> </div>
+<div class="line"><a id="l00444" name="l00444"></a><span class="lineno">  444</span>    free(<a class="code hl_function" href="LDLT__decomposition_8c.html#a5c5614c925d49edabfb611b3eafb2ed9">LDLT_decomposition</a>-&gt;<a class="code hl_variable" href="structLDLT.html#a32c52aa87ce494c055d7757ed0a0334d">A</a>);</div>
+<div class="line"><a id="l00445" name="l00445"></a><span class="lineno">  445</span>    free(<a class="code hl_function" href="LDLT__decomposition_8c.html#a5c5614c925d49edabfb611b3eafb2ed9">LDLT_decomposition</a>-&gt;<a class="code hl_variable" href="structLDLT.html#a0ed688c6562ea5adadcb43b9f03a6eae">L</a>);</div>
+<div class="line"><a id="l00446" name="l00446"></a><span class="lineno">  446</span>    free(<a class="code hl_function" href="LDLT__decomposition_8c.html#a5c5614c925d49edabfb611b3eafb2ed9">LDLT_decomposition</a>-&gt;<a class="code hl_variable" href="structLDLT.html#a568193135fdc089c3513e8623b7b78a4">L_t</a>);</div>
+<div class="line"><a id="l00447" name="l00447"></a><span class="lineno">  447</span>    free(<a class="code hl_function" href="LDLT__decomposition_8c.html#a5c5614c925d49edabfb611b3eafb2ed9">LDLT_decomposition</a>-&gt;<a class="code hl_variable" href="structLDLT.html#a53aa38236cdc15fdc8871e489b6a74ee">D</a>);</div>
+<div class="line"><a id="l00448" name="l00448"></a><span class="lineno">  448</span>    free(<a class="code hl_function" href="LDLT__decomposition_8c.html#a5c5614c925d49edabfb611b3eafb2ed9">LDLT_decomposition</a>-&gt;<a class="code hl_variable" href="structLDLT.html#a944af8047e6dbaa8f5ab72593fbea027">P</a>);</div>
+<div class="line"><a id="l00449" name="l00449"></a><span class="lineno">  449</span>    </div>
+<div class="line"><a id="l00450" name="l00450"></a><span class="lineno">  450</span>    free(<a class="code hl_function" href="LDLT__decomposition_8c.html#a5c5614c925d49edabfb611b3eafb2ed9">LDLT_decomposition</a>);</div>
+<div class="line"><a id="l00451" name="l00451"></a><span class="lineno">  451</span> </div>
+<div class="line"><a id="l00452" name="l00452"></a><span class="lineno">  452</span>}</div>
+</div>
+<div class="line"><a id="l00453" name="l00453"></a><span class="lineno">  453</span> </div>
 <div class="ttc" id="aLDLT__decomposition_8c_html_a04c3aa62bfbe920c4f85c3358db17fe0"><div class="ttname"><a href="LDLT__decomposition_8c.html#a04c3aa62bfbe920c4f85c3358db17fe0">BUNCH_KAUFMAN_ALPHA</a></div><div class="ttdeci">#define BUNCH_KAUFMAN_ALPHA</div><div class="ttdef"><b>Definition</b> <a href="#l00109">LDLT_decomposition.c:109</a></div></div>
 <div class="ttc" id="aLDLT__decomposition_8c_html_a441c52a5450b0f7823576710d3c3dd76"><div class="ttname"><a href="LDLT__decomposition_8c.html#a441c52a5450b0f7823576710d3c3dd76">create_LDLT</a></div><div class="ttdeci">LDLT * create_LDLT(const double *A, int size)</div><div class="ttdoc">Allocates and initializes an LDLT decomposition structure.</div><div class="ttdef"><b>Definition</b> <a href="#l00019">LDLT_decomposition.c:19</a></div></div>
+<div class="ttc" id="aLDLT__decomposition_8c_html_a4713cc101baa8a38aa233b640aa3c419"><div class="ttname"><a href="LDLT__decomposition_8c.html#a4713cc101baa8a38aa233b640aa3c419">LDLT_solve</a></div><div class="ttdeci">double * LDLT_solve(const LDLT *factors, const double *b)</div><div class="ttdoc">Solves A * x = b with an LDLT decomposition already computed: P * A * P^T = L * D * L^T.</div><div class="ttdef"><b>Definition</b> <a href="#l00346">LDLT_decomposition.c:346</a></div></div>
 <div class="ttc" id="aLDLT__decomposition_8c_html_a5c5614c925d49edabfb611b3eafb2ed9"><div class="ttname"><a href="LDLT__decomposition_8c.html#a5c5614c925d49edabfb611b3eafb2ed9">LDLT_decomposition</a></div><div class="ttdeci">LDLT * LDLT_decomposition(const double *A, int size)</div><div class="ttdoc">Performs LDLT decomposition with Bunch-Kaufman pivoting: P * A * Pᵀ = L * D * Lᵀ.</div><div class="ttdef"><b>Definition</b> <a href="#l00167">LDLT_decomposition.c:167</a></div></div>
-<div class="ttc" id="aLDLT__decomposition_8c_html_ac304bb97638d7c08f8b3312770890754"><div class="ttname"><a href="LDLT__decomposition_8c.html#ac304bb97638d7c08f8b3312770890754">LDLT_free</a></div><div class="ttdeci">void LDLT_free(LDLT *LDLT_decomposition)</div><div class="ttdoc">Frees all memory associated with an LDLT decomposition structure.</div><div class="ttdef"><b>Definition</b> <a href="#l00334">LDLT_decomposition.c:334</a></div></div>
+<div class="ttc" id="aLDLT__decomposition_8c_html_ac304bb97638d7c08f8b3312770890754"><div class="ttname"><a href="LDLT__decomposition_8c.html#ac304bb97638d7c08f8b3312770890754">LDLT_free</a></div><div class="ttdeci">void LDLT_free(LDLT *LDLT_decomposition)</div><div class="ttdoc">Frees all memory associated with an LDLT decomposition structure.</div><div class="ttdef"><b>Definition</b> <a href="#l00440">LDLT_decomposition.c:440</a></div></div>
 <div class="ttc" id="aLinearAlgebraBasics_8h_html_a5a6da53c54bd572f15635b4cc16bd73f"><div class="ttname"><a href="LinearAlgebraBasics_8h.html#a5a6da53c54bd572f15635b4cc16bd73f">LAB_EPSILON</a></div><div class="ttdeci">#define LAB_EPSILON</div><div class="ttdoc">Relative tolerance of every zero test in the library.</div><div class="ttdef"><b>Definition</b> <a href="LinearAlgebraBasics_8h_source.html#l00061">LinearAlgebraBasics.h:61</a></div></div>
 <div class="ttc" id="aLinearAlgebraBasics_8h_html_acc6430da5a596fac9baea6fe6651ad4f"><div class="ttname"><a href="LinearAlgebraBasics_8h.html#acc6430da5a596fac9baea6fe6651ad4f">LAB_NOT_EQUAL</a></div><div class="ttdeci">#define LAB_NOT_EQUAL(a, b, scale)</div><div class="ttdoc">Non-zero when a and b differ by more than LAB_EPSILON times scale, the largest absolute value of the ...</div><div class="ttdef"><b>Definition</b> <a href="LinearAlgebraBasics_8h_source.html#l00070">LinearAlgebraBasics.h:70</a></div></div>
 <div class="ttc" id="alab__internal_8h_html"><div class="ttname"><a href="lab__internal_8h.html">lab_internal.h</a></div></div>

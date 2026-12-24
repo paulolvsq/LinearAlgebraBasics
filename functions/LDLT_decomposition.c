@@ -323,6 +323,112 @@ LDLT *LDLT_decomposition(const double *A, int size) {
 }
 
 /**
+ * @brief Solves A * x = b with an LDLT decomposition already computed:
+ * P * A * P^T = L * D * L^T.
+ *
+ * The factors are not modified: decompose A once, then call this function for each b.
+ * It costs O(n^2) operations, against O(n^3) for the decomposition.
+ * A is symmetric, not necessarily positive definite.
+ *
+ * With y = P * x, A * x = b becomes L * D * L^T * y = P * b. So, in this order: solve
+ * L * z = P * b, then D * w = z (one or two unknowns at a time, since D is made of 1 x 1
+ * and 2 x 2 blocks), then L^T * y = w, and put the entries back in place: x[P[i]] = y[i].
+ *
+ * @param factors Pointer to a structure returned by LDLT_decomposition
+ *                (not by create_LDLT, which does not compute the factors).
+ * @param b Pointer to the right-hand side (size: size).
+ *
+ * @return Pointer to the solution x (size: size), to be freed by the caller, or NULL on
+ *         failure due to a null pointer, a NaN or infinite entry in b, a singular matrix
+ *         (a zero block in D), a result too large for a double, or memory allocation errors.
+ */
+
+double *LDLT_solve(const LDLT *factors, const double *b) {
+
+    if (!factors || !b) {
+        fprintf(stderr, "Error: Null pointer detected in LDLT_solve.\n");
+        return NULL;
+    }
+
+    if (!lab_finite_b(b, factors->size, __func__))
+        return NULL;
+
+    int n = factors->size;
+    const double *L = factors->L, *D = factors->D;
+    const int *P = factors->P;
+    double *y = malloc(n * sizeof(double));             /* holds P * b, z, w, then y */
+    double *x = malloc(n * sizeof(double));
+
+    if (!y || !x) {
+        fprintf(stderr, "Error: Memory allocation failed in LDLT_solve.\n");
+        free(y);
+        free(x);
+        return NULL;
+    }
+
+    for (int i = 0; i < n; i++)
+        y[i] = b[P[i]];
+
+    /* L * z = P * b. L has ones on its diagonal, so there is no division, and nothing to
+       compare with a threshold as forward_substitution does: Bunch-Kaufman does not
+       bound the other entries of L. */
+    for (int i = 0; i < n; i++)
+        for (int j = 0; j < i; j++)
+            y[i] -= L[(size_t)i * n + j] * y[j];
+
+    /* D * w = z */
+    for (int k = 0; k < n; k++) {
+
+        double a = D[(size_t)k * n + k];
+
+        if (k + 1 < n && D[(size_t)(k + 1) * n + k] != 0.0) {
+
+            /* 2 x 2 block [[a, b], [b, c]]. Both equations are divided by b (never 0 here), so
+               that the determinant cannot overflow: [[a / b, 1], [1, c / b]] * w = z / b.
+               That determinant is never 0: it is between -1.42 and -0.58, because the
+               pivoting ensures |a * c| < 0.42 b^2. */
+            double off = D[(size_t)(k + 1) * n + k];
+            double p = a / off, q = D[(size_t)(k + 1) * n + (k + 1)] / off;
+            double z0 = y[k] / off, z1 = y[k + 1] / off;
+            double det = p * q - 1.0;
+            y[k] = (q * z0 - z1) / det;
+            y[k + 1] = (p * z1 - z0) / det;
+            k++;
+
+        } else if (a == 0.0) {
+
+            /* LDLT_decomposition sets negligible pivots to exactly 0. */
+            fprintf(stderr, "Error: Singular matrix detected in LDLT_solve (zero block %d in D).\n", k);
+            free(y);
+            free(x);
+            return NULL;
+
+        } else {
+            y[k] /= a;
+        }
+
+    }
+
+    /* L^T * y = w */
+    for (int i = n - 1; i >= 0; i--)
+        for (int j = i + 1; j < n; j++)
+            y[i] -= factors->L_t[(size_t)i * n + j] * y[j];
+
+    for (int i = 0; i < n; i++)
+        x[P[i]] = y[i];
+
+    free(y);
+
+    if (!lab_no_overflow(x, n, __func__)) {
+        free(x);
+        return NULL;
+    }
+
+    return x;
+
+}
+
+/**
  * @brief Frees all memory associated with an LDLT decomposition structure.
  *
  * This function releases the memory allocated for the matrices A, L, D, Lᵀ and

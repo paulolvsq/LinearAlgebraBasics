@@ -46,20 +46,6 @@ static int rank_from_SVD(const SVD *svd) {
 
 }
 
-/* Returns 1 if the n values of result are finite, 0 otherwise (message printed). */
-static int no_overflow(const double *result, size_t n, const char *caller) {
-
-    for (size_t i = 0; i < n; i++) {
-        if (!isfinite(result[i])) {
-            fprintf(stderr, "Error: Result too large for a double in %s (overflow).\n", caller);
-            return 0;
-        }
-    }
-
-    return 1;
-
-}
-
 /**
  * @brief Computes the numerical rank of a matrix.
  *
@@ -178,7 +164,7 @@ double *matrix_pseudo_inverse(const double *A, int rows, int columns) {
 
     SVD_free(svd);
 
-    if (!no_overflow(inverse, (size_t)columns * rows, __func__)) {
+    if (!lab_no_overflow(inverse, (size_t)columns * rows, __func__)) {
         free(inverse);
         return NULL;
     }
@@ -261,7 +247,7 @@ double *solve_least_squares(const double *A, int rows, int columns, const double
 
     SVD_free(svd);
 
-    if (!no_overflow(x, columns, __func__)) {
+    if (!lab_no_overflow(x, columns, __func__)) {
         free(x);
         return NULL;
     }

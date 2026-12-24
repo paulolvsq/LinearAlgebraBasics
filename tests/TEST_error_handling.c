@@ -175,6 +175,51 @@ int main(void) {
     check(SymmetricEigen_decomposition(symmetric_nan, 2) == NULL, "SymmetricEigen_decomposition: NaN entry (symmetric) -> NULL");
     check(SymmetricEigen_decomposition(huge, 2) == NULL, "SymmetricEigen_decomposition: eigenvalue too large for a double -> NULL");
 
+    printf("##################################### SOLVING WITH A DECOMPOSITION ALREADY COMPUTED #####################################\n");
+
+    double positive_definite[] = {4.0, 1.0, 1.0, 3.0};
+    LU *lu = LU_decomposition(positive_definite, 2, 2), *lu_singular = LU_decomposition(singular, 2, 2);
+    QR *qr = QR_decomposition(positive_definite, 2, 2), *qr_singular = QR_decomposition(singular, 2, 2);
+    Cholesky *cholesky = Cholesky_decomposition(positive_definite, 2);
+    LDLT *ldlt = LDLT_decomposition(positive_definite, 2), *ldlt_singular = LDLT_decomposition(singular, 2);
+    double tiny_b[] = {1e-200}, huge_b[] = {1e200};
+    LU *lu_tiny = LU_decomposition(tiny_b, 1, 1);
+    QR *qr_tiny = QR_decomposition(tiny_b, 1, 1);
+    Cholesky *cholesky_tiny = Cholesky_decomposition(tiny_b, 1);
+    LDLT *ldlt_tiny = LDLT_decomposition(tiny_b, 1);
+
+    check(LU_solve(NULL, b) == NULL, "LU_solve: NULL factors -> NULL");
+    check(LU_solve(lu, NULL) == NULL, "LU_solve: NULL right-hand side -> NULL");
+    check(LU_solve(lu, b_nan) == NULL, "LU_solve: NaN in the right-hand side -> NULL");
+    check(LU_solve(lu_singular, b) == NULL, "LU_solve: singular matrix -> NULL");
+    check(LU_solve(lu_tiny, huge_b) == NULL, "LU_solve: 1e200 / 1e-200 is too large for a double -> NULL");
+    check(QR_solve(NULL, b) == NULL, "QR_solve: NULL factors -> NULL");
+    check(QR_solve(qr, NULL) == NULL, "QR_solve: NULL right-hand side -> NULL");
+    check(QR_solve(qr, b_nan) == NULL, "QR_solve: NaN in the right-hand side -> NULL");
+    check(QR_solve(qr_singular, b) == NULL, "QR_solve: dependent columns -> NULL");
+    check(QR_solve(qr_tiny, huge_b) == NULL, "QR_solve: 1e200 / 1e-200 is too large for a double -> NULL");
+    check(Cholesky_solve(NULL, b) == NULL, "Cholesky_solve: NULL factors -> NULL");
+    check(Cholesky_solve(cholesky, NULL) == NULL, "Cholesky_solve: NULL right-hand side -> NULL");
+    check(Cholesky_solve(cholesky, b_nan) == NULL, "Cholesky_solve: NaN in the right-hand side -> NULL");
+    check(Cholesky_solve(cholesky_tiny, huge_b) == NULL, "Cholesky_solve: 1e200 / 1e-200 is too large for a double -> NULL");
+    check(LDLT_solve(NULL, b) == NULL, "LDLT_solve: NULL factors -> NULL");
+    check(LDLT_solve(ldlt, NULL) == NULL, "LDLT_solve: NULL right-hand side -> NULL");
+    check(LDLT_solve(ldlt, b_nan) == NULL, "LDLT_solve: NaN in the right-hand side -> NULL");
+    check(LDLT_solve(ldlt_singular, b) == NULL, "LDLT_solve: singular matrix -> NULL");
+    check(LDLT_solve(ldlt_tiny, huge_b) == NULL, "LDLT_solve: 1e200 / 1e-200 is too large for a double -> NULL");
+
+    LU_free(lu);
+    LU_free(lu_singular);
+    LU_free(lu_tiny);
+    QR_free(qr);
+    QR_free(qr_singular);
+    QR_free(qr_tiny);
+    Cholesky_free(cholesky);
+    Cholesky_free(cholesky_tiny);
+    LDLT_free(ldlt);
+    LDLT_free(ldlt_singular);
+    LDLT_free(ldlt_tiny);
+
     printf("##################################### FREE FUNCTIONS #####################################\n");
 
     LU_free(NULL);

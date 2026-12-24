@@ -34,6 +34,17 @@ static inline int lab_finite_b(const double *b, int n, const char *caller) {
     return 1;
 }
 
+/* Returns 1 if the n values of a result are finite, 0 otherwise (message printed). */
+static inline int lab_no_overflow(const double *result, size_t n, const char *caller) {
+    for (size_t i = 0; i < n; i++) {
+        if (!isfinite(result[i])) {
+            fprintf(stderr, "Error: Result too large for a double in %s (overflow).\n", caller);
+            return 0;
+        }
+    }
+    return 1;
+}
+
 /*
  * Largest absolute value among the n values of M (0 for an all-zero matrix).
  *

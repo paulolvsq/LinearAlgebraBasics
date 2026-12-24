@@ -146,6 +146,52 @@ Cholesky *Cholesky_decomposition(const double *A, int size) {
 }
 
 /**
+ * @brief Solves A * x = b with a Cholesky decomposition already computed: A = L * L^T.
+ *
+ * The factors are not modified: decompose A once, then call this function for each b.
+ * It costs O(n^2) operations, against O(n^3) for the decomposition.
+ * A is symmetric positive definite, so it is never singular.
+ *
+ * A * x = b becomes L * (L^T * x) = b: solve L * y = b, then L^T * x = y.
+ *
+ * @param factors Pointer to a structure returned by Cholesky_decomposition
+ *                (not by create_Cholesky, which does not compute the factors).
+ * @param b Pointer to the right-hand side (size: size).
+ *
+ * @return Pointer to the solution x (size: size), to be freed by the caller, or NULL on
+ *         failure due to a null pointer, a NaN or infinite entry in b, a
+ *         result too large for a double, or memory allocation errors.
+ */
+
+double *Cholesky_solve(const Cholesky *factors, const double *b) {
+
+    if (!factors || !b) {
+        fprintf(stderr, "Error: Null pointer detected in Cholesky_solve.\n");
+        return NULL;
+    }
+
+    if (!lab_finite_b(b, factors->size, __func__))
+        return NULL;
+
+    int n = factors->size;
+    double *y = forward_substitution(factors->L, n, b);
+    double *x = y ? backward_substitution(factors->L_t, n, y) : NULL;
+
+    free(y);
+
+    if (!x)
+        fprintf(stderr, "Error: Substitution failed in Cholesky_solve.\n");
+
+    if (x && !lab_no_overflow(x, n, __func__)) {
+        free(x);
+        return NULL;
+    }
+
+    return x;
+
+}
+
+/**
  * @brief Frees all memory associated with a Cholesky decomposition structure.
  *
  * This function releases the memory allocated for the matrices A, L, and Lᵀ,

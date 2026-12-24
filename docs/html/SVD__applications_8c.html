@@ -185,23 +185,23 @@ Functions</h2></td></tr>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>The condition number (INFINITY if the smallest singular value is 0), or -1.0 on failure due to invalid dimensions, a null pointer, a NaN or infinite entry, or a failure of the <a class="el" href="structSVD.html" title="Represents the (thin) singular value decomposition of a matrix: A = U * diag(S) * V_t.">SVD</a>. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="SVD__applications_8c_source.html#l00116">116</a> of file <a class="el" href="SVD__applications_8c_source.html">SVD_applications.c</a>.</p>
-<div class="fragment"><div class="line"><span class="lineno">  116</span>                                                                       {</div>
-<div class="line"><span class="lineno">  117</span> </div>
-<div class="line"><span class="lineno">  118</span>    <a class="code hl_struct" href="structSVD.html">SVD</a> *svd = <a class="code hl_function" href="LinearAlgebraBasics_8h.html#ad1c819b2b00cfe057e65ad69d2bfa45a">SVD_decomposition</a>(A, rows, columns);</div>
-<div class="line"><span class="lineno">  119</span> </div>
-<div class="line"><span class="lineno">  120</span>    <span class="keywordflow">if</span> (!svd) {</div>
-<div class="line"><span class="lineno">  121</span>        fprintf(stderr, <span class="stringliteral">&quot;Error: SVD decomposition failed in matrix_condition_number.\n&quot;</span>);</div>
-<div class="line"><span class="lineno">  122</span>        <span class="keywordflow">return</span> -1.0;</div>
-<div class="line"><span class="lineno">  123</span>    }</div>
-<div class="line"><span class="lineno">  124</span> </div>
-<div class="line"><span class="lineno">  125</span>    <span class="keywordtype">double</span> largest = svd-&gt;<a class="code hl_variable" href="structSVD.html#af7e7829e88757a5ef4efeab57c0c8586">S</a>[0], smallest = svd-&gt;<a class="code hl_variable" href="structSVD.html#af7e7829e88757a5ef4efeab57c0c8586">S</a>[svd-&gt;<a class="code hl_variable" href="structSVD.html#a177a5b8c0b8f6f046da97e510aae31b6">size</a> - 1];</div>
-<div class="line"><span class="lineno">  126</span> </div>
-<div class="line"><span class="lineno">  127</span>    <a class="code hl_function" href="LinearAlgebraBasics_8h.html#aa7f807e3fe4852cbe6fff6bcad3b6d1a">SVD_free</a>(svd);</div>
-<div class="line"><span class="lineno">  128</span> </div>
-<div class="line"><span class="lineno">  129</span>    <span class="keywordflow">return</span> smallest == 0.0 ? INFINITY : largest / smallest;</div>
-<div class="line"><span class="lineno">  130</span> </div>
-<div class="line"><span class="lineno">  131</span>}</div>
+<p class="definition">Definition at line <a class="el" href="SVD__applications_8c_source.html#l00102">102</a> of file <a class="el" href="SVD__applications_8c_source.html">SVD_applications.c</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">  102</span>                                                                       {</div>
+<div class="line"><span class="lineno">  103</span> </div>
+<div class="line"><span class="lineno">  104</span>    <a class="code hl_struct" href="structSVD.html">SVD</a> *svd = <a class="code hl_function" href="LinearAlgebraBasics_8h.html#ad1c819b2b00cfe057e65ad69d2bfa45a">SVD_decomposition</a>(A, rows, columns);</div>
+<div class="line"><span class="lineno">  105</span> </div>
+<div class="line"><span class="lineno">  106</span>    <span class="keywordflow">if</span> (!svd) {</div>
+<div class="line"><span class="lineno">  107</span>        fprintf(stderr, <span class="stringliteral">&quot;Error: SVD decomposition failed in matrix_condition_number.\n&quot;</span>);</div>
+<div class="line"><span class="lineno">  108</span>        <span class="keywordflow">return</span> -1.0;</div>
+<div class="line"><span class="lineno">  109</span>    }</div>
+<div class="line"><span class="lineno">  110</span> </div>
+<div class="line"><span class="lineno">  111</span>    <span class="keywordtype">double</span> largest = svd-&gt;<a class="code hl_variable" href="structSVD.html#af7e7829e88757a5ef4efeab57c0c8586">S</a>[0], smallest = svd-&gt;<a class="code hl_variable" href="structSVD.html#af7e7829e88757a5ef4efeab57c0c8586">S</a>[svd-&gt;<a class="code hl_variable" href="structSVD.html#a177a5b8c0b8f6f046da97e510aae31b6">size</a> - 1];</div>
+<div class="line"><span class="lineno">  112</span> </div>
+<div class="line"><span class="lineno">  113</span>    <a class="code hl_function" href="LinearAlgebraBasics_8h.html#aa7f807e3fe4852cbe6fff6bcad3b6d1a">SVD_free</a>(svd);</div>
+<div class="line"><span class="lineno">  114</span> </div>
+<div class="line"><span class="lineno">  115</span>    <span class="keywordflow">return</span> smallest == 0.0 ? INFINITY : largest / smallest;</div>
+<div class="line"><span class="lineno">  116</span> </div>
+<div class="line"><span class="lineno">  117</span>}</div>
 <div class="ttc" id="aLinearAlgebraBasics_8h_html_aa7f807e3fe4852cbe6fff6bcad3b6d1a"><div class="ttname"><a href="LinearAlgebraBasics_8h.html#aa7f807e3fe4852cbe6fff6bcad3b6d1a">SVD_free</a></div><div class="ttdeci">void SVD_free(SVD *SVD_decomposition)</div><div class="ttdoc">Frees all memory associated with an SVD structure.</div><div class="ttdef"><b>Definition</b> <a href="SVD__decomposition_8c_source.html#l00492">SVD_decomposition.c:492</a></div></div>
 <div class="ttc" id="aLinearAlgebraBasics_8h_html_ad1c819b2b00cfe057e65ad69d2bfa45a"><div class="ttname"><a href="LinearAlgebraBasics_8h.html#ad1c819b2b00cfe057e65ad69d2bfa45a">SVD_decomposition</a></div><div class="ttdeci">SVD * SVD_decomposition(const double *A, int rows, int columns)</div><div class="ttdoc">Computes the (thin) singular value decomposition A = U * diag(S) * V_t.</div><div class="ttdef"><b>Definition</b> <a href="SVD__decomposition_8c_source.html#l00454">SVD_decomposition.c:454</a></div></div>
 <div class="ttc" id="astructSVD_html"><div class="ttname"><a href="structSVD.html">SVD</a></div><div class="ttdoc">Represents the (thin) singular value decomposition of a matrix: A = U * diag(S) * V_t.</div><div class="ttdef"><b>Definition</b> <a href="LinearAlgebraBasics_8h_source.html#l00238">LinearAlgebraBasics.h:238</a></div></div>
@@ -247,44 +247,44 @@ Functions</h2></td></tr>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>Pointer to the pseudo-inverse (size: columns x rows), to be freed by the caller, or NULL on failure due to invalid dimensions, a null pointer, a NaN or infinite entry, a failure of the <a class="el" href="structSVD.html" title="Represents the (thin) singular value decomposition of a matrix: A = U * diag(S) * V_t.">SVD</a>, a result too large for a double, or memory allocation errors. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="SVD__applications_8c_source.html#l00152">152</a> of file <a class="el" href="SVD__applications_8c_source.html">SVD_applications.c</a>.</p>
-<div class="fragment"><div class="line"><span class="lineno">  152</span>                                                                      {</div>
-<div class="line"><span class="lineno">  153</span> </div>
-<div class="line"><span class="lineno">  154</span>    <a class="code hl_struct" href="structSVD.html">SVD</a> *svd = <a class="code hl_function" href="LinearAlgebraBasics_8h.html#ad1c819b2b00cfe057e65ad69d2bfa45a">SVD_decomposition</a>(A, rows, columns);</div>
-<div class="line"><span class="lineno">  155</span> </div>
-<div class="line"><span class="lineno">  156</span>    <span class="keywordflow">if</span> (!svd) {</div>
-<div class="line"><span class="lineno">  157</span>        fprintf(stderr, <span class="stringliteral">&quot;Error: SVD decomposition failed in matrix_pseudo_inverse.\n&quot;</span>);</div>
-<div class="line"><span class="lineno">  158</span>        <span class="keywordflow">return</span> NULL;</div>
-<div class="line"><span class="lineno">  159</span>    }</div>
-<div class="line"><span class="lineno">  160</span> </div>
-<div class="line"><span class="lineno">  161</span>    <span class="keywordtype">double</span> *inverse = calloc((<span class="keywordtype">size_t</span>)columns * rows, <span class="keyword">sizeof</span>(<span class="keywordtype">double</span>));</div>
-<div class="line"><span class="lineno">  162</span> </div>
-<div class="line"><span class="lineno">  163</span>    <span class="keywordflow">if</span> (!inverse) {</div>
-<div class="line"><span class="lineno">  164</span>        fprintf(stderr, <span class="stringliteral">&quot;Error: Memory allocation failed in matrix_pseudo_inverse.\n&quot;</span>);</div>
-<div class="line"><span class="lineno">  165</span>        <a class="code hl_function" href="LinearAlgebraBasics_8h.html#aa7f807e3fe4852cbe6fff6bcad3b6d1a">SVD_free</a>(svd);</div>
-<div class="line"><span class="lineno">  166</span>        <span class="keywordflow">return</span> NULL;</div>
-<div class="line"><span class="lineno">  167</span>    }</div>
-<div class="line"><span class="lineno">  168</span> </div>
-<div class="line"><span class="lineno">  169</span>    <span class="keywordtype">int</span> size = svd-&gt;<a class="code hl_variable" href="structSVD.html#a177a5b8c0b8f6f046da97e510aae31b6">size</a>;</div>
-<div class="line"><span class="lineno">  170</span>    <span class="keywordtype">int</span> rank = rank_from_SVD(svd);</div>
+<p class="definition">Definition at line <a class="el" href="SVD__applications_8c_source.html#l00138">138</a> of file <a class="el" href="SVD__applications_8c_source.html">SVD_applications.c</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">  138</span>                                                                      {</div>
+<div class="line"><span class="lineno">  139</span> </div>
+<div class="line"><span class="lineno">  140</span>    <a class="code hl_struct" href="structSVD.html">SVD</a> *svd = <a class="code hl_function" href="LinearAlgebraBasics_8h.html#ad1c819b2b00cfe057e65ad69d2bfa45a">SVD_decomposition</a>(A, rows, columns);</div>
+<div class="line"><span class="lineno">  141</span> </div>
+<div class="line"><span class="lineno">  142</span>    <span class="keywordflow">if</span> (!svd) {</div>
+<div class="line"><span class="lineno">  143</span>        fprintf(stderr, <span class="stringliteral">&quot;Error: SVD decomposition failed in matrix_pseudo_inverse.\n&quot;</span>);</div>
+<div class="line"><span class="lineno">  144</span>        <span class="keywordflow">return</span> NULL;</div>
+<div class="line"><span class="lineno">  145</span>    }</div>
+<div class="line"><span class="lineno">  146</span> </div>
+<div class="line"><span class="lineno">  147</span>    <span class="keywordtype">double</span> *inverse = calloc((<span class="keywordtype">size_t</span>)columns * rows, <span class="keyword">sizeof</span>(<span class="keywordtype">double</span>));</div>
+<div class="line"><span class="lineno">  148</span> </div>
+<div class="line"><span class="lineno">  149</span>    <span class="keywordflow">if</span> (!inverse) {</div>
+<div class="line"><span class="lineno">  150</span>        fprintf(stderr, <span class="stringliteral">&quot;Error: Memory allocation failed in matrix_pseudo_inverse.\n&quot;</span>);</div>
+<div class="line"><span class="lineno">  151</span>        <a class="code hl_function" href="LinearAlgebraBasics_8h.html#aa7f807e3fe4852cbe6fff6bcad3b6d1a">SVD_free</a>(svd);</div>
+<div class="line"><span class="lineno">  152</span>        <span class="keywordflow">return</span> NULL;</div>
+<div class="line"><span class="lineno">  153</span>    }</div>
+<div class="line"><span class="lineno">  154</span> </div>
+<div class="line"><span class="lineno">  155</span>    <span class="keywordtype">int</span> size = svd-&gt;<a class="code hl_variable" href="structSVD.html#a177a5b8c0b8f6f046da97e510aae31b6">size</a>;</div>
+<div class="line"><span class="lineno">  156</span>    <span class="keywordtype">int</span> rank = rank_from_SVD(svd);</div>
+<div class="line"><span class="lineno">  157</span> </div>
+<div class="line"><span class="lineno">  158</span>    <span class="comment">/* A^+[i][j] = sum over k &lt; rank of V_t[k][i] * U[j][k] / S[k] */</span></div>
+<div class="line"><span class="lineno">  159</span>    <span class="keywordflow">for</span> (<span class="keywordtype">int</span> i = 0; i &lt; columns; i++)</div>
+<div class="line"><span class="lineno">  160</span>        <span class="keywordflow">for</span> (<span class="keywordtype">int</span> j = 0; j &lt; rows; j++)</div>
+<div class="line"><span class="lineno">  161</span>            <span class="keywordflow">for</span> (<span class="keywordtype">int</span> k = 0; k &lt; rank; k++)</div>
+<div class="line"><span class="lineno">  162</span>                inverse[(<span class="keywordtype">size_t</span>)i * rows + j] += svd-&gt;<a class="code hl_variable" href="structSVD.html#a24d5149122ef9557d0366966cb0d3efc">V_t</a>[(size_t)k * columns + i]</div>
+<div class="line"><span class="lineno">  163</span>                                               * (svd-&gt;<a class="code hl_variable" href="structSVD.html#af58e0eb776e63265e8c39e20d1168b48">U</a>[(<span class="keywordtype">size_t</span>)j * size + k] / svd-&gt;<a class="code hl_variable" href="structSVD.html#af7e7829e88757a5ef4efeab57c0c8586">S</a>[k]);</div>
+<div class="line"><span class="lineno">  164</span> </div>
+<div class="line"><span class="lineno">  165</span>    <a class="code hl_function" href="LinearAlgebraBasics_8h.html#aa7f807e3fe4852cbe6fff6bcad3b6d1a">SVD_free</a>(svd);</div>
+<div class="line"><span class="lineno">  166</span> </div>
+<div class="line"><span class="lineno">  167</span>    <span class="keywordflow">if</span> (!lab_no_overflow(inverse, (<span class="keywordtype">size_t</span>)columns * rows, __func__)) {</div>
+<div class="line"><span class="lineno">  168</span>        free(inverse);</div>
+<div class="line"><span class="lineno">  169</span>        <span class="keywordflow">return</span> NULL;</div>
+<div class="line"><span class="lineno">  170</span>    }</div>
 <div class="line"><span class="lineno">  171</span> </div>
-<div class="line"><span class="lineno">  172</span>    <span class="comment">/* A^+[i][j] = sum over k &lt; rank of V_t[k][i] * U[j][k] / S[k] */</span></div>
-<div class="line"><span class="lineno">  173</span>    <span class="keywordflow">for</span> (<span class="keywordtype">int</span> i = 0; i &lt; columns; i++)</div>
-<div class="line"><span class="lineno">  174</span>        <span class="keywordflow">for</span> (<span class="keywordtype">int</span> j = 0; j &lt; rows; j++)</div>
-<div class="line"><span class="lineno">  175</span>            <span class="keywordflow">for</span> (<span class="keywordtype">int</span> k = 0; k &lt; rank; k++)</div>
-<div class="line"><span class="lineno">  176</span>                inverse[(<span class="keywordtype">size_t</span>)i * rows + j] += svd-&gt;<a class="code hl_variable" href="structSVD.html#a24d5149122ef9557d0366966cb0d3efc">V_t</a>[(size_t)k * columns + i]</div>
-<div class="line"><span class="lineno">  177</span>                                               * (svd-&gt;<a class="code hl_variable" href="structSVD.html#af58e0eb776e63265e8c39e20d1168b48">U</a>[(<span class="keywordtype">size_t</span>)j * size + k] / svd-&gt;<a class="code hl_variable" href="structSVD.html#af7e7829e88757a5ef4efeab57c0c8586">S</a>[k]);</div>
-<div class="line"><span class="lineno">  178</span> </div>
-<div class="line"><span class="lineno">  179</span>    <a class="code hl_function" href="LinearAlgebraBasics_8h.html#aa7f807e3fe4852cbe6fff6bcad3b6d1a">SVD_free</a>(svd);</div>
-<div class="line"><span class="lineno">  180</span> </div>
-<div class="line"><span class="lineno">  181</span>    <span class="keywordflow">if</span> (!no_overflow(inverse, (<span class="keywordtype">size_t</span>)columns * rows, __func__)) {</div>
-<div class="line"><span class="lineno">  182</span>        free(inverse);</div>
-<div class="line"><span class="lineno">  183</span>        <span class="keywordflow">return</span> NULL;</div>
-<div class="line"><span class="lineno">  184</span>    }</div>
-<div class="line"><span class="lineno">  185</span> </div>
-<div class="line"><span class="lineno">  186</span>    <span class="keywordflow">return</span> inverse;</div>
-<div class="line"><span class="lineno">  187</span> </div>
-<div class="line"><span class="lineno">  188</span>}</div>
+<div class="line"><span class="lineno">  172</span>    <span class="keywordflow">return</span> inverse;</div>
+<div class="line"><span class="lineno">  173</span> </div>
+<div class="line"><span class="lineno">  174</span>}</div>
 <div class="ttc" id="astructSVD_html_a24d5149122ef9557d0366966cb0d3efc"><div class="ttname"><a href="structSVD.html#a24d5149122ef9557d0366966cb0d3efc">SVD::V_t</a></div><div class="ttdeci">double * V_t</div><div class="ttdef"><b>Definition</b> <a href="LinearAlgebraBasics_8h_source.html#l00245">LinearAlgebraBasics.h:245</a></div></div>
 <div class="ttc" id="astructSVD_html_af58e0eb776e63265e8c39e20d1168b48"><div class="ttname"><a href="structSVD.html#af58e0eb776e63265e8c39e20d1168b48">SVD::U</a></div><div class="ttdeci">double * U</div><div class="ttdef"><b>Definition</b> <a href="LinearAlgebraBasics_8h_source.html#l00243">LinearAlgebraBasics.h:243</a></div></div>
 </div><!-- fragment -->
@@ -326,23 +326,23 @@ Functions</h2></td></tr>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>The rank, between 0 (all-zero matrix) and min(rows, columns), or -1 on failure due to invalid dimensions, a null pointer, a NaN or infinite entry, or a failure of the <a class="el" href="structSVD.html" title="Represents the (thin) singular value decomposition of a matrix: A = U * diag(S) * V_t.">SVD</a>. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="SVD__applications_8c_source.html#l00078">78</a> of file <a class="el" href="SVD__applications_8c_source.html">SVD_applications.c</a>.</p>
-<div class="fragment"><div class="line"><span class="lineno">   78</span>                                                        {</div>
-<div class="line"><span class="lineno">   79</span> </div>
-<div class="line"><span class="lineno">   80</span>    <a class="code hl_struct" href="structSVD.html">SVD</a> *svd = <a class="code hl_function" href="LinearAlgebraBasics_8h.html#ad1c819b2b00cfe057e65ad69d2bfa45a">SVD_decomposition</a>(A, rows, columns);</div>
-<div class="line"><span class="lineno">   81</span> </div>
-<div class="line"><span class="lineno">   82</span>    <span class="keywordflow">if</span> (!svd) {</div>
-<div class="line"><span class="lineno">   83</span>        fprintf(stderr, <span class="stringliteral">&quot;Error: SVD decomposition failed in matrix_rank.\n&quot;</span>);</div>
-<div class="line"><span class="lineno">   84</span>        <span class="keywordflow">return</span> -1;</div>
-<div class="line"><span class="lineno">   85</span>    }</div>
-<div class="line"><span class="lineno">   86</span> </div>
-<div class="line"><span class="lineno">   87</span>    <span class="keywordtype">int</span> rank = rank_from_SVD(svd);</div>
-<div class="line"><span class="lineno">   88</span> </div>
-<div class="line"><span class="lineno">   89</span>    <a class="code hl_function" href="LinearAlgebraBasics_8h.html#aa7f807e3fe4852cbe6fff6bcad3b6d1a">SVD_free</a>(svd);</div>
-<div class="line"><span class="lineno">   90</span> </div>
-<div class="line"><span class="lineno">   91</span>    <span class="keywordflow">return</span> rank;</div>
-<div class="line"><span class="lineno">   92</span> </div>
-<div class="line"><span class="lineno">   93</span>}</div>
+<p class="definition">Definition at line <a class="el" href="SVD__applications_8c_source.html#l00064">64</a> of file <a class="el" href="SVD__applications_8c_source.html">SVD_applications.c</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">   64</span>                                                        {</div>
+<div class="line"><span class="lineno">   65</span> </div>
+<div class="line"><span class="lineno">   66</span>    <a class="code hl_struct" href="structSVD.html">SVD</a> *svd = <a class="code hl_function" href="LinearAlgebraBasics_8h.html#ad1c819b2b00cfe057e65ad69d2bfa45a">SVD_decomposition</a>(A, rows, columns);</div>
+<div class="line"><span class="lineno">   67</span> </div>
+<div class="line"><span class="lineno">   68</span>    <span class="keywordflow">if</span> (!svd) {</div>
+<div class="line"><span class="lineno">   69</span>        fprintf(stderr, <span class="stringliteral">&quot;Error: SVD decomposition failed in matrix_rank.\n&quot;</span>);</div>
+<div class="line"><span class="lineno">   70</span>        <span class="keywordflow">return</span> -1;</div>
+<div class="line"><span class="lineno">   71</span>    }</div>
+<div class="line"><span class="lineno">   72</span> </div>
+<div class="line"><span class="lineno">   73</span>    <span class="keywordtype">int</span> rank = rank_from_SVD(svd);</div>
+<div class="line"><span class="lineno">   74</span> </div>
+<div class="line"><span class="lineno">   75</span>    <a class="code hl_function" href="LinearAlgebraBasics_8h.html#aa7f807e3fe4852cbe6fff6bcad3b6d1a">SVD_free</a>(svd);</div>
+<div class="line"><span class="lineno">   76</span> </div>
+<div class="line"><span class="lineno">   77</span>    <span class="keywordflow">return</span> rank;</div>
+<div class="line"><span class="lineno">   78</span> </div>
+<div class="line"><span class="lineno">   79</span>}</div>
 </div><!-- fragment -->
 </div>
 </div>
@@ -393,63 +393,63 @@ Functions</h2></td></tr>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>Pointer to the solution x (size: columns), to be freed by the caller, or NULL on failure due to invalid dimensions, a null pointer, a NaN or infinite entry in A or b, a failure of the <a class="el" href="structSVD.html" title="Represents the (thin) singular value decomposition of a matrix: A = U * diag(S) * V_t.">SVD</a>, a result too large for a double, or memory allocation errors. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="SVD__applications_8c_source.html#l00216">216</a> of file <a class="el" href="SVD__applications_8c_source.html">SVD_applications.c</a>.</p>
-<div class="fragment"><div class="line"><span class="lineno">  216</span>                                                                                     {</div>
-<div class="line"><span class="lineno">  217</span> </div>
-<div class="line"><span class="lineno">  218</span>    <span class="keywordflow">if</span> (!b) {</div>
-<div class="line"><span class="lineno">  219</span>        fprintf(stderr, <span class="stringliteral">&quot;Error: Null pointer detected for the right-hand side in solve_least_squares.\n&quot;</span>);</div>
-<div class="line"><span class="lineno">  220</span>        <span class="keywordflow">return</span> NULL;</div>
-<div class="line"><span class="lineno">  221</span>    }</div>
-<div class="line"><span class="lineno">  222</span> </div>
-<div class="line"><span class="lineno">  223</span>    <span class="comment">/* Checks A, rows and columns too: rows can be trusted below. */</span></div>
-<div class="line"><span class="lineno">  224</span>    <a class="code hl_struct" href="structSVD.html">SVD</a> *svd = <a class="code hl_function" href="LinearAlgebraBasics_8h.html#ad1c819b2b00cfe057e65ad69d2bfa45a">SVD_decomposition</a>(A, rows, columns);</div>
-<div class="line"><span class="lineno">  225</span> </div>
-<div class="line"><span class="lineno">  226</span>    <span class="keywordflow">if</span> (!svd) {</div>
-<div class="line"><span class="lineno">  227</span>        fprintf(stderr, <span class="stringliteral">&quot;Error: SVD decomposition failed in solve_least_squares.\n&quot;</span>);</div>
-<div class="line"><span class="lineno">  228</span>        <span class="keywordflow">return</span> NULL;</div>
-<div class="line"><span class="lineno">  229</span>    }</div>
-<div class="line"><span class="lineno">  230</span> </div>
-<div class="line"><span class="lineno">  231</span>    <span class="keywordflow">if</span> (!lab_finite_b(b, rows, __func__)) {</div>
-<div class="line"><span class="lineno">  232</span>        <a class="code hl_function" href="LinearAlgebraBasics_8h.html#aa7f807e3fe4852cbe6fff6bcad3b6d1a">SVD_free</a>(svd);</div>
-<div class="line"><span class="lineno">  233</span>        <span class="keywordflow">return</span> NULL;</div>
-<div class="line"><span class="lineno">  234</span>    }</div>
+<p class="definition">Definition at line <a class="el" href="SVD__applications_8c_source.html#l00202">202</a> of file <a class="el" href="SVD__applications_8c_source.html">SVD_applications.c</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">  202</span>                                                                                     {</div>
+<div class="line"><span class="lineno">  203</span> </div>
+<div class="line"><span class="lineno">  204</span>    <span class="keywordflow">if</span> (!b) {</div>
+<div class="line"><span class="lineno">  205</span>        fprintf(stderr, <span class="stringliteral">&quot;Error: Null pointer detected for the right-hand side in solve_least_squares.\n&quot;</span>);</div>
+<div class="line"><span class="lineno">  206</span>        <span class="keywordflow">return</span> NULL;</div>
+<div class="line"><span class="lineno">  207</span>    }</div>
+<div class="line"><span class="lineno">  208</span> </div>
+<div class="line"><span class="lineno">  209</span>    <span class="comment">/* Checks A, rows and columns too: rows can be trusted below. */</span></div>
+<div class="line"><span class="lineno">  210</span>    <a class="code hl_struct" href="structSVD.html">SVD</a> *svd = <a class="code hl_function" href="LinearAlgebraBasics_8h.html#ad1c819b2b00cfe057e65ad69d2bfa45a">SVD_decomposition</a>(A, rows, columns);</div>
+<div class="line"><span class="lineno">  211</span> </div>
+<div class="line"><span class="lineno">  212</span>    <span class="keywordflow">if</span> (!svd) {</div>
+<div class="line"><span class="lineno">  213</span>        fprintf(stderr, <span class="stringliteral">&quot;Error: SVD decomposition failed in solve_least_squares.\n&quot;</span>);</div>
+<div class="line"><span class="lineno">  214</span>        <span class="keywordflow">return</span> NULL;</div>
+<div class="line"><span class="lineno">  215</span>    }</div>
+<div class="line"><span class="lineno">  216</span> </div>
+<div class="line"><span class="lineno">  217</span>    <span class="keywordflow">if</span> (!lab_finite_b(b, rows, __func__)) {</div>
+<div class="line"><span class="lineno">  218</span>        <a class="code hl_function" href="LinearAlgebraBasics_8h.html#aa7f807e3fe4852cbe6fff6bcad3b6d1a">SVD_free</a>(svd);</div>
+<div class="line"><span class="lineno">  219</span>        <span class="keywordflow">return</span> NULL;</div>
+<div class="line"><span class="lineno">  220</span>    }</div>
+<div class="line"><span class="lineno">  221</span> </div>
+<div class="line"><span class="lineno">  222</span>    <span class="keywordtype">double</span> *x = calloc(columns, <span class="keyword">sizeof</span>(<span class="keywordtype">double</span>));</div>
+<div class="line"><span class="lineno">  223</span> </div>
+<div class="line"><span class="lineno">  224</span>    <span class="keywordflow">if</span> (!x) {</div>
+<div class="line"><span class="lineno">  225</span>        fprintf(stderr, <span class="stringliteral">&quot;Error: Memory allocation failed in solve_least_squares.\n&quot;</span>);</div>
+<div class="line"><span class="lineno">  226</span>        <a class="code hl_function" href="LinearAlgebraBasics_8h.html#aa7f807e3fe4852cbe6fff6bcad3b6d1a">SVD_free</a>(svd);</div>
+<div class="line"><span class="lineno">  227</span>        <span class="keywordflow">return</span> NULL;</div>
+<div class="line"><span class="lineno">  228</span>    }</div>
+<div class="line"><span class="lineno">  229</span> </div>
+<div class="line"><span class="lineno">  230</span>    <span class="keywordtype">int</span> size = svd-&gt;<a class="code hl_variable" href="structSVD.html#a177a5b8c0b8f6f046da97e510aae31b6">size</a>;</div>
+<div class="line"><span class="lineno">  231</span>    <span class="keywordtype">int</span> rank = rank_from_SVD(svd);</div>
+<div class="line"><span class="lineno">  232</span> </div>
+<div class="line"><span class="lineno">  233</span>    <span class="comment">/* x = sum over k &lt; rank of ((u_k . b) / S[k]) * v_k */</span></div>
+<div class="line"><span class="lineno">  234</span>    <span class="keywordflow">for</span> (<span class="keywordtype">int</span> k = 0; k &lt; rank; k++) {</div>
 <div class="line"><span class="lineno">  235</span> </div>
-<div class="line"><span class="lineno">  236</span>    <span class="keywordtype">double</span> *x = calloc(columns, <span class="keyword">sizeof</span>(<span class="keywordtype">double</span>));</div>
+<div class="line"><span class="lineno">  236</span>        <span class="keywordtype">double</span> coefficient = 0.0;</div>
 <div class="line"><span class="lineno">  237</span> </div>
-<div class="line"><span class="lineno">  238</span>    <span class="keywordflow">if</span> (!x) {</div>
-<div class="line"><span class="lineno">  239</span>        fprintf(stderr, <span class="stringliteral">&quot;Error: Memory allocation failed in solve_least_squares.\n&quot;</span>);</div>
-<div class="line"><span class="lineno">  240</span>        <a class="code hl_function" href="LinearAlgebraBasics_8h.html#aa7f807e3fe4852cbe6fff6bcad3b6d1a">SVD_free</a>(svd);</div>
-<div class="line"><span class="lineno">  241</span>        <span class="keywordflow">return</span> NULL;</div>
-<div class="line"><span class="lineno">  242</span>    }</div>
-<div class="line"><span class="lineno">  243</span> </div>
-<div class="line"><span class="lineno">  244</span>    <span class="keywordtype">int</span> size = svd-&gt;<a class="code hl_variable" href="structSVD.html#a177a5b8c0b8f6f046da97e510aae31b6">size</a>;</div>
-<div class="line"><span class="lineno">  245</span>    <span class="keywordtype">int</span> rank = rank_from_SVD(svd);</div>
-<div class="line"><span class="lineno">  246</span> </div>
-<div class="line"><span class="lineno">  247</span>    <span class="comment">/* x = sum over k &lt; rank of ((u_k . b) / S[k]) * v_k */</span></div>
-<div class="line"><span class="lineno">  248</span>    <span class="keywordflow">for</span> (<span class="keywordtype">int</span> k = 0; k &lt; rank; k++) {</div>
+<div class="line"><span class="lineno">  238</span>        <span class="keywordflow">for</span> (<span class="keywordtype">int</span> i = 0; i &lt; rows; i++)</div>
+<div class="line"><span class="lineno">  239</span>            coefficient += svd-&gt;<a class="code hl_variable" href="structSVD.html#af58e0eb776e63265e8c39e20d1168b48">U</a>[(<span class="keywordtype">size_t</span>)i * size + k] * b[i];</div>
+<div class="line"><span class="lineno">  240</span> </div>
+<div class="line"><span class="lineno">  241</span>        coefficient /= svd-&gt;<a class="code hl_variable" href="structSVD.html#af7e7829e88757a5ef4efeab57c0c8586">S</a>[k];</div>
+<div class="line"><span class="lineno">  242</span> </div>
+<div class="line"><span class="lineno">  243</span>        <span class="keywordflow">for</span> (<span class="keywordtype">int</span> j = 0; j &lt; columns; j++)</div>
+<div class="line"><span class="lineno">  244</span>            x[j] += coefficient * svd-&gt;<a class="code hl_variable" href="structSVD.html#a24d5149122ef9557d0366966cb0d3efc">V_t</a>[(<span class="keywordtype">size_t</span>)k * columns + j];</div>
+<div class="line"><span class="lineno">  245</span> </div>
+<div class="line"><span class="lineno">  246</span>    }</div>
+<div class="line"><span class="lineno">  247</span> </div>
+<div class="line"><span class="lineno">  248</span>    <a class="code hl_function" href="LinearAlgebraBasics_8h.html#aa7f807e3fe4852cbe6fff6bcad3b6d1a">SVD_free</a>(svd);</div>
 <div class="line"><span class="lineno">  249</span> </div>
-<div class="line"><span class="lineno">  250</span>        <span class="keywordtype">double</span> coefficient = 0.0;</div>
-<div class="line"><span class="lineno">  251</span> </div>
-<div class="line"><span class="lineno">  252</span>        <span class="keywordflow">for</span> (<span class="keywordtype">int</span> i = 0; i &lt; rows; i++)</div>
-<div class="line"><span class="lineno">  253</span>            coefficient += svd-&gt;<a class="code hl_variable" href="structSVD.html#af58e0eb776e63265e8c39e20d1168b48">U</a>[(<span class="keywordtype">size_t</span>)i * size + k] * b[i];</div>
+<div class="line"><span class="lineno">  250</span>    <span class="keywordflow">if</span> (!lab_no_overflow(x, columns, __func__)) {</div>
+<div class="line"><span class="lineno">  251</span>        free(x);</div>
+<div class="line"><span class="lineno">  252</span>        <span class="keywordflow">return</span> NULL;</div>
+<div class="line"><span class="lineno">  253</span>    }</div>
 <div class="line"><span class="lineno">  254</span> </div>
-<div class="line"><span class="lineno">  255</span>        coefficient /= svd-&gt;<a class="code hl_variable" href="structSVD.html#af7e7829e88757a5ef4efeab57c0c8586">S</a>[k];</div>
+<div class="line"><span class="lineno">  255</span>    <span class="keywordflow">return</span> x;</div>
 <div class="line"><span class="lineno">  256</span> </div>
-<div class="line"><span class="lineno">  257</span>        <span class="keywordflow">for</span> (<span class="keywordtype">int</span> j = 0; j &lt; columns; j++)</div>
-<div class="line"><span class="lineno">  258</span>            x[j] += coefficient * svd-&gt;<a class="code hl_variable" href="structSVD.html#a24d5149122ef9557d0366966cb0d3efc">V_t</a>[(<span class="keywordtype">size_t</span>)k * columns + j];</div>
-<div class="line"><span class="lineno">  259</span> </div>
-<div class="line"><span class="lineno">  260</span>    }</div>
-<div class="line"><span class="lineno">  261</span> </div>
-<div class="line"><span class="lineno">  262</span>    <a class="code hl_function" href="LinearAlgebraBasics_8h.html#aa7f807e3fe4852cbe6fff6bcad3b6d1a">SVD_free</a>(svd);</div>
-<div class="line"><span class="lineno">  263</span> </div>
-<div class="line"><span class="lineno">  264</span>    <span class="keywordflow">if</span> (!no_overflow(x, columns, __func__)) {</div>
-<div class="line"><span class="lineno">  265</span>        free(x);</div>
-<div class="line"><span class="lineno">  266</span>        <span class="keywordflow">return</span> NULL;</div>
-<div class="line"><span class="lineno">  267</span>    }</div>
-<div class="line"><span class="lineno">  268</span> </div>
-<div class="line"><span class="lineno">  269</span>    <span class="keywordflow">return</span> x;</div>
-<div class="line"><span class="lineno">  270</span> </div>
-<div class="line"><span class="lineno">  271</span>}</div>
+<div class="line"><span class="lineno">  257</span>}</div>
 </div><!-- fragment -->
 </div>
 </div>

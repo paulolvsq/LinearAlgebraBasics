@@ -326,6 +326,29 @@ LDLT *create_LDLT(const double *A, int size);
 LDLT *LDLT_decomposition(const double *A, int size);
 
 /**
+ * @brief Solves A * x = b with an LDLT decomposition already computed:
+ * P * A * P^T = L * D * L^T.
+ *
+ * The factors are not modified: decompose A once, then call this function for each b.
+ * It costs O(n^2) operations, against O(n^3) for the decomposition.
+ * A is symmetric, not necessarily positive definite.
+ *
+ * With y = P * x, A * x = b becomes L * D * L^T * y = P * b. So, in this order: solve
+ * L * z = P * b, then D * w = z (one or two unknowns at a time, since D is made of 1 x 1
+ * and 2 x 2 blocks), then L^T * y = w, and put the entries back in place: x[P[i]] = y[i].
+ *
+ * @param factors Pointer to a structure returned by LDLT_decomposition
+ *                (not by create_LDLT, which does not compute the factors).
+ * @param b Pointer to the right-hand side (size: size).
+ *
+ * @return Pointer to the solution x (size: size), to be freed by the caller, or NULL on
+ *         failure due to a null pointer, a NaN or infinite entry in b, a singular matrix
+ *         (a zero block in D), a result too large for a double, or memory allocation errors.
+ */
+
+double *LDLT_solve(const LDLT *factors, const double *b);
+
+/**
  * @brief Frees all memory associated with an LDLT decomposition structure.
  *
  * This function releases the memory allocated for the matrices A, L, D, Lᵀ and
@@ -371,6 +394,26 @@ Cholesky *create_Cholesky(const double *A, int size);
  */
 
 Cholesky *Cholesky_decomposition(const double *A, int size);
+
+/**
+ * @brief Solves A * x = b with a Cholesky decomposition already computed: A = L * L^T.
+ *
+ * The factors are not modified: decompose A once, then call this function for each b.
+ * It costs O(n^2) operations, against O(n^3) for the decomposition.
+ * A is symmetric positive definite, so it is never singular.
+ *
+ * A * x = b becomes L * (L^T * x) = b: solve L * y = b, then L^T * x = y.
+ *
+ * @param factors Pointer to a structure returned by Cholesky_decomposition
+ *                (not by create_Cholesky, which does not compute the factors).
+ * @param b Pointer to the right-hand side (size: size).
+ *
+ * @return Pointer to the solution x (size: size), to be freed by the caller, or NULL on
+ *         failure due to a null pointer, a NaN or infinite entry in b, a
+ *         result too large for a double, or memory allocation errors.
+ */
+
+double *Cholesky_solve(const Cholesky *factors, const double *b);
 
 /**
  * @brief Frees all memory associated with a Cholesky decomposition structure.
@@ -826,6 +869,8 @@ double *backward_substitution(const double *U, int d, const double *c);
  *
  * This function computes the solution vector x for a square matrix A and right-hand side vector b
  * by performing LU decomposition (P * A = L * U) and solving Ly = Pb followed by Ux = y.
+ * The decomposition is not kept: to solve several systems with the same A, call
+ * LU_decomposition once, then LU_solve for each b.
  *
  * @param A Pointer to the square matrix A (size: d x d).
  * @param b Pointer to the right-hand side vector b (size: d).
@@ -933,6 +978,25 @@ LU *LU_decomposition(const double *A, int rows, int columns);
 LU *LU_decomposition_parallel(const double *A, int rows, int columns);
 
 /**
+ * @brief Solves A * x = b with an LU decomposition already computed: P * A = L * U.
+ *
+ * The factors are not modified: decompose A once, then call this function for each b.
+ * It costs O(n^2) operations, against O(n^3) for the decomposition.
+ *
+ * A * x = b becomes L * (U * x) = P * b: solve L * y = P * b, then U * x = y.
+ *
+ * @param factors Pointer to a structure returned by LU_decomposition or LU_decomposition_parallel
+ *                (not by create_LU, which does not compute the factors).
+ * @param b Pointer to the right-hand side (size: rows).
+ *
+ * @return Pointer to the solution x (size: rows), to be freed by the caller, or NULL on
+ *         failure due to a null pointer, a NaN or infinite entry in b, a singular matrix,
+ *         a result too large for a double, or memory allocation errors.
+ */
+
+double *LU_solve(const LU *factors, const double *b);
+
+/**
  * @brief Frees all memory associated with an LU decomposition structure.
  *
  * This function releases the memory allocated for A, L, U and P,
@@ -1003,6 +1067,33 @@ QR *QR_decomposition(const double *A, int rows, int columns);
  */
 
 QR *QR_decomposition_parallel(const double *A, int rows, int columns);
+
+/**
+ * @brief Solves A * x = b in the least squares sense with a QR decomposition already
+ * computed: A = Q * R.
+ *
+ * The factors are not modified: decompose A once, then call this function for each b.
+ * It costs O(rows * columns) operations, against O(rows * columns^2) for the decomposition.
+ *
+ * If A is square, x is the solution. If A has more rows than columns, x minimises the
+ * 2-norm of A * x - b. In both cases, x is the solution of R * x = Q^T * b: the columns
+ * of Q span everything A can reach, and Q^T * b holds the coordinates of the
+ * projection of b on them.
+ *
+ * The columns of A must be independent: a diagonal entry of R at most LAB_EPSILON times
+ * the largest |R[i][j]| is refused as singular. solve_least_squares accepts dependent
+ * columns, and matrices with more columns than rows.
+ *
+ * @param factors Pointer to a structure returned by QR_decomposition or QR_decomposition_parallel
+ *                (not by create_QR, which does not compute the factors).
+ * @param b Pointer to the right-hand side (size: rows).
+ *
+ * @return Pointer to the solution x (size: columns), to be freed by the caller, or NULL on
+ *         failure due to a null pointer, a NaN or infinite entry in b, dependent
+ *         columns, a result too large for a double, or memory allocation errors.
+ */
+
+double *QR_solve(const QR *factors, const double *b);
 
 /**
  * @brief Frees all memory associated with a QR decomposition structure.

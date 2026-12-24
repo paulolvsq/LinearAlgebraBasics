@@ -147,6 +147,8 @@ Functions</h2></td></tr>
 <tr class="memdesc:a966079bf86c7a62204cae3a3e8c71733"><td class="mdescLeft">&#160;</td><td class="mdescRight">Performs <a class="el" href="structQR.html" title="Represents the (thin) QR decomposition of a matrix: A = Q * R.">QR</a> decomposition on a given matrix using Householder reflections.  <br /></td></tr>
 <tr class="memitem:aa35f0f704667ea3bb49897baedbccaad" id="r_aa35f0f704667ea3bb49897baedbccaad"><td class="memItemLeft"><a class="el" href="structQR.html">QR</a> *&#160;</td><td class="memItemRight"><a class="el" href="#aa35f0f704667ea3bb49897baedbccaad">QR_decomposition_parallel</a> (const double *A, int rows, int columns)</td></tr>
 <tr class="memdesc:aa35f0f704667ea3bb49897baedbccaad"><td class="mdescLeft">&#160;</td><td class="mdescRight">Performs <a class="el" href="structQR.html" title="Represents the (thin) QR decomposition of a matrix: A = Q * R.">QR</a> decomposition with Householder reflections using OpenMP.  <br /></td></tr>
+<tr class="memitem:a77d4acdeb212a93b5fcb3af9dbd5ffc0" id="r_a77d4acdeb212a93b5fcb3af9dbd5ffc0"><td class="memItemLeft">double *&#160;</td><td class="memItemRight"><a class="el" href="#a77d4acdeb212a93b5fcb3af9dbd5ffc0">QR_solve</a> (const <a class="el" href="structQR.html">QR</a> *factors, const double *b)</td></tr>
+<tr class="memdesc:a77d4acdeb212a93b5fcb3af9dbd5ffc0"><td class="mdescLeft">&#160;</td><td class="mdescRight">Solves A * x = b in the least squares sense with a <a class="el" href="structQR.html" title="Represents the (thin) QR decomposition of a matrix: A = Q * R.">QR</a> decomposition already computed: A = Q * R.  <br /></td></tr>
 <tr class="memitem:ae266b1eaa592ab695cd19e7ef485ec46" id="r_ae266b1eaa592ab695cd19e7ef485ec46"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#ae266b1eaa592ab695cd19e7ef485ec46">QR_free</a> (<a class="el" href="structQR.html">QR</a> *QR_decomposition)</td></tr>
 <tr class="memdesc:ae266b1eaa592ab695cd19e7ef485ec46"><td class="mdescLeft">&#160;</td><td class="mdescRight">Frees all memory associated with a <a class="el" href="structQR.html" title="Represents the (thin) QR decomposition of a matrix: A = Q * R.">QR</a> decomposition structure.  <br /></td></tr>
 </table>
@@ -358,18 +360,93 @@ Functions</h2></td></tr>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="QR__decomposition_8c_source.html#l00230">230</a> of file <a class="el" href="QR__decomposition_8c_source.html">QR_decomposition.c</a>.</p>
-<div class="fragment"><div class="line"><span class="lineno">  230</span>                                   {</div>
-<div class="line"><span class="lineno">  231</span> </div>
-<div class="line"><span class="lineno">  232</span>    <span class="keywordflow">if</span> (!<a class="code hl_function" href="LinearAlgebraBasics_8h.html#a966079bf86c7a62204cae3a3e8c71733">QR_decomposition</a>) <span class="keywordflow">return</span>;</div>
-<div class="line"><span class="lineno">  233</span> </div>
-<div class="line"><span class="lineno">  234</span>    free(<a class="code hl_function" href="LinearAlgebraBasics_8h.html#a966079bf86c7a62204cae3a3e8c71733">QR_decomposition</a>-&gt;<a class="code hl_variable" href="structQR.html#aef0776f462feff137b1df51d9a2a3f84">A</a>);</div>
-<div class="line"><span class="lineno">  235</span>    free(<a class="code hl_function" href="LinearAlgebraBasics_8h.html#a966079bf86c7a62204cae3a3e8c71733">QR_decomposition</a>-&gt;<a class="code hl_variable" href="structQR.html#a6b126d73bb5992dbaff12077b743cef0">Q</a>);</div>
-<div class="line"><span class="lineno">  236</span>    free(<a class="code hl_function" href="LinearAlgebraBasics_8h.html#a966079bf86c7a62204cae3a3e8c71733">QR_decomposition</a>-&gt;<a class="code hl_variable" href="structQR.html#a799246360ab329021c325148e3f049cc">R</a>);</div>
-<div class="line"><span class="lineno">  237</span> </div>
-<div class="line"><span class="lineno">  238</span>    free(<a class="code hl_function" href="LinearAlgebraBasics_8h.html#a966079bf86c7a62204cae3a3e8c71733">QR_decomposition</a>);</div>
-<div class="line"><span class="lineno">  239</span> </div>
-<div class="line"><span class="lineno">  240</span>}</div>
+<p class="definition">Definition at line <a class="el" href="QR__decomposition_8c_source.html#l00294">294</a> of file <a class="el" href="QR__decomposition_8c_source.html">QR_decomposition.c</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">  294</span>                                   {</div>
+<div class="line"><span class="lineno">  295</span> </div>
+<div class="line"><span class="lineno">  296</span>    <span class="keywordflow">if</span> (!<a class="code hl_function" href="LinearAlgebraBasics_8h.html#a966079bf86c7a62204cae3a3e8c71733">QR_decomposition</a>) <span class="keywordflow">return</span>;</div>
+<div class="line"><span class="lineno">  297</span> </div>
+<div class="line"><span class="lineno">  298</span>    free(<a class="code hl_function" href="LinearAlgebraBasics_8h.html#a966079bf86c7a62204cae3a3e8c71733">QR_decomposition</a>-&gt;<a class="code hl_variable" href="structQR.html#aef0776f462feff137b1df51d9a2a3f84">A</a>);</div>
+<div class="line"><span class="lineno">  299</span>    free(<a class="code hl_function" href="LinearAlgebraBasics_8h.html#a966079bf86c7a62204cae3a3e8c71733">QR_decomposition</a>-&gt;<a class="code hl_variable" href="structQR.html#a6b126d73bb5992dbaff12077b743cef0">Q</a>);</div>
+<div class="line"><span class="lineno">  300</span>    free(<a class="code hl_function" href="LinearAlgebraBasics_8h.html#a966079bf86c7a62204cae3a3e8c71733">QR_decomposition</a>-&gt;<a class="code hl_variable" href="structQR.html#a799246360ab329021c325148e3f049cc">R</a>);</div>
+<div class="line"><span class="lineno">  301</span> </div>
+<div class="line"><span class="lineno">  302</span>    free(<a class="code hl_function" href="LinearAlgebraBasics_8h.html#a966079bf86c7a62204cae3a3e8c71733">QR_decomposition</a>);</div>
+<div class="line"><span class="lineno">  303</span> </div>
+<div class="line"><span class="lineno">  304</span>}</div>
+</div><!-- fragment -->
+</div>
+</div>
+<a id="a77d4acdeb212a93b5fcb3af9dbd5ffc0" name="a77d4acdeb212a93b5fcb3af9dbd5ffc0"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a77d4acdeb212a93b5fcb3af9dbd5ffc0">&#9670;&#160;</a></span>QR_solve()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">double * QR_solve </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="structQR.html">QR</a> *</td>          <td class="paramname"><span class="paramname"><em>factors</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const double *</td>          <td class="paramname"><span class="paramname"><em>b</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Solves A * x = b in the least squares sense with a <a class="el" href="structQR.html" title="Represents the (thin) QR decomposition of a matrix: A = Q * R.">QR</a> decomposition already computed: A = Q * R. </p>
+<p>The factors are not modified: decompose A once, then call this function for each b. It costs O(rows * columns) operations, against O(rows * columns^2) for the decomposition.</p>
+<p>If A is square, x is the solution. If A has more rows than columns, x minimises the 2-norm of A * x - b. In both cases, x is the solution of R * x = Q^T * b: the columns of Q span everything A can reach, and Q^T * b holds the coordinates of the projection of b on them.</p>
+<p>The columns of A must be independent: a diagonal entry of R at most LAB_EPSILON times the largest |R[i][j]| is refused as singular. solve_least_squares accepts dependent columns, and matrices with more columns than rows.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">factors</td><td>Pointer to a structure returned by QR_decomposition or QR_decomposition_parallel (not by create_QR, which does not compute the factors). </td></tr>
+    <tr><td class="paramname">b</td><td>Pointer to the right-hand side (size: rows).</td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>Pointer to the solution x (size: columns), to be freed by the caller, or NULL on failure due to a null pointer, a NaN or infinite entry in b, dependent columns, a result too large for a double, or memory allocation errors. </dd></dl>
+
+<p class="definition">Definition at line <a class="el" href="QR__decomposition_8c_source.html#l00246">246</a> of file <a class="el" href="QR__decomposition_8c_source.html">QR_decomposition.c</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">  246</span>                                                     {</div>
+<div class="line"><span class="lineno">  247</span> </div>
+<div class="line"><span class="lineno">  248</span>    <span class="keywordflow">if</span> (!factors || !b) {</div>
+<div class="line"><span class="lineno">  249</span>        fprintf(stderr, <span class="stringliteral">&quot;Error: Null pointer detected in QR_solve.\n&quot;</span>);</div>
+<div class="line"><span class="lineno">  250</span>        <span class="keywordflow">return</span> NULL;</div>
+<div class="line"><span class="lineno">  251</span>    }</div>
+<div class="line"><span class="lineno">  252</span> </div>
+<div class="line"><span class="lineno">  253</span>    <span class="keywordflow">if</span> (!lab_finite_b(b, factors-&gt;<a class="code hl_variable" href="structQR.html#ae216e9e9e3b93dcf9b28662cae7670e8">rows</a>, __func__))</div>
+<div class="line"><span class="lineno">  254</span>        <span class="keywordflow">return</span> NULL;</div>
+<div class="line"><span class="lineno">  255</span> </div>
+<div class="line"><span class="lineno">  256</span>    <span class="keywordtype">int</span> m = factors-&gt;<a class="code hl_variable" href="structQR.html#ae216e9e9e3b93dcf9b28662cae7670e8">rows</a>, n = factors-&gt;<a class="code hl_variable" href="structQR.html#aff637fa6b2594e52fcd731aef14f5df3">columns</a>;</div>
+<div class="line"><span class="lineno">  257</span>    <span class="keywordtype">double</span> *c = calloc(n, <span class="keyword">sizeof</span>(<span class="keywordtype">double</span>));</div>
+<div class="line"><span class="lineno">  258</span> </div>
+<div class="line"><span class="lineno">  259</span>    <span class="keywordflow">if</span> (!c) {</div>
+<div class="line"><span class="lineno">  260</span>        fprintf(stderr, <span class="stringliteral">&quot;Error: Memory allocation failed in QR_solve.\n&quot;</span>);</div>
+<div class="line"><span class="lineno">  261</span>        <span class="keywordflow">return</span> NULL;</div>
+<div class="line"><span class="lineno">  262</span>    }</div>
+<div class="line"><span class="lineno">  263</span> </div>
+<div class="line"><span class="lineno">  264</span>    <span class="comment">/* c = Q^T * b, reading Q row by row */</span></div>
+<div class="line"><span class="lineno">  265</span>    <span class="keywordflow">for</span> (<span class="keywordtype">int</span> i = 0; i &lt; m; i++)</div>
+<div class="line"><span class="lineno">  266</span>        <span class="keywordflow">for</span> (<span class="keywordtype">int</span> j = 0; j &lt; n; j++)</div>
+<div class="line"><span class="lineno">  267</span>            c[j] += factors-&gt;<a class="code hl_variable" href="structQR.html#a6b126d73bb5992dbaff12077b743cef0">Q</a>[(<span class="keywordtype">size_t</span>)i * n + j] * b[i];</div>
+<div class="line"><span class="lineno">  268</span> </div>
+<div class="line"><span class="lineno">  269</span>    <span class="keywordtype">double</span> *x = <a class="code hl_function" href="LinearAlgebraBasics_8h.html#a548a79f47d86ae86dba7fcb9508ea587">backward_substitution</a>(factors-&gt;<a class="code hl_variable" href="structQR.html#a799246360ab329021c325148e3f049cc">R</a>, n, c);</div>
+<div class="line"><span class="lineno">  270</span> </div>
+<div class="line"><span class="lineno">  271</span>    free(c);</div>
+<div class="line"><span class="lineno">  272</span> </div>
+<div class="line"><span class="lineno">  273</span>    <span class="keywordflow">if</span> (!x)</div>
+<div class="line"><span class="lineno">  274</span>        fprintf(stderr, <span class="stringliteral">&quot;Error: Substitution failed in QR_solve (the columns of A must be independent).\n&quot;</span>);</div>
+<div class="line"><span class="lineno">  275</span> </div>
+<div class="line"><span class="lineno">  276</span>    <span class="keywordflow">if</span> (x &amp;&amp; !lab_no_overflow(x, n, __func__)) {</div>
+<div class="line"><span class="lineno">  277</span>        free(x);</div>
+<div class="line"><span class="lineno">  278</span>        <span class="keywordflow">return</span> NULL;</div>
+<div class="line"><span class="lineno">  279</span>    }</div>
+<div class="line"><span class="lineno">  280</span> </div>
+<div class="line"><span class="lineno">  281</span>    <span class="keywordflow">return</span> x;</div>
+<div class="line"><span class="lineno">  282</span> </div>
+<div class="line"><span class="lineno">  283</span>}</div>
+<div class="ttc" id="aLinearAlgebraBasics_8h_html_a548a79f47d86ae86dba7fcb9508ea587"><div class="ttname"><a href="LinearAlgebraBasics_8h.html#a548a79f47d86ae86dba7fcb9508ea587">backward_substitution</a></div><div class="ttdeci">double * backward_substitution(const double *U, int d, const double *c)</div><div class="ttdoc">Solves an upper triangular system Ux = c using backward substitution.</div><div class="ttdef"><b>Definition</b> <a href="matrix__operations_8c_source.html#l00706">matrix_operations.c:706</a></div></div>
 </div><!-- fragment -->
 </div>
 </div>

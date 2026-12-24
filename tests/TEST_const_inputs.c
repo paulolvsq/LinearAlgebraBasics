@@ -69,23 +69,31 @@ int main(void) {
 
     LU *lu = LU_decomposition(A, 2, 2), *lu_parallel = LU_decomposition_parallel(A, 2, 2), *lu_empty = create_LU(A, 2, 2);
     check(lu && lu_parallel && lu_empty, "LU");
+    const LU *const_lu = lu;
+    check_result(LU_solve(const_lu, X), "LU_solve");
     LU_free(lu);
     LU_free(lu_parallel);
     LU_free(lu_empty);
 
     QR *qr = QR_decomposition(A, 2, 2), *qr_parallel = QR_decomposition_parallel(A, 2, 2), *qr_empty = create_QR(A, 2, 2);
     check(qr && qr_parallel && qr_empty, "QR");
+    const QR *const_qr = qr;
+    check_result(QR_solve(const_qr, X), "QR_solve");
     QR_free(qr);
     QR_free(qr_parallel);
     QR_free(qr_empty);
 
     Cholesky *cholesky = Cholesky_decomposition(A, 2), *cholesky_empty = create_Cholesky(A, 2);
     check(cholesky && cholesky_empty, "Cholesky");
+    const Cholesky *const_cholesky = cholesky;
+    check_result(Cholesky_solve(const_cholesky, X), "Cholesky_solve");
     Cholesky_free(cholesky);
     Cholesky_free(cholesky_empty);
 
     LDLT *ldlt = LDLT_decomposition(A, 2), *ldlt_empty = create_LDLT(A, 2);
     check(ldlt && ldlt_empty, "LDLT");
+    const LDLT *const_ldlt = ldlt;
+    check_result(LDLT_solve(const_ldlt, X), "LDLT_solve");
     LDLT_free(ldlt);
     LDLT_free(ldlt_empty);
 

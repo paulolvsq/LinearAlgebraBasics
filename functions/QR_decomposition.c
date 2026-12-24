@@ -219,6 +219,70 @@ QR *QR_decomposition_parallel(const double *A, int rows, int columns) {
 }
 
 /**
+ * @brief Solves A * x = b in the least squares sense with a QR decomposition already
+ * computed: A = Q * R.
+ *
+ * The factors are not modified: decompose A once, then call this function for each b.
+ * It costs O(rows * columns) operations, against O(rows * columns^2) for the decomposition.
+ *
+ * If A is square, x is the solution. If A has more rows than columns, x minimises the
+ * 2-norm of A * x - b. In both cases, x is the solution of R * x = Q^T * b: the columns
+ * of Q span everything A can reach, and Q^T * b holds the coordinates of the
+ * projection of b on them.
+ *
+ * The columns of A must be independent: a diagonal entry of R at most LAB_EPSILON times
+ * the largest |R[i][j]| is refused as singular. solve_least_squares accepts dependent
+ * columns, and matrices with more columns than rows.
+ *
+ * @param factors Pointer to a structure returned by QR_decomposition or QR_decomposition_parallel
+ *                (not by create_QR, which does not compute the factors).
+ * @param b Pointer to the right-hand side (size: rows).
+ *
+ * @return Pointer to the solution x (size: columns), to be freed by the caller, or NULL on
+ *         failure due to a null pointer, a NaN or infinite entry in b, dependent
+ *         columns, a result too large for a double, or memory allocation errors.
+ */
+
+double *QR_solve(const QR *factors, const double *b) {
+
+    if (!factors || !b) {
+        fprintf(stderr, "Error: Null pointer detected in QR_solve.\n");
+        return NULL;
+    }
+
+    if (!lab_finite_b(b, factors->rows, __func__))
+        return NULL;
+
+    int m = factors->rows, n = factors->columns;
+    double *c = calloc(n, sizeof(double));
+
+    if (!c) {
+        fprintf(stderr, "Error: Memory allocation failed in QR_solve.\n");
+        return NULL;
+    }
+
+    /* c = Q^T * b, reading Q row by row */
+    for (int i = 0; i < m; i++)
+        for (int j = 0; j < n; j++)
+            c[j] += factors->Q[(size_t)i * n + j] * b[i];
+
+    double *x = backward_substitution(factors->R, n, c);
+
+    free(c);
+
+    if (!x)
+        fprintf(stderr, "Error: Substitution failed in QR_solve (the columns of A must be independent).\n");
+
+    if (x && !lab_no_overflow(x, n, __func__)) {
+        free(x);
+        return NULL;
+    }
+
+    return x;
+
+}
+
+/**
  * @brief Frees all memory associated with a QR decomposition structure.
  *
  * This function releases the memory allocated for the matrices Q, R, and A,

@@ -230,6 +230,63 @@ LU *LU_decomposition_parallel(const double *A, int rows, int columns) {
 }
 
 /**
+ * @brief Solves A * x = b with an LU decomposition already computed: P * A = L * U.
+ *
+ * The factors are not modified: decompose A once, then call this function for each b.
+ * It costs O(n^2) operations, against O(n^3) for the decomposition.
+ *
+ * A * x = b becomes L * (U * x) = P * b: solve L * y = P * b, then U * x = y.
+ *
+ * @param factors Pointer to a structure returned by LU_decomposition or LU_decomposition_parallel
+ *                (not by create_LU, which does not compute the factors).
+ * @param b Pointer to the right-hand side (size: rows).
+ *
+ * @return Pointer to the solution x (size: rows), to be freed by the caller, or NULL on
+ *         failure due to a null pointer, a NaN or infinite entry in b, a singular matrix,
+ *         a result too large for a double, or memory allocation errors.
+ */
+
+double *LU_solve(const LU *factors, const double *b) {
+
+    if (!factors || !b) {
+        fprintf(stderr, "Error: Null pointer detected in LU_solve.\n");
+        return NULL;
+    }
+
+    if (!lab_finite_b(b, factors->rows, __func__))
+        return NULL;
+
+    int n = factors->rows;
+    double *Pb = malloc(n * sizeof(double));
+
+    if (!Pb) {
+        fprintf(stderr, "Error: Memory allocation failed in LU_solve.\n");
+        return NULL;
+    }
+
+    /* Row i of P * A is row P[i] of A: b follows the same order. */
+    for (int i = 0; i < n; i++)
+        Pb[i] = b[factors->P[i]];
+
+    double *y = forward_substitution(factors->L, n, Pb);
+    double *x = y ? backward_substitution(factors->U, n, y) : NULL;
+
+    free(Pb);
+    free(y);
+
+    if (!x)
+        fprintf(stderr, "Error: Substitution failed in LU_solve.\n");
+
+    if (x && !lab_no_overflow(x, n, __func__)) {
+        free(x);
+        return NULL;
+    }
+
+    return x;
+
+}
+
+/**
  * @brief Frees all memory associated with an LU decomposition structure.
  *
  * This function releases the memory allocated for A, L, U and P,

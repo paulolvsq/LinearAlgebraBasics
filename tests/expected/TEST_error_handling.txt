@@ -63,7 +63,8 @@ ok   - solve_LU_system: NaN in the right-hand side -> NULL
 Error: Non-finite entry b[0] in solve_LU_system.
 ok   - solve_LU_system: infinity in the right-hand side -> NULL
 Error: Singular matrix detected in backward_substitution at row 1.
-Error: Backward substitution failed in solve_LU_system.
+Error: Substitution failed in LU_solve.
+Error: LU_solve failed in solve_LU_system.
 ok   - solve_LU_system: singular matrix -> NULL
 Error: Singular matrix detected in backward_substitution at row 1.
 Error: Backward substitution failed in matrix_inverse.
@@ -226,6 +227,47 @@ Error: Non-finite entry A[0][1] in SymmetricEigen_decomposition.
 ok   - SymmetricEigen_decomposition: NaN entry (symmetric) -> NULL
 Error: Eigenvalue 0 is too large for a double in SymmetricEigen_decomposition (overflow).
 ok   - SymmetricEigen_decomposition: eigenvalue too large for a double -> NULL
+##################################### SOLVING WITH A DECOMPOSITION ALREADY COMPUTED #####################################
+Error: Null pointer detected in LU_solve.
+ok   - LU_solve: NULL factors -> NULL
+Error: Null pointer detected in LU_solve.
+ok   - LU_solve: NULL right-hand side -> NULL
+Error: Non-finite entry b[1] in LU_solve.
+ok   - LU_solve: NaN in the right-hand side -> NULL
+Error: Singular matrix detected in backward_substitution at row 1.
+Error: Substitution failed in LU_solve.
+ok   - LU_solve: singular matrix -> NULL
+Error: Result too large for a double in LU_solve (overflow).
+ok   - LU_solve: 1e200 / 1e-200 is too large for a double -> NULL
+Error: Null pointer detected in QR_solve.
+ok   - QR_solve: NULL factors -> NULL
+Error: Null pointer detected in QR_solve.
+ok   - QR_solve: NULL right-hand side -> NULL
+Error: Non-finite entry b[1] in QR_solve.
+ok   - QR_solve: NaN in the right-hand side -> NULL
+Error: Singular matrix detected in backward_substitution at row 1.
+Error: Substitution failed in QR_solve (the columns of A must be independent).
+ok   - QR_solve: dependent columns -> NULL
+Error: Result too large for a double in QR_solve (overflow).
+ok   - QR_solve: 1e200 / 1e-200 is too large for a double -> NULL
+Error: Null pointer detected in Cholesky_solve.
+ok   - Cholesky_solve: NULL factors -> NULL
+Error: Null pointer detected in Cholesky_solve.
+ok   - Cholesky_solve: NULL right-hand side -> NULL
+Error: Non-finite entry b[1] in Cholesky_solve.
+ok   - Cholesky_solve: NaN in the right-hand side -> NULL
+Error: Result too large for a double in Cholesky_solve (overflow).
+ok   - Cholesky_solve: 1e200 / 1e-200 is too large for a double -> NULL
+Error: Null pointer detected in LDLT_solve.
+ok   - LDLT_solve: NULL factors -> NULL
+Error: Null pointer detected in LDLT_solve.
+ok   - LDLT_solve: NULL right-hand side -> NULL
+Error: Non-finite entry b[1] in LDLT_solve.
+ok   - LDLT_solve: NaN in the right-hand side -> NULL
+Error: Singular matrix detected in LDLT_solve (zero block 1 in D).
+ok   - LDLT_solve: singular matrix -> NULL
+Error: Result too large for a double in LDLT_solve (overflow).
+ok   - LDLT_solve: 1e200 / 1e-200 is too large for a double -> NULL
 ##################################### FREE FUNCTIONS #####################################
 ok   - LU_free, QR_free, Cholesky_free, LDLT_free, SVD_free, SymmetricEigen_free: NULL is accepted
 ##################################### SUMMARY #####################################

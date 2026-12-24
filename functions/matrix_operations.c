@@ -751,6 +751,8 @@ double *backward_substitution(const double *U, int d, const double *c) {
  *
  * This function computes the solution vector x for a square matrix A and right-hand side vector b
  * by performing LU decomposition (P * A = L * U) and solving Ly = Pb followed by Ux = y.
+ * The decomposition is not kept: to solve several systems with the same A, call
+ * LU_decomposition once, then LU_solve for each b.
  *
  * @param A Pointer to the square matrix A (size: d x d).
  * @param b Pointer to the right-hand side vector b (size: d).
@@ -782,46 +784,16 @@ double *solve_LU_system(const double *A, const double *b, int d) {
         fprintf(stderr, "Error: LU decomposition failed in solve_LU_system.\n");
         return NULL;
     }
-    
-    // Pb: the rows of b in the pivoting order
-    double *Pb = malloc(d * sizeof(double));
 
-    if (!Pb) {
-        fprintf(stderr, "Error: Memory allocation failed in solve_LU_system.\n");
-        LU_free(LU_matrix);
-        return NULL;
-    }
+    double *x = LU_solve(LU_matrix, b);
 
-    for (int i = 0; i < d; i++)
-        Pb[i] = b[LU_matrix->P[i]];
-
-    // Ly = Pb
-    double *y = forward_substitution(LU_matrix->L, d, Pb);
-
-    free(Pb);
-
-    if (!y) {
-        fprintf(stderr, "Error: Forward substitution failed in solve_LU_system.\n");
-        LU_free(LU_matrix);
-        return NULL;
-    }
-    
-    // Ux = y
-    double *x = backward_substitution(LU_matrix->U, d, y);
-
-    if (!x) {
-        fprintf(stderr, "Error: Backward substitution failed in solve_LU_system.\n");
-        free(y);
-        LU_free(LU_matrix);
-        return NULL;
-    }
+    if (!x)
+        fprintf(stderr, "Error: LU_solve failed in solve_LU_system.\n");
 
     LU_free(LU_matrix);
-    
-    free(y);
-    
+
     return x;
-    
+
 }
 
 /**
