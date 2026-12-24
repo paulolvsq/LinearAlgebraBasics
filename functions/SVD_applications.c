@@ -75,7 +75,7 @@ static int no_overflow(const double *result, size_t n, const char *caller) {
  *         entry, or a failure of the SVD.
  */
 
-int matrix_rank(double *A, int rows, int columns) {
+int matrix_rank(const double *A, int rows, int columns) {
 
     SVD *svd = SVD_decomposition(A, rows, columns);
 
@@ -113,7 +113,7 @@ int matrix_rank(double *A, int rows, int columns) {
  *         infinite entry, or a failure of the SVD.
  */
 
-double matrix_condition_number(double *A, int rows, int columns) {
+double matrix_condition_number(const double *A, int rows, int columns) {
 
     SVD *svd = SVD_decomposition(A, rows, columns);
 
@@ -149,7 +149,7 @@ double matrix_condition_number(double *A, int rows, int columns) {
  *         or memory allocation errors.
  */
 
-double *matrix_pseudo_inverse(double *A, int rows, int columns) {
+double *matrix_pseudo_inverse(const double *A, int rows, int columns) {
 
     SVD *svd = SVD_decomposition(A, rows, columns);
 
@@ -213,7 +213,7 @@ double *matrix_pseudo_inverse(double *A, int rows, int columns) {
  *         memory allocation errors.
  */
 
-double *solve_least_squares(double *A, int rows, int columns, double *b) {
+double *solve_least_squares(const double *A, int rows, int columns, const double *b) {
 
     if (!b) {
         fprintf(stderr, "Error: Null pointer detected for the right-hand side in solve_least_squares.\n");
@@ -228,12 +228,9 @@ double *solve_least_squares(double *A, int rows, int columns, double *b) {
         return NULL;
     }
 
-    for (int i = 0; i < rows; i++) {
-        if (!isfinite(b[i])) {
-            fprintf(stderr, "Error: Non-finite entry b[%d] in solve_least_squares.\n", i);
-            SVD_free(svd);
-            return NULL;
-        }
+    if (!lab_finite_b(b, rows, __func__)) {
+        SVD_free(svd);
+        return NULL;
     }
 
     double *x = calloc(columns, sizeof(double));

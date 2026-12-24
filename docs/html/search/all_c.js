@@ -1,5 +1,9 @@
 var searchData=
 [
-  ['r_0',['R',['../structQR.html#a799246360ab329021c325148e3f049cc',1,'QR']]],
-  ['rows_1',['rows',['../structLU.html#af6128e9fb0fbbb732d4f6c7465a1b150',1,'LU::rows'],['../structQR.html#ae216e9e9e3b93dcf9b28662cae7670e8',1,'QR::rows'],['../structSVD.html#a8733ddf05b0b0dceaa6ab52060ea3436',1,'SVD::rows']]]
+  ['q_0',['Q',['../structQR.html#a6b126d73bb5992dbaff12077b743cef0',1,'QR']]],
+  ['qr_1',['QR',['../structQR.html',1,'QR'],['../LinearAlgebraBasics_8h.html#af7d5ddd30836f7afbb88d5887b96548e',1,'QR:&#160;LinearAlgebraBasics.h']]],
+  ['qr_5fdecomposition_2',['QR_decomposition',['../LinearAlgebraBasics_8h.html#a966079bf86c7a62204cae3a3e8c71733',1,'QR_decomposition(const double *A, int rows, int columns):&#160;QR_decomposition.c'],['../QR__decomposition_8c.html#a966079bf86c7a62204cae3a3e8c71733',1,'QR_decomposition(const double *A, int rows, int columns):&#160;QR_decomposition.c']]],
+  ['qr_5fdecomposition_2ec_3',['QR_decomposition.c',['../QR__decomposition_8c.html',1,'']]],
+  ['qr_5fdecomposition_5fparallel_4',['QR_decomposition_parallel',['../LinearAlgebraBasics_8h.html#aa35f0f704667ea3bb49897baedbccaad',1,'QR_decomposition_parallel(const double *A, int rows, int columns):&#160;QR_decomposition.c'],['../QR__decomposition_8c.html#aa35f0f704667ea3bb49897baedbccaad',1,'QR_decomposition_parallel(const double *A, int rows, int columns):&#160;QR_decomposition.c']]],
+  ['qr_5ffree_5',['QR_free',['../LinearAlgebraBasics_8h.html#ae266b1eaa592ab695cd19e7ef485ec46',1,'QR_free(QR *QR_decomposition):&#160;QR_decomposition.c'],['../QR__decomposition_8c.html#ae266b1eaa592ab695cd19e7ef485ec46',1,'QR_free(QR *QR_decomposition):&#160;QR_decomposition.c']]]
 ];

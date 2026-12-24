@@ -15,7 +15,7 @@
  *         invalid dimensions or memory allocation errors.
  */
 
-Cholesky *create_Cholesky(double *A, int size) {
+Cholesky *create_Cholesky(const double *A, int size) {
 
     if (!A) {
 	fprintf(stderr, "Error: Null pointer detected for input matrix A in create_Cholesky.\n");
@@ -68,7 +68,7 @@ Cholesky *create_Cholesky(double *A, int size) {
  *         non-positive definite matrix, or memory allocation errors.
  */
 
-Cholesky *Cholesky_decomposition(double *A, int size) {
+Cholesky *Cholesky_decomposition(const double *A, int size) {
 
     if (!A) {
 	fprintf(stderr, "Error: Null input matrix in Cholesky_decomposition.\n");

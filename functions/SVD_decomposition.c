@@ -17,7 +17,7 @@
  *         invalid dimensions, a null pointer, or memory allocation errors.
  */
 
-SVD *create_SVD(double *A, int rows, int columns) {
+SVD *create_SVD(const double *A, int rows, int columns) {
 
     if (rows <= 0 || columns <= 0) {
         fprintf(stderr, "Error: Invalid dimensions for SVD decomposition (rows=%d, columns=%d). Both must be strictly positive.\n", rows, columns);
@@ -376,7 +376,7 @@ static void transpose_into(double *B, const double *A, int rows, int columns) {
  * (parallel = 1). A wide matrix (rows < columns) goes through its transpose, which is
  * tall: A^T = X * diag(S) * Y^T gives A = Y * diag(S) * X^T, so U = Y and V_t = X^T.
  */
-static SVD *SVD_factorise(double *A, int rows, int columns, int parallel, const char *caller) {
+static SVD *SVD_factorise(const double *A, int rows, int columns, int parallel, const char *caller) {
 
     SVD *svd = create_SVD(A, rows, columns);
 
@@ -451,7 +451,7 @@ static SVD *SVD_factorise(double *A, int rows, int columns, int parallel, const 
  *         expected in practice), or memory allocation errors.
  */
 
-SVD *SVD_decomposition(double *A, int rows, int columns) {
+SVD *SVD_decomposition(const double *A, int rows, int columns) {
 
     return SVD_factorise(A, rows, columns, 0, __func__);
 
@@ -474,7 +474,7 @@ SVD *SVD_decomposition(double *A, int rows, int columns) {
  *         expected in practice), or memory allocation errors.
  */
 
-SVD *SVD_decomposition_parallel(double *A, int rows, int columns) {
+SVD *SVD_decomposition_parallel(const double *A, int rows, int columns) {
 
     return SVD_factorise(A, rows, columns, 1, __func__);
 

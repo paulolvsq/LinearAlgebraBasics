@@ -32,6 +32,8 @@ int main(void) {
 
     check(matrices_addition(NULL, B, 2, 2) == NULL, "matrices_addition: NULL matrix -> NULL");
     check(matrices_addition(A, B, 0, 2) == NULL, "matrices_addition: zero rows -> NULL");
+    check(matrices_subtraction(NULL, B, 2, 2) == NULL, "matrices_subtraction: NULL matrix -> NULL");
+    check(matrices_subtraction(A, B, 2, 0) == NULL, "matrices_subtraction: zero columns -> NULL");
     check(matrix_scalar_multiplication(NULL, 2, 2, 1.0) == NULL, "matrix_scalar_multiplication: NULL matrix -> NULL");
     check(matrix_transpose(A, -1, 2) == NULL, "matrix_transpose: negative rows -> NULL");
     check(isnan(matrix_trace(NULL, 2)), "matrix_trace: NULL matrix -> NAN");
@@ -65,6 +67,10 @@ int main(void) {
     check(backward_substitution(zero_diagonal, 2, b) == NULL, "backward_substitution: zero on the diagonal -> NULL");
     check(backward_substitution(A, 2, NULL) == NULL, "backward_substitution: NULL vector -> NULL");
     check(solve_LU_system(with_nan, b, 2) == NULL, "solve_LU_system: NaN entry -> NULL");
+    double b_nan[] = {1.0, NAN};
+    double b_infinite[] = {INFINITY, 1.0};
+    check(solve_LU_system(A, b_nan, 2) == NULL, "solve_LU_system: NaN in the right-hand side -> NULL");
+    check(solve_LU_system(A, b_infinite, 2) == NULL, "solve_LU_system: infinity in the right-hand side -> NULL");
     check(solve_LU_system(singular, b, 2) == NULL, "solve_LU_system: singular matrix -> NULL");
     check(matrix_inverse(singular, 2) == NULL, "matrix_inverse: singular matrix -> NULL");
     check(matrix_inverse(NULL, 2) == NULL, "matrix_inverse: NULL matrix -> NULL");
@@ -77,6 +83,10 @@ int main(void) {
     check(sequential_vector_matrix_product(M23, 2, 3, b, 2) == NULL, "sequential_vector_matrix_product: size mismatch -> NULL");
     check(parallel_vector_matrix_product(M23, 2, 3, b, 2) == NULL, "parallel_vector_matrix_product: size mismatch -> NULL");
     check(vectors_addition(A, B, 0) == NULL, "vectors_addition: zero dimension -> NULL");
+    check(vectors_subtraction(A, B, 0) == NULL, "vectors_subtraction: zero dimension -> NULL");
+    check(vectors_subtraction(A, NULL, 2) == NULL, "vectors_subtraction: NULL vector -> NULL");
+    check(vector_scalar_multiplication(A, -1, 2.0) == NULL, "vector_scalar_multiplication: negative dimension -> NULL");
+    check(vector_scalar_multiplication(NULL, 2, 2.0) == NULL, "vector_scalar_multiplication: NULL vector -> NULL");
     check(vectors_hadamard_product(NULL, B, 2) == NULL, "vectors_hadamard_product: NULL vector -> NULL");
     check(isnan(dot_product(NULL, B, 2)), "dot_product: NULL vector -> NAN");
     check(isnan(dot_product(A, B, 0)), "dot_product: zero dimension -> NAN");
@@ -150,9 +160,20 @@ int main(void) {
     check(solve_least_squares(A, 2, 2, NULL) == NULL, "solve_least_squares: NULL right-hand side -> NULL");
     check(solve_least_squares(A, 2, 0, b) == NULL, "solve_least_squares: zero columns -> NULL");
     check(solve_least_squares(with_nan, 2, 2, b) == NULL, "solve_least_squares: NaN in the matrix -> NULL");
-    double b_nan[] = {1.0, NAN};
     check(solve_least_squares(A, 2, 2, b_nan) == NULL, "solve_least_squares: NaN in the right-hand side -> NULL");
     check(solve_least_squares(tiny, 1, 1, b) == NULL, "solve_least_squares: 1 / 1e-310 is too large for a double -> NULL");
+
+    printf("##################################### EIGENVECTORS (SYMMETRIC MATRICES ONLY) #####################################\n");
+
+    check(create_SymmetricEigen(NULL, 2) == NULL, "create_SymmetricEigen: NULL matrix -> NULL");
+    check(create_SymmetricEigen(A, 0) == NULL, "create_SymmetricEigen: zero size -> NULL");
+    SymmetricEigen *eigen_valid = create_SymmetricEigen(A, 2);
+    check(eigen_valid && eigen_valid->A[3] == A[3], "create_SymmetricEigen: valid matrix -> structure holding a copy of A");
+    SymmetricEigen_free(eigen_valid);
+    check(SymmetricEigen_decomposition(NULL, 2) == NULL, "SymmetricEigen_decomposition: NULL matrix -> NULL");
+    check(SymmetricEigen_decomposition(not_symmetric, 2) == NULL, "SymmetricEigen_decomposition: not symmetric -> NULL");
+    check(SymmetricEigen_decomposition(symmetric_nan, 2) == NULL, "SymmetricEigen_decomposition: NaN entry (symmetric) -> NULL");
+    check(SymmetricEigen_decomposition(huge, 2) == NULL, "SymmetricEigen_decomposition: eigenvalue too large for a double -> NULL");
 
     printf("##################################### FREE FUNCTIONS #####################################\n");
 
@@ -161,7 +182,8 @@ int main(void) {
     Cholesky_free(NULL);
     LDLT_free(NULL);
     SVD_free(NULL);
-    check(1, "LU_free, QR_free, Cholesky_free, LDLT_free, SVD_free: NULL is accepted");
+    SymmetricEigen_free(NULL);
+    check(1, "LU_free, QR_free, Cholesky_free, LDLT_free, SVD_free, SymmetricEigen_free: NULL is accepted");
 
     printf("##################################### SUMMARY #####################################\n");
     printf("%d check(s) failed.\n", failures);

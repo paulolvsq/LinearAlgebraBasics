@@ -16,7 +16,7 @@
  *         invalid dimensions or memory allocation errors.
  */
 
-LDLT *create_LDLT(double *A, int size) {
+LDLT *create_LDLT(const double *A, int size) {
 
     if (!A) {
 	fprintf(stderr, "Error: Null pointer detected for input matrix A in create_LDLT.\n");
@@ -164,7 +164,7 @@ static void symmetric_swap(double *W, double *L, int *P, int n, int k, int p, in
  *         non-symmetric matrix, or memory allocation errors.
  */
 
-LDLT *LDLT_decomposition(double *A, int size) {
+LDLT *LDLT_decomposition(const double *A, int size) {
 
     if (!A) {
         fprintf(stderr, "Error: Null pointer detected for input matrix A in LDLT_decomposition.\n");

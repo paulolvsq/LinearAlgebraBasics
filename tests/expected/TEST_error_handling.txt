@@ -3,6 +3,10 @@ Error: Null pointer detected for input matrices in matrices_addition.
 ok   - matrices_addition: NULL matrix -> NULL
 Error: Invalid dimensions for matrix addition (rows=0, columns=2). Both must be strictly positive.
 ok   - matrices_addition: zero rows -> NULL
+Error: Null pointer detected for input matrices in matrices_subtraction.
+ok   - matrices_subtraction: NULL matrix -> NULL
+Error: Invalid dimensions for matrix subtraction (rows=2, columns=0). Both must be strictly positive.
+ok   - matrices_subtraction: zero columns -> NULL
 Error: Null pointer detected for input matrix in matrix_scalar_multiplication.
 ok   - matrix_scalar_multiplication: NULL matrix -> NULL
 Error: Invalid dimensions for transpose (rows=-1, columns=2). Both must be strictly positive.
@@ -54,6 +58,10 @@ ok   - backward_substitution: NULL vector -> NULL
 Error: Non-finite entry A[0][1] in LU_decomposition.
 Error: LU decomposition failed in solve_LU_system.
 ok   - solve_LU_system: NaN entry -> NULL
+Error: Non-finite entry b[1] in solve_LU_system.
+ok   - solve_LU_system: NaN in the right-hand side -> NULL
+Error: Non-finite entry b[0] in solve_LU_system.
+ok   - solve_LU_system: infinity in the right-hand side -> NULL
 Error: Singular matrix detected in backward_substitution at row 1.
 Error: Backward substitution failed in solve_LU_system.
 ok   - solve_LU_system: singular matrix -> NULL
@@ -73,6 +81,14 @@ Error: Dimension mismatch. Columns of matrix (3) must equal size of vector (2).
 ok   - parallel_vector_matrix_product: size mismatch -> NULL
 Error: Invalid dimension (0). Must be strictly positive.
 ok   - vectors_addition: zero dimension -> NULL
+Error: Invalid dimension (0). Must be strictly positive.
+ok   - vectors_subtraction: zero dimension -> NULL
+Error: Null pointer detected in vectors_subtraction.
+ok   - vectors_subtraction: NULL vector -> NULL
+Error: Invalid dimension (-1) in vector_scalar_multiplication. Must be strictly positive.
+ok   - vector_scalar_multiplication: negative dimension -> NULL
+Error: Null pointer detected in vector_scalar_multiplication.
+ok   - vector_scalar_multiplication: NULL vector -> NULL
 Error: Null pointer detected in vectors_hadamard_product.
 ok   - vectors_hadamard_product: NULL vector -> NULL
 Error: Null pointer detected in dot_product.
@@ -195,7 +211,22 @@ Error: Non-finite entry b[1] in solve_least_squares.
 ok   - solve_least_squares: NaN in the right-hand side -> NULL
 Error: Result too large for a double in solve_least_squares (overflow).
 ok   - solve_least_squares: 1 / 1e-310 is too large for a double -> NULL
+##################################### EIGENVECTORS (SYMMETRIC MATRICES ONLY) #####################################
+Error: Null pointer detected for input matrix in create_SymmetricEigen.
+ok   - create_SymmetricEigen: NULL matrix -> NULL
+Error: Invalid size (0) in create_SymmetricEigen. Must be strictly positive.
+ok   - create_SymmetricEigen: zero size -> NULL
+ok   - create_SymmetricEigen: valid matrix -> structure holding a copy of A
+Error: Null pointer detected for input matrix in create_SymmetricEigen.
+Error: Failed to create SymmetricEigen structure in SymmetricEigen_decomposition.
+ok   - SymmetricEigen_decomposition: NULL matrix -> NULL
+Error: Matrix is not symmetric in SymmetricEigen_decomposition (A[0][1]=2, A[1][0]=1).
+ok   - SymmetricEigen_decomposition: not symmetric -> NULL
+Error: Non-finite entry A[0][1] in SymmetricEigen_decomposition.
+ok   - SymmetricEigen_decomposition: NaN entry (symmetric) -> NULL
+Error: Eigenvalue 0 is too large for a double in SymmetricEigen_decomposition (overflow).
+ok   - SymmetricEigen_decomposition: eigenvalue too large for a double -> NULL
 ##################################### FREE FUNCTIONS #####################################
-ok   - LU_free, QR_free, Cholesky_free, LDLT_free, SVD_free: NULL is accepted
+ok   - LU_free, QR_free, Cholesky_free, LDLT_free, SVD_free, SymmetricEigen_free: NULL is accepted
 ##################################### SUMMARY #####################################
 0 check(s) failed.

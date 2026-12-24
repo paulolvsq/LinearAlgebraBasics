@@ -105,6 +105,18 @@ int main() {
     free(eigenvalues);
     
     printf("\n");
+
+    printf("##################################### TEST 10 #####################################\n");
+
+    double *result_matrices_subtraction = matrices_subtraction(P, B, P_rows, P_columns);
+
+    for (int i = 0; i < P_rows; i++) {
+        for (int j = 0; j < P_columns; j++)
+            printf("%lf\t", result_matrices_subtraction[i * P_columns + j]);
+        printf("\n");
+    }
+
+    free(result_matrices_subtraction);
     
     return 0;
 

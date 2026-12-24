@@ -20,9 +20,16 @@ TESTS := TEST_generate_matrix \
          TEST_LDLT_pivoting \
          TEST_SVD \
          TEST_SVD_applications \
+         TEST_symmetric_eigen \
+         TEST_const_inputs \
          TEST_large_matrix \
          TEST_error_handling \
          TEST_properties
+
+# The header must also work in C++. Skipped if there is no C++ compiler (CXX, see config.mk).
+ifneq ($(shell $(CXX) -dumpversion 2>/dev/null),)
+    TESTS += TEST_cplusplus
+endif
 
 # Tests whose output is random or depends on the machine: only their exit code is checked.
 NO_REFERENCE := TEST_generate_matrix TEST_large_matrix
@@ -42,6 +49,9 @@ references: $(TESTS)
 
 TEST_%: TEST_%.c $(LIB) $(HEADER)
 	$(CC) $(CFLAGS) $(EXE_LDFLAGS) -o $@ $< ./$(LIB) $(LDLIBS)
+
+TEST_%: TEST_%.cpp $(LIB) $(HEADER)
+	$(CXX) $(CFLAGS) $(EXE_LDFLAGS) -o $@ $< ./$(LIB) $(LDLIBS)
 
 # The library and header are copied here by functions/Makefile.
 $(LIB) $(HEADER):

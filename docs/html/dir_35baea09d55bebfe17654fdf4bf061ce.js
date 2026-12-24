@@ -14,5 +14,6 @@ var dir_35baea09d55bebfe17654fdf4bf061ce =
     [ "sequential_vector_matrix_product.c", "sequential__vector__matrix__product_8c.html", "sequential__vector__matrix__product_8c" ],
     [ "SVD_applications.c", "SVD__applications_8c.html", "SVD__applications_8c" ],
     [ "SVD_decomposition.c", "SVD__decomposition_8c.html", "SVD__decomposition_8c" ],
+    [ "SymmetricEigen_decomposition.c", "SymmetricEigen__decomposition_8c.html", "SymmetricEigen__decomposition_8c" ],
     [ "vector_operations.c", "vector__operations_8c.html", "vector__operations_8c" ]
 ];

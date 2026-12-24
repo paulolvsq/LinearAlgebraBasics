@@ -16,7 +16,7 @@
  *         or memory allocation errors.
  */
 
-QR *create_QR(double *A, int rows, int columns) {
+QR *create_QR(const double *A, int rows, int columns) {
 
     if (rows <= 0 || columns <= 0) {
         fprintf(stderr, "Error: Invalid dimensions for QR decomposition (rows=%d, columns=%d). Both must be strictly positive.\n", rows, columns);
@@ -91,7 +91,7 @@ QR *create_QR(double *A, int rows, int columns) {
  * still orthonormal. The caller can read the rank from the diagonal of R.
  */
 
-static QR *QR_factorise(double *A, int rows, int columns, int parallel, const char *caller) {
+static QR *QR_factorise(const double *A, int rows, int columns, int parallel, const char *caller) {
 
     QR *QR_decomposition = create_QR(A, rows, columns);
 
@@ -189,7 +189,7 @@ static QR *QR_factorise(double *A, int rows, int columns, int parallel, const ch
  *         a NaN or infinite entry, or memory allocation errors.
  */
 
-QR *QR_decomposition(double *A, int rows, int columns) {
+QR *QR_decomposition(const double *A, int rows, int columns) {
 
     return QR_factorise(A, rows, columns, 0, __func__);
 
@@ -212,7 +212,7 @@ QR *QR_decomposition(double *A, int rows, int columns) {
  *         a NaN or infinite entry, or memory allocation errors.
  */
 
-QR *QR_decomposition_parallel(double *A, int rows, int columns) {
+QR *QR_decomposition_parallel(const double *A, int rows, int columns) {
 
     return QR_factorise(A, rows, columns, 1, __func__);
 

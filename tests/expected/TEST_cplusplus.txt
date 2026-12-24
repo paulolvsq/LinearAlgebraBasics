@@ -1,0 +1,4 @@
+ok   - function returning an array (solve_LU_system)
+ok   - function returning a number (matrix_trace)
+ok   - structure (LU_decomposition, LU_free)
+0 check(s) failed.

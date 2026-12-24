@@ -16,7 +16,7 @@
  *         or NULL on failure due to invalid or non-square dimensions or memory allocation errors.
  */
 
-LU *create_LU(double *A, int rows, int columns) {
+LU *create_LU(const double *A, int rows, int columns) {
 
     if (rows <= 0 || columns <= 0) {
         fprintf(stderr, "Error: Invalid dimensions for LU decomposition (rows=%d, columns=%d). Both must be strictly positive.\n", rows, columns);
@@ -77,7 +77,7 @@ LU *create_LU(double *A, int rows, int columns) {
  * bit-identical results.
  */
 
-static LU *LU_factorise(double *A, int rows, int columns, int parallel, const char *caller) {
+static LU *LU_factorise(const double *A, int rows, int columns, int parallel, const char *caller) {
 
     LU *LU_decomposition = create_LU(A, rows, columns);
 
@@ -202,7 +202,7 @@ static LU *LU_factorise(double *A, int rows, int columns, int parallel, const ch
  *         entry in A, an overflow during the elimination, or memory allocation errors.
  */
 
-LU *LU_decomposition(double *A, int rows, int columns) {
+LU *LU_decomposition(const double *A, int rows, int columns) {
 
     return LU_factorise(A, rows, columns, 0, __func__);
 
@@ -223,7 +223,7 @@ LU *LU_decomposition(double *A, int rows, int columns) {
  *         entry in A, an overflow during the elimination, or memory allocation errors.
  */
 
-LU *LU_decomposition_parallel(double *A, int rows, int columns) {
+LU *LU_decomposition_parallel(const double *A, int rows, int columns) {
 
     return LU_factorise(A, rows, columns, 1, __func__);
 

@@ -14,7 +14,7 @@
  *         null pointers, or memory allocation errors.
  */
 
-double *vectors_addition(double *X, double *Y, int dimension) {
+double *vectors_addition(const double *X, const double *Y, int dimension) {
 
     if (dimension <= 0) {
         fprintf(stderr, "Error: Invalid dimension (%d). Must be strictly positive.\n", dimension);
@@ -41,6 +41,85 @@ double *vectors_addition(double *X, double *Y, int dimension) {
 }
 
 /**
+ * @brief Computes the element-wise subtraction of two vectors, X - Y.
+ *
+ * This function calculates the vector result = X - Y, where X and Y are vectors
+ * of the same dimension.
+ *
+ * @param X Pointer to the first input vector (size: dimension).
+ * @param Y Pointer to the second input vector (size: dimension).
+ * @param dimension Dimension of the vectors (must be positive).
+ *
+ * @return Pointer to the resulting vector on success, or NULL on failure due to invalid dimension,
+ *         null pointers, or memory allocation errors.
+ */
+
+double *vectors_subtraction(const double *X, const double *Y, int dimension) {
+
+    if (dimension <= 0) {
+        fprintf(stderr, "Error: Invalid dimension (%d). Must be strictly positive.\n", dimension);
+        return NULL;
+    }
+
+    if (!X || !Y) {
+        fprintf(stderr, "Error: Null pointer detected in vectors_subtraction.\n");
+        return NULL;
+    }
+
+    double *vector = malloc(dimension * sizeof(double));
+
+    if (!vector) {
+        fprintf(stderr, "Error: Memory allocation failed for vectors_subtraction (dimension=%d).\n", dimension);
+        return NULL;
+    }
+
+    for (int i = 0; i < dimension; i++)
+	vector[i] = X[i] - Y[i];
+
+    return vector;
+    
+}
+
+/**
+ * @brief Multiplies a vector X by a scalar value.
+ *
+ * This function calculates the vector result = scalar * X.
+ *
+ * @param X Pointer to the input vector (size: dimension).
+ * @param dimension Dimension of the vector (must be positive).
+ * @param scalar Scalar value to multiply each element by.
+ *
+ * @return Pointer to the resulting vector on success, or NULL on failure due to invalid dimension,
+ *         a null pointer, or memory allocation errors.
+ */
+
+double *vector_scalar_multiplication(const double *X, int dimension, double scalar) {
+
+    if (dimension <= 0) {
+        fprintf(stderr, "Error: Invalid dimension (%d) in vector_scalar_multiplication. Must be strictly positive.\n", dimension);
+        return NULL;
+    }
+
+    if (!X) {
+        fprintf(stderr, "Error: Null pointer detected in vector_scalar_multiplication.\n");
+        return NULL;
+    }
+
+    double *vector = malloc(dimension * sizeof(double));
+
+    if (!vector) {
+        fprintf(stderr, "Error: Memory allocation failed for vector_scalar_multiplication (dimension=%d).\n", dimension);
+        return NULL;
+    }
+
+    for (int i = 0; i < dimension; i++)
+        vector[i] = scalar * X[i];
+
+    return vector;
+
+}
+
+/**
  * @brief Computes the element-wise (Hadamard) product of two vectors X and Y.
  *
  * This function calculates the vector result = X .* Y, where .* denotes
@@ -55,7 +134,7 @@ double *vectors_addition(double *X, double *Y, int dimension) {
  *         null pointers, or memory allocation errors.
  */
 
-double *vectors_hadamard_product(double *X, double *Y, int dimension) {
+double *vectors_hadamard_product(const double *X, const double *Y, int dimension) {
 
     if (dimension <= 0) {
         fprintf(stderr, "Error: Invalid dimension (%d). Must be strictly positive.\n", dimension);
@@ -95,7 +174,7 @@ double *vectors_hadamard_product(double *X, double *Y, int dimension) {
  *         Test with isnan().
  */
 
-double dot_product(double *X, double *Y, int dimension) {
+double dot_product(const double *X, const double *Y, int dimension) {
 
     if (dimension <= 0) {
         fprintf(stderr, "Error: Invalid dimension (%d) in dot_product. Must be strictly positive.\n", dimension);
@@ -129,7 +208,7 @@ double dot_product(double *X, double *Y, int dimension) {
  *         or memory allocation errors.
  */
 
-double *vector_product(double *X, double *Y) {
+double *vector_product(const double *X, const double *Y) {
 
     // ONLY IN DIMENSION 3
 
@@ -168,7 +247,7 @@ double *vector_product(double *X, double *Y) {
  *         or null pointers.
  */
 
-double vector_norm(double *X, int dimension) {
+double vector_norm(const double *X, int dimension) {
 
     if (dimension <= 0) {
         fprintf(stderr, "Error: Invalid dimension (%d). Must be strictly positive.\n", dimension);

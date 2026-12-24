@@ -136,12 +136,12 @@ Include dependency graph for parallel_vector_matrix_product.c:</div>
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-func-members" class="groupheader"><a id="func-members" name="func-members"></a>
 Functions</h2></td></tr>
-<tr class="memitem:a41e80f648cde0565d5c6d676bbf2496a" id="r_a41e80f648cde0565d5c6d676bbf2496a"><td class="memItemLeft">double *&#160;</td><td class="memItemRight"><a class="el" href="#a41e80f648cde0565d5c6d676bbf2496a">parallel_vector_matrix_product</a> (double *A, int A_rows, int A_columns, double *X, int dimension)</td></tr>
-<tr class="memdesc:a41e80f648cde0565d5c6d676bbf2496a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Computes the product of a matrix A and a vector X in parallel using OpenMP.  <br /></td></tr>
+<tr class="memitem:ada2b63f0ebd3ed32af65b3e6c032e230" id="r_ada2b63f0ebd3ed32af65b3e6c032e230"><td class="memItemLeft">double *&#160;</td><td class="memItemRight"><a class="el" href="#ada2b63f0ebd3ed32af65b3e6c032e230">parallel_vector_matrix_product</a> (const double *A, int A_rows, int A_columns, const double *X, int dimension)</td></tr>
+<tr class="memdesc:ada2b63f0ebd3ed32af65b3e6c032e230"><td class="mdescLeft">&#160;</td><td class="mdescRight">Computes the product of a matrix A and a vector X in parallel using OpenMP.  <br /></td></tr>
 </table>
 <a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Function Documentation</h2>
-<a id="a41e80f648cde0565d5c6d676bbf2496a" name="a41e80f648cde0565d5c6d676bbf2496a"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a41e80f648cde0565d5c6d676bbf2496a">&#9670;&#160;</a></span>parallel_vector_matrix_product()</h2>
+<a id="ada2b63f0ebd3ed32af65b3e6c032e230" name="ada2b63f0ebd3ed32af65b3e6c032e230"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ada2b63f0ebd3ed32af65b3e6c032e230">&#9670;&#160;</a></span>parallel_vector_matrix_product()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -149,7 +149,7 @@ Functions</h2></td></tr>
         <tr>
           <td class="memname">double * parallel_vector_matrix_product </td>
           <td>(</td>
-          <td class="paramtype">double *</td>          <td class="paramname"><span class="paramname"><em>A</em></span>, </td>
+          <td class="paramtype">const double *</td>          <td class="paramname"><span class="paramname"><em>A</em></span>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
@@ -164,7 +164,7 @@ Functions</h2></td></tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype">double *</td>          <td class="paramname"><span class="paramname"><em>X</em></span>, </td>
+          <td class="paramtype">const double *</td>          <td class="paramname"><span class="paramname"><em>X</em></span>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
@@ -189,7 +189,7 @@ Functions</h2></td></tr>
 <dl class="section return"><dt>Returns</dt><dd>Pointer to the resulting vector (size: A_rows) on success, or NULL on failure due to invalid dimensions, null pointers, or memory allocation errors. </dd></dl>
 
 <p class="definition">Definition at line <a class="el" href="parallel__vector__matrix__product_8c_source.html#l00019">19</a> of file <a class="el" href="parallel__vector__matrix__product_8c_source.html">parallel_vector_matrix_product.c</a>.</p>
-<div class="fragment"><div class="line"><span class="lineno">   19</span>                                                                                                       {</div>
+<div class="fragment"><div class="line"><span class="lineno">   19</span>                                                                                                                   {</div>
 <div class="line"><span class="lineno">   20</span> </div>
 <div class="line"><span class="lineno">   21</span>    <span class="keywordflow">if</span> (A_rows &lt;= 0 || A_columns &lt;= 0 || dimension &lt;= 0) {</div>
 <div class="line"><span class="lineno">   22</span>        fprintf(stderr, <span class="stringliteral">&quot;Error: Invalid dimensions for parallel vector-matrix product (A_rows=%d, A_columns=%d, dimension=%d). All dimensions must be strictly positive.\n&quot;</span>,</div>

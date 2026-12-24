@@ -1,8 +1,11 @@
 /**
  * @file LinearAlgebraBasics.h
  * @brief Public API of the library: matrix and vector operations, products,
- * solvers, least squares, pseudo-inverse, rank, eigenvalues, and the LU, QR, Cholesky, LDLT and SVD
- * decompositions.
+ * solvers, least squares, pseudo-inverse, rank, eigenvalues, eigenvectors of
+ * symmetric matrices, and the LU, QR, Cholesky, LDLT and SVD decompositions.
+ *
+ * Inputs are declared const: the library never modifies them. Results are newly
+ * allocated and must be freed by the caller. The header can be included in C++.
  *
  * Size of a matrix: rows and columns are int, but the position of an entry is
  * computed as a size_t, so rows * columns may exceed INT_MAX (46340 x 46340 for a
@@ -20,6 +23,11 @@
 
 #include <math.h>
 
+/* The library is compiled as C: a C++ program must not mangle the names of its functions. */
+#ifdef __cplusplus
+extern "C" {
+#endif
+
 /**
  * @brief Relative tolerance of every zero test in the library.
  *
@@ -28,7 +36,7 @@
  * solve_LU_system and matrix_inverse), the diagonals in forward_substitution,
  * backward_substitution, Cholesky and LDLT. Two entries a and b of M are
  * different when LAB_NOT_EQUAL(a, b, largest |M[i][j]|) is true (symmetry
- * checks of Cholesky and LDLT). Because the tests are relative, multiplying a
+ * checks of Cholesky, LDLT and SymmetricEigen). Because the tests are relative, multiplying a
  * matrix by any nonzero factor does not change which matrices are accepted.
  *
  * Range of values: results are reliable when the nonzero entries have absolute
@@ -238,6 +246,36 @@ typedef struct SVD {
 
 } SVD;
 
+/**
+ * @brief Represents the eigenvalues and eigenvectors of a SYMMETRIC matrix:
+ * A = V * diag(values) * V^T.
+ *
+ * This structure stores the components of the decomposition, where:
+ * - A is the original matrix, which must be symmetric,
+ * - values holds the eigenvalues, real and in decreasing order,
+ * - V is orthogonal (V^T * V = I): column k is the eigenvector of values[k].
+ *
+ * @struct SymmetricEigen
+ * @var SymmetricEigen::size
+ * Dimension of the matrix.
+ * @var SymmetricEigen::A
+ * Pointer to a copy of the original matrix, unchanged by the decomposition (size: size x size).
+ * @var SymmetricEigen::values
+ * Pointer to the eigenvalues (a vector of size values, not a matrix).
+ * @var SymmetricEigen::V
+ * Pointer to the matrix of eigenvectors, one per column (size: size x size).
+ */
+
+typedef struct SymmetricEigen {
+
+    int size;
+
+    double *A;
+    double *values;
+    double *V;
+
+} SymmetricEigen;
+
 /* LDLT_decomposition.c */
 
 /**
@@ -255,7 +293,7 @@ typedef struct SVD {
  *         invalid dimensions or memory allocation errors.
  */
 
-LDLT *create_LDLT(double *A, int size);
+LDLT *create_LDLT(const double *A, int size);
 
 /**
  * @brief Performs LDLT decomposition with Bunch-Kaufman pivoting: P * A * Pᵀ = L * D * Lᵀ.
@@ -285,7 +323,7 @@ LDLT *create_LDLT(double *A, int size);
  *         non-symmetric matrix, or memory allocation errors.
  */
 
-LDLT *LDLT_decomposition(double *A, int size);
+LDLT *LDLT_decomposition(const double *A, int size);
 
 /**
  * @brief Frees all memory associated with an LDLT decomposition structure.
@@ -314,7 +352,7 @@ void LDLT_free(LDLT *LDLT_decomposition);
  *         invalid dimensions or memory allocation errors.
  */
 
-Cholesky *create_Cholesky(double *A, int size);
+Cholesky *create_Cholesky(const double *A, int size);
 
 /**
  * @brief Performs Cholesky decomposition on a symmetric positive-definite matrix.
@@ -332,7 +370,7 @@ Cholesky *create_Cholesky(double *A, int size);
  *         non-positive definite matrix, or memory allocation errors.
  */
 
-Cholesky *Cholesky_decomposition(double *A, int size);
+Cholesky *Cholesky_decomposition(const double *A, int size);
 
 /**
  * @brief Frees all memory associated with a Cholesky decomposition structure.
@@ -406,7 +444,7 @@ double *generate_identity_matrix (int dimension);
  *         or NULL on failure due to invalid dimensions, null pointers, or memory allocation errors.
  */
 
-double *sequential_matrix_product(double *P, int P_rows, int P_columns, double *Q, int Q_rows, int Q_columns);
+double *sequential_matrix_product(const double *P, int P_rows, int P_columns, const double *Q, int Q_rows, int Q_columns);
 
 /* sequential_vector_matrix_product.c */
 
@@ -426,7 +464,7 @@ double *sequential_matrix_product(double *P, int P_rows, int P_columns, double *
  *         or NULL on failure due to invalid dimensions, null pointers, or memory allocation errors.
  */
 
-double *sequential_vector_matrix_product(double *A, int A_rows, int A_columns, double *X, int dimension); 
+double *sequential_vector_matrix_product(const double *A, int A_rows, int A_columns, const double *X, int dimension);
 
 /* parallel_vector_matrix_product.c */
 
@@ -446,7 +484,7 @@ double *sequential_vector_matrix_product(double *A, int A_rows, int A_columns, d
  *         or NULL on failure due to invalid dimensions, null pointers, or memory allocation errors.
  */
 
-double *parallel_vector_matrix_product(double *A, int A_rows, int A_columns, double *X, int dimension);
+double *parallel_vector_matrix_product(const double *A, int A_rows, int A_columns, const double *X, int dimension);
 
 /* parallel_matrix_product.c */
 
@@ -468,7 +506,7 @@ double *parallel_vector_matrix_product(double *A, int A_rows, int A_columns, dou
  *         or NULL on failure due to invalid dimensions, null pointers, or memory allocation errors.
  */
 
-double *parallel_matrix_product(double *P, int P_rows, int P_columns, double *Q, int Q_rows, int Q_columns);
+double *parallel_matrix_product(const double *P, int P_rows, int P_columns, const double *Q, int Q_rows, int Q_columns);
 
 /* vector_operations.c */
 
@@ -486,7 +524,38 @@ double *parallel_matrix_product(double *P, int P_rows, int P_columns, double *Q,
  *         null pointers, or memory allocation errors.
  */
 
-double *vectors_addition(double *X, double *Y, int dimension);
+double *vectors_addition(const double *X, const double *Y, int dimension);
+
+/**
+ * @brief Computes the element-wise subtraction of two vectors, X - Y.
+ *
+ * This function calculates the vector result = X - Y, where X and Y are vectors
+ * of the same dimension.
+ *
+ * @param X Pointer to the first input vector (size: dimension).
+ * @param Y Pointer to the second input vector (size: dimension).
+ * @param dimension Dimension of the vectors (must be positive).
+ *
+ * @return Pointer to the resulting vector on success, or NULL on failure due to invalid dimension,
+ *         null pointers, or memory allocation errors.
+ */
+
+double *vectors_subtraction(const double *X, const double *Y, int dimension);
+
+/**
+ * @brief Multiplies a vector X by a scalar value.
+ *
+ * This function calculates the vector result = scalar * X.
+ *
+ * @param X Pointer to the input vector (size: dimension).
+ * @param dimension Dimension of the vector (must be positive).
+ * @param scalar Scalar value to multiply each element by.
+ *
+ * @return Pointer to the resulting vector on success, or NULL on failure due to invalid dimension,
+ *         a null pointer, or memory allocation errors.
+ */
+
+double *vector_scalar_multiplication(const double *X, int dimension, double scalar);
 
 /**
  * @brief Computes the element-wise (Hadamard) product of two vectors X and Y.
@@ -503,7 +572,7 @@ double *vectors_addition(double *X, double *Y, int dimension);
  *         null pointers, or memory allocation errors.
  */
 
-double *vectors_hadamard_product(double *X, double *Y, int dimension);
+double *vectors_hadamard_product(const double *X, const double *Y, int dimension);
 
 /**
  * @brief Computes the scalar (dot) product of two vectors X and Y.
@@ -519,7 +588,7 @@ double *vectors_hadamard_product(double *X, double *Y, int dimension);
  *         Test with isnan().
  */
 
-double dot_product(double *X, double *Y, int dimension);
+double dot_product(const double *X, const double *Y, int dimension);
 
 /**
  * @brief Computes the cross product of two 3-dimensional vectors X and Y.
@@ -534,7 +603,7 @@ double dot_product(double *X, double *Y, int dimension);
  *         or memory allocation errors.
  */
 
-double *vector_product(double *X, double *Y);
+double *vector_product(const double *X, const double *Y);
 
 /**
  * @brief Computes the Euclidean norm (length) of a given vector X.
@@ -549,7 +618,7 @@ double *vector_product(double *X, double *Y);
  *         or null pointers.
  */
 
-double vector_norm(double *X, int dimension);
+double vector_norm(const double *X, int dimension);
 
 /* matrix_operations.c */
 
@@ -568,7 +637,24 @@ double vector_norm(double *X, int dimension);
  *         null pointers, or memory allocation errors.
  */
 
-double *matrices_addition(double *A, double *B, int rows, int columns);
+double *matrices_addition(const double *A, const double *B, int rows, int columns);
+
+/**
+ * @brief Subtracts matrix B from matrix A (A - B), both of the same size (rows x columns).
+ *
+ * This function computes the element-wise difference A - B of two matrices
+ * and stores the result in a new matrix.
+ *
+ * @param A Pointer to the first input matrix (size: rows x columns).
+ * @param B Pointer to the second input matrix (size: rows x columns).
+ * @param rows Number of rows in the matrices (must be positive).
+ * @param columns Number of columns in the matrices (must be positive).
+ *
+ * @return Pointer to the resulting matrix on success, or NULL on failure due to invalid dimensions,
+ *         null pointers, or memory allocation errors.
+ */
+
+double *matrices_subtraction(const double *A, const double *B, int rows, int columns);
 
 /**
  * @brief Multiplies a matrix A by a scalar value.
@@ -585,7 +671,7 @@ double *matrices_addition(double *A, double *B, int rows, int columns);
  *         null pointers, or memory allocation errors.
  */
 
-double *matrix_scalar_multiplication(double *A, int rows, int columns, double scalar);
+double *matrix_scalar_multiplication(const double *A, int rows, int columns, double scalar);
 
 /**
  * @brief Computes the transpose of a given matrix A.
@@ -600,7 +686,7 @@ double *matrix_scalar_multiplication(double *A, int rows, int columns, double sc
  *         null pointers, or memory allocation errors.
  */
 
-double *matrix_transpose(double *A, int rows, int columns);
+double *matrix_transpose(const double *A, int rows, int columns);
 
 /**
  * @brief Computes the trace of a square matrix A.
@@ -614,7 +700,7 @@ double *matrix_transpose(double *A, int rows, int columns);
  *         or null pointers (test with isnan(): -1.0 is a valid trace).
  */
 
-double matrix_trace(double *A, int dimension);
+double matrix_trace(const double *A, int dimension);
 
 /**
  * @brief Computes the 1-norm of a given matrix A.
@@ -629,7 +715,7 @@ double matrix_trace(double *A, int dimension);
  *         or null pointers.
  */
 
-double matrix_norm(double *A, int rows, int columns);
+double matrix_norm(const double *A, int rows, int columns);
 
 /**
  * @brief Computes the Frobenius norm of a given matrix A.
@@ -645,7 +731,7 @@ double matrix_norm(double *A, int rows, int columns);
  *         or null pointers.
  */
 
-double frobenius_norm(double *A, int rows, int columns);
+double frobenius_norm(const double *A, int rows, int columns);
 
 /**
  * @brief Computes the determinant of a square matrix A using LU decomposition.
@@ -664,7 +750,7 @@ double frobenius_norm(double *A, int rows, int columns);
  *         (e.g. a NaN or infinite entry). Test with isnan().
  */
 
-double matrix_determinant(double *A, int rows, int columns);
+double matrix_determinant(const double *A, int rows, int columns);
 
 /**
  * @brief Computes the eigenvalues of a square matrix with the shifted QR algorithm.
@@ -686,6 +772,9 @@ double matrix_determinant(double *A, int rows, int columns);
  * rotation) does not converge and gives NULL. The eigenvalues are returned in the
  * order they appear on the diagonal, not sorted.
  *
+ * The eigenvectors are not computed: for a symmetric matrix, see
+ * SymmetricEigen_decomposition.
+ *
  * @param A Pointer to the input square matrix (size: rows x columns).
  * @param rows Number of rows in the input matrix (must be positive and equal to columns).
  * @param columns Number of columns in the input matrix (must be positive and equal to rows).
@@ -698,7 +787,7 @@ double matrix_determinant(double *A, int rows, int columns);
  *         memory allocation errors, or no convergence within max_iter steps (complex eigenvalues, for instance).
  */
 
-double *matrix_eigenvalues(double *A, int rows, int columns, int max_iter, double tol);
+double *matrix_eigenvalues(const double *A, int rows, int columns, int max_iter, double tol);
 
 /**
  * @brief Solves a lower triangular system Lc = b using forward substitution.
@@ -714,7 +803,7 @@ double *matrix_eigenvalues(double *A, int rows, int columns, int max_iter, doubl
  *         the largest absolute value of the matrix), or memory allocation errors.
  */
 
-double *forward_substitution(double *L, int d, double *b);
+double *forward_substitution(const double *L, int d, const double *b);
 
 /**
  * @brief Solves an upper triangular system Ux = c using backward substitution.
@@ -730,7 +819,7 @@ double *forward_substitution(double *L, int d, double *b);
  *         the largest absolute value of the matrix), or memory allocation errors.
  */
 
-double *backward_substitution(double *U, int d, double *c);
+double *backward_substitution(const double *U, int d, const double *c);
 
 /**
  * @brief Solves a linear system Ax = b using LU decomposition.
@@ -743,10 +832,11 @@ double *backward_substitution(double *U, int d, double *c);
  * @param d Dimension of the square matrix A and vector b (must be positive).
  *
  * @return Pointer to the solution vector x on success, or NULL on failure due to invalid dimensions,
- *         null pointers, LU decomposition failure, a singular matrix, or memory allocation errors.
+ *         null pointers, a NaN or infinite entry in A or b, LU decomposition failure, a singular
+ *         matrix, or memory allocation errors.
  */
 
-double *solve_LU_system(double *A, double *b, int d);
+double *solve_LU_system(const double *A, const double *b, int d);
 
 /**
  * @brief Computes the inverse of a square matrix A using LU decomposition.
@@ -761,7 +851,7 @@ double *solve_LU_system(double *A, double *b, int d);
  *         null pointers, LU decomposition failure, a singular matrix, or memory allocation errors.
  */
 
-double *matrix_inverse(double *A, int d);
+double *matrix_inverse(const double *A, int d);
 
 /**
  * @brief Checks if a square matrix H has converged based on a given tolerance.
@@ -779,7 +869,7 @@ double *matrix_inverse(double *A, int d);
  *         null pointers, or invalid tolerance values.
  */
 
-int has_converged(double *H, int n, double tol);
+int has_converged(const double *H, int n, double tol);
 
 /* LU_decomposition.c */
 
@@ -798,7 +888,7 @@ int has_converged(double *H, int n, double tol);
  *         or NULL on failure due to invalid or non-square dimensions or memory allocation errors.
  */
 
-LU *create_LU(double *A, int rows, int columns);
+LU *create_LU(const double *A, int rows, int columns);
 
 /**
  * @brief Performs LU decomposition with partial pivoting: P * A = L * U.
@@ -823,7 +913,7 @@ LU *create_LU(double *A, int rows, int columns);
  *         entry in A, an overflow during the elimination, or memory allocation errors.
  */
 
-LU *LU_decomposition(double *A, int rows, int columns);
+LU *LU_decomposition(const double *A, int rows, int columns);
 
 /**
  * @brief Performs LU decomposition with partial pivoting (P * A = L * U) using OpenMP.
@@ -840,7 +930,7 @@ LU *LU_decomposition(double *A, int rows, int columns);
  *         entry in A, an overflow during the elimination, or memory allocation errors.
  */
 
-LU *LU_decomposition_parallel(double *A, int rows, int columns);
+LU *LU_decomposition_parallel(const double *A, int rows, int columns);
 
 /**
  * @brief Frees all memory associated with an LU decomposition structure.
@@ -870,7 +960,7 @@ void LU_free(LU *LU_decomposition);
  *         or memory allocation errors.
  */
 
-QR *create_QR(double *A, int rows, int columns);
+QR *create_QR(const double *A, int rows, int columns);
 
 /**
  * @brief Performs QR decomposition on a given matrix using Householder reflections.
@@ -893,7 +983,7 @@ QR *create_QR(double *A, int rows, int columns);
  *         a NaN or infinite entry, or memory allocation errors.
  */
 
-QR *QR_decomposition(double *A, int rows, int columns);
+QR *QR_decomposition(const double *A, int rows, int columns);
 
 /**
  * @brief Performs QR decomposition with Householder reflections using OpenMP.
@@ -912,7 +1002,7 @@ QR *QR_decomposition(double *A, int rows, int columns);
  *         a NaN or infinite entry, or memory allocation errors.
  */
 
-QR *QR_decomposition_parallel(double *A, int rows, int columns);
+QR *QR_decomposition_parallel(const double *A, int rows, int columns);
 
 /**
  * @brief Frees all memory associated with a QR decomposition structure.
@@ -942,7 +1032,7 @@ void QR_free(QR *QR_decomposition);
  *         invalid dimensions, a null pointer, or memory allocation errors.
  */
 
-SVD *create_SVD(double *A, int rows, int columns);
+SVD *create_SVD(const double *A, int rows, int columns);
 
 /**
  * @brief Computes the (thin) singular value decomposition A = U * diag(S) * V_t.
@@ -969,7 +1059,7 @@ SVD *create_SVD(double *A, int rows, int columns);
  *         expected in practice), or memory allocation errors.
  */
 
-SVD *SVD_decomposition(double *A, int rows, int columns);
+SVD *SVD_decomposition(const double *A, int rows, int columns);
 
 /**
  * @brief Computes the (thin) singular value decomposition using OpenMP.
@@ -988,7 +1078,7 @@ SVD *SVD_decomposition(double *A, int rows, int columns);
  *         expected in practice), or memory allocation errors.
  */
 
-SVD *SVD_decomposition_parallel(double *A, int rows, int columns);
+SVD *SVD_decomposition_parallel(const double *A, int rows, int columns);
 
 /**
  * @brief Frees all memory associated with an SVD structure.
@@ -1018,7 +1108,7 @@ void SVD_free(SVD *SVD_decomposition);
  *         entry, or a failure of the SVD.
  */
 
-int matrix_rank(double *A, int rows, int columns);
+int matrix_rank(const double *A, int rows, int columns);
 
 /**
  * @brief Computes the condition number of a matrix in the 2-norm.
@@ -1041,7 +1131,7 @@ int matrix_rank(double *A, int rows, int columns);
  *         infinite entry, or a failure of the SVD.
  */
 
-double matrix_condition_number(double *A, int rows, int columns);
+double matrix_condition_number(const double *A, int rows, int columns);
 
 /**
  * @brief Computes the (Moore-Penrose) pseudo-inverse of a matrix.
@@ -1062,7 +1152,7 @@ double matrix_condition_number(double *A, int rows, int columns);
  *         or memory allocation errors.
  */
 
-double *matrix_pseudo_inverse(double *A, int rows, int columns);
+double *matrix_pseudo_inverse(const double *A, int rows, int columns);
 
 /**
  * @brief Solves A * x = b in the least squares sense: finds the x that minimises
@@ -1090,6 +1180,67 @@ double *matrix_pseudo_inverse(double *A, int rows, int columns);
  *         memory allocation errors.
  */
 
-double *solve_least_squares(double *A, int rows, int columns, double *b);
+double *solve_least_squares(const double *A, int rows, int columns, const double *b);
+
+/* SymmetricEigen_decomposition.c */
+
+/**
+ * @brief Allocates and initializes a SymmetricEigen structure.
+ *
+ * This function creates a structure for the eigenvalues and eigenvectors of a
+ * symmetric matrix A. It allocates memory for them and copies A into the structure.
+ * They are filled by SymmetricEigen_decomposition, which also checks the symmetry.
+ *
+ * @param A Pointer to the input symmetric matrix (size: size x size).
+ * @param size Dimension of the matrix (must be positive).
+ *
+ * @return Pointer to the SymmetricEigen structure on success, or NULL on failure due
+ *         to an invalid size, a null pointer, or memory allocation errors.
+ */
+
+SymmetricEigen *create_SymmetricEigen(const double *A, int size);
+
+/**
+ * @brief Computes the eigenvalues and eigenvectors of a SYMMETRIC matrix:
+ * A = V * diag(values) * V^T.
+ *
+ * Only for symmetric matrices: any other matrix is refused (NULL), because it may have
+ * complex eigenvalues or too few eigenvectors. For the eigenvalues alone of a
+ * non-symmetric matrix, see matrix_eigenvalues. The symmetry check accepts rounding
+ * errors: A[i][j] and A[j][i] may differ by LAB_EPSILON times the largest |A[i][j]|
+ * (the lower triangle is then used).
+ *
+ * The eigenvalues are real and sorted in decreasing order (from the largest to the most
+ * negative one). Column k of V is the eigenvector of values[k]: A * v_k =
+ * values[k] * v_k. The eigenvectors have a norm of 1 and are orthogonal to each other.
+ * They are unique only up to their signs (and up to a rotation among those of equal
+ * eigenvalues). The errors on the eigenvalues are of the order of 1e-16 times the
+ * largest one in absolute value.
+ *
+ * @param A Pointer to the input symmetric matrix (size: size x size).
+ * @param size Dimension of the matrix (must be positive).
+ *
+ * @return Pointer to the SymmetricEigen structure containing the eigenvalues and V on
+ *         success, or NULL on failure due to an invalid size, a null pointer, a NaN or
+ *         infinite entry, a matrix that is not symmetric, an eigenvalue too large for a
+ *         double, no convergence (not expected in practice), or memory allocation errors.
+ */
+
+SymmetricEigen *SymmetricEigen_decomposition(const double *A, int size);
+
+/**
+ * @brief Frees all memory associated with a SymmetricEigen structure.
+ *
+ * This function releases the memory allocated for A, the eigenvalues and V, as well as
+ * the structure itself.
+ *
+ * @param eigen Pointer to the SymmetricEigen structure to free (NULL is accepted).
+ */
+
+void SymmetricEigen_free(SymmetricEigen *eigen);
+
+#ifdef __cplusplus
+}
+#endif
 
 #endif /* LINEAR_ALGEBRA_BASICS_H */

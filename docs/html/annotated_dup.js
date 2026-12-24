@@ -4,5 +4,6 @@ var annotated_dup =
     [ "LDLT", "structLDLT.html", "structLDLT" ],
     [ "LU", "structLU.html", "structLU" ],
     [ "QR", "structQR.html", "structQR" ],
-    [ "SVD", "structSVD.html", "structSVD" ]
+    [ "SVD", "structSVD.html", "structSVD" ],
+    [ "SymmetricEigen", "structSymmetricEigen.html", "structSymmetricEigen" ]
 ];

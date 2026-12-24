@@ -18,7 +18,7 @@
  *         or NULL on failure due to invalid dimensions, null pointers, or memory allocation errors.
  */
 
-double *parallel_matrix_product(double *P, int P_rows, int P_columns, double *Q, int Q_rows, int Q_columns) {
+double *parallel_matrix_product(const double *P, int P_rows, int P_columns, const double *Q, int Q_rows, int Q_columns) {
 
     if (P_rows <= 0 || P_columns <= 0 || Q_rows <= 0 || Q_columns <= 0) {
         fprintf(stderr, "Error: Invalid dimensions for parallel matrix product (P_rows=%d, P_columns=%d, Q_rows=%d, Q_columns=%d). All dimensions must be strictly positive.\n",

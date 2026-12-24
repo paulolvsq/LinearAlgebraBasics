@@ -33,6 +33,12 @@ else
     EXE_LDFLAGS := -Wl,-rpath,'$$ORIGIN'
 endif
 
+# C++ compiler matching CC (gcc-16 -> g++-16), only used to test the header in C++.
+CXX := $(patsubst gcc%,g++%,$(notdir $(CC)))
+ifneq ($(dir $(CC)),./)
+    CXX := $(dir $(CC))$(CXX)
+endif
+
 # make DEBUG=1 (or "make debug" at the top level): debug symbols and sanitizers.
 # Undefined behaviour aborts instead of only printing a message, so a test fails.
 ifdef DEBUG

@@ -14,7 +14,8 @@ OBJECTS := generate_matrix.o \
            Cholesky_decomposition.o \
            LDLT_decomposition.o \
            SVD_decomposition.o \
-           SVD_applications.o
+           SVD_applications.o \
+           SymmetricEigen_decomposition.o
 
 # Directories that receive a copy of the library and the header.
 DESTINATIONS := .. ../tests ../performances

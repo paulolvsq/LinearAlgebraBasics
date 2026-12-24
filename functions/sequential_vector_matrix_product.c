@@ -16,7 +16,7 @@
  *         or NULL on failure due to invalid dimensions, null pointers, or memory allocation errors.
  */
 
-double *sequential_vector_matrix_product(double *A, int A_rows, int A_columns, double *X, int dimension) {
+double *sequential_vector_matrix_product(const double *A, int A_rows, int A_columns, const double *X, int dimension) {
 
     if (A_rows <= 0 || A_columns <= 0 || dimension <= 0) {
         fprintf(stderr, "Error: Invalid dimensions provided. All dimensions must be strictly positive. (A_rows=%d, A_columns=%d, dimension=%d)\n", 

@@ -1,0 +1,53 @@
+##################################### SYMMETRIC MATRICES ONLY #####################################
+Error: Matrix is not symmetric in SymmetricEigen_decomposition (A[0][1]=1, A[1][0]=0).
+ok   - [[3, 1], [0, 1]] (not symmetric, real eigenvalues): refused
+Error: Matrix is not symmetric in SymmetricEigen_decomposition (A[0][1]=-1, A[1][0]=1).
+ok   - rotation (not symmetric, complex eigenvalues): refused
+Error: Matrix is not symmetric in SymmetricEigen_decomposition (A[0][1]=1e-12, A[1][0]=0).
+ok   - [[3, 1], [0, 1]] * 1e-12: refused whatever the scale
+ok   - [[2, 1], [1 + 1e-15, 2]] (symmetric up to rounding errors): accepted
+##################################### KNOWN EIGENVALUES AND EIGENVECTORS #####################################
+ok   - [[2, 1], [1, 2]]: valid eigenvectors
+ok   - [[2, 1], [1, 2]]: eigenvalues 3, 1
+ok   - [[2, 1], [1, 2]]: columns of V along (1, 1) and (1, -1)
+ok   - [-4]: valid eigenvectors
+ok   - [-4]: eigenvalue -4 (the sign is kept)
+ok   - [[0, 1], [1, 0]]: valid eigenvectors
+ok   - [[0, 1], [1, 0]]: eigenvalues 1, -1
+ok   - diag(-5, 7, 2): valid eigenvectors
+ok   - diag(-5, 7, 2): eigenvalues 7, 2, -5 (sorted)
+ok   - tridiagonal (-1, 2, -1), 40 x 40: valid eigenvectors
+ok   - tridiagonal (-1, 2, -1): eigenvalues 2 - 2 cos(k pi / 41)
+##################################### ZERO, SINGULAR AND REPEATED EIGENVALUES #####################################
+ok   - zero matrix: valid eigenvectors
+ok   - zero matrix: eigenvalues 0
+ok   - 3 x 3 matrix of ones (rank 1): valid eigenvectors
+ok   - 3 x 3 matrix of ones: eigenvalues 3, 0, 0
+ok   - 8 x 8, eigenvalues 4, 4, 4, 0, 0, -1, -6, -6: valid eigenvectors
+ok   - 8 x 8: eigenvalues 4, 4, 4, 0, 0, -1, -6, -6
+##################################### SCALE INVARIANCE #####################################
+ok   - [[2, 1], [1, 2]] * 1e-300: valid eigenvectors
+ok   - [[2, 1], [1, 2]] * 1e-300: eigenvalues 3, 1 * 1e-300
+ok   - [[2, 1], [1, 2]] * 1e-12: valid eigenvectors
+ok   - [[2, 1], [1, 2]] * 1e-12: eigenvalues 3, 1 * 1e-12
+ok   - [[2, 1], [1, 2]] * 1e+12: valid eigenvectors
+ok   - [[2, 1], [1, 2]] * 1e+12: eigenvalues 3, 1 * 1e+12
+ok   - [[2, 1], [1, 2]] * 1e+300: valid eigenvectors
+ok   - [[2, 1], [1, 2]] * 1e+300: eigenvalues 3, 1 * 1e+300
+##################################### RANDOM SYMMETRIC MATRICES, COMPARED WITH OTHER METHODS #####################################
+ok   - random symmetric 2 x 2: valid eigenvectors
+ok   - random symmetric 2 x 2: same eigenvalues as matrix_eigenvalues
+ok   - random symmetric 2 x 2: |eigenvalues| = singular values
+ok   - random symmetric 3 x 3: valid eigenvectors
+ok   - random symmetric 3 x 3: same eigenvalues as matrix_eigenvalues
+ok   - random symmetric 3 x 3: |eigenvalues| = singular values
+ok   - random symmetric 10 x 10: valid eigenvectors
+ok   - random symmetric 10 x 10: same eigenvalues as matrix_eigenvalues
+ok   - random symmetric 10 x 10: |eigenvalues| = singular values
+ok   - random symmetric 25 x 25: valid eigenvectors
+ok   - random symmetric 25 x 25: same eigenvalues as matrix_eigenvalues
+ok   - random symmetric 25 x 25: |eigenvalues| = singular values
+ok   - random symmetric 80 x 80: valid eigenvectors
+ok   - random symmetric 80 x 80: same eigenvalues as matrix_eigenvalues
+ok   - random symmetric 80 x 80: |eigenvalues| = singular values
+0 check(s) failed.

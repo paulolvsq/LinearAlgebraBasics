@@ -149,12 +149,12 @@ Macros</h2></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-func-members" class="groupheader"><a id="func-members" name="func-members"></a>
 Functions</h2></td></tr>
-<tr class="memitem:ad93e2d113ab523e9370294bfd3ef1452" id="r_ad93e2d113ab523e9370294bfd3ef1452"><td class="memItemLeft"><a class="el" href="structSVD.html">SVD</a> *&#160;</td><td class="memItemRight"><a class="el" href="#ad93e2d113ab523e9370294bfd3ef1452">create_SVD</a> (double *A, int rows, int columns)</td></tr>
-<tr class="memdesc:ad93e2d113ab523e9370294bfd3ef1452"><td class="mdescLeft">&#160;</td><td class="mdescRight">Allocates and initializes an <a class="el" href="structSVD.html" title="Represents the (thin) singular value decomposition of a matrix: A = U * diag(S) * V_t.">SVD</a> structure.  <br /></td></tr>
-<tr class="memitem:a4ceb7efcea47e72d555df0bc754a29f0" id="r_a4ceb7efcea47e72d555df0bc754a29f0"><td class="memItemLeft"><a class="el" href="structSVD.html">SVD</a> *&#160;</td><td class="memItemRight"><a class="el" href="#a4ceb7efcea47e72d555df0bc754a29f0">SVD_decomposition</a> (double *A, int rows, int columns)</td></tr>
-<tr class="memdesc:a4ceb7efcea47e72d555df0bc754a29f0"><td class="mdescLeft">&#160;</td><td class="mdescRight">Computes the (thin) singular value decomposition A = U * diag(S) * V_t.  <br /></td></tr>
-<tr class="memitem:aafccf13f5b968eb84dc04c5f580a1536" id="r_aafccf13f5b968eb84dc04c5f580a1536"><td class="memItemLeft"><a class="el" href="structSVD.html">SVD</a> *&#160;</td><td class="memItemRight"><a class="el" href="#aafccf13f5b968eb84dc04c5f580a1536">SVD_decomposition_parallel</a> (double *A, int rows, int columns)</td></tr>
-<tr class="memdesc:aafccf13f5b968eb84dc04c5f580a1536"><td class="mdescLeft">&#160;</td><td class="mdescRight">Computes the (thin) singular value decomposition using OpenMP.  <br /></td></tr>
+<tr class="memitem:a3b86427bbc86b2cd69151883f0fd039c" id="r_a3b86427bbc86b2cd69151883f0fd039c"><td class="memItemLeft"><a class="el" href="structSVD.html">SVD</a> *&#160;</td><td class="memItemRight"><a class="el" href="#a3b86427bbc86b2cd69151883f0fd039c">create_SVD</a> (const double *A, int rows, int columns)</td></tr>
+<tr class="memdesc:a3b86427bbc86b2cd69151883f0fd039c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Allocates and initializes an <a class="el" href="structSVD.html" title="Represents the (thin) singular value decomposition of a matrix: A = U * diag(S) * V_t.">SVD</a> structure.  <br /></td></tr>
+<tr class="memitem:ad1c819b2b00cfe057e65ad69d2bfa45a" id="r_ad1c819b2b00cfe057e65ad69d2bfa45a"><td class="memItemLeft"><a class="el" href="structSVD.html">SVD</a> *&#160;</td><td class="memItemRight"><a class="el" href="#ad1c819b2b00cfe057e65ad69d2bfa45a">SVD_decomposition</a> (const double *A, int rows, int columns)</td></tr>
+<tr class="memdesc:ad1c819b2b00cfe057e65ad69d2bfa45a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Computes the (thin) singular value decomposition A = U * diag(S) * V_t.  <br /></td></tr>
+<tr class="memitem:a769e004121b38b0ccaf87501707fead9" id="r_a769e004121b38b0ccaf87501707fead9"><td class="memItemLeft"><a class="el" href="structSVD.html">SVD</a> *&#160;</td><td class="memItemRight"><a class="el" href="#a769e004121b38b0ccaf87501707fead9">SVD_decomposition_parallel</a> (const double *A, int rows, int columns)</td></tr>
+<tr class="memdesc:a769e004121b38b0ccaf87501707fead9"><td class="mdescLeft">&#160;</td><td class="mdescRight">Computes the (thin) singular value decomposition using OpenMP.  <br /></td></tr>
 <tr class="memitem:aa7f807e3fe4852cbe6fff6bcad3b6d1a" id="r_aa7f807e3fe4852cbe6fff6bcad3b6d1a"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#aa7f807e3fe4852cbe6fff6bcad3b6d1a">SVD_free</a> (<a class="el" href="structSVD.html">SVD</a> *SVD_decomposition)</td></tr>
 <tr class="memdesc:aa7f807e3fe4852cbe6fff6bcad3b6d1a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Frees all memory associated with an <a class="el" href="structSVD.html" title="Represents the (thin) singular value decomposition of a matrix: A = U * diag(S) * V_t.">SVD</a> structure.  <br /></td></tr>
 </table>
@@ -192,8 +192,8 @@ Functions</h2></td></tr>
 </div>
 </div>
 <a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Function Documentation</h2>
-<a id="ad93e2d113ab523e9370294bfd3ef1452" name="ad93e2d113ab523e9370294bfd3ef1452"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ad93e2d113ab523e9370294bfd3ef1452">&#9670;&#160;</a></span>create_SVD()</h2>
+<a id="a3b86427bbc86b2cd69151883f0fd039c" name="a3b86427bbc86b2cd69151883f0fd039c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a3b86427bbc86b2cd69151883f0fd039c">&#9670;&#160;</a></span>create_SVD()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -201,7 +201,7 @@ Functions</h2></td></tr>
         <tr>
           <td class="memname"><a class="el" href="structSVD.html">SVD</a> * create_SVD </td>
           <td>(</td>
-          <td class="paramtype">double *</td>          <td class="paramname"><span class="paramname"><em>A</em></span>, </td>
+          <td class="paramtype">const double *</td>          <td class="paramname"><span class="paramname"><em>A</em></span>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
@@ -229,7 +229,7 @@ Functions</h2></td></tr>
 <dl class="section return"><dt>Returns</dt><dd>Pointer to the <a class="el" href="structSVD.html" title="Represents the (thin) singular value decomposition of a matrix: A = U * diag(S) * V_t.">SVD</a> structure on success, or NULL on failure due to invalid dimensions, a null pointer, or memory allocation errors. </dd></dl>
 
 <p class="definition">Definition at line <a class="el" href="SVD__decomposition_8c_source.html#l00020">20</a> of file <a class="el" href="SVD__decomposition_8c_source.html">SVD_decomposition.c</a>.</p>
-<div class="fragment"><div class="line"><span class="lineno">   20</span>                                                  {</div>
+<div class="fragment"><div class="line"><span class="lineno">   20</span>                                                        {</div>
 <div class="line"><span class="lineno">   21</span> </div>
 <div class="line"><span class="lineno">   22</span>    <span class="keywordflow">if</span> (rows &lt;= 0 || columns &lt;= 0) {</div>
 <div class="line"><span class="lineno">   23</span>        fprintf(stderr, <span class="stringliteral">&quot;Error: Invalid dimensions for SVD decomposition (rows=%d, columns=%d). Both must be strictly positive.\n&quot;</span>, rows, columns);</div>
@@ -241,50 +241,50 @@ Functions</h2></td></tr>
 <div class="line"><span class="lineno">   29</span>        <span class="keywordflow">return</span> NULL;</div>
 <div class="line"><span class="lineno">   30</span>    }</div>
 <div class="line"><span class="lineno">   31</span> </div>
-<div class="line"><span class="lineno">   32</span>    <a class="code hl_struct" href="structSVD.html">SVD</a> *<a class="code hl_function" href="LinearAlgebraBasics_8h.html#a4ceb7efcea47e72d555df0bc754a29f0">SVD_decomposition</a> = malloc(<span class="keyword">sizeof</span>(<a class="code hl_struct" href="structSVD.html">SVD</a>));</div>
+<div class="line"><span class="lineno">   32</span>    <a class="code hl_struct" href="structSVD.html">SVD</a> *<a class="code hl_function" href="LinearAlgebraBasics_8h.html#ad1c819b2b00cfe057e65ad69d2bfa45a">SVD_decomposition</a> = malloc(<span class="keyword">sizeof</span>(<a class="code hl_struct" href="structSVD.html">SVD</a>));</div>
 <div class="line"><span class="lineno">   33</span> </div>
-<div class="line"><span class="lineno">   34</span>    <span class="keywordflow">if</span> (!<a class="code hl_function" href="LinearAlgebraBasics_8h.html#a4ceb7efcea47e72d555df0bc754a29f0">SVD_decomposition</a>) {</div>
+<div class="line"><span class="lineno">   34</span>    <span class="keywordflow">if</span> (!<a class="code hl_function" href="LinearAlgebraBasics_8h.html#ad1c819b2b00cfe057e65ad69d2bfa45a">SVD_decomposition</a>) {</div>
 <div class="line"><span class="lineno">   35</span>        fprintf(stderr, <span class="stringliteral">&quot;Error: Memory allocation failed for SVD structure.\n&quot;</span>);</div>
 <div class="line"><span class="lineno">   36</span>        <span class="keywordflow">return</span> NULL;</div>
 <div class="line"><span class="lineno">   37</span>    }</div>
 <div class="line"><span class="lineno">   38</span> </div>
 <div class="line"><span class="lineno">   39</span>    <span class="keywordtype">int</span> size = (rows &lt; columns) ? rows : columns;</div>
 <div class="line"><span class="lineno">   40</span> </div>
-<div class="line"><span class="lineno">   41</span>    <a class="code hl_function" href="LinearAlgebraBasics_8h.html#a4ceb7efcea47e72d555df0bc754a29f0">SVD_decomposition</a>-&gt;<a class="code hl_variable" href="structSVD.html#a8733ddf05b0b0dceaa6ab52060ea3436">rows</a> = rows;</div>
-<div class="line"><span class="lineno">   42</span>    <a class="code hl_function" href="LinearAlgebraBasics_8h.html#a4ceb7efcea47e72d555df0bc754a29f0">SVD_decomposition</a>-&gt;<a class="code hl_variable" href="structSVD.html#a2539a15b3649e11110fafc103b4af6d6">columns</a> = columns;</div>
-<div class="line"><span class="lineno">   43</span>    <a class="code hl_function" href="LinearAlgebraBasics_8h.html#a4ceb7efcea47e72d555df0bc754a29f0">SVD_decomposition</a>-&gt;<a class="code hl_variable" href="structSVD.html#a177a5b8c0b8f6f046da97e510aae31b6">size</a> = size;</div>
+<div class="line"><span class="lineno">   41</span>    <a class="code hl_function" href="LinearAlgebraBasics_8h.html#ad1c819b2b00cfe057e65ad69d2bfa45a">SVD_decomposition</a>-&gt;<a class="code hl_variable" href="structSVD.html#a8733ddf05b0b0dceaa6ab52060ea3436">rows</a> = rows;</div>
+<div class="line"><span class="lineno">   42</span>    <a class="code hl_function" href="LinearAlgebraBasics_8h.html#ad1c819b2b00cfe057e65ad69d2bfa45a">SVD_decomposition</a>-&gt;<a class="code hl_variable" href="structSVD.html#a2539a15b3649e11110fafc103b4af6d6">columns</a> = columns;</div>
+<div class="line"><span class="lineno">   43</span>    <a class="code hl_function" href="LinearAlgebraBasics_8h.html#ad1c819b2b00cfe057e65ad69d2bfa45a">SVD_decomposition</a>-&gt;<a class="code hl_variable" href="structSVD.html#a177a5b8c0b8f6f046da97e510aae31b6">size</a> = size;</div>
 <div class="line"><span class="lineno">   44</span> </div>
-<div class="line"><span class="lineno">   45</span>    <a class="code hl_function" href="LinearAlgebraBasics_8h.html#a4ceb7efcea47e72d555df0bc754a29f0">SVD_decomposition</a>-&gt;<a class="code hl_variable" href="structSVD.html#a021ba8698fb157c391d3204f56f293ba">A</a> = malloc((<span class="keywordtype">size_t</span>)rows * columns * <span class="keyword">sizeof</span>(<span class="keywordtype">double</span>));</div>
-<div class="line"><span class="lineno">   46</span>    <a class="code hl_function" href="LinearAlgebraBasics_8h.html#a4ceb7efcea47e72d555df0bc754a29f0">SVD_decomposition</a>-&gt;<a class="code hl_variable" href="structSVD.html#af58e0eb776e63265e8c39e20d1168b48">U</a> = calloc((<span class="keywordtype">size_t</span>)rows * size, <span class="keyword">sizeof</span>(<span class="keywordtype">double</span>));</div>
-<div class="line"><span class="lineno">   47</span>    <a class="code hl_function" href="LinearAlgebraBasics_8h.html#a4ceb7efcea47e72d555df0bc754a29f0">SVD_decomposition</a>-&gt;<a class="code hl_variable" href="structSVD.html#af7e7829e88757a5ef4efeab57c0c8586">S</a> = calloc(size, <span class="keyword">sizeof</span>(<span class="keywordtype">double</span>));</div>
-<div class="line"><span class="lineno">   48</span>    <a class="code hl_function" href="LinearAlgebraBasics_8h.html#a4ceb7efcea47e72d555df0bc754a29f0">SVD_decomposition</a>-&gt;<a class="code hl_variable" href="structSVD.html#a24d5149122ef9557d0366966cb0d3efc">V_t</a> = calloc((<span class="keywordtype">size_t</span>)size * columns, <span class="keyword">sizeof</span>(<span class="keywordtype">double</span>));</div>
+<div class="line"><span class="lineno">   45</span>    <a class="code hl_function" href="LinearAlgebraBasics_8h.html#ad1c819b2b00cfe057e65ad69d2bfa45a">SVD_decomposition</a>-&gt;<a class="code hl_variable" href="structSVD.html#a021ba8698fb157c391d3204f56f293ba">A</a> = malloc((<span class="keywordtype">size_t</span>)rows * columns * <span class="keyword">sizeof</span>(<span class="keywordtype">double</span>));</div>
+<div class="line"><span class="lineno">   46</span>    <a class="code hl_function" href="LinearAlgebraBasics_8h.html#ad1c819b2b00cfe057e65ad69d2bfa45a">SVD_decomposition</a>-&gt;<a class="code hl_variable" href="structSVD.html#af58e0eb776e63265e8c39e20d1168b48">U</a> = calloc((<span class="keywordtype">size_t</span>)rows * size, <span class="keyword">sizeof</span>(<span class="keywordtype">double</span>));</div>
+<div class="line"><span class="lineno">   47</span>    <a class="code hl_function" href="LinearAlgebraBasics_8h.html#ad1c819b2b00cfe057e65ad69d2bfa45a">SVD_decomposition</a>-&gt;<a class="code hl_variable" href="structSVD.html#af7e7829e88757a5ef4efeab57c0c8586">S</a> = calloc(size, <span class="keyword">sizeof</span>(<span class="keywordtype">double</span>));</div>
+<div class="line"><span class="lineno">   48</span>    <a class="code hl_function" href="LinearAlgebraBasics_8h.html#ad1c819b2b00cfe057e65ad69d2bfa45a">SVD_decomposition</a>-&gt;<a class="code hl_variable" href="structSVD.html#a24d5149122ef9557d0366966cb0d3efc">V_t</a> = calloc((<span class="keywordtype">size_t</span>)size * columns, <span class="keyword">sizeof</span>(<span class="keywordtype">double</span>));</div>
 <div class="line"><span class="lineno">   49</span> </div>
-<div class="line"><span class="lineno">   50</span>    <span class="keywordflow">if</span> (!<a class="code hl_function" href="LinearAlgebraBasics_8h.html#a4ceb7efcea47e72d555df0bc754a29f0">SVD_decomposition</a>-&gt;<a class="code hl_variable" href="structSVD.html#a021ba8698fb157c391d3204f56f293ba">A</a> || !<a class="code hl_function" href="LinearAlgebraBasics_8h.html#a4ceb7efcea47e72d555df0bc754a29f0">SVD_decomposition</a>-&gt;<a class="code hl_variable" href="structSVD.html#af58e0eb776e63265e8c39e20d1168b48">U</a> || !<a class="code hl_function" href="LinearAlgebraBasics_8h.html#a4ceb7efcea47e72d555df0bc754a29f0">SVD_decomposition</a>-&gt;<a class="code hl_variable" href="structSVD.html#af7e7829e88757a5ef4efeab57c0c8586">S</a> || !<a class="code hl_function" href="LinearAlgebraBasics_8h.html#a4ceb7efcea47e72d555df0bc754a29f0">SVD_decomposition</a>-&gt;<a class="code hl_variable" href="structSVD.html#a24d5149122ef9557d0366966cb0d3efc">V_t</a>) {</div>
+<div class="line"><span class="lineno">   50</span>    <span class="keywordflow">if</span> (!<a class="code hl_function" href="LinearAlgebraBasics_8h.html#ad1c819b2b00cfe057e65ad69d2bfa45a">SVD_decomposition</a>-&gt;<a class="code hl_variable" href="structSVD.html#a021ba8698fb157c391d3204f56f293ba">A</a> || !<a class="code hl_function" href="LinearAlgebraBasics_8h.html#ad1c819b2b00cfe057e65ad69d2bfa45a">SVD_decomposition</a>-&gt;<a class="code hl_variable" href="structSVD.html#af58e0eb776e63265e8c39e20d1168b48">U</a> || !<a class="code hl_function" href="LinearAlgebraBasics_8h.html#ad1c819b2b00cfe057e65ad69d2bfa45a">SVD_decomposition</a>-&gt;<a class="code hl_variable" href="structSVD.html#af7e7829e88757a5ef4efeab57c0c8586">S</a> || !<a class="code hl_function" href="LinearAlgebraBasics_8h.html#ad1c819b2b00cfe057e65ad69d2bfa45a">SVD_decomposition</a>-&gt;<a class="code hl_variable" href="structSVD.html#a24d5149122ef9557d0366966cb0d3efc">V_t</a>) {</div>
 <div class="line"><span class="lineno">   51</span>        fprintf(stderr, <span class="stringliteral">&quot;Error: Memory allocation failed for matrices in create_SVD.\n&quot;</span>);</div>
-<div class="line"><span class="lineno">   52</span>        <a class="code hl_function" href="LinearAlgebraBasics_8h.html#aa7f807e3fe4852cbe6fff6bcad3b6d1a">SVD_free</a>(<a class="code hl_function" href="LinearAlgebraBasics_8h.html#a4ceb7efcea47e72d555df0bc754a29f0">SVD_decomposition</a>);</div>
+<div class="line"><span class="lineno">   52</span>        <a class="code hl_function" href="LinearAlgebraBasics_8h.html#aa7f807e3fe4852cbe6fff6bcad3b6d1a">SVD_free</a>(<a class="code hl_function" href="LinearAlgebraBasics_8h.html#ad1c819b2b00cfe057e65ad69d2bfa45a">SVD_decomposition</a>);</div>
 <div class="line"><span class="lineno">   53</span>        <span class="keywordflow">return</span> NULL;</div>
 <div class="line"><span class="lineno">   54</span>    }</div>
 <div class="line"><span class="lineno">   55</span> </div>
-<div class="line"><span class="lineno">   56</span>    memcpy(<a class="code hl_function" href="LinearAlgebraBasics_8h.html#a4ceb7efcea47e72d555df0bc754a29f0">SVD_decomposition</a>-&gt;<a class="code hl_variable" href="structSVD.html#a021ba8698fb157c391d3204f56f293ba">A</a>, A, (<span class="keywordtype">size_t</span>)rows * columns * <span class="keyword">sizeof</span>(<span class="keywordtype">double</span>));</div>
+<div class="line"><span class="lineno">   56</span>    memcpy(<a class="code hl_function" href="LinearAlgebraBasics_8h.html#ad1c819b2b00cfe057e65ad69d2bfa45a">SVD_decomposition</a>-&gt;<a class="code hl_variable" href="structSVD.html#a021ba8698fb157c391d3204f56f293ba">A</a>, A, (<span class="keywordtype">size_t</span>)rows * columns * <span class="keyword">sizeof</span>(<span class="keywordtype">double</span>));</div>
 <div class="line"><span class="lineno">   57</span> </div>
-<div class="line"><span class="lineno">   58</span>    <span class="keywordflow">return</span> <a class="code hl_function" href="LinearAlgebraBasics_8h.html#a4ceb7efcea47e72d555df0bc754a29f0">SVD_decomposition</a>;</div>
+<div class="line"><span class="lineno">   58</span>    <span class="keywordflow">return</span> <a class="code hl_function" href="LinearAlgebraBasics_8h.html#ad1c819b2b00cfe057e65ad69d2bfa45a">SVD_decomposition</a>;</div>
 <div class="line"><span class="lineno">   59</span> </div>
 <div class="line"><span class="lineno">   60</span>}</div>
-<div class="ttc" id="aLinearAlgebraBasics_8h_html_a4ceb7efcea47e72d555df0bc754a29f0"><div class="ttname"><a href="LinearAlgebraBasics_8h.html#a4ceb7efcea47e72d555df0bc754a29f0">SVD_decomposition</a></div><div class="ttdeci">SVD * SVD_decomposition(double *A, int rows, int columns)</div><div class="ttdoc">Computes the (thin) singular value decomposition A = U * diag(S) * V_t.</div><div class="ttdef"><b>Definition</b> <a href="SVD__decomposition_8c_source.html#l00454">SVD_decomposition.c:454</a></div></div>
 <div class="ttc" id="aLinearAlgebraBasics_8h_html_aa7f807e3fe4852cbe6fff6bcad3b6d1a"><div class="ttname"><a href="LinearAlgebraBasics_8h.html#aa7f807e3fe4852cbe6fff6bcad3b6d1a">SVD_free</a></div><div class="ttdeci">void SVD_free(SVD *SVD_decomposition)</div><div class="ttdoc">Frees all memory associated with an SVD structure.</div><div class="ttdef"><b>Definition</b> <a href="SVD__decomposition_8c_source.html#l00492">SVD_decomposition.c:492</a></div></div>
-<div class="ttc" id="astructSVD_html"><div class="ttname"><a href="structSVD.html">SVD</a></div><div class="ttdoc">Represents the (thin) singular value decomposition of a matrix: A = U * diag(S) * V_t.</div><div class="ttdef"><b>Definition</b> <a href="LinearAlgebraBasics_8h_source.html#l00230">LinearAlgebraBasics.h:230</a></div></div>
-<div class="ttc" id="astructSVD_html_a021ba8698fb157c391d3204f56f293ba"><div class="ttname"><a href="structSVD.html#a021ba8698fb157c391d3204f56f293ba">SVD::A</a></div><div class="ttdeci">double * A</div><div class="ttdef"><b>Definition</b> <a href="LinearAlgebraBasics_8h_source.html#l00234">LinearAlgebraBasics.h:234</a></div></div>
-<div class="ttc" id="astructSVD_html_a177a5b8c0b8f6f046da97e510aae31b6"><div class="ttname"><a href="structSVD.html#a177a5b8c0b8f6f046da97e510aae31b6">SVD::size</a></div><div class="ttdeci">int size</div><div class="ttdef"><b>Definition</b> <a href="LinearAlgebraBasics_8h_source.html#l00232">LinearAlgebraBasics.h:232</a></div></div>
-<div class="ttc" id="astructSVD_html_a24d5149122ef9557d0366966cb0d3efc"><div class="ttname"><a href="structSVD.html#a24d5149122ef9557d0366966cb0d3efc">SVD::V_t</a></div><div class="ttdeci">double * V_t</div><div class="ttdef"><b>Definition</b> <a href="LinearAlgebraBasics_8h_source.html#l00237">LinearAlgebraBasics.h:237</a></div></div>
-<div class="ttc" id="astructSVD_html_a2539a15b3649e11110fafc103b4af6d6"><div class="ttname"><a href="structSVD.html#a2539a15b3649e11110fafc103b4af6d6">SVD::columns</a></div><div class="ttdeci">int columns</div><div class="ttdef"><b>Definition</b> <a href="LinearAlgebraBasics_8h_source.html#l00232">LinearAlgebraBasics.h:232</a></div></div>
-<div class="ttc" id="astructSVD_html_a8733ddf05b0b0dceaa6ab52060ea3436"><div class="ttname"><a href="structSVD.html#a8733ddf05b0b0dceaa6ab52060ea3436">SVD::rows</a></div><div class="ttdeci">int rows</div><div class="ttdef"><b>Definition</b> <a href="LinearAlgebraBasics_8h_source.html#l00232">LinearAlgebraBasics.h:232</a></div></div>
-<div class="ttc" id="astructSVD_html_af58e0eb776e63265e8c39e20d1168b48"><div class="ttname"><a href="structSVD.html#af58e0eb776e63265e8c39e20d1168b48">SVD::U</a></div><div class="ttdeci">double * U</div><div class="ttdef"><b>Definition</b> <a href="LinearAlgebraBasics_8h_source.html#l00235">LinearAlgebraBasics.h:235</a></div></div>
-<div class="ttc" id="astructSVD_html_af7e7829e88757a5ef4efeab57c0c8586"><div class="ttname"><a href="structSVD.html#af7e7829e88757a5ef4efeab57c0c8586">SVD::S</a></div><div class="ttdeci">double * S</div><div class="ttdef"><b>Definition</b> <a href="LinearAlgebraBasics_8h_source.html#l00236">LinearAlgebraBasics.h:236</a></div></div>
+<div class="ttc" id="aLinearAlgebraBasics_8h_html_ad1c819b2b00cfe057e65ad69d2bfa45a"><div class="ttname"><a href="LinearAlgebraBasics_8h.html#ad1c819b2b00cfe057e65ad69d2bfa45a">SVD_decomposition</a></div><div class="ttdeci">SVD * SVD_decomposition(const double *A, int rows, int columns)</div><div class="ttdoc">Computes the (thin) singular value decomposition A = U * diag(S) * V_t.</div><div class="ttdef"><b>Definition</b> <a href="SVD__decomposition_8c_source.html#l00454">SVD_decomposition.c:454</a></div></div>
+<div class="ttc" id="astructSVD_html"><div class="ttname"><a href="structSVD.html">SVD</a></div><div class="ttdoc">Represents the (thin) singular value decomposition of a matrix: A = U * diag(S) * V_t.</div><div class="ttdef"><b>Definition</b> <a href="LinearAlgebraBasics_8h_source.html#l00238">LinearAlgebraBasics.h:238</a></div></div>
+<div class="ttc" id="astructSVD_html_a021ba8698fb157c391d3204f56f293ba"><div class="ttname"><a href="structSVD.html#a021ba8698fb157c391d3204f56f293ba">SVD::A</a></div><div class="ttdeci">double * A</div><div class="ttdef"><b>Definition</b> <a href="LinearAlgebraBasics_8h_source.html#l00242">LinearAlgebraBasics.h:242</a></div></div>
+<div class="ttc" id="astructSVD_html_a177a5b8c0b8f6f046da97e510aae31b6"><div class="ttname"><a href="structSVD.html#a177a5b8c0b8f6f046da97e510aae31b6">SVD::size</a></div><div class="ttdeci">int size</div><div class="ttdef"><b>Definition</b> <a href="LinearAlgebraBasics_8h_source.html#l00240">LinearAlgebraBasics.h:240</a></div></div>
+<div class="ttc" id="astructSVD_html_a24d5149122ef9557d0366966cb0d3efc"><div class="ttname"><a href="structSVD.html#a24d5149122ef9557d0366966cb0d3efc">SVD::V_t</a></div><div class="ttdeci">double * V_t</div><div class="ttdef"><b>Definition</b> <a href="LinearAlgebraBasics_8h_source.html#l00245">LinearAlgebraBasics.h:245</a></div></div>
+<div class="ttc" id="astructSVD_html_a2539a15b3649e11110fafc103b4af6d6"><div class="ttname"><a href="structSVD.html#a2539a15b3649e11110fafc103b4af6d6">SVD::columns</a></div><div class="ttdeci">int columns</div><div class="ttdef"><b>Definition</b> <a href="LinearAlgebraBasics_8h_source.html#l00240">LinearAlgebraBasics.h:240</a></div></div>
+<div class="ttc" id="astructSVD_html_a8733ddf05b0b0dceaa6ab52060ea3436"><div class="ttname"><a href="structSVD.html#a8733ddf05b0b0dceaa6ab52060ea3436">SVD::rows</a></div><div class="ttdeci">int rows</div><div class="ttdef"><b>Definition</b> <a href="LinearAlgebraBasics_8h_source.html#l00240">LinearAlgebraBasics.h:240</a></div></div>
+<div class="ttc" id="astructSVD_html_af58e0eb776e63265e8c39e20d1168b48"><div class="ttname"><a href="structSVD.html#af58e0eb776e63265e8c39e20d1168b48">SVD::U</a></div><div class="ttdeci">double * U</div><div class="ttdef"><b>Definition</b> <a href="LinearAlgebraBasics_8h_source.html#l00243">LinearAlgebraBasics.h:243</a></div></div>
+<div class="ttc" id="astructSVD_html_af7e7829e88757a5ef4efeab57c0c8586"><div class="ttname"><a href="structSVD.html#af7e7829e88757a5ef4efeab57c0c8586">SVD::S</a></div><div class="ttdeci">double * S</div><div class="ttdef"><b>Definition</b> <a href="LinearAlgebraBasics_8h_source.html#l00244">LinearAlgebraBasics.h:244</a></div></div>
 </div><!-- fragment -->
 </div>
 </div>
-<a id="a4ceb7efcea47e72d555df0bc754a29f0" name="a4ceb7efcea47e72d555df0bc754a29f0"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a4ceb7efcea47e72d555df0bc754a29f0">&#9670;&#160;</a></span>SVD_decomposition()</h2>
+<a id="ad1c819b2b00cfe057e65ad69d2bfa45a" name="ad1c819b2b00cfe057e65ad69d2bfa45a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad1c819b2b00cfe057e65ad69d2bfa45a">&#9670;&#160;</a></span>SVD_decomposition()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -292,7 +292,7 @@ Functions</h2></td></tr>
         <tr>
           <td class="memname"><a class="el" href="structSVD.html">SVD</a> * SVD_decomposition </td>
           <td>(</td>
-          <td class="paramtype">double *</td>          <td class="paramname"><span class="paramname"><em>A</em></span>, </td>
+          <td class="paramtype">const double *</td>          <td class="paramname"><span class="paramname"><em>A</em></span>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
@@ -321,7 +321,7 @@ Functions</h2></td></tr>
 <dl class="section return"><dt>Returns</dt><dd>Pointer to the <a class="el" href="structSVD.html" title="Represents the (thin) singular value decomposition of a matrix: A = U * diag(S) * V_t.">SVD</a> structure containing U, S and V_t on success, or NULL on failure due to invalid dimensions, a null pointer, a NaN or infinite entry, a singular value too large for a double, no convergence (not expected in practice), or memory allocation errors. </dd></dl>
 
 <p class="definition">Definition at line <a class="el" href="SVD__decomposition_8c_source.html#l00454">454</a> of file <a class="el" href="SVD__decomposition_8c_source.html">SVD_decomposition.c</a>.</p>
-<div class="fragment"><div class="line"><span class="lineno">  454</span>                                                         {</div>
+<div class="fragment"><div class="line"><span class="lineno">  454</span>                                                               {</div>
 <div class="line"><span class="lineno">  455</span> </div>
 <div class="line"><span class="lineno">  456</span>    <span class="keywordflow">return</span> SVD_factorise(A, rows, columns, 0, __func__);</div>
 <div class="line"><span class="lineno">  457</span> </div>
@@ -329,8 +329,8 @@ Functions</h2></td></tr>
 </div><!-- fragment -->
 </div>
 </div>
-<a id="aafccf13f5b968eb84dc04c5f580a1536" name="aafccf13f5b968eb84dc04c5f580a1536"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#aafccf13f5b968eb84dc04c5f580a1536">&#9670;&#160;</a></span>SVD_decomposition_parallel()</h2>
+<a id="a769e004121b38b0ccaf87501707fead9" name="a769e004121b38b0ccaf87501707fead9"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a769e004121b38b0ccaf87501707fead9">&#9670;&#160;</a></span>SVD_decomposition_parallel()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -338,7 +338,7 @@ Functions</h2></td></tr>
         <tr>
           <td class="memname"><a class="el" href="structSVD.html">SVD</a> * SVD_decomposition_parallel </td>
           <td>(</td>
-          <td class="paramtype">double *</td>          <td class="paramname"><span class="paramname"><em>A</em></span>, </td>
+          <td class="paramtype">const double *</td>          <td class="paramname"><span class="paramname"><em>A</em></span>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
@@ -366,7 +366,7 @@ Functions</h2></td></tr>
 <dl class="section return"><dt>Returns</dt><dd>Pointer to the <a class="el" href="structSVD.html" title="Represents the (thin) singular value decomposition of a matrix: A = U * diag(S) * V_t.">SVD</a> structure containing U, S and V_t on success, or NULL on failure due to invalid dimensions, a null pointer, a NaN or infinite entry, a singular value too large for a double, no convergence (not expected in practice), or memory allocation errors. </dd></dl>
 
 <p class="definition">Definition at line <a class="el" href="SVD__decomposition_8c_source.html#l00477">477</a> of file <a class="el" href="SVD__decomposition_8c_source.html">SVD_decomposition.c</a>.</p>
-<div class="fragment"><div class="line"><span class="lineno">  477</span>                                                                  {</div>
+<div class="fragment"><div class="line"><span class="lineno">  477</span>                                                                        {</div>
 <div class="line"><span class="lineno">  478</span> </div>
 <div class="line"><span class="lineno">  479</span>    <span class="keywordflow">return</span> SVD_factorise(A, rows, columns, 1, __func__);</div>
 <div class="line"><span class="lineno">  480</span> </div>
@@ -401,14 +401,14 @@ Functions</h2></td></tr>
 <p class="definition">Definition at line <a class="el" href="SVD__decomposition_8c_source.html#l00492">492</a> of file <a class="el" href="SVD__decomposition_8c_source.html">SVD_decomposition.c</a>.</p>
 <div class="fragment"><div class="line"><span class="lineno">  492</span>                                      {</div>
 <div class="line"><span class="lineno">  493</span> </div>
-<div class="line"><span class="lineno">  494</span>    <span class="keywordflow">if</span> (!<a class="code hl_function" href="LinearAlgebraBasics_8h.html#a4ceb7efcea47e72d555df0bc754a29f0">SVD_decomposition</a>) <span class="keywordflow">return</span>;</div>
+<div class="line"><span class="lineno">  494</span>    <span class="keywordflow">if</span> (!<a class="code hl_function" href="LinearAlgebraBasics_8h.html#ad1c819b2b00cfe057e65ad69d2bfa45a">SVD_decomposition</a>) <span class="keywordflow">return</span>;</div>
 <div class="line"><span class="lineno">  495</span> </div>
-<div class="line"><span class="lineno">  496</span>    free(<a class="code hl_function" href="LinearAlgebraBasics_8h.html#a4ceb7efcea47e72d555df0bc754a29f0">SVD_decomposition</a>-&gt;<a class="code hl_variable" href="structSVD.html#a021ba8698fb157c391d3204f56f293ba">A</a>);</div>
-<div class="line"><span class="lineno">  497</span>    free(<a class="code hl_function" href="LinearAlgebraBasics_8h.html#a4ceb7efcea47e72d555df0bc754a29f0">SVD_decomposition</a>-&gt;<a class="code hl_variable" href="structSVD.html#af58e0eb776e63265e8c39e20d1168b48">U</a>);</div>
-<div class="line"><span class="lineno">  498</span>    free(<a class="code hl_function" href="LinearAlgebraBasics_8h.html#a4ceb7efcea47e72d555df0bc754a29f0">SVD_decomposition</a>-&gt;<a class="code hl_variable" href="structSVD.html#af7e7829e88757a5ef4efeab57c0c8586">S</a>);</div>
-<div class="line"><span class="lineno">  499</span>    free(<a class="code hl_function" href="LinearAlgebraBasics_8h.html#a4ceb7efcea47e72d555df0bc754a29f0">SVD_decomposition</a>-&gt;<a class="code hl_variable" href="structSVD.html#a24d5149122ef9557d0366966cb0d3efc">V_t</a>);</div>
+<div class="line"><span class="lineno">  496</span>    free(<a class="code hl_function" href="LinearAlgebraBasics_8h.html#ad1c819b2b00cfe057e65ad69d2bfa45a">SVD_decomposition</a>-&gt;<a class="code hl_variable" href="structSVD.html#a021ba8698fb157c391d3204f56f293ba">A</a>);</div>
+<div class="line"><span class="lineno">  497</span>    free(<a class="code hl_function" href="LinearAlgebraBasics_8h.html#ad1c819b2b00cfe057e65ad69d2bfa45a">SVD_decomposition</a>-&gt;<a class="code hl_variable" href="structSVD.html#af58e0eb776e63265e8c39e20d1168b48">U</a>);</div>
+<div class="line"><span class="lineno">  498</span>    free(<a class="code hl_function" href="LinearAlgebraBasics_8h.html#ad1c819b2b00cfe057e65ad69d2bfa45a">SVD_decomposition</a>-&gt;<a class="code hl_variable" href="structSVD.html#af7e7829e88757a5ef4efeab57c0c8586">S</a>);</div>
+<div class="line"><span class="lineno">  499</span>    free(<a class="code hl_function" href="LinearAlgebraBasics_8h.html#ad1c819b2b00cfe057e65ad69d2bfa45a">SVD_decomposition</a>-&gt;<a class="code hl_variable" href="structSVD.html#a24d5149122ef9557d0366966cb0d3efc">V_t</a>);</div>
 <div class="line"><span class="lineno">  500</span> </div>
-<div class="line"><span class="lineno">  501</span>    free(<a class="code hl_function" href="LinearAlgebraBasics_8h.html#a4ceb7efcea47e72d555df0bc754a29f0">SVD_decomposition</a>);</div>
+<div class="line"><span class="lineno">  501</span>    free(<a class="code hl_function" href="LinearAlgebraBasics_8h.html#ad1c819b2b00cfe057e65ad69d2bfa45a">SVD_decomposition</a>);</div>
 <div class="line"><span class="lineno">  502</span> </div>
 <div class="line"><span class="lineno">  503</span>}</div>
 </div><!-- fragment -->

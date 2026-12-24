@@ -1,5 +1,4 @@
 var searchData=
 [
-  ['forward_5fsubstitution_0',['forward_substitution',['../LinearAlgebraBasics_8h.html#ae84896641166c83b819eb9c4cf9000d6',1,'forward_substitution(double *L, int d, double *b):&#160;matrix_operations.c'],['../matrix__operations_8c.html#ae84896641166c83b819eb9c4cf9000d6',1,'forward_substitution(double *L, int d, double *b):&#160;matrix_operations.c']]],
-  ['frobenius_5fnorm_1',['frobenius_norm',['../LinearAlgebraBasics_8h.html#ad61c10c1bd0c988b38e58a7e3b15d21d',1,'frobenius_norm(double *A, int rows, int columns):&#160;matrix_operations.c'],['../matrix__operations_8c.html#ad61c10c1bd0c988b38e58a7e3b15d21d',1,'frobenius_norm(double *A, int rows, int columns):&#160;matrix_operations.c']]]
+  ['eigen_5fmax_5fsweeps_0',['EIGEN_MAX_SWEEPS',['../SymmetricEigen__decomposition_8c.html#a0e5f49b120eb6b408f78d4027185daa0',1,'SymmetricEigen_decomposition.c']]]
 ];

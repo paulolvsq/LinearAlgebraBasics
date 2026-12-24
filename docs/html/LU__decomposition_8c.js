@@ -1,7 +1,7 @@
 var LU__decomposition_8c =
 [
-    [ "create_LU", "LU__decomposition_8c.html#acf5298e7555b47573be8d1fe056ef476", null ],
-    [ "LU_decomposition", "LU__decomposition_8c.html#a1f6ed70ab3ea41666ce5119c1c7fc888", null ],
-    [ "LU_decomposition_parallel", "LU__decomposition_8c.html#a4ed399d64cf97cc003108c6e4fca58db", null ],
+    [ "create_LU", "LU__decomposition_8c.html#af95371c42711fd82e38ef6f0ae58bf17", null ],
+    [ "LU_decomposition", "LU__decomposition_8c.html#a35dd190b5a3702dcecde32aa9ee121f1", null ],
+    [ "LU_decomposition_parallel", "LU__decomposition_8c.html#a33ea4b57f504f452333054b43ef116ae", null ],
     [ "LU_free", "LU__decomposition_8c.html#a4578cd04c124fd535888b31da4b4fb30", null ]
 ];

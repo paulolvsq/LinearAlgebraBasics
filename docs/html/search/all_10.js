@@ -1,0 +1,13 @@
+var searchData=
+[
+  ['v_0',['V',['../structSymmetricEigen.html#a4653b28e0866bb3bf54de0dbb1b00a26',1,'SymmetricEigen']]],
+  ['v_5ft_1',['V_t',['../structSVD.html#a24d5149122ef9557d0366966cb0d3efc',1,'SVD']]],
+  ['values_2',['values',['../structSymmetricEigen.html#ae57340c0e720a4a3b44349e8f8b7677d',1,'SymmetricEigen']]],
+  ['vector_5fnorm_3',['vector_norm',['../LinearAlgebraBasics_8h.html#a443ad4d033e9fd4fe4e72f15a602b4e1',1,'vector_norm(const double *X, int dimension):&#160;vector_operations.c'],['../vector__operations_8c.html#a443ad4d033e9fd4fe4e72f15a602b4e1',1,'vector_norm(const double *X, int dimension):&#160;vector_operations.c']]],
+  ['vector_5foperations_2ec_4',['vector_operations.c',['../vector__operations_8c.html',1,'']]],
+  ['vector_5fproduct_5',['vector_product',['../LinearAlgebraBasics_8h.html#aeaba6aa7376fe62d661631d98d5795b0',1,'vector_product(const double *X, const double *Y):&#160;vector_operations.c'],['../vector__operations_8c.html#aeaba6aa7376fe62d661631d98d5795b0',1,'vector_product(const double *X, const double *Y):&#160;vector_operations.c']]],
+  ['vector_5fscalar_5fmultiplication_6',['vector_scalar_multiplication',['../LinearAlgebraBasics_8h.html#a7ce18fd256f6d279b3aa77e877cd2239',1,'vector_scalar_multiplication(const double *X, int dimension, double scalar):&#160;vector_operations.c'],['../vector__operations_8c.html#a7ce18fd256f6d279b3aa77e877cd2239',1,'vector_scalar_multiplication(const double *X, int dimension, double scalar):&#160;vector_operations.c']]],
+  ['vectors_5faddition_7',['vectors_addition',['../LinearAlgebraBasics_8h.html#a29b5faf392acb3b0c497c45a970271fa',1,'vectors_addition(const double *X, const double *Y, int dimension):&#160;vector_operations.c'],['../vector__operations_8c.html#a29b5faf392acb3b0c497c45a970271fa',1,'vectors_addition(const double *X, const double *Y, int dimension):&#160;vector_operations.c']]],
+  ['vectors_5fhadamard_5fproduct_8',['vectors_hadamard_product',['../LinearAlgebraBasics_8h.html#aa9024b1d0f4cd065b6b5c77e248cb24a',1,'vectors_hadamard_product(const double *X, const double *Y, int dimension):&#160;vector_operations.c'],['../vector__operations_8c.html#aa9024b1d0f4cd065b6b5c77e248cb24a',1,'vectors_hadamard_product(const double *X, const double *Y, int dimension):&#160;vector_operations.c']]],
+  ['vectors_5fsubtraction_9',['vectors_subtraction',['../LinearAlgebraBasics_8h.html#a3e45a63df18dd29001d51e29ee4c3511',1,'vectors_subtraction(const double *X, const double *Y, int dimension):&#160;vector_operations.c'],['../vector__operations_8c.html#a3e45a63df18dd29001d51e29ee4c3511',1,'vectors_subtraction(const double *X, const double *Y, int dimension):&#160;vector_operations.c']]]
+];

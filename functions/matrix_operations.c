@@ -18,7 +18,7 @@
  *         null pointers, or memory allocation errors.
  */
 
-double *matrices_addition(double *A, double *B, int rows, int columns) {
+double *matrices_addition(const double *A, const double *B, int rows, int columns) {
 
     if (rows <= 0 || columns <= 0) {
         fprintf(stderr, "Error: Invalid dimensions for matrix addition (rows=%d, columns=%d). Both must be strictly positive.\n", rows, columns);
@@ -46,6 +46,48 @@ double *matrices_addition(double *A, double *B, int rows, int columns) {
 }
 
 /**
+ * @brief Subtracts matrix B from matrix A (A - B), both of the same size (rows x columns).
+ *
+ * This function computes the element-wise difference A - B of two matrices
+ * and stores the result in a new matrix.
+ *
+ * @param A Pointer to the first input matrix (size: rows x columns).
+ * @param B Pointer to the second input matrix (size: rows x columns).
+ * @param rows Number of rows in the matrices (must be positive).
+ * @param columns Number of columns in the matrices (must be positive).
+ *
+ * @return Pointer to the resulting matrix on success, or NULL on failure due to invalid dimensions,
+ *         null pointers, or memory allocation errors.
+ */
+
+double *matrices_subtraction(const double *A, const double *B, int rows, int columns) {
+
+    if (rows <= 0 || columns <= 0) {
+        fprintf(stderr, "Error: Invalid dimensions for matrix subtraction (rows=%d, columns=%d). Both must be strictly positive.\n", rows, columns);
+        return NULL;
+    }
+
+    if (!A || !B) {
+        fprintf(stderr, "Error: Null pointer detected for input matrices in matrices_subtraction.\n");
+        return NULL;
+    }
+
+    double *matrix = malloc((size_t)rows * columns * sizeof(double));
+
+    if (!matrix) {
+        fprintf(stderr, "Error: Memory allocation failed for result matrix in matrices_subtraction.\n");
+        return NULL;
+    }
+
+    for (int i = 0; i < rows; i++)
+	for (int j = 0; j < columns; j++)
+	    matrix[(size_t)i * columns + j] = A[(size_t)i * columns + j] - B[(size_t)i * columns + j];
+
+    return matrix;
+
+}
+
+/**
  * @brief Multiplies a matrix A by a scalar value.
  *
  * This function multiplies each element of a matrix A by a given scalar value
@@ -60,7 +102,7 @@ double *matrices_addition(double *A, double *B, int rows, int columns) {
  *         null pointers, or memory allocation errors.
  */
 
-double *matrix_scalar_multiplication(double *A, int rows, int columns, double scalar) {
+double *matrix_scalar_multiplication(const double *A, int rows, int columns, double scalar) {
 
     if (rows <= 0 || columns <= 0) {
         fprintf(stderr, "Error: Invalid dimensions for scalar multiplication (rows=%d, columns=%d). Both must be strictly positive.\n", rows, columns);
@@ -100,7 +142,7 @@ double *matrix_scalar_multiplication(double *A, int rows, int columns, double sc
  *         null pointers, or memory allocation errors.
  */
 
-double *matrix_transpose(double *A, int rows, int columns) {
+double *matrix_transpose(const double *A, int rows, int columns) {
 
     if (rows <= 0 || columns <= 0) {
         fprintf(stderr, "Error: Invalid dimensions for transpose (rows=%d, columns=%d). Both must be strictly positive.\n", rows, columns);
@@ -139,7 +181,7 @@ double *matrix_transpose(double *A, int rows, int columns) {
  *         or null pointers (test with isnan(): -1.0 is a valid trace).
  */
 
-double matrix_trace(double *A, int dimension) {
+double matrix_trace(const double *A, int dimension) {
 
     if (dimension <= 0) {
         fprintf(stderr, "Error: Invalid dimension (%d). Must be strictly positive.\n", dimension);
@@ -173,7 +215,7 @@ double matrix_trace(double *A, int dimension) {
  *         or null pointers.
  */
 
-double matrix_norm(double *A, int rows, int columns) {
+double matrix_norm(const double *A, int rows, int columns) {
 
     // 1-NORM
 
@@ -215,7 +257,7 @@ double matrix_norm(double *A, int rows, int columns) {
  *         or null pointers.
  */
 
-double frobenius_norm(double *A, int rows, int columns) {
+double frobenius_norm(const double *A, int rows, int columns) {
 
     if (rows <= 0 || columns <= 0) {
         fprintf(stderr, "Error: Invalid dimensions for Frobenius norm computation (rows=%d, columns=%d). Both must be strictly positive.\n", rows, columns);
@@ -254,7 +296,7 @@ double frobenius_norm(double *A, int rows, int columns) {
  *         (e.g. a NaN or infinite entry). Test with isnan().
  */
 
-double matrix_determinant(double *A, int rows, int columns) {
+double matrix_determinant(const double *A, int rows, int columns) {
 
     if (rows <= 0 || columns <= 0 || rows != columns) {
         fprintf(stderr, "Error: Invalid dimensions for determinant computation (rows=%d, columns=%d). Must be a square matrix.\n", rows, columns);
@@ -312,7 +354,7 @@ double matrix_determinant(double *A, int rows, int columns) {
  *         null pointers, or invalid tolerance values.
  */
 
-int has_converged(double *H, int n, double tol) {
+int has_converged(const double *H, int n, double tol) {
 
     if (n <= 0) {
         fprintf(stderr, "Error: Invalid dimension (%d). Must be strictly positive.\n", n);
@@ -474,6 +516,9 @@ static double wilkinson_shift(const double *H, int n, int m) {
  * rotation) does not converge and gives NULL. The eigenvalues are returned in the
  * order they appear on the diagonal, not sorted.
  *
+ * The eigenvectors are not computed: for a symmetric matrix, see
+ * SymmetricEigen_decomposition.
+ *
  * @param A Pointer to the input square matrix (size: rows x columns).
  * @param rows Number of rows in the input matrix (must be positive and equal to columns).
  * @param columns Number of columns in the input matrix (must be positive and equal to rows).
@@ -486,7 +531,7 @@ static double wilkinson_shift(const double *H, int n, int m) {
  *         memory allocation errors, or no convergence within max_iter steps (complex eigenvalues, for instance).
  */
 
-double *matrix_eigenvalues(double *A, int rows, int columns, int max_iter, double tol) {
+double *matrix_eigenvalues(const double *A, int rows, int columns, int max_iter, double tol) {
 
     if (rows <= 0 || columns <= 0) {
         fprintf(stderr, "Error: Invalid dimensions for eigenvalue computation (rows=%d, columns=%d). Both must be strictly positive.\n", rows, columns);
@@ -601,7 +646,7 @@ double *matrix_eigenvalues(double *A, int rows, int columns, int max_iter, doubl
  *         the largest absolute value of the matrix), or memory allocation errors.
  */
 
-double *forward_substitution(double *L, int d, double *b) {
+double *forward_substitution(const double *L, int d, const double *b) {
 
     if (d <= 0) {
         fprintf(stderr, "Error: Invalid dimension (%d). Must be strictly positive.\n", d);
@@ -658,7 +703,7 @@ double *forward_substitution(double *L, int d, double *b) {
  *         the largest absolute value of the matrix), or memory allocation errors.
  */
 
-double *backward_substitution(double *U, int d, double *c) {
+double *backward_substitution(const double *U, int d, const double *c) {
 
     if (d <= 0) {
         fprintf(stderr, "Error: Invalid dimension (%d). Must be strictly positive.\n", d);
@@ -712,10 +757,11 @@ double *backward_substitution(double *U, int d, double *c) {
  * @param d Dimension of the square matrix A and vector b (must be positive).
  *
  * @return Pointer to the solution vector x on success, or NULL on failure due to invalid dimensions,
- *         null pointers, LU decomposition failure, a singular matrix, or memory allocation errors.
+ *         null pointers, a NaN or infinite entry in A or b, LU decomposition failure, a singular
+ *         matrix, or memory allocation errors.
  */
 
-double *solve_LU_system(double *A, double *b, int d) {
+double *solve_LU_system(const double *A, const double *b, int d) {
 
     if (d <= 0) {
         fprintf(stderr, "Error: Invalid dimension (%d). Must be strictly positive.\n", d);
@@ -726,6 +772,9 @@ double *solve_LU_system(double *A, double *b, int d) {
         fprintf(stderr, "Error: Null pointer detected in solve_LU_system.\n");
         return NULL;
     }
+
+    if (!lab_finite_b(b, d, __func__))
+        return NULL;
 
     LU *LU_matrix = LU_decomposition(A, d, d);
 
@@ -788,7 +837,7 @@ double *solve_LU_system(double *A, double *b, int d) {
  *         null pointers, LU decomposition failure, a singular matrix, or memory allocation errors.
  */
 
-double *matrix_inverse(double *A, int d) {
+double *matrix_inverse(const double *A, int d) {
 
     if (d <= 0) {
         fprintf(stderr, "Error: Invalid dimension (%d). Must be strictly positive.\n", d);

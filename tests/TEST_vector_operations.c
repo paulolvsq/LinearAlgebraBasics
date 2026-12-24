@@ -52,6 +52,28 @@ int main() {
 
     printf("Dot product = %lf\n", dot);
 
+    double *result_vectors_subtraction = vectors_subtraction(X, Y, dimension);
+
+    printf("##################################### TEST 6 #####################################\n");
+
+    for (int i = 0; i < dimension; i++)
+        printf("%lf\t", result_vectors_subtraction[i]);
+
+    printf("\n");
+
+    free(result_vectors_subtraction);
+
+    double *result_scalar_multiplication = vector_scalar_multiplication(X, dimension, -2.5);
+
+    printf("##################################### TEST 7 #####################################\n");
+
+    for (int i = 0; i < dimension; i++)
+        printf("%lf\t", result_scalar_multiplication[i]);
+
+    printf("\n");
+
+    free(result_scalar_multiplication);
+
     return 0;
 
 }

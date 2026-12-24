@@ -23,6 +23,17 @@ static inline int lab_all_finite(const double *M, size_t n, int columns, const c
     return 1;
 }
 
+/* Same check for a right-hand side b of n values. */
+static inline int lab_finite_b(const double *b, int n, const char *caller) {
+    for (int i = 0; i < n; i++) {
+        if (!isfinite(b[i])) {
+            fprintf(stderr, "Error: Non-finite entry b[%d] in %s.\n", i, caller);
+            return 0;
+        }
+    }
+    return 1;
+}
+
 /*
  * Largest absolute value among the n values of M (0 for an all-zero matrix).
  *
