@@ -60,6 +60,7 @@ tests/results/
 /performances/LinearAlgebraBasics.h
 /tests/TEST_*
 !/tests/TEST_*.c
+!/tests/TEST_*.cpp
 /performances/PERF_*
 !/performances/PERF_*.c
 
