@@ -237,6 +237,12 @@ LU *LU_decomposition_parallel(const double *A, int rows, int columns) {
  *
  * A * x = b becomes L * (U * x) = P * b: solve L * y = P * b, then U * x = y.
  *
+ * Known limit: U counts as singular when a diagonal entry is at most LAB_EPSILON times the
+ * largest |U[i][j]|. In very rare matrices, the entries of U double at every step of the
+ * elimination, so an invertible matrix is refused from about 35 x 35. The classic example
+ * (Wilkinson) has ones on the diagonal and in the last column, and -1 below the diagonal.
+ * QR_solve has no such growth and solves these systems.
+ *
  * @param factors Pointer to a structure returned by LU_decomposition or LU_decomposition_parallel
  *                (not by create_LU, which does not compute the factors).
  * @param b Pointer to the right-hand side (size: rows).

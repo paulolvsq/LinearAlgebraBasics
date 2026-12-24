@@ -66,4 +66,10 @@ Error: Singular matrix detected in backward_substitution at row 5.
 Error: Backward substitution failed in matrix_inverse.
 ok   - rank-2 6 x 6 matrix * 1e+06: determinant = 0, solve_LU_system and matrix_inverse -> NULL
 ok   - all-zero 3 x 3 matrix: decomposed (no division by zero), determinant = 0
+##################################### DETERMINANTS OUT OF THE RANGE OF A DOUBLE #####################################
+ok   - 100 (200 times) then 0.01 (200 times): determinant = 1
+ok   - 0.01 (200 times) then 100 (200 times), one sign changed: determinant = -1
+ok   - 100 * I, 400 x 400: 1e800 is too large -> INFINITY
+ok   - same matrix, one sign changed: -INFINITY
+ok   - 0.1 * I, 400 x 400: 1e-400 is too small -> 0, but the rank is 400
 0 check(s) failed.

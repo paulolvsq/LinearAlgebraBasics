@@ -151,6 +151,14 @@ int main(void) {
     double large_L[] = {0.0, 2e-10, 0.0, 2e-10, 0.0, 1.0, 0.0, 1.0, 1.0};
     check_systems(large_L, 3, USE_LDLT, 1e-5, "3 x 3 with a large entry in L");
 
+    /* Wilkinson's matrix: LU refuses it (its U grows like 2^n, see the documentation of
+       LU_solve, which recommends QR_solve instead). */
+    double wilkinson[40 * 40];
+    for (int i = 0; i < 40; i++)
+        for (int j = 0; j < 40; j++)
+            wilkinson[i * 40 + j] = (i == j || j == 39) ? 1.0 : (i > j) ? -1.0 : 0.0;
+    check_systems(wilkinson, 40, USE_QR, 1e-12, "40 x 40 with an exponential growth of U in LU");
+
     printf("##################################### RANDOM SYSTEMS #####################################\n");
 
     int sizes[] = {3, 10, 40, 100};

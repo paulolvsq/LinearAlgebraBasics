@@ -19,6 +19,9 @@ Error: Null pointer detected for input matrix in matrix_norm.
 ok   - matrix_norm: NULL matrix -> -1
 Error: Invalid dimensions for Frobenius norm computation (rows=0, columns=2). Both must be strictly positive.
 ok   - frobenius_norm: zero rows -> -1
+ok   - matrix_norm: NaN entry in the last column -> NaN
+ok   - matrix_norm: NaN entry in the first column -> NaN
+ok   - frobenius_norm: NaN entry -> NaN
 Error: Invalid dimensions for determinant computation (rows=2, columns=3). Must be a square matrix.
 ok   - matrix_determinant: non-square -> NAN
 Error: Null pointer detected for input square matrix in determinant computation.
@@ -30,8 +33,11 @@ ok   - matrix_determinant: NaN entry -> NAN
 ##################################### CONVERGENCE AND EIGENVALUES #####################################
 Error: Null pointer detected for input matrix in has_converged.
 ok   - has_converged: NULL matrix -> -1
-Error: Invalid tolerance (0.000000). Must be strictly positive.
+Error: Invalid tolerance in has_converged. Must be strictly positive.
 ok   - has_converged: zero tolerance -> -1
+Error: Invalid tolerance in has_converged. Must be strictly positive.
+ok   - has_converged: NaN tolerance -> -1
+ok   - has_converged: NaN below the diagonal -> 0
 ok   - has_converged: upper triangular -> 1
 ok   - has_converged: full matrix -> 0
 Error: Matrix must be square for eigenvalue computation (rows=2, columns=3).
@@ -69,6 +75,8 @@ ok   - solve_LU_system: singular matrix -> NULL
 Error: Singular matrix detected in backward_substitution at row 1.
 Error: Backward substitution failed in matrix_inverse.
 ok   - matrix_inverse: singular matrix -> NULL
+Error: Result too large for a double in matrix_inverse (overflow).
+ok   - matrix_inverse: 1 / 1e-309 is too large for a double -> NULL
 Error: Null pointer detected for input matrix in matrix_inverse.
 ok   - matrix_inverse: NULL matrix -> NULL
 ##################################### PRODUCTS AND VECTORS #####################################

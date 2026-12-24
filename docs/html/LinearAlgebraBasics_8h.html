@@ -343,10 +343,10 @@ Functions</h2></td></tr>
 
 <p>Relative tolerance of every zero test in the library. </p>
 <p>A pivot or a diagonal entry x of a matrix M counts as zero when |x| &lt;= LAB_EPSILON * (largest |M[i][j]|): <a class="el" href="structLU.html" title="Represents the LU decomposition with partial pivoting of a matrix: P * A = L * U.">LU</a> pivots (and so the determinant, solve_LU_system and matrix_inverse), the diagonals in forward_substitution, backward_substitution, <a class="el" href="structCholesky.html" title="Represents the Cholesky decomposition of a matrix.">Cholesky</a> and <a class="el" href="structLDLT.html" title="Represents the LDLT decomposition with Bunch-Kaufman pivoting of a symmetric square matrix: P * A * P...">LDLT</a>. Two entries a and b of M are different when LAB_NOT_EQUAL(a, b, largest |M[i][j]|) is true (symmetry checks of <a class="el" href="structCholesky.html" title="Represents the Cholesky decomposition of a matrix.">Cholesky</a>, <a class="el" href="structLDLT.html" title="Represents the LDLT decomposition with Bunch-Kaufman pivoting of a symmetric square matrix: P * A * P...">LDLT</a> and <a class="el" href="structSymmetricEigen.html" title="Represents the eigenvalues and eigenvectors of a SYMMETRIC matrix: A = V * diag(values) * V^T.">SymmetricEigen</a>). Because the tests are relative, multiplying a matrix by any nonzero factor does not change which matrices are accepted.</p>
-<p>Range of values: results are reliable when the nonzero entries have absolute values roughly between 1e-150 and 1e150. Some computations multiply two entries together (the sums of squares of the Householder vectors in <a class="el" href="structQR.html" title="Represents the (thin) QR decomposition of a matrix: A = Q * R.">QR</a> and matrix_eigenvalues, the determinant a * c - b * b of a 2 x 2 block in <a class="el" href="structLDLT.html" title="Represents the LDLT decomposition with Bunch-Kaufman pivoting of a symmetric square matrix: P * A * P...">LDLT</a>, vector_norm and frobenius_norm), and a double cannot hold such a product beyond about 1e308 or below about 1e-308: it becomes infinite or zero. Out of this range these functions may return wrong values (NaN, infinity, a zero norm, the diagonal instead of the eigenvalues) without an error message. <a class="el" href="structLU.html" title="Represents the LU decomposition with partial pivoting of a matrix: P * A = L * U.">LU</a>, <a class="el" href="structCholesky.html" title="Represents the Cholesky decomposition of a matrix.">Cholesky</a> and the solvers are not affected. The <a class="el" href="structSVD.html" title="Represents the (thin) singular value decomposition of a matrix: A = U * diag(S) * V_t.">SVD</a> divides the matrix by its largest entry first, so the scale of the whole matrix does not matter, but the ratio between its entries does: with nonzero entries more than about 1e150 times smaller than the largest one, the columns of U (or the rows of V_t for a wide matrix) may not be orthonormal.</p>
+<p>Range of values: results are reliable when the nonzero entries have absolute values roughly between 1e-150 and 1e150. Some computations multiply two entries together (the sums of squares of the Householder vectors in <a class="el" href="structQR.html" title="Represents the (thin) QR decomposition of a matrix: A = Q * R.">QR</a> and matrix_eigenvalues, the determinant a * c - b * b of a 2 x 2 block in <a class="el" href="structLDLT.html" title="Represents the LDLT decomposition with Bunch-Kaufman pivoting of a symmetric square matrix: P * A * P...">LDLT</a>, vector_norm and frobenius_norm), and a double cannot hold such a product beyond about 1e308 or below about 1e-308: it becomes infinite or zero. Out of this range these functions may return wrong values (NaN, infinity, a zero norm, the diagonal instead of the eigenvalues) without an error message. <a class="el" href="structLU.html" title="Represents the LU decomposition with partial pivoting of a matrix: P * A = L * U.">LU</a>, <a class="el" href="structCholesky.html" title="Represents the Cholesky decomposition of a matrix.">Cholesky</a>, LU_solve, Cholesky_solve and solve_LU_system are not affected, but QR_solve and LDLT_solve are, since they use the factors of <a class="el" href="structQR.html" title="Represents the (thin) QR decomposition of a matrix: A = Q * R.">QR</a> and <a class="el" href="structLDLT.html" title="Represents the LDLT decomposition with Bunch-Kaufman pivoting of a symmetric square matrix: P * A * P...">LDLT</a>. The <a class="el" href="structSVD.html" title="Represents the (thin) singular value decomposition of a matrix: A = U * diag(S) * V_t.">SVD</a> divides the matrix by its largest entry first, so the scale of the whole matrix does not matter, but the ratio between its entries does: with nonzero entries more than about 1e150 times smaller than the largest one, the columns of U (or the rows of V_t for a wide matrix) may not be orthonormal.</p>
 <p>The library must be rebuilt for a new value to take effect, e.g. make CFLAGS+=-DLAB_EPSILON=1e-12 </p>
 
-<p class="definition">Definition at line <a class="el" href="LinearAlgebraBasics_8h_source.html#l00061">61</a> of file <a class="el" href="LinearAlgebraBasics_8h_source.html">LinearAlgebraBasics.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="LinearAlgebraBasics_8h_source.html#l00062">62</a> of file <a class="el" href="LinearAlgebraBasics_8h_source.html">LinearAlgebraBasics.h</a>.</p>
 
 </div>
 </div>
@@ -374,11 +374,11 @@ Functions</h2></td></tr>
       </table>
 </div><div class="memdoc">
 <b>Value:</b><div class="fragment"><div class="line">(fabs((a) - (b)) &gt; <a class="code hl_define" href="#a5a6da53c54bd572f15635b4cc16bd73f">LAB_EPSILON</a> * (scale))</div>
-<div class="ttc" id="aLinearAlgebraBasics_8h_html_a5a6da53c54bd572f15635b4cc16bd73f"><div class="ttname"><a href="#a5a6da53c54bd572f15635b4cc16bd73f">LAB_EPSILON</a></div><div class="ttdeci">#define LAB_EPSILON</div><div class="ttdoc">Relative tolerance of every zero test in the library.</div><div class="ttdef"><b>Definition</b> <a href="LinearAlgebraBasics_8h_source.html#l00061">LinearAlgebraBasics.h:61</a></div></div>
+<div class="ttc" id="aLinearAlgebraBasics_8h_html_a5a6da53c54bd572f15635b4cc16bd73f"><div class="ttname"><a href="#a5a6da53c54bd572f15635b4cc16bd73f">LAB_EPSILON</a></div><div class="ttdeci">#define LAB_EPSILON</div><div class="ttdoc">Relative tolerance of every zero test in the library.</div><div class="ttdef"><b>Definition</b> <a href="LinearAlgebraBasics_8h_source.html#l00062">LinearAlgebraBasics.h:62</a></div></div>
 </div><!-- fragment -->
 <p>Non-zero when a and b differ by more than LAB_EPSILON times scale, the largest absolute value of the matrix they belong to. Used for symmetry checks: rounding errors do not break them, and the result does not depend on the units. </p>
 
-<p class="definition">Definition at line <a class="el" href="LinearAlgebraBasics_8h_source.html#l00070">70</a> of file <a class="el" href="LinearAlgebraBasics_8h_source.html">LinearAlgebraBasics.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="LinearAlgebraBasics_8h_source.html#l00071">71</a> of file <a class="el" href="LinearAlgebraBasics_8h_source.html">LinearAlgebraBasics.h</a>.</p>
 
 </div>
 </div>
@@ -504,49 +504,49 @@ Functions</h2></td></tr>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>Pointer to the solution vector x on success, or NULL on failure due to invalid dimensions, null pointers, singular matrix detection (a diagonal entry at most LAB_EPSILON times the largest absolute value of the matrix), or memory allocation errors. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="matrix__operations_8c_source.html#l00706">706</a> of file <a class="el" href="matrix__operations_8c_source.html">matrix_operations.c</a>.</p>
-<div class="fragment"><div class="line"><span class="lineno">  706</span>                                                                       {</div>
-<div class="line"><span class="lineno">  707</span> </div>
-<div class="line"><span class="lineno">  708</span>    <span class="keywordflow">if</span> (d &lt;= 0) {</div>
-<div class="line"><span class="lineno">  709</span>        fprintf(stderr, <span class="stringliteral">&quot;Error: Invalid dimension (%d). Must be strictly positive.\n&quot;</span>, d);</div>
-<div class="line"><span class="lineno">  710</span>        <span class="keywordflow">return</span> NULL;</div>
-<div class="line"><span class="lineno">  711</span>    }</div>
-<div class="line"><span class="lineno">  712</span> </div>
-<div class="line"><span class="lineno">  713</span>    <span class="keywordflow">if</span> (!U || !c) {</div>
-<div class="line"><span class="lineno">  714</span>        fprintf(stderr, <span class="stringliteral">&quot;Error: Null pointer detected in backward_substitution.\n&quot;</span>);</div>
-<div class="line"><span class="lineno">  715</span>        <span class="keywordflow">return</span> NULL;</div>
-<div class="line"><span class="lineno">  716</span>    }</div>
-<div class="line"><span class="lineno">  717</span> </div>
-<div class="line"><span class="lineno">  718</span>    <span class="keywordtype">double</span> *x = malloc(d * <span class="keyword">sizeof</span>(<span class="keywordtype">double</span>));</div>
-<div class="line"><span class="lineno">  719</span> </div>
-<div class="line"><span class="lineno">  720</span>    <span class="keywordflow">if</span> (!x) {</div>
-<div class="line"><span class="lineno">  721</span>        fprintf(stderr, <span class="stringliteral">&quot;Error: Memory allocation failed for solution vector in backward_substitution.\n&quot;</span>);</div>
-<div class="line"><span class="lineno">  722</span>        <span class="keywordflow">return</span> NULL;</div>
-<div class="line"><span class="lineno">  723</span>    }</div>
-<div class="line"><span class="lineno">  724</span> </div>
-<div class="line"><span class="lineno">  725</span>    <span class="keywordflow">for</span> (<span class="keywordtype">int</span> i = 0; i &lt; d; i++)</div>
-<div class="line"><span class="lineno">  726</span>    x[i] = 0.0;</div>
-<div class="line"><span class="lineno">  727</span> </div>
-<div class="line"><span class="lineno">  728</span>    <span class="comment">/* A diagonal entry counts as zero when it is at most LAB_EPSILON times the</span></div>
-<div class="line"><span class="lineno">  729</span><span class="comment">       largest |U[i][j]| (relative test, see lab_max_abs in lab_internal.h). */</span></div>
-<div class="line"><span class="lineno">  730</span>    <span class="keywordtype">double</span> zero_threshold = <a class="code hl_define" href="#a5a6da53c54bd572f15635b4cc16bd73f">LAB_EPSILON</a> * lab_max_abs(U, (<span class="keywordtype">size_t</span>)d * d);</div>
+<p class="definition">Definition at line <a class="el" href="matrix__operations_8c_source.html#l00725">725</a> of file <a class="el" href="matrix__operations_8c_source.html">matrix_operations.c</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">  725</span>                                                                       {</div>
+<div class="line"><span class="lineno">  726</span> </div>
+<div class="line"><span class="lineno">  727</span>    <span class="keywordflow">if</span> (d &lt;= 0) {</div>
+<div class="line"><span class="lineno">  728</span>        fprintf(stderr, <span class="stringliteral">&quot;Error: Invalid dimension (%d). Must be strictly positive.\n&quot;</span>, d);</div>
+<div class="line"><span class="lineno">  729</span>        <span class="keywordflow">return</span> NULL;</div>
+<div class="line"><span class="lineno">  730</span>    }</div>
 <div class="line"><span class="lineno">  731</span> </div>
-<div class="line"><span class="lineno">  732</span>    <span class="keywordflow">for</span> (<span class="keywordtype">int</span> i = d - 1; i &gt;= 0; i--) {</div>
-<div class="line"><span class="lineno">  733</span>    <span class="keywordflow">if</span> (fabs(U[(<span class="keywordtype">size_t</span>)i * d + i]) &lt;= zero_threshold) { </div>
-<div class="line"><span class="lineno">  734</span>            fprintf(stderr, <span class="stringliteral">&quot;Error: Singular matrix detected in backward_substitution at row %d.\n&quot;</span>, i);</div>
-<div class="line"><span class="lineno">  735</span>            free(x);</div>
-<div class="line"><span class="lineno">  736</span>            <span class="keywordflow">return</span> NULL;</div>
-<div class="line"><span class="lineno">  737</span>        }</div>
-<div class="line"><span class="lineno">  738</span>    x[i] = c[i];</div>
-<div class="line"><span class="lineno">  739</span>    <span class="keywordflow">for</span> (<span class="keywordtype">int</span> j = i + 1; j &lt; d; j++) {</div>
-<div class="line"><span class="lineno">  740</span>        x[i] = x[i] - U[(size_t)i * d + j] * x[j];</div>
-<div class="line"><span class="lineno">  741</span>    }</div>
-<div class="line"><span class="lineno">  742</span>    x[i] = x[i] / U[(size_t)i * d + i];</div>
-<div class="line"><span class="lineno">  743</span>    }</div>
-<div class="line"><span class="lineno">  744</span> </div>
-<div class="line"><span class="lineno">  745</span>    <span class="keywordflow">return</span> x;</div>
-<div class="line"><span class="lineno">  746</span>    </div>
-<div class="line"><span class="lineno">  747</span>}</div>
+<div class="line"><span class="lineno">  732</span>    <span class="keywordflow">if</span> (!U || !c) {</div>
+<div class="line"><span class="lineno">  733</span>        fprintf(stderr, <span class="stringliteral">&quot;Error: Null pointer detected in backward_substitution.\n&quot;</span>);</div>
+<div class="line"><span class="lineno">  734</span>        <span class="keywordflow">return</span> NULL;</div>
+<div class="line"><span class="lineno">  735</span>    }</div>
+<div class="line"><span class="lineno">  736</span> </div>
+<div class="line"><span class="lineno">  737</span>    <span class="keywordtype">double</span> *x = malloc(d * <span class="keyword">sizeof</span>(<span class="keywordtype">double</span>));</div>
+<div class="line"><span class="lineno">  738</span> </div>
+<div class="line"><span class="lineno">  739</span>    <span class="keywordflow">if</span> (!x) {</div>
+<div class="line"><span class="lineno">  740</span>        fprintf(stderr, <span class="stringliteral">&quot;Error: Memory allocation failed for solution vector in backward_substitution.\n&quot;</span>);</div>
+<div class="line"><span class="lineno">  741</span>        <span class="keywordflow">return</span> NULL;</div>
+<div class="line"><span class="lineno">  742</span>    }</div>
+<div class="line"><span class="lineno">  743</span> </div>
+<div class="line"><span class="lineno">  744</span>    <span class="keywordflow">for</span> (<span class="keywordtype">int</span> i = 0; i &lt; d; i++)</div>
+<div class="line"><span class="lineno">  745</span>    x[i] = 0.0;</div>
+<div class="line"><span class="lineno">  746</span> </div>
+<div class="line"><span class="lineno">  747</span>    <span class="comment">/* A diagonal entry counts as zero when it is at most LAB_EPSILON times the</span></div>
+<div class="line"><span class="lineno">  748</span><span class="comment">       largest |U[i][j]| (relative test, see lab_max_abs in lab_internal.h). */</span></div>
+<div class="line"><span class="lineno">  749</span>    <span class="keywordtype">double</span> zero_threshold = <a class="code hl_define" href="#a5a6da53c54bd572f15635b4cc16bd73f">LAB_EPSILON</a> * lab_max_abs(U, (<span class="keywordtype">size_t</span>)d * d);</div>
+<div class="line"><span class="lineno">  750</span> </div>
+<div class="line"><span class="lineno">  751</span>    <span class="keywordflow">for</span> (<span class="keywordtype">int</span> i = d - 1; i &gt;= 0; i--) {</div>
+<div class="line"><span class="lineno">  752</span>    <span class="keywordflow">if</span> (fabs(U[(<span class="keywordtype">size_t</span>)i * d + i]) &lt;= zero_threshold) { </div>
+<div class="line"><span class="lineno">  753</span>            fprintf(stderr, <span class="stringliteral">&quot;Error: Singular matrix detected in backward_substitution at row %d.\n&quot;</span>, i);</div>
+<div class="line"><span class="lineno">  754</span>            free(x);</div>
+<div class="line"><span class="lineno">  755</span>            <span class="keywordflow">return</span> NULL;</div>
+<div class="line"><span class="lineno">  756</span>        }</div>
+<div class="line"><span class="lineno">  757</span>    x[i] = c[i];</div>
+<div class="line"><span class="lineno">  758</span>    <span class="keywordflow">for</span> (<span class="keywordtype">int</span> j = i + 1; j &lt; d; j++) {</div>
+<div class="line"><span class="lineno">  759</span>        x[i] = x[i] - U[(size_t)i * d + j] * x[j];</div>
+<div class="line"><span class="lineno">  760</span>    }</div>
+<div class="line"><span class="lineno">  761</span>    x[i] = x[i] / U[(size_t)i * d + i];</div>
+<div class="line"><span class="lineno">  762</span>    }</div>
+<div class="line"><span class="lineno">  763</span> </div>
+<div class="line"><span class="lineno">  764</span>    <span class="keywordflow">return</span> x;</div>
+<div class="line"><span class="lineno">  765</span>    </div>
+<div class="line"><span class="lineno">  766</span>}</div>
 </div><!-- fragment -->
 </div>
 </div>
@@ -660,10 +660,10 @@ Functions</h2></td></tr>
 <div class="line"><span class="lineno">  146</span>}</div>
 <div class="ttc" id="aCholesky__decomposition_8c_html_a036998e6f2bd5686fce1d60ea9ff42c5"><div class="ttname"><a href="Cholesky__decomposition_8c.html#a036998e6f2bd5686fce1d60ea9ff42c5">Cholesky_free</a></div><div class="ttdeci">void Cholesky_free(Cholesky *Cholesky_decomposition)</div><div class="ttdoc">Frees all memory associated with a Cholesky decomposition structure.</div><div class="ttdef"><b>Definition</b> <a href="Cholesky__decomposition_8c_source.html#l00203">Cholesky_decomposition.c:203</a></div></div>
 <div class="ttc" id="aCholesky__decomposition_8c_html_a991ec1fc069f3d2c87c3e4b804126d6b"><div class="ttname"><a href="Cholesky__decomposition_8c.html#a991ec1fc069f3d2c87c3e4b804126d6b">create_Cholesky</a></div><div class="ttdeci">Cholesky * create_Cholesky(const double *A, int size)</div><div class="ttdoc">Allocates and initializes a Cholesky decomposition structure.</div><div class="ttdef"><b>Definition</b> <a href="Cholesky__decomposition_8c_source.html#l00018">Cholesky_decomposition.c:18</a></div></div>
-<div class="ttc" id="aLinearAlgebraBasics_8h_html_acc6430da5a596fac9baea6fe6651ad4f"><div class="ttname"><a href="#acc6430da5a596fac9baea6fe6651ad4f">LAB_NOT_EQUAL</a></div><div class="ttdeci">#define LAB_NOT_EQUAL(a, b, scale)</div><div class="ttdoc">Non-zero when a and b differ by more than LAB_EPSILON times scale, the largest absolute value of the ...</div><div class="ttdef"><b>Definition</b> <a href="LinearAlgebraBasics_8h_source.html#l00070">LinearAlgebraBasics.h:70</a></div></div>
-<div class="ttc" id="astructCholesky_html"><div class="ttname"><a href="structCholesky.html">Cholesky</a></div><div class="ttdoc">Represents the Cholesky decomposition of a matrix.</div><div class="ttdef"><b>Definition</b> <a href="LinearAlgebraBasics_8h_source.html#l00160">LinearAlgebraBasics.h:160</a></div></div>
-<div class="ttc" id="astructCholesky_html_ad92150fd8517cedab474b8d3861ab48a"><div class="ttname"><a href="structCholesky.html#ad92150fd8517cedab474b8d3861ab48a">Cholesky::L_t</a></div><div class="ttdeci">double * L_t</div><div class="ttdef"><b>Definition</b> <a href="LinearAlgebraBasics_8h_source.html#l00166">LinearAlgebraBasics.h:166</a></div></div>
-<div class="ttc" id="astructCholesky_html_aff66d99e9e99b1dbca3935458c8341b7"><div class="ttname"><a href="structCholesky.html#aff66d99e9e99b1dbca3935458c8341b7">Cholesky::L</a></div><div class="ttdeci">double * L</div><div class="ttdef"><b>Definition</b> <a href="LinearAlgebraBasics_8h_source.html#l00165">LinearAlgebraBasics.h:165</a></div></div>
+<div class="ttc" id="aLinearAlgebraBasics_8h_html_acc6430da5a596fac9baea6fe6651ad4f"><div class="ttname"><a href="#acc6430da5a596fac9baea6fe6651ad4f">LAB_NOT_EQUAL</a></div><div class="ttdeci">#define LAB_NOT_EQUAL(a, b, scale)</div><div class="ttdoc">Non-zero when a and b differ by more than LAB_EPSILON times scale, the largest absolute value of the ...</div><div class="ttdef"><b>Definition</b> <a href="LinearAlgebraBasics_8h_source.html#l00071">LinearAlgebraBasics.h:71</a></div></div>
+<div class="ttc" id="astructCholesky_html"><div class="ttname"><a href="structCholesky.html">Cholesky</a></div><div class="ttdoc">Represents the Cholesky decomposition of a matrix.</div><div class="ttdef"><b>Definition</b> <a href="LinearAlgebraBasics_8h_source.html#l00161">LinearAlgebraBasics.h:161</a></div></div>
+<div class="ttc" id="astructCholesky_html_ad92150fd8517cedab474b8d3861ab48a"><div class="ttname"><a href="structCholesky.html#ad92150fd8517cedab474b8d3861ab48a">Cholesky::L_t</a></div><div class="ttdeci">double * L_t</div><div class="ttdef"><b>Definition</b> <a href="LinearAlgebraBasics_8h_source.html#l00167">LinearAlgebraBasics.h:167</a></div></div>
+<div class="ttc" id="astructCholesky_html_aff66d99e9e99b1dbca3935458c8341b7"><div class="ttname"><a href="structCholesky.html#aff66d99e9e99b1dbca3935458c8341b7">Cholesky::L</a></div><div class="ttdeci">double * L</div><div class="ttdef"><b>Definition</b> <a href="LinearAlgebraBasics_8h_source.html#l00166">LinearAlgebraBasics.h:166</a></div></div>
 </div><!-- fragment -->
 </div>
 </div>
@@ -704,7 +704,7 @@ Functions</h2></td></tr>
 <div class="line"><span class="lineno">  212</span> </div>
 <div class="line"><span class="lineno">  213</span>}</div>
 <div class="ttc" id="aCholesky__decomposition_8c_html_a072502d702337eadbd8dcf79f28ed762"><div class="ttname"><a href="Cholesky__decomposition_8c.html#a072502d702337eadbd8dcf79f28ed762">Cholesky_decomposition</a></div><div class="ttdeci">Cholesky * Cholesky_decomposition(const double *A, int size)</div><div class="ttdoc">Performs Cholesky decomposition on a symmetric positive-definite matrix.</div><div class="ttdef"><b>Definition</b> <a href="Cholesky__decomposition_8c_source.html#l00071">Cholesky_decomposition.c:71</a></div></div>
-<div class="ttc" id="astructCholesky_html_a3ac58d3c22df830c76e939b8ea452b8d"><div class="ttname"><a href="structCholesky.html#a3ac58d3c22df830c76e939b8ea452b8d">Cholesky::A</a></div><div class="ttdeci">double * A</div><div class="ttdef"><b>Definition</b> <a href="LinearAlgebraBasics_8h_source.html#l00164">LinearAlgebraBasics.h:164</a></div></div>
+<div class="ttc" id="astructCholesky_html_a3ac58d3c22df830c76e939b8ea452b8d"><div class="ttname"><a href="structCholesky.html#a3ac58d3c22df830c76e939b8ea452b8d">Cholesky::A</a></div><div class="ttdeci">double * A</div><div class="ttdef"><b>Definition</b> <a href="LinearAlgebraBasics_8h_source.html#l00165">LinearAlgebraBasics.h:165</a></div></div>
 </div><!-- fragment -->
 </div>
 </div>
@@ -767,9 +767,9 @@ Functions</h2></td></tr>
 <div class="line"><span class="lineno">  190</span>    <span class="keywordflow">return</span> x;</div>
 <div class="line"><span class="lineno">  191</span> </div>
 <div class="line"><span class="lineno">  192</span>}</div>
-<div class="ttc" id="aLinearAlgebraBasics_8h_html_a300fb92bccd4dc7bd578eb8513dbec39"><div class="ttname"><a href="#a300fb92bccd4dc7bd578eb8513dbec39">forward_substitution</a></div><div class="ttdeci">double * forward_substitution(const double *L, int d, const double *b)</div><div class="ttdoc">Solves a lower triangular system Lc = b using forward substitution.</div><div class="ttdef"><b>Definition</b> <a href="matrix__operations_8c_source.html#l00649">matrix_operations.c:649</a></div></div>
-<div class="ttc" id="aLinearAlgebraBasics_8h_html_a548a79f47d86ae86dba7fcb9508ea587"><div class="ttname"><a href="#a548a79f47d86ae86dba7fcb9508ea587">backward_substitution</a></div><div class="ttdeci">double * backward_substitution(const double *U, int d, const double *c)</div><div class="ttdoc">Solves an upper triangular system Ux = c using backward substitution.</div><div class="ttdef"><b>Definition</b> <a href="matrix__operations_8c_source.html#l00706">matrix_operations.c:706</a></div></div>
-<div class="ttc" id="astructCholesky_html_a5cf16c697483e9ea855c41d19dc58496"><div class="ttname"><a href="structCholesky.html#a5cf16c697483e9ea855c41d19dc58496">Cholesky::size</a></div><div class="ttdeci">int size</div><div class="ttdef"><b>Definition</b> <a href="LinearAlgebraBasics_8h_source.html#l00162">LinearAlgebraBasics.h:162</a></div></div>
+<div class="ttc" id="aLinearAlgebraBasics_8h_html_a300fb92bccd4dc7bd578eb8513dbec39"><div class="ttname"><a href="#a300fb92bccd4dc7bd578eb8513dbec39">forward_substitution</a></div><div class="ttdeci">double * forward_substitution(const double *L, int d, const double *b)</div><div class="ttdoc">Solves a lower triangular system Lc = b using forward substitution.</div><div class="ttdef"><b>Definition</b> <a href="matrix__operations_8c_source.html#l00668">matrix_operations.c:668</a></div></div>
+<div class="ttc" id="aLinearAlgebraBasics_8h_html_a548a79f47d86ae86dba7fcb9508ea587"><div class="ttname"><a href="#a548a79f47d86ae86dba7fcb9508ea587">backward_substitution</a></div><div class="ttdeci">double * backward_substitution(const double *U, int d, const double *c)</div><div class="ttdoc">Solves an upper triangular system Ux = c using backward substitution.</div><div class="ttdef"><b>Definition</b> <a href="matrix__operations_8c_source.html#l00725">matrix_operations.c:725</a></div></div>
+<div class="ttc" id="astructCholesky_html_a5cf16c697483e9ea855c41d19dc58496"><div class="ttname"><a href="structCholesky.html#a5cf16c697483e9ea855c41d19dc58496">Cholesky::size</a></div><div class="ttdeci">int size</div><div class="ttdef"><b>Definition</b> <a href="LinearAlgebraBasics_8h_source.html#l00163">LinearAlgebraBasics.h:163</a></div></div>
 </div><!-- fragment -->
 </div>
 </div>
@@ -918,13 +918,13 @@ Functions</h2></td></tr>
 <div class="line"><span class="lineno">   60</span>}</div>
 <div class="ttc" id="aLDLT__decomposition_8c_html_a5c5614c925d49edabfb611b3eafb2ed9"><div class="ttname"><a href="LDLT__decomposition_8c.html#a5c5614c925d49edabfb611b3eafb2ed9">LDLT_decomposition</a></div><div class="ttdeci">LDLT * LDLT_decomposition(const double *A, int size)</div><div class="ttdoc">Performs LDLT decomposition with Bunch-Kaufman pivoting: P * A * Pᵀ = L * D * Lᵀ.</div><div class="ttdef"><b>Definition</b> <a href="LDLT__decomposition_8c_source.html#l00167">LDLT_decomposition.c:167</a></div></div>
 <div class="ttc" id="aLDLT__decomposition_8c_html_ac304bb97638d7c08f8b3312770890754"><div class="ttname"><a href="LDLT__decomposition_8c.html#ac304bb97638d7c08f8b3312770890754">LDLT_free</a></div><div class="ttdeci">void LDLT_free(LDLT *LDLT_decomposition)</div><div class="ttdoc">Frees all memory associated with an LDLT decomposition structure.</div><div class="ttdef"><b>Definition</b> <a href="LDLT__decomposition_8c_source.html#l00440">LDLT_decomposition.c:440</a></div></div>
-<div class="ttc" id="astructLDLT_html"><div class="ttname"><a href="structLDLT.html">LDLT</a></div><div class="ttdoc">Represents the LDLT decomposition with Bunch-Kaufman pivoting of a symmetric square matrix: P * A * P...</div><div class="ttdef"><b>Definition</b> <a href="LinearAlgebraBasics_8h_source.html#l00198">LinearAlgebraBasics.h:198</a></div></div>
-<div class="ttc" id="astructLDLT_html_a0ed688c6562ea5adadcb43b9f03a6eae"><div class="ttname"><a href="structLDLT.html#a0ed688c6562ea5adadcb43b9f03a6eae">LDLT::L</a></div><div class="ttdeci">double * L</div><div class="ttdef"><b>Definition</b> <a href="LinearAlgebraBasics_8h_source.html#l00203">LinearAlgebraBasics.h:203</a></div></div>
-<div class="ttc" id="astructLDLT_html_a32c52aa87ce494c055d7757ed0a0334d"><div class="ttname"><a href="structLDLT.html#a32c52aa87ce494c055d7757ed0a0334d">LDLT::A</a></div><div class="ttdeci">double * A</div><div class="ttdef"><b>Definition</b> <a href="LinearAlgebraBasics_8h_source.html#l00202">LinearAlgebraBasics.h:202</a></div></div>
-<div class="ttc" id="astructLDLT_html_a53aa38236cdc15fdc8871e489b6a74ee"><div class="ttname"><a href="structLDLT.html#a53aa38236cdc15fdc8871e489b6a74ee">LDLT::D</a></div><div class="ttdeci">double * D</div><div class="ttdef"><b>Definition</b> <a href="LinearAlgebraBasics_8h_source.html#l00204">LinearAlgebraBasics.h:204</a></div></div>
-<div class="ttc" id="astructLDLT_html_a568193135fdc089c3513e8623b7b78a4"><div class="ttname"><a href="structLDLT.html#a568193135fdc089c3513e8623b7b78a4">LDLT::L_t</a></div><div class="ttdeci">double * L_t</div><div class="ttdef"><b>Definition</b> <a href="LinearAlgebraBasics_8h_source.html#l00205">LinearAlgebraBasics.h:205</a></div></div>
-<div class="ttc" id="astructLDLT_html_a770d8ded43a1da667102dd7a388876ea"><div class="ttname"><a href="structLDLT.html#a770d8ded43a1da667102dd7a388876ea">LDLT::size</a></div><div class="ttdeci">int size</div><div class="ttdef"><b>Definition</b> <a href="LinearAlgebraBasics_8h_source.html#l00200">LinearAlgebraBasics.h:200</a></div></div>
-<div class="ttc" id="astructLDLT_html_a944af8047e6dbaa8f5ab72593fbea027"><div class="ttname"><a href="structLDLT.html#a944af8047e6dbaa8f5ab72593fbea027">LDLT::P</a></div><div class="ttdeci">int * P</div><div class="ttdef"><b>Definition</b> <a href="LinearAlgebraBasics_8h_source.html#l00206">LinearAlgebraBasics.h:206</a></div></div>
+<div class="ttc" id="astructLDLT_html"><div class="ttname"><a href="structLDLT.html">LDLT</a></div><div class="ttdoc">Represents the LDLT decomposition with Bunch-Kaufman pivoting of a symmetric square matrix: P * A * P...</div><div class="ttdef"><b>Definition</b> <a href="LinearAlgebraBasics_8h_source.html#l00199">LinearAlgebraBasics.h:199</a></div></div>
+<div class="ttc" id="astructLDLT_html_a0ed688c6562ea5adadcb43b9f03a6eae"><div class="ttname"><a href="structLDLT.html#a0ed688c6562ea5adadcb43b9f03a6eae">LDLT::L</a></div><div class="ttdeci">double * L</div><div class="ttdef"><b>Definition</b> <a href="LinearAlgebraBasics_8h_source.html#l00204">LinearAlgebraBasics.h:204</a></div></div>
+<div class="ttc" id="astructLDLT_html_a32c52aa87ce494c055d7757ed0a0334d"><div class="ttname"><a href="structLDLT.html#a32c52aa87ce494c055d7757ed0a0334d">LDLT::A</a></div><div class="ttdeci">double * A</div><div class="ttdef"><b>Definition</b> <a href="LinearAlgebraBasics_8h_source.html#l00203">LinearAlgebraBasics.h:203</a></div></div>
+<div class="ttc" id="astructLDLT_html_a53aa38236cdc15fdc8871e489b6a74ee"><div class="ttname"><a href="structLDLT.html#a53aa38236cdc15fdc8871e489b6a74ee">LDLT::D</a></div><div class="ttdeci">double * D</div><div class="ttdef"><b>Definition</b> <a href="LinearAlgebraBasics_8h_source.html#l00205">LinearAlgebraBasics.h:205</a></div></div>
+<div class="ttc" id="astructLDLT_html_a568193135fdc089c3513e8623b7b78a4"><div class="ttname"><a href="structLDLT.html#a568193135fdc089c3513e8623b7b78a4">LDLT::L_t</a></div><div class="ttdeci">double * L_t</div><div class="ttdef"><b>Definition</b> <a href="LinearAlgebraBasics_8h_source.html#l00206">LinearAlgebraBasics.h:206</a></div></div>
+<div class="ttc" id="astructLDLT_html_a770d8ded43a1da667102dd7a388876ea"><div class="ttname"><a href="structLDLT.html#a770d8ded43a1da667102dd7a388876ea">LDLT::size</a></div><div class="ttdeci">int size</div><div class="ttdef"><b>Definition</b> <a href="LinearAlgebraBasics_8h_source.html#l00201">LinearAlgebraBasics.h:201</a></div></div>
+<div class="ttc" id="astructLDLT_html_a944af8047e6dbaa8f5ab72593fbea027"><div class="ttname"><a href="structLDLT.html#a944af8047e6dbaa8f5ab72593fbea027">LDLT::P</a></div><div class="ttdeci">int * P</div><div class="ttdef"><b>Definition</b> <a href="LinearAlgebraBasics_8h_source.html#l00207">LinearAlgebraBasics.h:207</a></div></div>
 </div><!-- fragment -->
 </div>
 </div>
@@ -1017,14 +1017,14 @@ Functions</h2></td></tr>
 <div class="line"><span class="lineno">   68</span> </div>
 <div class="line"><span class="lineno">   69</span>}</div>
 <div class="ttc" id="aLinearAlgebraBasics_8h_html_a35dd190b5a3702dcecde32aa9ee121f1"><div class="ttname"><a href="#a35dd190b5a3702dcecde32aa9ee121f1">LU_decomposition</a></div><div class="ttdeci">LU * LU_decomposition(const double *A, int rows, int columns)</div><div class="ttdoc">Performs LU decomposition with partial pivoting: P * A = L * U.</div><div class="ttdef"><b>Definition</b> <a href="LU__decomposition_8c_source.html#l00205">LU_decomposition.c:205</a></div></div>
-<div class="ttc" id="astructLU_html"><div class="ttname"><a href="structLU.html">LU</a></div><div class="ttdoc">Represents the LU decomposition with partial pivoting of a matrix: P * A = L * U.</div><div class="ttdef"><b>Definition</b> <a href="LinearAlgebraBasics_8h_source.html#l00098">LinearAlgebraBasics.h:98</a></div></div>
-<div class="ttc" id="astructLU_html_a6241712205c2d90b43221a2f0d268d43"><div class="ttname"><a href="structLU.html#a6241712205c2d90b43221a2f0d268d43">LU::sign</a></div><div class="ttdeci">int sign</div><div class="ttdef"><b>Definition</b> <a href="LinearAlgebraBasics_8h_source.html#l00106">LinearAlgebraBasics.h:106</a></div></div>
-<div class="ttc" id="astructLU_html_a76f96ea23ee32ce142502116de25dd0b"><div class="ttname"><a href="structLU.html#a76f96ea23ee32ce142502116de25dd0b">LU::A</a></div><div class="ttdeci">double * A</div><div class="ttdef"><b>Definition</b> <a href="LinearAlgebraBasics_8h_source.html#l00102">LinearAlgebraBasics.h:102</a></div></div>
-<div class="ttc" id="astructLU_html_a9b9f8070fedacd7c80f3c91eaff473ed"><div class="ttname"><a href="structLU.html#a9b9f8070fedacd7c80f3c91eaff473ed">LU::columns</a></div><div class="ttdeci">int columns</div><div class="ttdef"><b>Definition</b> <a href="LinearAlgebraBasics_8h_source.html#l00100">LinearAlgebraBasics.h:100</a></div></div>
-<div class="ttc" id="astructLU_html_aa473c05632b50ea44d007900c18a266a"><div class="ttname"><a href="structLU.html#aa473c05632b50ea44d007900c18a266a">LU::P</a></div><div class="ttdeci">int * P</div><div class="ttdef"><b>Definition</b> <a href="LinearAlgebraBasics_8h_source.html#l00105">LinearAlgebraBasics.h:105</a></div></div>
-<div class="ttc" id="astructLU_html_ac8d2009f85e2aee2a595864bc5a2bf82"><div class="ttname"><a href="structLU.html#ac8d2009f85e2aee2a595864bc5a2bf82">LU::U</a></div><div class="ttdeci">double * U</div><div class="ttdef"><b>Definition</b> <a href="LinearAlgebraBasics_8h_source.html#l00104">LinearAlgebraBasics.h:104</a></div></div>
-<div class="ttc" id="astructLU_html_ad1b87bc6e8e06cb4c0ab4716372cff00"><div class="ttname"><a href="structLU.html#ad1b87bc6e8e06cb4c0ab4716372cff00">LU::L</a></div><div class="ttdeci">double * L</div><div class="ttdef"><b>Definition</b> <a href="LinearAlgebraBasics_8h_source.html#l00103">LinearAlgebraBasics.h:103</a></div></div>
-<div class="ttc" id="astructLU_html_af6128e9fb0fbbb732d4f6c7465a1b150"><div class="ttname"><a href="structLU.html#af6128e9fb0fbbb732d4f6c7465a1b150">LU::rows</a></div><div class="ttdeci">int rows</div><div class="ttdef"><b>Definition</b> <a href="LinearAlgebraBasics_8h_source.html#l00100">LinearAlgebraBasics.h:100</a></div></div>
+<div class="ttc" id="astructLU_html"><div class="ttname"><a href="structLU.html">LU</a></div><div class="ttdoc">Represents the LU decomposition with partial pivoting of a matrix: P * A = L * U.</div><div class="ttdef"><b>Definition</b> <a href="LinearAlgebraBasics_8h_source.html#l00099">LinearAlgebraBasics.h:99</a></div></div>
+<div class="ttc" id="astructLU_html_a6241712205c2d90b43221a2f0d268d43"><div class="ttname"><a href="structLU.html#a6241712205c2d90b43221a2f0d268d43">LU::sign</a></div><div class="ttdeci">int sign</div><div class="ttdef"><b>Definition</b> <a href="LinearAlgebraBasics_8h_source.html#l00107">LinearAlgebraBasics.h:107</a></div></div>
+<div class="ttc" id="astructLU_html_a76f96ea23ee32ce142502116de25dd0b"><div class="ttname"><a href="structLU.html#a76f96ea23ee32ce142502116de25dd0b">LU::A</a></div><div class="ttdeci">double * A</div><div class="ttdef"><b>Definition</b> <a href="LinearAlgebraBasics_8h_source.html#l00103">LinearAlgebraBasics.h:103</a></div></div>
+<div class="ttc" id="astructLU_html_a9b9f8070fedacd7c80f3c91eaff473ed"><div class="ttname"><a href="structLU.html#a9b9f8070fedacd7c80f3c91eaff473ed">LU::columns</a></div><div class="ttdeci">int columns</div><div class="ttdef"><b>Definition</b> <a href="LinearAlgebraBasics_8h_source.html#l00101">LinearAlgebraBasics.h:101</a></div></div>
+<div class="ttc" id="astructLU_html_aa473c05632b50ea44d007900c18a266a"><div class="ttname"><a href="structLU.html#aa473c05632b50ea44d007900c18a266a">LU::P</a></div><div class="ttdeci">int * P</div><div class="ttdef"><b>Definition</b> <a href="LinearAlgebraBasics_8h_source.html#l00106">LinearAlgebraBasics.h:106</a></div></div>
+<div class="ttc" id="astructLU_html_ac8d2009f85e2aee2a595864bc5a2bf82"><div class="ttname"><a href="structLU.html#ac8d2009f85e2aee2a595864bc5a2bf82">LU::U</a></div><div class="ttdeci">double * U</div><div class="ttdef"><b>Definition</b> <a href="LinearAlgebraBasics_8h_source.html#l00105">LinearAlgebraBasics.h:105</a></div></div>
+<div class="ttc" id="astructLU_html_ad1b87bc6e8e06cb4c0ab4716372cff00"><div class="ttname"><a href="structLU.html#ad1b87bc6e8e06cb4c0ab4716372cff00">LU::L</a></div><div class="ttdeci">double * L</div><div class="ttdef"><b>Definition</b> <a href="LinearAlgebraBasics_8h_source.html#l00104">LinearAlgebraBasics.h:104</a></div></div>
+<div class="ttc" id="astructLU_html_af6128e9fb0fbbb732d4f6c7465a1b150"><div class="ttname"><a href="structLU.html#af6128e9fb0fbbb732d4f6c7465a1b150">LU::rows</a></div><div class="ttdeci">int rows</div><div class="ttdef"><b>Definition</b> <a href="LinearAlgebraBasics_8h_source.html#l00101">LinearAlgebraBasics.h:101</a></div></div>
 </div><!-- fragment -->
 </div>
 </div>
@@ -1111,12 +1111,12 @@ Functions</h2></td></tr>
 <div class="line"><span class="lineno">   62</span> </div>
 <div class="line"><span class="lineno">   63</span>}</div>
 <div class="ttc" id="aLinearAlgebraBasics_8h_html_a966079bf86c7a62204cae3a3e8c71733"><div class="ttname"><a href="#a966079bf86c7a62204cae3a3e8c71733">QR_decomposition</a></div><div class="ttdeci">QR * QR_decomposition(const double *A, int rows, int columns)</div><div class="ttdoc">Performs QR decomposition on a given matrix using Householder reflections.</div><div class="ttdef"><b>Definition</b> <a href="QR__decomposition_8c_source.html#l00192">QR_decomposition.c:192</a></div></div>
-<div class="ttc" id="astructQR_html"><div class="ttname"><a href="structQR.html">QR</a></div><div class="ttdoc">Represents the (thin) QR decomposition of a matrix: A = Q * R.</div><div class="ttdef"><b>Definition</b> <a href="LinearAlgebraBasics_8h_source.html#l00131">LinearAlgebraBasics.h:131</a></div></div>
-<div class="ttc" id="astructQR_html_a6b126d73bb5992dbaff12077b743cef0"><div class="ttname"><a href="structQR.html#a6b126d73bb5992dbaff12077b743cef0">QR::Q</a></div><div class="ttdeci">double * Q</div><div class="ttdef"><b>Definition</b> <a href="LinearAlgebraBasics_8h_source.html#l00136">LinearAlgebraBasics.h:136</a></div></div>
-<div class="ttc" id="astructQR_html_a799246360ab329021c325148e3f049cc"><div class="ttname"><a href="structQR.html#a799246360ab329021c325148e3f049cc">QR::R</a></div><div class="ttdeci">double * R</div><div class="ttdef"><b>Definition</b> <a href="LinearAlgebraBasics_8h_source.html#l00137">LinearAlgebraBasics.h:137</a></div></div>
-<div class="ttc" id="astructQR_html_ae216e9e9e3b93dcf9b28662cae7670e8"><div class="ttname"><a href="structQR.html#ae216e9e9e3b93dcf9b28662cae7670e8">QR::rows</a></div><div class="ttdeci">int rows</div><div class="ttdef"><b>Definition</b> <a href="LinearAlgebraBasics_8h_source.html#l00133">LinearAlgebraBasics.h:133</a></div></div>
-<div class="ttc" id="astructQR_html_aef0776f462feff137b1df51d9a2a3f84"><div class="ttname"><a href="structQR.html#aef0776f462feff137b1df51d9a2a3f84">QR::A</a></div><div class="ttdeci">double * A</div><div class="ttdef"><b>Definition</b> <a href="LinearAlgebraBasics_8h_source.html#l00135">LinearAlgebraBasics.h:135</a></div></div>
-<div class="ttc" id="astructQR_html_aff637fa6b2594e52fcd731aef14f5df3"><div class="ttname"><a href="structQR.html#aff637fa6b2594e52fcd731aef14f5df3">QR::columns</a></div><div class="ttdeci">int columns</div><div class="ttdef"><b>Definition</b> <a href="LinearAlgebraBasics_8h_source.html#l00133">LinearAlgebraBasics.h:133</a></div></div>
+<div class="ttc" id="astructQR_html"><div class="ttname"><a href="structQR.html">QR</a></div><div class="ttdoc">Represents the (thin) QR decomposition of a matrix: A = Q * R.</div><div class="ttdef"><b>Definition</b> <a href="LinearAlgebraBasics_8h_source.html#l00132">LinearAlgebraBasics.h:132</a></div></div>
+<div class="ttc" id="astructQR_html_a6b126d73bb5992dbaff12077b743cef0"><div class="ttname"><a href="structQR.html#a6b126d73bb5992dbaff12077b743cef0">QR::Q</a></div><div class="ttdeci">double * Q</div><div class="ttdef"><b>Definition</b> <a href="LinearAlgebraBasics_8h_source.html#l00137">LinearAlgebraBasics.h:137</a></div></div>
+<div class="ttc" id="astructQR_html_a799246360ab329021c325148e3f049cc"><div class="ttname"><a href="structQR.html#a799246360ab329021c325148e3f049cc">QR::R</a></div><div class="ttdeci">double * R</div><div class="ttdef"><b>Definition</b> <a href="LinearAlgebraBasics_8h_source.html#l00138">LinearAlgebraBasics.h:138</a></div></div>
+<div class="ttc" id="astructQR_html_ae216e9e9e3b93dcf9b28662cae7670e8"><div class="ttname"><a href="structQR.html#ae216e9e9e3b93dcf9b28662cae7670e8">QR::rows</a></div><div class="ttdeci">int rows</div><div class="ttdef"><b>Definition</b> <a href="LinearAlgebraBasics_8h_source.html#l00134">LinearAlgebraBasics.h:134</a></div></div>
+<div class="ttc" id="astructQR_html_aef0776f462feff137b1df51d9a2a3f84"><div class="ttname"><a href="structQR.html#aef0776f462feff137b1df51d9a2a3f84">QR::A</a></div><div class="ttdeci">double * A</div><div class="ttdef"><b>Definition</b> <a href="LinearAlgebraBasics_8h_source.html#l00136">LinearAlgebraBasics.h:136</a></div></div>
+<div class="ttc" id="astructQR_html_aff637fa6b2594e52fcd731aef14f5df3"><div class="ttname"><a href="structQR.html#aff637fa6b2594e52fcd731aef14f5df3">QR::columns</a></div><div class="ttdeci">int columns</div><div class="ttdef"><b>Definition</b> <a href="LinearAlgebraBasics_8h_source.html#l00134">LinearAlgebraBasics.h:134</a></div></div>
 </div><!-- fragment -->
 </div>
 </div>
@@ -1200,14 +1200,14 @@ Functions</h2></td></tr>
 <div class="line"><span class="lineno">   60</span>}</div>
 <div class="ttc" id="aLinearAlgebraBasics_8h_html_aa7f807e3fe4852cbe6fff6bcad3b6d1a"><div class="ttname"><a href="#aa7f807e3fe4852cbe6fff6bcad3b6d1a">SVD_free</a></div><div class="ttdeci">void SVD_free(SVD *SVD_decomposition)</div><div class="ttdoc">Frees all memory associated with an SVD structure.</div><div class="ttdef"><b>Definition</b> <a href="SVD__decomposition_8c_source.html#l00492">SVD_decomposition.c:492</a></div></div>
 <div class="ttc" id="aLinearAlgebraBasics_8h_html_ad1c819b2b00cfe057e65ad69d2bfa45a"><div class="ttname"><a href="#ad1c819b2b00cfe057e65ad69d2bfa45a">SVD_decomposition</a></div><div class="ttdeci">SVD * SVD_decomposition(const double *A, int rows, int columns)</div><div class="ttdoc">Computes the (thin) singular value decomposition A = U * diag(S) * V_t.</div><div class="ttdef"><b>Definition</b> <a href="SVD__decomposition_8c_source.html#l00454">SVD_decomposition.c:454</a></div></div>
-<div class="ttc" id="astructSVD_html"><div class="ttname"><a href="structSVD.html">SVD</a></div><div class="ttdoc">Represents the (thin) singular value decomposition of a matrix: A = U * diag(S) * V_t.</div><div class="ttdef"><b>Definition</b> <a href="LinearAlgebraBasics_8h_source.html#l00238">LinearAlgebraBasics.h:238</a></div></div>
-<div class="ttc" id="astructSVD_html_a021ba8698fb157c391d3204f56f293ba"><div class="ttname"><a href="structSVD.html#a021ba8698fb157c391d3204f56f293ba">SVD::A</a></div><div class="ttdeci">double * A</div><div class="ttdef"><b>Definition</b> <a href="LinearAlgebraBasics_8h_source.html#l00242">LinearAlgebraBasics.h:242</a></div></div>
-<div class="ttc" id="astructSVD_html_a177a5b8c0b8f6f046da97e510aae31b6"><div class="ttname"><a href="structSVD.html#a177a5b8c0b8f6f046da97e510aae31b6">SVD::size</a></div><div class="ttdeci">int size</div><div class="ttdef"><b>Definition</b> <a href="LinearAlgebraBasics_8h_source.html#l00240">LinearAlgebraBasics.h:240</a></div></div>
-<div class="ttc" id="astructSVD_html_a24d5149122ef9557d0366966cb0d3efc"><div class="ttname"><a href="structSVD.html#a24d5149122ef9557d0366966cb0d3efc">SVD::V_t</a></div><div class="ttdeci">double * V_t</div><div class="ttdef"><b>Definition</b> <a href="LinearAlgebraBasics_8h_source.html#l00245">LinearAlgebraBasics.h:245</a></div></div>
-<div class="ttc" id="astructSVD_html_a2539a15b3649e11110fafc103b4af6d6"><div class="ttname"><a href="structSVD.html#a2539a15b3649e11110fafc103b4af6d6">SVD::columns</a></div><div class="ttdeci">int columns</div><div class="ttdef"><b>Definition</b> <a href="LinearAlgebraBasics_8h_source.html#l00240">LinearAlgebraBasics.h:240</a></div></div>
-<div class="ttc" id="astructSVD_html_a8733ddf05b0b0dceaa6ab52060ea3436"><div class="ttname"><a href="structSVD.html#a8733ddf05b0b0dceaa6ab52060ea3436">SVD::rows</a></div><div class="ttdeci">int rows</div><div class="ttdef"><b>Definition</b> <a href="LinearAlgebraBasics_8h_source.html#l00240">LinearAlgebraBasics.h:240</a></div></div>
-<div class="ttc" id="astructSVD_html_af58e0eb776e63265e8c39e20d1168b48"><div class="ttname"><a href="structSVD.html#af58e0eb776e63265e8c39e20d1168b48">SVD::U</a></div><div class="ttdeci">double * U</div><div class="ttdef"><b>Definition</b> <a href="LinearAlgebraBasics_8h_source.html#l00243">LinearAlgebraBasics.h:243</a></div></div>
-<div class="ttc" id="astructSVD_html_af7e7829e88757a5ef4efeab57c0c8586"><div class="ttname"><a href="structSVD.html#af7e7829e88757a5ef4efeab57c0c8586">SVD::S</a></div><div class="ttdeci">double * S</div><div class="ttdef"><b>Definition</b> <a href="LinearAlgebraBasics_8h_source.html#l00244">LinearAlgebraBasics.h:244</a></div></div>
+<div class="ttc" id="astructSVD_html"><div class="ttname"><a href="structSVD.html">SVD</a></div><div class="ttdoc">Represents the (thin) singular value decomposition of a matrix: A = U * diag(S) * V_t.</div><div class="ttdef"><b>Definition</b> <a href="LinearAlgebraBasics_8h_source.html#l00239">LinearAlgebraBasics.h:239</a></div></div>
+<div class="ttc" id="astructSVD_html_a021ba8698fb157c391d3204f56f293ba"><div class="ttname"><a href="structSVD.html#a021ba8698fb157c391d3204f56f293ba">SVD::A</a></div><div class="ttdeci">double * A</div><div class="ttdef"><b>Definition</b> <a href="LinearAlgebraBasics_8h_source.html#l00243">LinearAlgebraBasics.h:243</a></div></div>
+<div class="ttc" id="astructSVD_html_a177a5b8c0b8f6f046da97e510aae31b6"><div class="ttname"><a href="structSVD.html#a177a5b8c0b8f6f046da97e510aae31b6">SVD::size</a></div><div class="ttdeci">int size</div><div class="ttdef"><b>Definition</b> <a href="LinearAlgebraBasics_8h_source.html#l00241">LinearAlgebraBasics.h:241</a></div></div>
+<div class="ttc" id="astructSVD_html_a24d5149122ef9557d0366966cb0d3efc"><div class="ttname"><a href="structSVD.html#a24d5149122ef9557d0366966cb0d3efc">SVD::V_t</a></div><div class="ttdeci">double * V_t</div><div class="ttdef"><b>Definition</b> <a href="LinearAlgebraBasics_8h_source.html#l00246">LinearAlgebraBasics.h:246</a></div></div>
+<div class="ttc" id="astructSVD_html_a2539a15b3649e11110fafc103b4af6d6"><div class="ttname"><a href="structSVD.html#a2539a15b3649e11110fafc103b4af6d6">SVD::columns</a></div><div class="ttdeci">int columns</div><div class="ttdef"><b>Definition</b> <a href="LinearAlgebraBasics_8h_source.html#l00241">LinearAlgebraBasics.h:241</a></div></div>
+<div class="ttc" id="astructSVD_html_a8733ddf05b0b0dceaa6ab52060ea3436"><div class="ttname"><a href="structSVD.html#a8733ddf05b0b0dceaa6ab52060ea3436">SVD::rows</a></div><div class="ttdeci">int rows</div><div class="ttdef"><b>Definition</b> <a href="LinearAlgebraBasics_8h_source.html#l00241">LinearAlgebraBasics.h:241</a></div></div>
+<div class="ttc" id="astructSVD_html_af58e0eb776e63265e8c39e20d1168b48"><div class="ttname"><a href="structSVD.html#af58e0eb776e63265e8c39e20d1168b48">SVD::U</a></div><div class="ttdeci">double * U</div><div class="ttdef"><b>Definition</b> <a href="LinearAlgebraBasics_8h_source.html#l00244">LinearAlgebraBasics.h:244</a></div></div>
+<div class="ttc" id="astructSVD_html_af7e7829e88757a5ef4efeab57c0c8586"><div class="ttname"><a href="structSVD.html#af7e7829e88757a5ef4efeab57c0c8586">SVD::S</a></div><div class="ttdeci">double * S</div><div class="ttdef"><b>Definition</b> <a href="LinearAlgebraBasics_8h_source.html#l00245">LinearAlgebraBasics.h:245</a></div></div>
 </div><!-- fragment -->
 </div>
 </div>
@@ -1279,11 +1279,11 @@ Functions</h2></td></tr>
 <div class="line"><span class="lineno">   53</span> </div>
 <div class="line"><span class="lineno">   54</span>}</div>
 <div class="ttc" id="aLinearAlgebraBasics_8h_html_afa63431e29eca743018022e72a9dd765"><div class="ttname"><a href="#afa63431e29eca743018022e72a9dd765">SymmetricEigen_free</a></div><div class="ttdeci">void SymmetricEigen_free(SymmetricEigen *eigen)</div><div class="ttdoc">Frees all memory associated with a SymmetricEigen structure.</div><div class="ttdef"><b>Definition</b> <a href="SymmetricEigen__decomposition_8c_source.html#l00290">SymmetricEigen_decomposition.c:290</a></div></div>
-<div class="ttc" id="astructSymmetricEigen_html"><div class="ttname"><a href="structSymmetricEigen.html">SymmetricEigen</a></div><div class="ttdoc">Represents the eigenvalues and eigenvectors of a SYMMETRIC matrix: A = V * diag(values) * V^T.</div><div class="ttdef"><b>Definition</b> <a href="LinearAlgebraBasics_8h_source.html#l00269">LinearAlgebraBasics.h:269</a></div></div>
-<div class="ttc" id="astructSymmetricEigen_html_a07583d631be800407ff401519a6f048c"><div class="ttname"><a href="structSymmetricEigen.html#a07583d631be800407ff401519a6f048c">SymmetricEigen::size</a></div><div class="ttdeci">int size</div><div class="ttdef"><b>Definition</b> <a href="LinearAlgebraBasics_8h_source.html#l00271">LinearAlgebraBasics.h:271</a></div></div>
-<div class="ttc" id="astructSymmetricEigen_html_a3c830d5d114129ad1a1cea36c3e303bb"><div class="ttname"><a href="structSymmetricEigen.html#a3c830d5d114129ad1a1cea36c3e303bb">SymmetricEigen::A</a></div><div class="ttdeci">double * A</div><div class="ttdef"><b>Definition</b> <a href="LinearAlgebraBasics_8h_source.html#l00273">LinearAlgebraBasics.h:273</a></div></div>
-<div class="ttc" id="astructSymmetricEigen_html_a4653b28e0866bb3bf54de0dbb1b00a26"><div class="ttname"><a href="structSymmetricEigen.html#a4653b28e0866bb3bf54de0dbb1b00a26">SymmetricEigen::V</a></div><div class="ttdeci">double * V</div><div class="ttdef"><b>Definition</b> <a href="LinearAlgebraBasics_8h_source.html#l00275">LinearAlgebraBasics.h:275</a></div></div>
-<div class="ttc" id="astructSymmetricEigen_html_ae57340c0e720a4a3b44349e8f8b7677d"><div class="ttname"><a href="structSymmetricEigen.html#ae57340c0e720a4a3b44349e8f8b7677d">SymmetricEigen::values</a></div><div class="ttdeci">double * values</div><div class="ttdef"><b>Definition</b> <a href="LinearAlgebraBasics_8h_source.html#l00274">LinearAlgebraBasics.h:274</a></div></div>
+<div class="ttc" id="astructSymmetricEigen_html"><div class="ttname"><a href="structSymmetricEigen.html">SymmetricEigen</a></div><div class="ttdoc">Represents the eigenvalues and eigenvectors of a SYMMETRIC matrix: A = V * diag(values) * V^T.</div><div class="ttdef"><b>Definition</b> <a href="LinearAlgebraBasics_8h_source.html#l00270">LinearAlgebraBasics.h:270</a></div></div>
+<div class="ttc" id="astructSymmetricEigen_html_a07583d631be800407ff401519a6f048c"><div class="ttname"><a href="structSymmetricEigen.html#a07583d631be800407ff401519a6f048c">SymmetricEigen::size</a></div><div class="ttdeci">int size</div><div class="ttdef"><b>Definition</b> <a href="LinearAlgebraBasics_8h_source.html#l00272">LinearAlgebraBasics.h:272</a></div></div>
+<div class="ttc" id="astructSymmetricEigen_html_a3c830d5d114129ad1a1cea36c3e303bb"><div class="ttname"><a href="structSymmetricEigen.html#a3c830d5d114129ad1a1cea36c3e303bb">SymmetricEigen::A</a></div><div class="ttdeci">double * A</div><div class="ttdef"><b>Definition</b> <a href="LinearAlgebraBasics_8h_source.html#l00274">LinearAlgebraBasics.h:274</a></div></div>
+<div class="ttc" id="astructSymmetricEigen_html_a4653b28e0866bb3bf54de0dbb1b00a26"><div class="ttname"><a href="structSymmetricEigen.html#a4653b28e0866bb3bf54de0dbb1b00a26">SymmetricEigen::V</a></div><div class="ttdeci">double * V</div><div class="ttdef"><b>Definition</b> <a href="LinearAlgebraBasics_8h_source.html#l00276">LinearAlgebraBasics.h:276</a></div></div>
+<div class="ttc" id="astructSymmetricEigen_html_ae57340c0e720a4a3b44349e8f8b7677d"><div class="ttname"><a href="structSymmetricEigen.html#ae57340c0e720a4a3b44349e8f8b7677d">SymmetricEigen::values</a></div><div class="ttdeci">double * values</div><div class="ttdef"><b>Definition</b> <a href="LinearAlgebraBasics_8h_source.html#l00275">LinearAlgebraBasics.h:275</a></div></div>
 </div><!-- fragment -->
 </div>
 </div>
@@ -1383,49 +1383,49 @@ Functions</h2></td></tr>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>Pointer to the solution vector c on success, or NULL on failure due to invalid dimensions, null pointers, singular matrix detection (a diagonal entry at most LAB_EPSILON times the largest absolute value of the matrix), or memory allocation errors. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="matrix__operations_8c_source.html#l00649">649</a> of file <a class="el" href="matrix__operations_8c_source.html">matrix_operations.c</a>.</p>
-<div class="fragment"><div class="line"><span class="lineno">  649</span>                                                                      {</div>
-<div class="line"><span class="lineno">  650</span> </div>
-<div class="line"><span class="lineno">  651</span>    <span class="keywordflow">if</span> (d &lt;= 0) {</div>
-<div class="line"><span class="lineno">  652</span>        fprintf(stderr, <span class="stringliteral">&quot;Error: Invalid dimension (%d). Must be strictly positive.\n&quot;</span>, d);</div>
-<div class="line"><span class="lineno">  653</span>        <span class="keywordflow">return</span> NULL;</div>
-<div class="line"><span class="lineno">  654</span>    }</div>
-<div class="line"><span class="lineno">  655</span> </div>
-<div class="line"><span class="lineno">  656</span>    <span class="keywordflow">if</span> (!L || !b) {</div>
-<div class="line"><span class="lineno">  657</span>        fprintf(stderr, <span class="stringliteral">&quot;Error: Null pointer detected in forward_substitution.\n&quot;</span>);</div>
-<div class="line"><span class="lineno">  658</span>        <span class="keywordflow">return</span> NULL;</div>
-<div class="line"><span class="lineno">  659</span>    }</div>
-<div class="line"><span class="lineno">  660</span> </div>
-<div class="line"><span class="lineno">  661</span>    <span class="keywordtype">double</span> *c = malloc(d * <span class="keyword">sizeof</span>(<span class="keywordtype">double</span>));</div>
-<div class="line"><span class="lineno">  662</span> </div>
-<div class="line"><span class="lineno">  663</span>    <span class="keywordflow">if</span> (!c) {</div>
-<div class="line"><span class="lineno">  664</span>        fprintf(stderr, <span class="stringliteral">&quot;Error: Memory allocation failed for solution vector in forward_substitution.\n&quot;</span>);</div>
-<div class="line"><span class="lineno">  665</span>        <span class="keywordflow">return</span> NULL;</div>
-<div class="line"><span class="lineno">  666</span>    }</div>
-<div class="line"><span class="lineno">  667</span> </div>
-<div class="line"><span class="lineno">  668</span>    <span class="keywordflow">for</span> (<span class="keywordtype">int</span> i = 0; i &lt; d; i++)</div>
-<div class="line"><span class="lineno">  669</span>    c[i] = 0.0;</div>
-<div class="line"><span class="lineno">  670</span> </div>
-<div class="line"><span class="lineno">  671</span>    <span class="comment">/* A diagonal entry counts as zero when it is at most LAB_EPSILON times the</span></div>
-<div class="line"><span class="lineno">  672</span><span class="comment">       largest |L[i][j]| (relative test, see lab_max_abs in lab_internal.h). */</span></div>
-<div class="line"><span class="lineno">  673</span>    <span class="keywordtype">double</span> zero_threshold = <a class="code hl_define" href="#a5a6da53c54bd572f15635b4cc16bd73f">LAB_EPSILON</a> * lab_max_abs(L, (<span class="keywordtype">size_t</span>)d * d);</div>
+<p class="definition">Definition at line <a class="el" href="matrix__operations_8c_source.html#l00668">668</a> of file <a class="el" href="matrix__operations_8c_source.html">matrix_operations.c</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">  668</span>                                                                      {</div>
+<div class="line"><span class="lineno">  669</span> </div>
+<div class="line"><span class="lineno">  670</span>    <span class="keywordflow">if</span> (d &lt;= 0) {</div>
+<div class="line"><span class="lineno">  671</span>        fprintf(stderr, <span class="stringliteral">&quot;Error: Invalid dimension (%d). Must be strictly positive.\n&quot;</span>, d);</div>
+<div class="line"><span class="lineno">  672</span>        <span class="keywordflow">return</span> NULL;</div>
+<div class="line"><span class="lineno">  673</span>    }</div>
 <div class="line"><span class="lineno">  674</span> </div>
-<div class="line"><span class="lineno">  675</span>    <span class="keywordflow">for</span> (<span class="keywordtype">int</span> i = 0; i &lt; d; i++) {</div>
-<div class="line"><span class="lineno">  676</span>    <span class="keywordflow">if</span> (fabs(L[(<span class="keywordtype">size_t</span>)i * d + i]) &lt;= zero_threshold) {</div>
-<div class="line"><span class="lineno">  677</span>            fprintf(stderr, <span class="stringliteral">&quot;Error: Singular matrix detected in forward_substitution at row %d.\n&quot;</span>, i);</div>
-<div class="line"><span class="lineno">  678</span>            free(c);</div>
-<div class="line"><span class="lineno">  679</span>            <span class="keywordflow">return</span> NULL;</div>
-<div class="line"><span class="lineno">  680</span>        }</div>
-<div class="line"><span class="lineno">  681</span>    c[i] = b[i];</div>
-<div class="line"><span class="lineno">  682</span>    <span class="keywordflow">for</span> (<span class="keywordtype">int</span> j = 0; j &lt; i; j++) {</div>
-<div class="line"><span class="lineno">  683</span>        c[i] = c[i] - L[(size_t)i * d + j] * c[j];</div>
-<div class="line"><span class="lineno">  684</span>    }</div>
-<div class="line"><span class="lineno">  685</span>    c[i] = c[i] / L[(size_t)i * d + i];</div>
-<div class="line"><span class="lineno">  686</span>    }</div>
-<div class="line"><span class="lineno">  687</span> </div>
-<div class="line"><span class="lineno">  688</span>    <span class="keywordflow">return</span> c;</div>
+<div class="line"><span class="lineno">  675</span>    <span class="keywordflow">if</span> (!L || !b) {</div>
+<div class="line"><span class="lineno">  676</span>        fprintf(stderr, <span class="stringliteral">&quot;Error: Null pointer detected in forward_substitution.\n&quot;</span>);</div>
+<div class="line"><span class="lineno">  677</span>        <span class="keywordflow">return</span> NULL;</div>
+<div class="line"><span class="lineno">  678</span>    }</div>
+<div class="line"><span class="lineno">  679</span> </div>
+<div class="line"><span class="lineno">  680</span>    <span class="keywordtype">double</span> *c = malloc(d * <span class="keyword">sizeof</span>(<span class="keywordtype">double</span>));</div>
+<div class="line"><span class="lineno">  681</span> </div>
+<div class="line"><span class="lineno">  682</span>    <span class="keywordflow">if</span> (!c) {</div>
+<div class="line"><span class="lineno">  683</span>        fprintf(stderr, <span class="stringliteral">&quot;Error: Memory allocation failed for solution vector in forward_substitution.\n&quot;</span>);</div>
+<div class="line"><span class="lineno">  684</span>        <span class="keywordflow">return</span> NULL;</div>
+<div class="line"><span class="lineno">  685</span>    }</div>
+<div class="line"><span class="lineno">  686</span> </div>
+<div class="line"><span class="lineno">  687</span>    <span class="keywordflow">for</span> (<span class="keywordtype">int</span> i = 0; i &lt; d; i++)</div>
+<div class="line"><span class="lineno">  688</span>    c[i] = 0.0;</div>
 <div class="line"><span class="lineno">  689</span> </div>
-<div class="line"><span class="lineno">  690</span>}</div>
+<div class="line"><span class="lineno">  690</span>    <span class="comment">/* A diagonal entry counts as zero when it is at most LAB_EPSILON times the</span></div>
+<div class="line"><span class="lineno">  691</span><span class="comment">       largest |L[i][j]| (relative test, see lab_max_abs in lab_internal.h). */</span></div>
+<div class="line"><span class="lineno">  692</span>    <span class="keywordtype">double</span> zero_threshold = <a class="code hl_define" href="#a5a6da53c54bd572f15635b4cc16bd73f">LAB_EPSILON</a> * lab_max_abs(L, (<span class="keywordtype">size_t</span>)d * d);</div>
+<div class="line"><span class="lineno">  693</span> </div>
+<div class="line"><span class="lineno">  694</span>    <span class="keywordflow">for</span> (<span class="keywordtype">int</span> i = 0; i &lt; d; i++) {</div>
+<div class="line"><span class="lineno">  695</span>    <span class="keywordflow">if</span> (fabs(L[(<span class="keywordtype">size_t</span>)i * d + i]) &lt;= zero_threshold) {</div>
+<div class="line"><span class="lineno">  696</span>            fprintf(stderr, <span class="stringliteral">&quot;Error: Singular matrix detected in forward_substitution at row %d.\n&quot;</span>, i);</div>
+<div class="line"><span class="lineno">  697</span>            free(c);</div>
+<div class="line"><span class="lineno">  698</span>            <span class="keywordflow">return</span> NULL;</div>
+<div class="line"><span class="lineno">  699</span>        }</div>
+<div class="line"><span class="lineno">  700</span>    c[i] = b[i];</div>
+<div class="line"><span class="lineno">  701</span>    <span class="keywordflow">for</span> (<span class="keywordtype">int</span> j = 0; j &lt; i; j++) {</div>
+<div class="line"><span class="lineno">  702</span>        c[i] = c[i] - L[(size_t)i * d + j] * c[j];</div>
+<div class="line"><span class="lineno">  703</span>    }</div>
+<div class="line"><span class="lineno">  704</span>    c[i] = c[i] / L[(size_t)i * d + i];</div>
+<div class="line"><span class="lineno">  705</span>    }</div>
+<div class="line"><span class="lineno">  706</span> </div>
+<div class="line"><span class="lineno">  707</span>    <span class="keywordflow">return</span> c;</div>
+<div class="line"><span class="lineno">  708</span> </div>
+<div class="line"><span class="lineno">  709</span>}</div>
 </div><!-- fragment -->
 </div>
 </div>
@@ -1463,30 +1463,30 @@ Functions</h2></td></tr>
   </table>
   </dd>
 </dl>
-<dl class="section return"><dt>Returns</dt><dd>The Frobenius norm of the matrix on success, or -1.0 on failure due to invalid dimensions or null pointers. </dd></dl>
+<dl class="section return"><dt>Returns</dt><dd>The Frobenius norm of the matrix on success (NaN if A has a NaN entry), or -1.0 on failure due to invalid dimensions or null pointers. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="matrix__operations_8c_source.html#l00260">260</a> of file <a class="el" href="matrix__operations_8c_source.html">matrix_operations.c</a>.</p>
-<div class="fragment"><div class="line"><span class="lineno">  260</span>                                                              {</div>
-<div class="line"><span class="lineno">  261</span> </div>
-<div class="line"><span class="lineno">  262</span>    <span class="keywordflow">if</span> (rows &lt;= 0 || columns &lt;= 0) {</div>
-<div class="line"><span class="lineno">  263</span>        fprintf(stderr, <span class="stringliteral">&quot;Error: Invalid dimensions for Frobenius norm computation (rows=%d, columns=%d). Both must be strictly positive.\n&quot;</span>, rows, columns);</div>
-<div class="line"><span class="lineno">  264</span>        <span class="keywordflow">return</span> -1.0;</div>
-<div class="line"><span class="lineno">  265</span>    }</div>
-<div class="line"><span class="lineno">  266</span> </div>
-<div class="line"><span class="lineno">  267</span>    <span class="keywordflow">if</span> (!A) {</div>
-<div class="line"><span class="lineno">  268</span>        fprintf(stderr, <span class="stringliteral">&quot;Error: Null pointer detected for input matrix in Frobenius norm computation.\n&quot;</span>);</div>
-<div class="line"><span class="lineno">  269</span>        <span class="keywordflow">return</span> -1.0; </div>
-<div class="line"><span class="lineno">  270</span>    }</div>
-<div class="line"><span class="lineno">  271</span> </div>
-<div class="line"><span class="lineno">  272</span>    <span class="keywordtype">double</span> frobenius = 0.0;</div>
-<div class="line"><span class="lineno">  273</span> </div>
-<div class="line"><span class="lineno">  274</span>    <span class="keywordflow">for</span> (<span class="keywordtype">int</span> i = 0; i &lt; rows; i++)</div>
-<div class="line"><span class="lineno">  275</span>    <span class="keywordflow">for</span> (<span class="keywordtype">int</span> j = 0; j &lt; columns; j++)</div>
-<div class="line"><span class="lineno">  276</span>        frobenius += pow(A[(<span class="keywordtype">size_t</span>)i * columns + j], 2.0);</div>
-<div class="line"><span class="lineno">  277</span>    </div>
-<div class="line"><span class="lineno">  278</span>    <span class="keywordflow">return</span> sqrt(frobenius);</div>
-<div class="line"><span class="lineno">  279</span>    </div>
-<div class="line"><span class="lineno">  280</span>}</div>
+<p class="definition">Definition at line <a class="el" href="matrix__operations_8c_source.html#l00261">261</a> of file <a class="el" href="matrix__operations_8c_source.html">matrix_operations.c</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">  261</span>                                                              {</div>
+<div class="line"><span class="lineno">  262</span> </div>
+<div class="line"><span class="lineno">  263</span>    <span class="keywordflow">if</span> (rows &lt;= 0 || columns &lt;= 0) {</div>
+<div class="line"><span class="lineno">  264</span>        fprintf(stderr, <span class="stringliteral">&quot;Error: Invalid dimensions for Frobenius norm computation (rows=%d, columns=%d). Both must be strictly positive.\n&quot;</span>, rows, columns);</div>
+<div class="line"><span class="lineno">  265</span>        <span class="keywordflow">return</span> -1.0;</div>
+<div class="line"><span class="lineno">  266</span>    }</div>
+<div class="line"><span class="lineno">  267</span> </div>
+<div class="line"><span class="lineno">  268</span>    <span class="keywordflow">if</span> (!A) {</div>
+<div class="line"><span class="lineno">  269</span>        fprintf(stderr, <span class="stringliteral">&quot;Error: Null pointer detected for input matrix in Frobenius norm computation.\n&quot;</span>);</div>
+<div class="line"><span class="lineno">  270</span>        <span class="keywordflow">return</span> -1.0; </div>
+<div class="line"><span class="lineno">  271</span>    }</div>
+<div class="line"><span class="lineno">  272</span> </div>
+<div class="line"><span class="lineno">  273</span>    <span class="keywordtype">double</span> frobenius = 0.0;</div>
+<div class="line"><span class="lineno">  274</span> </div>
+<div class="line"><span class="lineno">  275</span>    <span class="keywordflow">for</span> (<span class="keywordtype">int</span> i = 0; i &lt; rows; i++)</div>
+<div class="line"><span class="lineno">  276</span>    <span class="keywordflow">for</span> (<span class="keywordtype">int</span> j = 0; j &lt; columns; j++)</div>
+<div class="line"><span class="lineno">  277</span>        frobenius += pow(A[(<span class="keywordtype">size_t</span>)i * columns + j], 2.0);</div>
+<div class="line"><span class="lineno">  278</span>    </div>
+<div class="line"><span class="lineno">  279</span>    <span class="keywordflow">return</span> sqrt(frobenius);</div>
+<div class="line"><span class="lineno">  280</span>    </div>
+<div class="line"><span class="lineno">  281</span>}</div>
 </div><!-- fragment -->
 </div>
 </div>
@@ -1632,7 +1632,7 @@ Functions</h2></td></tr>
 </div><div class="memdoc">
 
 <p>Checks if a square matrix H has converged based on a given tolerance. </p>
-<p>This function verifies whether all elements below the main diagonal are at most tol in absolute value. It assumes H is a square matrix. Unlike the rest of the library, tol is absolute here: scale it by the size of the entries of H if needed. (matrix_eigenvalues does not use this function.)</p>
+<p>This function verifies whether all elements below the main diagonal are at most tol in absolute value. It assumes H is a square matrix. Unlike the rest of the library, tol is absolute here: scale it by the size of the entries of H if needed. A NaN below the diagonal counts as not converged. (matrix_eigenvalues does not use this function.)</p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramname">H</td><td>Pointer to the square matrix (size: n x n). </td></tr>
@@ -1641,39 +1641,39 @@ Functions</h2></td></tr>
   </table>
   </dd>
 </dl>
-<dl class="section return"><dt>Returns</dt><dd>1 if converged, 0 if not converged, or -1 on failure due to invalid dimensions, null pointers, or invalid tolerance values. </dd></dl>
+<dl class="section return"><dt>Returns</dt><dd>1 if converged, 0 if not converged, or -1 on failure due to invalid dimensions, null pointers, or an invalid tolerance (zero, negative or NaN). </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="matrix__operations_8c_source.html#l00357">357</a> of file <a class="el" href="matrix__operations_8c_source.html">matrix_operations.c</a>.</p>
-<div class="fragment"><div class="line"><span class="lineno">  357</span>                                                      {</div>
-<div class="line"><span class="lineno">  358</span> </div>
-<div class="line"><span class="lineno">  359</span>    <span class="keywordflow">if</span> (n &lt;= 0) {</div>
-<div class="line"><span class="lineno">  360</span>        fprintf(stderr, <span class="stringliteral">&quot;Error: Invalid dimension (%d). Must be strictly positive.\n&quot;</span>, n);</div>
-<div class="line"><span class="lineno">  361</span>        <span class="keywordflow">return</span> -1; </div>
-<div class="line"><span class="lineno">  362</span>    }</div>
-<div class="line"><span class="lineno">  363</span> </div>
-<div class="line"><span class="lineno">  364</span>    <span class="keywordflow">if</span> (tol &lt;= 0) {</div>
-<div class="line"><span class="lineno">  365</span>        fprintf(stderr, <span class="stringliteral">&quot;Error: Invalid tolerance (%f). Must be strictly positive.\n&quot;</span>, tol);</div>
-<div class="line"><span class="lineno">  366</span>        <span class="keywordflow">return</span> -1; </div>
-<div class="line"><span class="lineno">  367</span>    }</div>
-<div class="line"><span class="lineno">  368</span> </div>
-<div class="line"><span class="lineno">  369</span>    <span class="keywordflow">if</span> (!H) {</div>
-<div class="line"><span class="lineno">  370</span>        fprintf(stderr, <span class="stringliteral">&quot;Error: Null pointer detected for input matrix in has_converged.\n&quot;</span>);</div>
-<div class="line"><span class="lineno">  371</span>        <span class="keywordflow">return</span> -1; </div>
-<div class="line"><span class="lineno">  372</span>    }</div>
-<div class="line"><span class="lineno">  373</span> </div>
-<div class="line"><span class="lineno">  374</span>    <span class="comment">// Suppose that we only use square matrix</span></div>
-<div class="line"><span class="lineno">  375</span> </div>
-<div class="line"><span class="lineno">  376</span>    <span class="keywordflow">for</span> (<span class="keywordtype">int</span> i = 1; i &lt; n; i++) {</div>
-<div class="line"><span class="lineno">  377</span>        <span class="keywordflow">for</span> (<span class="keywordtype">int</span> j = 0; j &lt; i; j++) {</div>
-<div class="line"><span class="lineno">  378</span>            <span class="keywordflow">if</span> (fabs(H[(<span class="keywordtype">size_t</span>)i * n + j]) &gt; tol) {</div>
-<div class="line"><span class="lineno">  379</span>                <span class="keywordflow">return</span> 0;</div>
-<div class="line"><span class="lineno">  380</span>            }</div>
-<div class="line"><span class="lineno">  381</span>        }</div>
-<div class="line"><span class="lineno">  382</span>    }</div>
-<div class="line"><span class="lineno">  383</span>    </div>
-<div class="line"><span class="lineno">  384</span>    <span class="keywordflow">return</span> 1;</div>
-<div class="line"><span class="lineno">  385</span>         </div>
-<div class="line"><span class="lineno">  386</span>}</div>
+<p class="definition">Definition at line <a class="el" href="matrix__operations_8c_source.html#l00376">376</a> of file <a class="el" href="matrix__operations_8c_source.html">matrix_operations.c</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">  376</span>                                                      {</div>
+<div class="line"><span class="lineno">  377</span> </div>
+<div class="line"><span class="lineno">  378</span>    <span class="keywordflow">if</span> (n &lt;= 0) {</div>
+<div class="line"><span class="lineno">  379</span>        fprintf(stderr, <span class="stringliteral">&quot;Error: Invalid dimension (%d). Must be strictly positive.\n&quot;</span>, n);</div>
+<div class="line"><span class="lineno">  380</span>        <span class="keywordflow">return</span> -1; </div>
+<div class="line"><span class="lineno">  381</span>    }</div>
+<div class="line"><span class="lineno">  382</span> </div>
+<div class="line"><span class="lineno">  383</span>    <span class="keywordflow">if</span> (!(tol &gt; 0)) {           <span class="comment">/* written this way to refuse a NaN too */</span></div>
+<div class="line"><span class="lineno">  384</span>        fprintf(stderr, <span class="stringliteral">&quot;Error: Invalid tolerance in has_converged. Must be strictly positive.\n&quot;</span>);</div>
+<div class="line"><span class="lineno">  385</span>        <span class="keywordflow">return</span> -1; </div>
+<div class="line"><span class="lineno">  386</span>    }</div>
+<div class="line"><span class="lineno">  387</span> </div>
+<div class="line"><span class="lineno">  388</span>    <span class="keywordflow">if</span> (!H) {</div>
+<div class="line"><span class="lineno">  389</span>        fprintf(stderr, <span class="stringliteral">&quot;Error: Null pointer detected for input matrix in has_converged.\n&quot;</span>);</div>
+<div class="line"><span class="lineno">  390</span>        <span class="keywordflow">return</span> -1; </div>
+<div class="line"><span class="lineno">  391</span>    }</div>
+<div class="line"><span class="lineno">  392</span> </div>
+<div class="line"><span class="lineno">  393</span>    <span class="comment">// Suppose that we only use square matrix</span></div>
+<div class="line"><span class="lineno">  394</span> </div>
+<div class="line"><span class="lineno">  395</span>    <span class="keywordflow">for</span> (<span class="keywordtype">int</span> i = 1; i &lt; n; i++) {</div>
+<div class="line"><span class="lineno">  396</span>        <span class="keywordflow">for</span> (<span class="keywordtype">int</span> j = 0; j &lt; i; j++) {</div>
+<div class="line"><span class="lineno">  397</span>            <span class="keywordflow">if</span> (!(fabs(H[(<span class="keywordtype">size_t</span>)i * n + j]) &lt;= tol)) {      <span class="comment">/* true for a NaN too */</span></div>
+<div class="line"><span class="lineno">  398</span>                <span class="keywordflow">return</span> 0;</div>
+<div class="line"><span class="lineno">  399</span>            }</div>
+<div class="line"><span class="lineno">  400</span>        }</div>
+<div class="line"><span class="lineno">  401</span>    }</div>
+<div class="line"><span class="lineno">  402</span>    </div>
+<div class="line"><span class="lineno">  403</span>    <span class="keywordflow">return</span> 1;</div>
+<div class="line"><span class="lineno">  404</span>         </div>
+<div class="line"><span class="lineno">  405</span>}</div>
 </div><!-- fragment -->
 </div>
 </div>
@@ -2152,19 +2152,19 @@ Functions</h2></td></tr>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="LU__decomposition_8c_source.html#l00298">298</a> of file <a class="el" href="LU__decomposition_8c_source.html">LU_decomposition.c</a>.</p>
-<div class="fragment"><div class="line"><span class="lineno">  298</span>                                   {</div>
-<div class="line"><span class="lineno">  299</span> </div>
-<div class="line"><span class="lineno">  300</span>    <span class="keywordflow">if</span> (!<a class="code hl_function" href="#a35dd190b5a3702dcecde32aa9ee121f1">LU_decomposition</a>) <span class="keywordflow">return</span>;</div>
-<div class="line"><span class="lineno">  301</span> </div>
-<div class="line"><span class="lineno">  302</span>    free(<a class="code hl_function" href="#a35dd190b5a3702dcecde32aa9ee121f1">LU_decomposition</a>-&gt;<a class="code hl_variable" href="structLU.html#a76f96ea23ee32ce142502116de25dd0b">A</a>);</div>
-<div class="line"><span class="lineno">  303</span>    free(<a class="code hl_function" href="#a35dd190b5a3702dcecde32aa9ee121f1">LU_decomposition</a>-&gt;<a class="code hl_variable" href="structLU.html#ad1b87bc6e8e06cb4c0ab4716372cff00">L</a>);</div>
-<div class="line"><span class="lineno">  304</span>    free(<a class="code hl_function" href="#a35dd190b5a3702dcecde32aa9ee121f1">LU_decomposition</a>-&gt;<a class="code hl_variable" href="structLU.html#ac8d2009f85e2aee2a595864bc5a2bf82">U</a>);</div>
-<div class="line"><span class="lineno">  305</span>    free(<a class="code hl_function" href="#a35dd190b5a3702dcecde32aa9ee121f1">LU_decomposition</a>-&gt;<a class="code hl_variable" href="structLU.html#aa473c05632b50ea44d007900c18a266a">P</a>);</div>
-<div class="line"><span class="lineno">  306</span> </div>
-<div class="line"><span class="lineno">  307</span>    free(<a class="code hl_function" href="#a35dd190b5a3702dcecde32aa9ee121f1">LU_decomposition</a>);</div>
-<div class="line"><span class="lineno">  308</span> </div>
-<div class="line"><span class="lineno">  309</span>}</div>
+<p class="definition">Definition at line <a class="el" href="LU__decomposition_8c_source.html#l00304">304</a> of file <a class="el" href="LU__decomposition_8c_source.html">LU_decomposition.c</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">  304</span>                                   {</div>
+<div class="line"><span class="lineno">  305</span> </div>
+<div class="line"><span class="lineno">  306</span>    <span class="keywordflow">if</span> (!<a class="code hl_function" href="#a35dd190b5a3702dcecde32aa9ee121f1">LU_decomposition</a>) <span class="keywordflow">return</span>;</div>
+<div class="line"><span class="lineno">  307</span> </div>
+<div class="line"><span class="lineno">  308</span>    free(<a class="code hl_function" href="#a35dd190b5a3702dcecde32aa9ee121f1">LU_decomposition</a>-&gt;<a class="code hl_variable" href="structLU.html#a76f96ea23ee32ce142502116de25dd0b">A</a>);</div>
+<div class="line"><span class="lineno">  309</span>    free(<a class="code hl_function" href="#a35dd190b5a3702dcecde32aa9ee121f1">LU_decomposition</a>-&gt;<a class="code hl_variable" href="structLU.html#ad1b87bc6e8e06cb4c0ab4716372cff00">L</a>);</div>
+<div class="line"><span class="lineno">  310</span>    free(<a class="code hl_function" href="#a35dd190b5a3702dcecde32aa9ee121f1">LU_decomposition</a>-&gt;<a class="code hl_variable" href="structLU.html#ac8d2009f85e2aee2a595864bc5a2bf82">U</a>);</div>
+<div class="line"><span class="lineno">  311</span>    free(<a class="code hl_function" href="#a35dd190b5a3702dcecde32aa9ee121f1">LU_decomposition</a>-&gt;<a class="code hl_variable" href="structLU.html#aa473c05632b50ea44d007900c18a266a">P</a>);</div>
+<div class="line"><span class="lineno">  312</span> </div>
+<div class="line"><span class="lineno">  313</span>    free(<a class="code hl_function" href="#a35dd190b5a3702dcecde32aa9ee121f1">LU_decomposition</a>);</div>
+<div class="line"><span class="lineno">  314</span> </div>
+<div class="line"><span class="lineno">  315</span>}</div>
 </div><!-- fragment -->
 </div>
 </div>
@@ -2190,6 +2190,7 @@ Functions</h2></td></tr>
 <p>Solves A * x = b with an <a class="el" href="structLU.html" title="Represents the LU decomposition with partial pivoting of a matrix: P * A = L * U.">LU</a> decomposition already computed: P * A = L * U. </p>
 <p>The factors are not modified: decompose A once, then call this function for each b. It costs O(n^2) operations, against O(n^3) for the decomposition.</p>
 <p>A * x = b becomes L * (U * x) = P * b: solve L * y = P * b, then U * x = y.</p>
+<p>Known limit: U counts as singular when a diagonal entry is at most LAB_EPSILON times the largest |U[i][j]|. In very rare matrices, the entries of U double at every step of the elimination, so an invertible matrix is refused from about 35 x 35. The classic example (Wilkinson) has ones on the diagonal and in the last column, and -1 below the diagonal. QR_solve has no such growth and solves these systems.</p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramname">factors</td><td>Pointer to a structure returned by LU_decomposition or LU_decomposition_parallel (not by create_LU, which does not compute the factors). </td></tr>
@@ -2199,46 +2200,46 @@ Functions</h2></td></tr>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>Pointer to the solution x (size: rows), to be freed by the caller, or NULL on failure due to a null pointer, a NaN or infinite entry in b, a singular matrix, a result too large for a double, or memory allocation errors. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="LU__decomposition_8c_source.html#l00249">249</a> of file <a class="el" href="LU__decomposition_8c_source.html">LU_decomposition.c</a>.</p>
-<div class="fragment"><div class="line"><span class="lineno">  249</span>                                                     {</div>
-<div class="line"><span class="lineno">  250</span> </div>
-<div class="line"><span class="lineno">  251</span>    <span class="keywordflow">if</span> (!factors || !b) {</div>
-<div class="line"><span class="lineno">  252</span>        fprintf(stderr, <span class="stringliteral">&quot;Error: Null pointer detected in LU_solve.\n&quot;</span>);</div>
-<div class="line"><span class="lineno">  253</span>        <span class="keywordflow">return</span> NULL;</div>
-<div class="line"><span class="lineno">  254</span>    }</div>
-<div class="line"><span class="lineno">  255</span> </div>
-<div class="line"><span class="lineno">  256</span>    <span class="keywordflow">if</span> (!lab_finite_b(b, factors-&gt;<a class="code hl_variable" href="structLU.html#af6128e9fb0fbbb732d4f6c7465a1b150">rows</a>, __func__))</div>
-<div class="line"><span class="lineno">  257</span>        <span class="keywordflow">return</span> NULL;</div>
-<div class="line"><span class="lineno">  258</span> </div>
-<div class="line"><span class="lineno">  259</span>    <span class="keywordtype">int</span> n = factors-&gt;<a class="code hl_variable" href="structLU.html#af6128e9fb0fbbb732d4f6c7465a1b150">rows</a>;</div>
-<div class="line"><span class="lineno">  260</span>    <span class="keywordtype">double</span> *Pb = malloc(n * <span class="keyword">sizeof</span>(<span class="keywordtype">double</span>));</div>
+<p class="definition">Definition at line <a class="el" href="LU__decomposition_8c_source.html#l00255">255</a> of file <a class="el" href="LU__decomposition_8c_source.html">LU_decomposition.c</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">  255</span>                                                     {</div>
+<div class="line"><span class="lineno">  256</span> </div>
+<div class="line"><span class="lineno">  257</span>    <span class="keywordflow">if</span> (!factors || !b) {</div>
+<div class="line"><span class="lineno">  258</span>        fprintf(stderr, <span class="stringliteral">&quot;Error: Null pointer detected in LU_solve.\n&quot;</span>);</div>
+<div class="line"><span class="lineno">  259</span>        <span class="keywordflow">return</span> NULL;</div>
+<div class="line"><span class="lineno">  260</span>    }</div>
 <div class="line"><span class="lineno">  261</span> </div>
-<div class="line"><span class="lineno">  262</span>    <span class="keywordflow">if</span> (!Pb) {</div>
-<div class="line"><span class="lineno">  263</span>        fprintf(stderr, <span class="stringliteral">&quot;Error: Memory allocation failed in LU_solve.\n&quot;</span>);</div>
-<div class="line"><span class="lineno">  264</span>        <span class="keywordflow">return</span> NULL;</div>
-<div class="line"><span class="lineno">  265</span>    }</div>
-<div class="line"><span class="lineno">  266</span> </div>
-<div class="line"><span class="lineno">  267</span>    <span class="comment">/* Row i of P * A is row P[i] of A: b follows the same order. */</span></div>
-<div class="line"><span class="lineno">  268</span>    <span class="keywordflow">for</span> (<span class="keywordtype">int</span> i = 0; i &lt; n; i++)</div>
-<div class="line"><span class="lineno">  269</span>        Pb[i] = b[factors-&gt;<a class="code hl_variable" href="structLU.html#aa473c05632b50ea44d007900c18a266a">P</a>[i]];</div>
-<div class="line"><span class="lineno">  270</span> </div>
-<div class="line"><span class="lineno">  271</span>    <span class="keywordtype">double</span> *y = <a class="code hl_function" href="#a300fb92bccd4dc7bd578eb8513dbec39">forward_substitution</a>(factors-&gt;<a class="code hl_variable" href="structLU.html#ad1b87bc6e8e06cb4c0ab4716372cff00">L</a>, n, Pb);</div>
-<div class="line"><span class="lineno">  272</span>    <span class="keywordtype">double</span> *x = y ? <a class="code hl_function" href="#a548a79f47d86ae86dba7fcb9508ea587">backward_substitution</a>(factors-&gt;<a class="code hl_variable" href="structLU.html#ac8d2009f85e2aee2a595864bc5a2bf82">U</a>, n, y) : NULL;</div>
-<div class="line"><span class="lineno">  273</span> </div>
-<div class="line"><span class="lineno">  274</span>    free(Pb);</div>
-<div class="line"><span class="lineno">  275</span>    free(y);</div>
+<div class="line"><span class="lineno">  262</span>    <span class="keywordflow">if</span> (!lab_finite_b(b, factors-&gt;<a class="code hl_variable" href="structLU.html#af6128e9fb0fbbb732d4f6c7465a1b150">rows</a>, __func__))</div>
+<div class="line"><span class="lineno">  263</span>        <span class="keywordflow">return</span> NULL;</div>
+<div class="line"><span class="lineno">  264</span> </div>
+<div class="line"><span class="lineno">  265</span>    <span class="keywordtype">int</span> n = factors-&gt;<a class="code hl_variable" href="structLU.html#af6128e9fb0fbbb732d4f6c7465a1b150">rows</a>;</div>
+<div class="line"><span class="lineno">  266</span>    <span class="keywordtype">double</span> *Pb = malloc(n * <span class="keyword">sizeof</span>(<span class="keywordtype">double</span>));</div>
+<div class="line"><span class="lineno">  267</span> </div>
+<div class="line"><span class="lineno">  268</span>    <span class="keywordflow">if</span> (!Pb) {</div>
+<div class="line"><span class="lineno">  269</span>        fprintf(stderr, <span class="stringliteral">&quot;Error: Memory allocation failed in LU_solve.\n&quot;</span>);</div>
+<div class="line"><span class="lineno">  270</span>        <span class="keywordflow">return</span> NULL;</div>
+<div class="line"><span class="lineno">  271</span>    }</div>
+<div class="line"><span class="lineno">  272</span> </div>
+<div class="line"><span class="lineno">  273</span>    <span class="comment">/* Row i of P * A is row P[i] of A: b follows the same order. */</span></div>
+<div class="line"><span class="lineno">  274</span>    <span class="keywordflow">for</span> (<span class="keywordtype">int</span> i = 0; i &lt; n; i++)</div>
+<div class="line"><span class="lineno">  275</span>        Pb[i] = b[factors-&gt;<a class="code hl_variable" href="structLU.html#aa473c05632b50ea44d007900c18a266a">P</a>[i]];</div>
 <div class="line"><span class="lineno">  276</span> </div>
-<div class="line"><span class="lineno">  277</span>    <span class="keywordflow">if</span> (!x)</div>
-<div class="line"><span class="lineno">  278</span>        fprintf(stderr, <span class="stringliteral">&quot;Error: Substitution failed in LU_solve.\n&quot;</span>);</div>
+<div class="line"><span class="lineno">  277</span>    <span class="keywordtype">double</span> *y = <a class="code hl_function" href="#a300fb92bccd4dc7bd578eb8513dbec39">forward_substitution</a>(factors-&gt;<a class="code hl_variable" href="structLU.html#ad1b87bc6e8e06cb4c0ab4716372cff00">L</a>, n, Pb);</div>
+<div class="line"><span class="lineno">  278</span>    <span class="keywordtype">double</span> *x = y ? <a class="code hl_function" href="#a548a79f47d86ae86dba7fcb9508ea587">backward_substitution</a>(factors-&gt;<a class="code hl_variable" href="structLU.html#ac8d2009f85e2aee2a595864bc5a2bf82">U</a>, n, y) : NULL;</div>
 <div class="line"><span class="lineno">  279</span> </div>
-<div class="line"><span class="lineno">  280</span>    <span class="keywordflow">if</span> (x &amp;&amp; !lab_no_overflow(x, n, __func__)) {</div>
-<div class="line"><span class="lineno">  281</span>        free(x);</div>
-<div class="line"><span class="lineno">  282</span>        <span class="keywordflow">return</span> NULL;</div>
-<div class="line"><span class="lineno">  283</span>    }</div>
-<div class="line"><span class="lineno">  284</span> </div>
-<div class="line"><span class="lineno">  285</span>    <span class="keywordflow">return</span> x;</div>
-<div class="line"><span class="lineno">  286</span> </div>
-<div class="line"><span class="lineno">  287</span>}</div>
+<div class="line"><span class="lineno">  280</span>    free(Pb);</div>
+<div class="line"><span class="lineno">  281</span>    free(y);</div>
+<div class="line"><span class="lineno">  282</span> </div>
+<div class="line"><span class="lineno">  283</span>    <span class="keywordflow">if</span> (!x)</div>
+<div class="line"><span class="lineno">  284</span>        fprintf(stderr, <span class="stringliteral">&quot;Error: Substitution failed in LU_solve.\n&quot;</span>);</div>
+<div class="line"><span class="lineno">  285</span> </div>
+<div class="line"><span class="lineno">  286</span>    <span class="keywordflow">if</span> (x &amp;&amp; !lab_no_overflow(x, n, __func__)) {</div>
+<div class="line"><span class="lineno">  287</span>        free(x);</div>
+<div class="line"><span class="lineno">  288</span>        <span class="keywordflow">return</span> NULL;</div>
+<div class="line"><span class="lineno">  289</span>    }</div>
+<div class="line"><span class="lineno">  290</span> </div>
+<div class="line"><span class="lineno">  291</span>    <span class="keywordflow">return</span> x;</div>
+<div class="line"><span class="lineno">  292</span> </div>
+<div class="line"><span class="lineno">  293</span>}</div>
 </div><!-- fragment -->
 </div>
 </div>
@@ -2468,7 +2469,7 @@ Functions</h2></td></tr>
 </div><div class="memdoc">
 
 <p>Computes the determinant of a square matrix A using <a class="el" href="structLU.html" title="Represents the LU decomposition with partial pivoting of a matrix: P * A = L * U.">LU</a> decomposition. </p>
-<p>This function calculates the determinant by performing <a class="el" href="structLU.html" title="Represents the LU decomposition with partial pivoting of a matrix: P * A = L * U.">LU</a> decomposition (P * A = L * U) and multiplying the diagonal elements of U (the diagonal of L is all ones) by the sign of the permutation P.</p>
+<p>This function calculates the determinant by performing <a class="el" href="structLU.html" title="Represents the LU decomposition with partial pivoting of a matrix: P * A = L * U.">LU</a> decomposition (P * A = L * U) and multiplying the diagonal elements of U (the diagonal of L is all ones) by the sign of the permutation P. The product cannot overflow or underflow on the way: only the determinant itself can be out of the range of a double, which is common for large matrices (0.1 * I has a determinant of 1e-400 in dimension 400). It is then +-INFINITY if it is too large, and 0.0 if it is too small. So 0.0 does not prove that a large matrix is singular: use matrix_rank or matrix_condition_number for that.</p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramname">A</td><td>Pointer to the input square matrix (size: rows x rows). </td></tr>
@@ -2477,51 +2478,63 @@ Functions</h2></td></tr>
   </table>
   </dd>
 </dl>
-<dl class="section return"><dt>Returns</dt><dd>The determinant of the matrix on success, 0.0 for a singular matrix (LU_decomposition sets a pivot to exactly 0 when it is at most LAB_EPSILON times the largest |A[i][j]|), or NAN on failure due to invalid dimensions, null pointers, or <a class="el" href="structLU.html" title="Represents the LU decomposition with partial pivoting of a matrix: P * A = L * U.">LU</a> decomposition failure (e.g. a NaN or infinite entry). Test with isnan(). </dd></dl>
+<dl class="section return"><dt>Returns</dt><dd>The determinant of the matrix on success (+-INFINITY or 0.0 if it is out of the range of a double), 0.0 for a singular matrix (LU_decomposition sets a pivot to exactly 0 when it is at most LAB_EPSILON times the largest |A[i][j]|), or NAN on failure due to invalid dimensions, null pointers, or <a class="el" href="structLU.html" title="Represents the LU decomposition with partial pivoting of a matrix: P * A = L * U.">LU</a> decomposition failure (e.g. a NaN or infinite entry). Test with isnan(). </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="matrix__operations_8c_source.html#l00299">299</a> of file <a class="el" href="matrix__operations_8c_source.html">matrix_operations.c</a>.</p>
-<div class="fragment"><div class="line"><span class="lineno">  299</span>                                                                  {</div>
-<div class="line"><span class="lineno">  300</span> </div>
-<div class="line"><span class="lineno">  301</span>    <span class="keywordflow">if</span> (rows &lt;= 0 || columns &lt;= 0 || rows != columns) {</div>
-<div class="line"><span class="lineno">  302</span>        fprintf(stderr, <span class="stringliteral">&quot;Error: Invalid dimensions for determinant computation (rows=%d, columns=%d). Must be a square matrix.\n&quot;</span>, rows, columns);</div>
-<div class="line"><span class="lineno">  303</span>        <span class="keywordflow">return</span> NAN;</div>
-<div class="line"><span class="lineno">  304</span>    }</div>
-<div class="line"><span class="lineno">  305</span> </div>
-<div class="line"><span class="lineno">  306</span>    <span class="keywordflow">if</span> (!A) {</div>
-<div class="line"><span class="lineno">  307</span>        fprintf(stderr, <span class="stringliteral">&quot;Error: Null pointer detected for input square matrix in determinant computation.\n&quot;</span>);</div>
-<div class="line"><span class="lineno">  308</span>        <span class="keywordflow">return</span> NAN;</div>
-<div class="line"><span class="lineno">  309</span>    }</div>
-<div class="line"><span class="lineno">  310</span>    </div>
-<div class="line"><span class="lineno">  311</span>    <a class="code hl_struct" href="structLU.html">LU</a> *LU_matrices = <a class="code hl_function" href="#a35dd190b5a3702dcecde32aa9ee121f1">LU_decomposition</a>(A, rows, columns);</div>
-<div class="line"><span class="lineno">  312</span> </div>
-<div class="line"><span class="lineno">  313</span>    <span class="keywordflow">if</span> (!LU_matrices) {</div>
-<div class="line"><span class="lineno">  314</span>        fprintf(stderr, <span class="stringliteral">&quot;Error: LU decomposition failed during determinant computation.\n&quot;</span>);</div>
-<div class="line"><span class="lineno">  315</span>        <span class="keywordflow">return</span> NAN;</div>
-<div class="line"><span class="lineno">  316</span>    }</div>
-<div class="line"><span class="lineno">  317</span> </div>
-<div class="line"><span class="lineno">  318</span>    <span class="keywordtype">double</span> determinant = LU_matrices-&gt;<a class="code hl_variable" href="structLU.html#a6241712205c2d90b43221a2f0d268d43">sign</a>;</div>
-<div class="line"><span class="lineno">  319</span>    </div>
-<div class="line"><span class="lineno">  320</span>    <span class="comment">/* No threshold here: LU_decomposition has already set every negligible pivot</span></div>
-<div class="line"><span class="lineno">  321</span><span class="comment">       (relative to the scale of A) to exactly 0. */</span></div>
-<div class="line"><span class="lineno">  322</span>    <span class="keywordflow">for</span> (<span class="keywordtype">int</span> i = 0; i &lt; rows; i++) {</div>
+<p class="definition">Definition at line <a class="el" href="matrix__operations_8c_source.html#l00305">305</a> of file <a class="el" href="matrix__operations_8c_source.html">matrix_operations.c</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">  305</span>                                                                  {</div>
+<div class="line"><span class="lineno">  306</span> </div>
+<div class="line"><span class="lineno">  307</span>    <span class="keywordflow">if</span> (rows &lt;= 0 || columns &lt;= 0 || rows != columns) {</div>
+<div class="line"><span class="lineno">  308</span>        fprintf(stderr, <span class="stringliteral">&quot;Error: Invalid dimensions for determinant computation (rows=%d, columns=%d). Must be a square matrix.\n&quot;</span>, rows, columns);</div>
+<div class="line"><span class="lineno">  309</span>        <span class="keywordflow">return</span> NAN;</div>
+<div class="line"><span class="lineno">  310</span>    }</div>
+<div class="line"><span class="lineno">  311</span> </div>
+<div class="line"><span class="lineno">  312</span>    <span class="keywordflow">if</span> (!A) {</div>
+<div class="line"><span class="lineno">  313</span>        fprintf(stderr, <span class="stringliteral">&quot;Error: Null pointer detected for input square matrix in determinant computation.\n&quot;</span>);</div>
+<div class="line"><span class="lineno">  314</span>        <span class="keywordflow">return</span> NAN;</div>
+<div class="line"><span class="lineno">  315</span>    }</div>
+<div class="line"><span class="lineno">  316</span>    </div>
+<div class="line"><span class="lineno">  317</span>    <a class="code hl_struct" href="structLU.html">LU</a> *LU_matrices = <a class="code hl_function" href="#a35dd190b5a3702dcecde32aa9ee121f1">LU_decomposition</a>(A, rows, columns);</div>
+<div class="line"><span class="lineno">  318</span> </div>
+<div class="line"><span class="lineno">  319</span>    <span class="keywordflow">if</span> (!LU_matrices) {</div>
+<div class="line"><span class="lineno">  320</span>        fprintf(stderr, <span class="stringliteral">&quot;Error: LU decomposition failed during determinant computation.\n&quot;</span>);</div>
+<div class="line"><span class="lineno">  321</span>        <span class="keywordflow">return</span> NAN;</div>
+<div class="line"><span class="lineno">  322</span>    }</div>
 <div class="line"><span class="lineno">  323</span> </div>
-<div class="line"><span class="lineno">  324</span>        <span class="keywordtype">double</span> pivot = LU_matrices-&gt;<a class="code hl_variable" href="structLU.html#ac8d2009f85e2aee2a595864bc5a2bf82">U</a>[(size_t)i * columns + i];</div>
-<div class="line"><span class="lineno">  325</span> </div>
-<div class="line"><span class="lineno">  326</span>        <span class="keywordflow">if</span> (pivot == 0.0) {</div>
-<div class="line"><span class="lineno">  327</span>            <a class="code hl_function" href="#a4578cd04c124fd535888b31da4b4fb30">LU_free</a>(LU_matrices);</div>
-<div class="line"><span class="lineno">  328</span>            <span class="keywordflow">return</span> 0.0;</div>
-<div class="line"><span class="lineno">  329</span>        }</div>
+<div class="line"><span class="lineno">  324</span>    <span class="comment">/* The determinant is kept as mantissa * 2^exponent: the direct product of the pivots</span></div>
+<div class="line"><span class="lineno">  325</span><span class="comment">       could overflow or underflow on the way even when the determinant is a normal number</span></div>
+<div class="line"><span class="lineno">  326</span><span class="comment">       (100^200 * 0.01^200 = 1). frexp cuts a double into a mantissa in [0.5, 1) and a power</span></div>
+<div class="line"><span class="lineno">  327</span><span class="comment">       of 2, without rounding. */</span></div>
+<div class="line"><span class="lineno">  328</span>    <span class="keywordtype">double</span> mantissa = LU_matrices-&gt;<a class="code hl_variable" href="structLU.html#a6241712205c2d90b43221a2f0d268d43">sign</a>;</div>
+<div class="line"><span class="lineno">  329</span>    <span class="keywordtype">long</span> <span class="keywordtype">long</span> exponent = 0;</div>
 <div class="line"><span class="lineno">  330</span> </div>
-<div class="line"><span class="lineno">  331</span>        determinant *= pivot;</div>
-<div class="line"><span class="lineno">  332</span>    </div>
-<div class="line"><span class="lineno">  333</span>    }</div>
-<div class="line"><span class="lineno">  334</span>    </div>
-<div class="line"><span class="lineno">  335</span>    <a class="code hl_function" href="#a4578cd04c124fd535888b31da4b4fb30">LU_free</a>(LU_matrices);</div>
-<div class="line"><span class="lineno">  336</span>    </div>
-<div class="line"><span class="lineno">  337</span>    <span class="keywordflow">return</span> determinant;</div>
-<div class="line"><span class="lineno">  338</span> </div>
-<div class="line"><span class="lineno">  339</span>}</div>
-<div class="ttc" id="aLinearAlgebraBasics_8h_html_a4578cd04c124fd535888b31da4b4fb30"><div class="ttname"><a href="#a4578cd04c124fd535888b31da4b4fb30">LU_free</a></div><div class="ttdeci">void LU_free(LU *LU_decomposition)</div><div class="ttdoc">Frees all memory associated with an LU decomposition structure.</div><div class="ttdef"><b>Definition</b> <a href="LU__decomposition_8c_source.html#l00298">LU_decomposition.c:298</a></div></div>
+<div class="line"><span class="lineno">  331</span>    <span class="comment">/* No threshold here: LU_decomposition has already set every negligible pivot</span></div>
+<div class="line"><span class="lineno">  332</span><span class="comment">       (relative to the scale of A) to exactly 0. */</span></div>
+<div class="line"><span class="lineno">  333</span>    <span class="keywordflow">for</span> (<span class="keywordtype">int</span> i = 0; i &lt; rows; i++) {</div>
+<div class="line"><span class="lineno">  334</span> </div>
+<div class="line"><span class="lineno">  335</span>        <span class="keywordtype">double</span> pivot = LU_matrices-&gt;<a class="code hl_variable" href="structLU.html#ac8d2009f85e2aee2a595864bc5a2bf82">U</a>[(size_t)i * columns + i];</div>
+<div class="line"><span class="lineno">  336</span> </div>
+<div class="line"><span class="lineno">  337</span>        <span class="keywordflow">if</span> (pivot == 0.0) {</div>
+<div class="line"><span class="lineno">  338</span>            <a class="code hl_function" href="#a4578cd04c124fd535888b31da4b4fb30">LU_free</a>(LU_matrices);</div>
+<div class="line"><span class="lineno">  339</span>            <span class="keywordflow">return</span> 0.0;</div>
+<div class="line"><span class="lineno">  340</span>        }</div>
+<div class="line"><span class="lineno">  341</span> </div>
+<div class="line"><span class="lineno">  342</span>        <span class="keywordtype">int</span> shift, shift_product;</div>
+<div class="line"><span class="lineno">  343</span> </div>
+<div class="line"><span class="lineno">  344</span>        mantissa = frexp(mantissa * frexp(pivot, &amp;shift), &amp;shift_product);</div>
+<div class="line"><span class="lineno">  345</span>        exponent += (<span class="keywordtype">long</span> long)shift + shift_product;</div>
+<div class="line"><span class="lineno">  346</span> </div>
+<div class="line"><span class="lineno">  347</span>    }</div>
+<div class="line"><span class="lineno">  348</span> </div>
+<div class="line"><span class="lineno">  349</span>    <a class="code hl_function" href="#a4578cd04c124fd535888b31da4b4fb30">LU_free</a>(LU_matrices);</div>
+<div class="line"><span class="lineno">  350</span> </div>
+<div class="line"><span class="lineno">  351</span>    <span class="comment">/* ldexp takes an int. Beyond +-2000 the result is infinite or zero anyway. */</span></div>
+<div class="line"><span class="lineno">  352</span>    <span class="keywordflow">if</span> (exponent &gt; 2000) exponent = 2000;</div>
+<div class="line"><span class="lineno">  353</span>    <span class="keywordflow">if</span> (exponent &lt; -2000) exponent = -2000;</div>
+<div class="line"><span class="lineno">  354</span> </div>
+<div class="line"><span class="lineno">  355</span>    <span class="keywordflow">return</span> ldexp(mantissa, (<span class="keywordtype">int</span>)exponent);</div>
+<div class="line"><span class="lineno">  356</span> </div>
+<div class="line"><span class="lineno">  357</span>}</div>
+<div class="ttc" id="aLinearAlgebraBasics_8h_html_a4578cd04c124fd535888b31da4b4fb30"><div class="ttname"><a href="#a4578cd04c124fd535888b31da4b4fb30">LU_free</a></div><div class="ttdeci">void LU_free(LU *LU_decomposition)</div><div class="ttdoc">Frees all memory associated with an LU decomposition structure.</div><div class="ttdef"><b>Definition</b> <a href="LU__decomposition_8c_source.html#l00304">LU_decomposition.c:304</a></div></div>
 </div><!-- fragment -->
 </div>
 </div>
@@ -2575,107 +2588,107 @@ Functions</h2></td></tr>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>Pointer to an array of rows eigenvalues on success, or NULL on failure due to invalid dimensions, a non-square matrix, a negative max_iter, a non-positive tol, null pointers, a NaN or infinite entry, memory allocation errors, or no convergence within max_iter steps (complex eigenvalues, for instance). </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="matrix__operations_8c_source.html#l00534">534</a> of file <a class="el" href="matrix__operations_8c_source.html">matrix_operations.c</a>.</p>
-<div class="fragment"><div class="line"><span class="lineno">  534</span>                                                                                             {</div>
-<div class="line"><span class="lineno">  535</span> </div>
-<div class="line"><span class="lineno">  536</span>    <span class="keywordflow">if</span> (rows &lt;= 0 || columns &lt;= 0) {</div>
-<div class="line"><span class="lineno">  537</span>        fprintf(stderr, <span class="stringliteral">&quot;Error: Invalid dimensions for eigenvalue computation (rows=%d, columns=%d). Both must be strictly positive.\n&quot;</span>, rows, columns);</div>
-<div class="line"><span class="lineno">  538</span>        <span class="keywordflow">return</span> NULL;</div>
-<div class="line"><span class="lineno">  539</span>    }</div>
-<div class="line"><span class="lineno">  540</span> </div>
-<div class="line"><span class="lineno">  541</span>    <span class="keywordflow">if</span> (rows != columns) {</div>
-<div class="line"><span class="lineno">  542</span>        fprintf(stderr, <span class="stringliteral">&quot;Error: Matrix must be square for eigenvalue computation (rows=%d, columns=%d).\n&quot;</span>, rows, columns);</div>
-<div class="line"><span class="lineno">  543</span>        <span class="keywordflow">return</span> NULL;</div>
-<div class="line"><span class="lineno">  544</span>    }</div>
-<div class="line"><span class="lineno">  545</span> </div>
-<div class="line"><span class="lineno">  546</span>    <span class="keywordflow">if</span> (max_iter &lt; 0) {</div>
-<div class="line"><span class="lineno">  547</span>        fprintf(stderr, <span class="stringliteral">&quot;Error: Invalid maximum number of iterations (%d) in matrix_eigenvalues. Must not be negative.\n&quot;</span>, max_iter);</div>
-<div class="line"><span class="lineno">  548</span>        <span class="keywordflow">return</span> NULL;</div>
-<div class="line"><span class="lineno">  549</span>    }</div>
-<div class="line"><span class="lineno">  550</span> </div>
-<div class="line"><span class="lineno">  551</span>    <span class="keywordflow">if</span> (!(tol &gt; 0.0)) {</div>
-<div class="line"><span class="lineno">  552</span>        fprintf(stderr, <span class="stringliteral">&quot;Error: Invalid tolerance (%g) in matrix_eigenvalues. Must be strictly positive.\n&quot;</span>, tol);</div>
-<div class="line"><span class="lineno">  553</span>        <span class="keywordflow">return</span> NULL;</div>
-<div class="line"><span class="lineno">  554</span>    }</div>
-<div class="line"><span class="lineno">  555</span> </div>
-<div class="line"><span class="lineno">  556</span>    <span class="keywordflow">if</span> (!A) {</div>
-<div class="line"><span class="lineno">  557</span>        fprintf(stderr, <span class="stringliteral">&quot;Error: Null pointer detected for input matrix in matrix_eigenvalues.\n&quot;</span>);</div>
-<div class="line"><span class="lineno">  558</span>        <span class="keywordflow">return</span> NULL;</div>
-<div class="line"><span class="lineno">  559</span>    }</div>
-<div class="line"><span class="lineno">  560</span> </div>
-<div class="line"><span class="lineno">  561</span>    <span class="keywordtype">int</span> n = rows;</div>
-<div class="line"><span class="lineno">  562</span>    <span class="keywordtype">size_t</span> size = (size_t)n * n;</div>
-<div class="line"><span class="lineno">  563</span> </div>
-<div class="line"><span class="lineno">  564</span>    <span class="keywordflow">if</span> (!lab_all_finite(A, size, n, __func__))</div>
-<div class="line"><span class="lineno">  565</span>        <span class="keywordflow">return</span> NULL;</div>
-<div class="line"><span class="lineno">  566</span> </div>
-<div class="line"><span class="lineno">  567</span>    <span class="keywordtype">double</span> *H = malloc(size * <span class="keyword">sizeof</span>(<span class="keywordtype">double</span>));</div>
-<div class="line"><span class="lineno">  568</span>    <span class="keywordtype">double</span> *V = malloc(2 * (<span class="keywordtype">size_t</span>)n * <span class="keyword">sizeof</span>(<span class="keywordtype">double</span>));   <span class="comment">/* reflection vectors */</span></div>
-<div class="line"><span class="lineno">  569</span>    <span class="keywordtype">double</span> *w = malloc(n * <span class="keyword">sizeof</span>(<span class="keywordtype">double</span>));</div>
-<div class="line"><span class="lineno">  570</span>    <span class="keywordtype">double</span> *eigenvalues = malloc(n * <span class="keyword">sizeof</span>(<span class="keywordtype">double</span>));</div>
-<div class="line"><span class="lineno">  571</span> </div>
-<div class="line"><span class="lineno">  572</span>    <span class="keywordflow">if</span> (!H || !V || !w || !eigenvalues) {</div>
-<div class="line"><span class="lineno">  573</span>        fprintf(stderr, <span class="stringliteral">&quot;Error: Memory allocation failed in matrix_eigenvalues.\n&quot;</span>);</div>
-<div class="line"><span class="lineno">  574</span>        free(H);</div>
-<div class="line"><span class="lineno">  575</span>        free(V);</div>
-<div class="line"><span class="lineno">  576</span>        free(w);</div>
-<div class="line"><span class="lineno">  577</span>        free(eigenvalues);</div>
-<div class="line"><span class="lineno">  578</span>        <span class="keywordflow">return</span> NULL;</div>
-<div class="line"><span class="lineno">  579</span>    }</div>
-<div class="line"><span class="lineno">  580</span> </div>
-<div class="line"><span class="lineno">  581</span>    memcpy(H, A, size * <span class="keyword">sizeof</span>(<span class="keywordtype">double</span>));</div>
+<p class="definition">Definition at line <a class="el" href="matrix__operations_8c_source.html#l00553">553</a> of file <a class="el" href="matrix__operations_8c_source.html">matrix_operations.c</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">  553</span>                                                                                             {</div>
+<div class="line"><span class="lineno">  554</span> </div>
+<div class="line"><span class="lineno">  555</span>    <span class="keywordflow">if</span> (rows &lt;= 0 || columns &lt;= 0) {</div>
+<div class="line"><span class="lineno">  556</span>        fprintf(stderr, <span class="stringliteral">&quot;Error: Invalid dimensions for eigenvalue computation (rows=%d, columns=%d). Both must be strictly positive.\n&quot;</span>, rows, columns);</div>
+<div class="line"><span class="lineno">  557</span>        <span class="keywordflow">return</span> NULL;</div>
+<div class="line"><span class="lineno">  558</span>    }</div>
+<div class="line"><span class="lineno">  559</span> </div>
+<div class="line"><span class="lineno">  560</span>    <span class="keywordflow">if</span> (rows != columns) {</div>
+<div class="line"><span class="lineno">  561</span>        fprintf(stderr, <span class="stringliteral">&quot;Error: Matrix must be square for eigenvalue computation (rows=%d, columns=%d).\n&quot;</span>, rows, columns);</div>
+<div class="line"><span class="lineno">  562</span>        <span class="keywordflow">return</span> NULL;</div>
+<div class="line"><span class="lineno">  563</span>    }</div>
+<div class="line"><span class="lineno">  564</span> </div>
+<div class="line"><span class="lineno">  565</span>    <span class="keywordflow">if</span> (max_iter &lt; 0) {</div>
+<div class="line"><span class="lineno">  566</span>        fprintf(stderr, <span class="stringliteral">&quot;Error: Invalid maximum number of iterations (%d) in matrix_eigenvalues. Must not be negative.\n&quot;</span>, max_iter);</div>
+<div class="line"><span class="lineno">  567</span>        <span class="keywordflow">return</span> NULL;</div>
+<div class="line"><span class="lineno">  568</span>    }</div>
+<div class="line"><span class="lineno">  569</span> </div>
+<div class="line"><span class="lineno">  570</span>    <span class="keywordflow">if</span> (!(tol &gt; 0.0)) {</div>
+<div class="line"><span class="lineno">  571</span>        fprintf(stderr, <span class="stringliteral">&quot;Error: Invalid tolerance (%g) in matrix_eigenvalues. Must be strictly positive.\n&quot;</span>, tol);</div>
+<div class="line"><span class="lineno">  572</span>        <span class="keywordflow">return</span> NULL;</div>
+<div class="line"><span class="lineno">  573</span>    }</div>
+<div class="line"><span class="lineno">  574</span> </div>
+<div class="line"><span class="lineno">  575</span>    <span class="keywordflow">if</span> (!A) {</div>
+<div class="line"><span class="lineno">  576</span>        fprintf(stderr, <span class="stringliteral">&quot;Error: Null pointer detected for input matrix in matrix_eigenvalues.\n&quot;</span>);</div>
+<div class="line"><span class="lineno">  577</span>        <span class="keywordflow">return</span> NULL;</div>
+<div class="line"><span class="lineno">  578</span>    }</div>
+<div class="line"><span class="lineno">  579</span> </div>
+<div class="line"><span class="lineno">  580</span>    <span class="keywordtype">int</span> n = rows;</div>
+<div class="line"><span class="lineno">  581</span>    <span class="keywordtype">size_t</span> size = (size_t)n * n;</div>
 <div class="line"><span class="lineno">  582</span> </div>
-<div class="line"><span class="lineno">  583</span>    <span class="comment">/* Once, O(n^3): H becomes upper Hessenberg, with the same eigenvalues as A. */</span></div>
-<div class="line"><span class="lineno">  584</span>    hessenberg_reduction(H, n, V, w);</div>
+<div class="line"><span class="lineno">  583</span>    <span class="keywordflow">if</span> (!lab_all_finite(A, size, n, __func__))</div>
+<div class="line"><span class="lineno">  584</span>        <span class="keywordflow">return</span> NULL;</div>
 <div class="line"><span class="lineno">  585</span> </div>
-<div class="line"><span class="lineno">  586</span>    <span class="comment">/* tol is relative to the scale of A (see lab_max_abs in lab_internal.h). For an</span></div>
-<div class="line"><span class="lineno">  587</span><span class="comment">       all-zero matrix the threshold is 0 and every row deflates at once (&quot;&lt;=&quot;). */</span></div>
-<div class="line"><span class="lineno">  588</span>    <span class="keywordtype">double</span> deflation_threshold = tol * lab_max_abs(A, size);</div>
-<div class="line"><span class="lineno">  589</span> </div>
-<div class="line"><span class="lineno">  590</span>    <span class="keywordtype">int</span> iter = 0, since_deflation = 0;</div>
-<div class="line"><span class="lineno">  591</span>    <span class="keywordtype">int</span> m = n - 1;                  <span class="comment">/* last row of the active block H[0..m][0..m] */</span></div>
-<div class="line"><span class="lineno">  592</span> </div>
-<div class="line"><span class="lineno">  593</span>    <span class="keywordflow">while</span> (m &gt; 0) {</div>
-<div class="line"><span class="lineno">  594</span> </div>
-<div class="line"><span class="lineno">  595</span>        <span class="comment">/* H is Hessenberg: the only entry left of the diagonal in row m is H[m][m-1]. */</span></div>
-<div class="line"><span class="lineno">  596</span>        <span class="keywordtype">double</span> largest = fabs(H[(<span class="keywordtype">size_t</span>)m * n + (m - 1)]);</div>
-<div class="line"><span class="lineno">  597</span> </div>
-<div class="line"><span class="lineno">  598</span>        <span class="keywordflow">if</span> (largest &lt;= deflation_threshold) {</div>
-<div class="line"><span class="lineno">  599</span>            m--;                    <span class="comment">/* H[m][m] is an eigenvalue */</span></div>
-<div class="line"><span class="lineno">  600</span>            since_deflation = 0;</div>
-<div class="line"><span class="lineno">  601</span>            <span class="keywordflow">continue</span>;</div>
-<div class="line"><span class="lineno">  602</span>        }</div>
-<div class="line"><span class="lineno">  603</span> </div>
-<div class="line"><span class="lineno">  604</span>        <span class="keywordflow">if</span> (iter &gt;= max_iter) {</div>
-<div class="line"><span class="lineno">  605</span>            fprintf(stderr, <span class="stringliteral">&quot;Error: No convergence after %d iteration(s) in matrix_eigenvalues (complex eigenvalues?).\n&quot;</span>, max_iter);</div>
-<div class="line"><span class="lineno">  606</span>            free(H);</div>
-<div class="line"><span class="lineno">  607</span>            free(V);</div>
-<div class="line"><span class="lineno">  608</span>            free(w);</div>
-<div class="line"><span class="lineno">  609</span>            free(eigenvalues);</div>
-<div class="line"><span class="lineno">  610</span>            <span class="keywordflow">return</span> NULL;</div>
-<div class="line"><span class="lineno">  611</span>        }</div>
-<div class="line"><span class="lineno">  612</span> </div>
-<div class="line"><span class="lineno">  613</span>        <span class="comment">/* Every 10 steps without deflation, an exceptional shift breaks a possible cycle. */</span></div>
-<div class="line"><span class="lineno">  614</span>        <span class="keywordtype">double</span> mu = (since_deflation &gt; 0 &amp;&amp; since_deflation % 10 == 0)</div>
-<div class="line"><span class="lineno">  615</span>            ? H[(<span class="keywordtype">size_t</span>)m * n + m] + 0.75 * largest</div>
-<div class="line"><span class="lineno">  616</span>            : wilkinson_shift(H, n, m);</div>
-<div class="line"><span class="lineno">  617</span> </div>
-<div class="line"><span class="lineno">  618</span>        shifted_QR_step(H, n, m + 1, mu, V, w);</div>
-<div class="line"><span class="lineno">  619</span>        iter++;</div>
-<div class="line"><span class="lineno">  620</span>        since_deflation++;</div>
-<div class="line"><span class="lineno">  621</span> </div>
-<div class="line"><span class="lineno">  622</span>    }</div>
-<div class="line"><span class="lineno">  623</span> </div>
-<div class="line"><span class="lineno">  624</span>    <span class="keywordflow">for</span> (<span class="keywordtype">int</span> i = 0; i &lt; n; i++)</div>
-<div class="line"><span class="lineno">  625</span>        eigenvalues[i] = H[(<span class="keywordtype">size_t</span>)i * n + i];</div>
-<div class="line"><span class="lineno">  626</span> </div>
-<div class="line"><span class="lineno">  627</span>    free(H);</div>
-<div class="line"><span class="lineno">  628</span>    free(V);</div>
-<div class="line"><span class="lineno">  629</span>    free(w);</div>
-<div class="line"><span class="lineno">  630</span> </div>
-<div class="line"><span class="lineno">  631</span>    <span class="keywordflow">return</span> eigenvalues;</div>
-<div class="line"><span class="lineno">  632</span> </div>
-<div class="line"><span class="lineno">  633</span>}</div>
+<div class="line"><span class="lineno">  586</span>    <span class="keywordtype">double</span> *H = malloc(size * <span class="keyword">sizeof</span>(<span class="keywordtype">double</span>));</div>
+<div class="line"><span class="lineno">  587</span>    <span class="keywordtype">double</span> *V = malloc(2 * (<span class="keywordtype">size_t</span>)n * <span class="keyword">sizeof</span>(<span class="keywordtype">double</span>));   <span class="comment">/* reflection vectors */</span></div>
+<div class="line"><span class="lineno">  588</span>    <span class="keywordtype">double</span> *w = malloc(n * <span class="keyword">sizeof</span>(<span class="keywordtype">double</span>));</div>
+<div class="line"><span class="lineno">  589</span>    <span class="keywordtype">double</span> *eigenvalues = malloc(n * <span class="keyword">sizeof</span>(<span class="keywordtype">double</span>));</div>
+<div class="line"><span class="lineno">  590</span> </div>
+<div class="line"><span class="lineno">  591</span>    <span class="keywordflow">if</span> (!H || !V || !w || !eigenvalues) {</div>
+<div class="line"><span class="lineno">  592</span>        fprintf(stderr, <span class="stringliteral">&quot;Error: Memory allocation failed in matrix_eigenvalues.\n&quot;</span>);</div>
+<div class="line"><span class="lineno">  593</span>        free(H);</div>
+<div class="line"><span class="lineno">  594</span>        free(V);</div>
+<div class="line"><span class="lineno">  595</span>        free(w);</div>
+<div class="line"><span class="lineno">  596</span>        free(eigenvalues);</div>
+<div class="line"><span class="lineno">  597</span>        <span class="keywordflow">return</span> NULL;</div>
+<div class="line"><span class="lineno">  598</span>    }</div>
+<div class="line"><span class="lineno">  599</span> </div>
+<div class="line"><span class="lineno">  600</span>    memcpy(H, A, size * <span class="keyword">sizeof</span>(<span class="keywordtype">double</span>));</div>
+<div class="line"><span class="lineno">  601</span> </div>
+<div class="line"><span class="lineno">  602</span>    <span class="comment">/* Once, O(n^3): H becomes upper Hessenberg, with the same eigenvalues as A. */</span></div>
+<div class="line"><span class="lineno">  603</span>    hessenberg_reduction(H, n, V, w);</div>
+<div class="line"><span class="lineno">  604</span> </div>
+<div class="line"><span class="lineno">  605</span>    <span class="comment">/* tol is relative to the scale of A (see lab_max_abs in lab_internal.h). For an</span></div>
+<div class="line"><span class="lineno">  606</span><span class="comment">       all-zero matrix the threshold is 0 and every row deflates at once (&quot;&lt;=&quot;). */</span></div>
+<div class="line"><span class="lineno">  607</span>    <span class="keywordtype">double</span> deflation_threshold = tol * lab_max_abs(A, size);</div>
+<div class="line"><span class="lineno">  608</span> </div>
+<div class="line"><span class="lineno">  609</span>    <span class="keywordtype">int</span> iter = 0, since_deflation = 0;</div>
+<div class="line"><span class="lineno">  610</span>    <span class="keywordtype">int</span> m = n - 1;                  <span class="comment">/* last row of the active block H[0..m][0..m] */</span></div>
+<div class="line"><span class="lineno">  611</span> </div>
+<div class="line"><span class="lineno">  612</span>    <span class="keywordflow">while</span> (m &gt; 0) {</div>
+<div class="line"><span class="lineno">  613</span> </div>
+<div class="line"><span class="lineno">  614</span>        <span class="comment">/* H is Hessenberg: the only entry left of the diagonal in row m is H[m][m-1]. */</span></div>
+<div class="line"><span class="lineno">  615</span>        <span class="keywordtype">double</span> largest = fabs(H[(<span class="keywordtype">size_t</span>)m * n + (m - 1)]);</div>
+<div class="line"><span class="lineno">  616</span> </div>
+<div class="line"><span class="lineno">  617</span>        <span class="keywordflow">if</span> (largest &lt;= deflation_threshold) {</div>
+<div class="line"><span class="lineno">  618</span>            m--;                    <span class="comment">/* H[m][m] is an eigenvalue */</span></div>
+<div class="line"><span class="lineno">  619</span>            since_deflation = 0;</div>
+<div class="line"><span class="lineno">  620</span>            <span class="keywordflow">continue</span>;</div>
+<div class="line"><span class="lineno">  621</span>        }</div>
+<div class="line"><span class="lineno">  622</span> </div>
+<div class="line"><span class="lineno">  623</span>        <span class="keywordflow">if</span> (iter &gt;= max_iter) {</div>
+<div class="line"><span class="lineno">  624</span>            fprintf(stderr, <span class="stringliteral">&quot;Error: No convergence after %d iteration(s) in matrix_eigenvalues (complex eigenvalues?).\n&quot;</span>, max_iter);</div>
+<div class="line"><span class="lineno">  625</span>            free(H);</div>
+<div class="line"><span class="lineno">  626</span>            free(V);</div>
+<div class="line"><span class="lineno">  627</span>            free(w);</div>
+<div class="line"><span class="lineno">  628</span>            free(eigenvalues);</div>
+<div class="line"><span class="lineno">  629</span>            <span class="keywordflow">return</span> NULL;</div>
+<div class="line"><span class="lineno">  630</span>        }</div>
+<div class="line"><span class="lineno">  631</span> </div>
+<div class="line"><span class="lineno">  632</span>        <span class="comment">/* Every 10 steps without deflation, an exceptional shift breaks a possible cycle. */</span></div>
+<div class="line"><span class="lineno">  633</span>        <span class="keywordtype">double</span> mu = (since_deflation &gt; 0 &amp;&amp; since_deflation % 10 == 0)</div>
+<div class="line"><span class="lineno">  634</span>            ? H[(<span class="keywordtype">size_t</span>)m * n + m] + 0.75 * largest</div>
+<div class="line"><span class="lineno">  635</span>            : wilkinson_shift(H, n, m);</div>
+<div class="line"><span class="lineno">  636</span> </div>
+<div class="line"><span class="lineno">  637</span>        shifted_QR_step(H, n, m + 1, mu, V, w);</div>
+<div class="line"><span class="lineno">  638</span>        iter++;</div>
+<div class="line"><span class="lineno">  639</span>        since_deflation++;</div>
+<div class="line"><span class="lineno">  640</span> </div>
+<div class="line"><span class="lineno">  641</span>    }</div>
+<div class="line"><span class="lineno">  642</span> </div>
+<div class="line"><span class="lineno">  643</span>    <span class="keywordflow">for</span> (<span class="keywordtype">int</span> i = 0; i &lt; n; i++)</div>
+<div class="line"><span class="lineno">  644</span>        eigenvalues[i] = H[(<span class="keywordtype">size_t</span>)i * n + i];</div>
+<div class="line"><span class="lineno">  645</span> </div>
+<div class="line"><span class="lineno">  646</span>    free(H);</div>
+<div class="line"><span class="lineno">  647</span>    free(V);</div>
+<div class="line"><span class="lineno">  648</span>    free(w);</div>
+<div class="line"><span class="lineno">  649</span> </div>
+<div class="line"><span class="lineno">  650</span>    <span class="keywordflow">return</span> eigenvalues;</div>
+<div class="line"><span class="lineno">  651</span> </div>
+<div class="line"><span class="lineno">  652</span>}</div>
 </div><!-- fragment -->
 </div>
 </div>
@@ -2707,117 +2720,122 @@ Functions</h2></td></tr>
   </table>
   </dd>
 </dl>
-<dl class="section return"><dt>Returns</dt><dd>Pointer to the inverse matrix on success, or NULL on failure due to invalid dimensions, null pointers, <a class="el" href="structLU.html" title="Represents the LU decomposition with partial pivoting of a matrix: P * A = L * U.">LU</a> decomposition failure, a singular matrix, or memory allocation errors. </dd></dl>
+<dl class="section return"><dt>Returns</dt><dd>Pointer to the inverse matrix on success, or NULL on failure due to invalid dimensions, null pointers, <a class="el" href="structLU.html" title="Represents the LU decomposition with partial pivoting of a matrix: P * A = L * U.">LU</a> decomposition failure, a singular matrix (see LU_solve for a rare false alarm), a result too large for a double, or memory allocation errors. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="matrix__operations_8c_source.html#l00812">812</a> of file <a class="el" href="matrix__operations_8c_source.html">matrix_operations.c</a>.</p>
-<div class="fragment"><div class="line"><span class="lineno">  812</span>                                               {</div>
-<div class="line"><span class="lineno">  813</span> </div>
-<div class="line"><span class="lineno">  814</span>    <span class="keywordflow">if</span> (d &lt;= 0) {</div>
-<div class="line"><span class="lineno">  815</span>        fprintf(stderr, <span class="stringliteral">&quot;Error: Invalid dimension (%d). Must be strictly positive.\n&quot;</span>, d);</div>
-<div class="line"><span class="lineno">  816</span>        <span class="keywordflow">return</span> NULL;</div>
-<div class="line"><span class="lineno">  817</span>    }</div>
-<div class="line"><span class="lineno">  818</span> </div>
-<div class="line"><span class="lineno">  819</span>    <span class="keywordflow">if</span> (!A) {</div>
-<div class="line"><span class="lineno">  820</span>        fprintf(stderr, <span class="stringliteral">&quot;Error: Null pointer detected for input matrix in matrix_inverse.\n&quot;</span>);</div>
-<div class="line"><span class="lineno">  821</span>        <span class="keywordflow">return</span> NULL;</div>
-<div class="line"><span class="lineno">  822</span>    }</div>
-<div class="line"><span class="lineno">  823</span> </div>
-<div class="line"><span class="lineno">  824</span>    <span class="keywordtype">double</span> *I = <a class="code hl_function" href="generate__matrix_8c.html#a83f8e5e3bd6682c07fa62217cf56f35c">generate_identity_matrix</a>(d);</div>
-<div class="line"><span class="lineno">  825</span> </div>
-<div class="line"><span class="lineno">  826</span>    <span class="keywordflow">if</span> (!I) {</div>
-<div class="line"><span class="lineno">  827</span>        fprintf(stderr, <span class="stringliteral">&quot;Error: Failed to generate identity matrix in matrix_inverse.\n&quot;</span>);</div>
-<div class="line"><span class="lineno">  828</span>        <span class="keywordflow">return</span> NULL;</div>
-<div class="line"><span class="lineno">  829</span>    }</div>
-<div class="line"><span class="lineno">  830</span> </div>
-<div class="line"><span class="lineno">  831</span>    <a class="code hl_struct" href="structLU.html">LU</a> *LU_matrix = <a class="code hl_function" href="#a35dd190b5a3702dcecde32aa9ee121f1">LU_decomposition</a>(A, d, d);</div>
-<div class="line"><span class="lineno">  832</span> </div>
-<div class="line"><span class="lineno">  833</span>    <span class="keywordflow">if</span> (!LU_matrix) {</div>
-<div class="line"><span class="lineno">  834</span>        fprintf(stderr, <span class="stringliteral">&quot;Error: LU decomposition failed in matrix_inverse.\n&quot;</span>);</div>
-<div class="line"><span class="lineno">  835</span>        free(I);</div>
-<div class="line"><span class="lineno">  836</span>        <span class="keywordflow">return</span> NULL;</div>
-<div class="line"><span class="lineno">  837</span>    }</div>
-<div class="line"><span class="lineno">  838</span> </div>
-<div class="line"><span class="lineno">  839</span>    <span class="keywordtype">double</span> *C = malloc((<span class="keywordtype">size_t</span>)d * d * <span class="keyword">sizeof</span>(<span class="keywordtype">double</span>));</div>
-<div class="line"><span class="lineno">  840</span>    <span class="keywordtype">double</span> *inverse = malloc((<span class="keywordtype">size_t</span>)d * d * <span class="keyword">sizeof</span>(<span class="keywordtype">double</span>));</div>
-<div class="line"><span class="lineno">  841</span>    <span class="keywordtype">double</span> *b_i = malloc(d * <span class="keyword">sizeof</span>(<span class="keywordtype">double</span>));</div>
-<div class="line"><span class="lineno">  842</span> </div>
-<div class="line"><span class="lineno">  843</span>    <span class="keywordflow">if</span> (!C || !inverse || !b_i) {</div>
-<div class="line"><span class="lineno">  844</span>        fprintf(stderr, <span class="stringliteral">&quot;Error: Memory allocation failed for matrices in matrix_inverse.\n&quot;</span>);</div>
-<div class="line"><span class="lineno">  845</span>        free(I);</div>
-<div class="line"><span class="lineno">  846</span>        free(C);</div>
-<div class="line"><span class="lineno">  847</span>        free(inverse);</div>
-<div class="line"><span class="lineno">  848</span>        free(b_i);</div>
-<div class="line"><span class="lineno">  849</span>        <a class="code hl_function" href="#a4578cd04c124fd535888b31da4b4fb30">LU_free</a>(LU_matrix);</div>
-<div class="line"><span class="lineno">  850</span>        <span class="keywordflow">return</span> NULL;</div>
-<div class="line"><span class="lineno">  851</span>    }</div>
-<div class="line"><span class="lineno">  852</span> </div>
-<div class="line"><span class="lineno">  853</span>    <span class="keywordtype">double</span> *c_i;</div>
-<div class="line"><span class="lineno">  854</span>    <span class="keywordtype">double</span> *x_i;</div>
-<div class="line"><span class="lineno">  855</span>    </div>
-<div class="line"><span class="lineno">  856</span>    <span class="keywordflow">for</span> (<span class="keywordtype">int</span> i = 0; i &lt; d; i++) {</div>
-<div class="line"><span class="lineno">  857</span> </div>
-<div class="line"><span class="lineno">  858</span>    <span class="comment">// Column i of P * I: Ax_i = e_i becomes L(Ux_i) = Pe_i</span></div>
-<div class="line"><span class="lineno">  859</span>    <span class="keywordflow">for</span> (<span class="keywordtype">int</span> j = 0; j &lt; d; j++) {</div>
-<div class="line"><span class="lineno">  860</span>        b_i[j] = I[(size_t)LU_matrix-&gt;<a class="code hl_variable" href="structLU.html#aa473c05632b50ea44d007900c18a266a">P</a>[j] * d + i];</div>
-<div class="line"><span class="lineno">  861</span>    }</div>
-<div class="line"><span class="lineno">  862</span>    </div>
-<div class="line"><span class="lineno">  863</span>    c_i = <a class="code hl_function" href="#a300fb92bccd4dc7bd578eb8513dbec39">forward_substitution</a>(LU_matrix-&gt;<a class="code hl_variable" href="structLU.html#ad1b87bc6e8e06cb4c0ab4716372cff00">L</a>, d, b_i);</div>
-<div class="line"><span class="lineno">  864</span> </div>
-<div class="line"><span class="lineno">  865</span>    <span class="keywordflow">if</span> (!c_i) {</div>
-<div class="line"><span class="lineno">  866</span>            fprintf(stderr, <span class="stringliteral">&quot;Error: Forward substitution failed in matrix_inverse.\n&quot;</span>);</div>
-<div class="line"><span class="lineno">  867</span>            free(I);</div>
-<div class="line"><span class="lineno">  868</span>            free(C);</div>
-<div class="line"><span class="lineno">  869</span>            free(inverse);</div>
-<div class="line"><span class="lineno">  870</span>            free(b_i);</div>
-<div class="line"><span class="lineno">  871</span>            <a class="code hl_function" href="#a4578cd04c124fd535888b31da4b4fb30">LU_free</a>(LU_matrix);</div>
-<div class="line"><span class="lineno">  872</span>            <span class="keywordflow">return</span> NULL;</div>
+<p class="definition">Definition at line <a class="el" href="matrix__operations_8c_source.html#l00833">833</a> of file <a class="el" href="matrix__operations_8c_source.html">matrix_operations.c</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">  833</span>                                               {</div>
+<div class="line"><span class="lineno">  834</span> </div>
+<div class="line"><span class="lineno">  835</span>    <span class="keywordflow">if</span> (d &lt;= 0) {</div>
+<div class="line"><span class="lineno">  836</span>        fprintf(stderr, <span class="stringliteral">&quot;Error: Invalid dimension (%d). Must be strictly positive.\n&quot;</span>, d);</div>
+<div class="line"><span class="lineno">  837</span>        <span class="keywordflow">return</span> NULL;</div>
+<div class="line"><span class="lineno">  838</span>    }</div>
+<div class="line"><span class="lineno">  839</span> </div>
+<div class="line"><span class="lineno">  840</span>    <span class="keywordflow">if</span> (!A) {</div>
+<div class="line"><span class="lineno">  841</span>        fprintf(stderr, <span class="stringliteral">&quot;Error: Null pointer detected for input matrix in matrix_inverse.\n&quot;</span>);</div>
+<div class="line"><span class="lineno">  842</span>        <span class="keywordflow">return</span> NULL;</div>
+<div class="line"><span class="lineno">  843</span>    }</div>
+<div class="line"><span class="lineno">  844</span> </div>
+<div class="line"><span class="lineno">  845</span>    <span class="keywordtype">double</span> *I = <a class="code hl_function" href="generate__matrix_8c.html#a83f8e5e3bd6682c07fa62217cf56f35c">generate_identity_matrix</a>(d);</div>
+<div class="line"><span class="lineno">  846</span> </div>
+<div class="line"><span class="lineno">  847</span>    <span class="keywordflow">if</span> (!I) {</div>
+<div class="line"><span class="lineno">  848</span>        fprintf(stderr, <span class="stringliteral">&quot;Error: Failed to generate identity matrix in matrix_inverse.\n&quot;</span>);</div>
+<div class="line"><span class="lineno">  849</span>        <span class="keywordflow">return</span> NULL;</div>
+<div class="line"><span class="lineno">  850</span>    }</div>
+<div class="line"><span class="lineno">  851</span> </div>
+<div class="line"><span class="lineno">  852</span>    <a class="code hl_struct" href="structLU.html">LU</a> *LU_matrix = <a class="code hl_function" href="#a35dd190b5a3702dcecde32aa9ee121f1">LU_decomposition</a>(A, d, d);</div>
+<div class="line"><span class="lineno">  853</span> </div>
+<div class="line"><span class="lineno">  854</span>    <span class="keywordflow">if</span> (!LU_matrix) {</div>
+<div class="line"><span class="lineno">  855</span>        fprintf(stderr, <span class="stringliteral">&quot;Error: LU decomposition failed in matrix_inverse.\n&quot;</span>);</div>
+<div class="line"><span class="lineno">  856</span>        free(I);</div>
+<div class="line"><span class="lineno">  857</span>        <span class="keywordflow">return</span> NULL;</div>
+<div class="line"><span class="lineno">  858</span>    }</div>
+<div class="line"><span class="lineno">  859</span> </div>
+<div class="line"><span class="lineno">  860</span>    <span class="keywordtype">double</span> *C = malloc((<span class="keywordtype">size_t</span>)d * d * <span class="keyword">sizeof</span>(<span class="keywordtype">double</span>));</div>
+<div class="line"><span class="lineno">  861</span>    <span class="keywordtype">double</span> *inverse = malloc((<span class="keywordtype">size_t</span>)d * d * <span class="keyword">sizeof</span>(<span class="keywordtype">double</span>));</div>
+<div class="line"><span class="lineno">  862</span>    <span class="keywordtype">double</span> *b_i = malloc(d * <span class="keyword">sizeof</span>(<span class="keywordtype">double</span>));</div>
+<div class="line"><span class="lineno">  863</span> </div>
+<div class="line"><span class="lineno">  864</span>    <span class="keywordflow">if</span> (!C || !inverse || !b_i) {</div>
+<div class="line"><span class="lineno">  865</span>        fprintf(stderr, <span class="stringliteral">&quot;Error: Memory allocation failed for matrices in matrix_inverse.\n&quot;</span>);</div>
+<div class="line"><span class="lineno">  866</span>        free(I);</div>
+<div class="line"><span class="lineno">  867</span>        free(C);</div>
+<div class="line"><span class="lineno">  868</span>        free(inverse);</div>
+<div class="line"><span class="lineno">  869</span>        free(b_i);</div>
+<div class="line"><span class="lineno">  870</span>        <a class="code hl_function" href="#a4578cd04c124fd535888b31da4b4fb30">LU_free</a>(LU_matrix);</div>
+<div class="line"><span class="lineno">  871</span>        <span class="keywordflow">return</span> NULL;</div>
+<div class="line"><span class="lineno">  872</span>    }</div>
 <div class="line"><span class="lineno">  873</span> </div>
-<div class="line"><span class="lineno">  874</span>    }</div>
-<div class="line"><span class="lineno">  875</span>    </div>
-<div class="line"><span class="lineno">  876</span>    <span class="keywordflow">for</span> (<span class="keywordtype">int</span> j = 0; j &lt; d; j++) {</div>
-<div class="line"><span class="lineno">  877</span>        C[(size_t)j * d + i] = c_i[j];</div>
-<div class="line"><span class="lineno">  878</span>    }</div>
-<div class="line"><span class="lineno">  879</span>    </div>
-<div class="line"><span class="lineno">  880</span>    free(c_i);</div>
-<div class="line"><span class="lineno">  881</span>    </div>
+<div class="line"><span class="lineno">  874</span>    <span class="keywordtype">double</span> *c_i;</div>
+<div class="line"><span class="lineno">  875</span>    <span class="keywordtype">double</span> *x_i;</div>
+<div class="line"><span class="lineno">  876</span>    </div>
+<div class="line"><span class="lineno">  877</span>    <span class="keywordflow">for</span> (<span class="keywordtype">int</span> i = 0; i &lt; d; i++) {</div>
+<div class="line"><span class="lineno">  878</span> </div>
+<div class="line"><span class="lineno">  879</span>    <span class="comment">// Column i of P * I: Ax_i = e_i becomes L(Ux_i) = Pe_i</span></div>
+<div class="line"><span class="lineno">  880</span>    <span class="keywordflow">for</span> (<span class="keywordtype">int</span> j = 0; j &lt; d; j++) {</div>
+<div class="line"><span class="lineno">  881</span>        b_i[j] = I[(size_t)LU_matrix-&gt;<a class="code hl_variable" href="structLU.html#aa473c05632b50ea44d007900c18a266a">P</a>[j] * d + i];</div>
 <div class="line"><span class="lineno">  882</span>    }</div>
-<div class="line"><span class="lineno">  883</span> </div>
-<div class="line"><span class="lineno">  884</span>    <span class="keywordflow">for</span> (<span class="keywordtype">int</span> i = 0; i &lt; d; i++) {</div>
+<div class="line"><span class="lineno">  883</span>    </div>
+<div class="line"><span class="lineno">  884</span>    c_i = <a class="code hl_function" href="#a300fb92bccd4dc7bd578eb8513dbec39">forward_substitution</a>(LU_matrix-&gt;<a class="code hl_variable" href="structLU.html#ad1b87bc6e8e06cb4c0ab4716372cff00">L</a>, d, b_i);</div>
 <div class="line"><span class="lineno">  885</span> </div>
-<div class="line"><span class="lineno">  886</span>    <span class="keywordflow">for</span> (<span class="keywordtype">int</span> j = 0; j &lt; d; j++) {</div>
-<div class="line"><span class="lineno">  887</span>        b_i[j] = C[(size_t)j * d + i];</div>
-<div class="line"><span class="lineno">  888</span> </div>
-<div class="line"><span class="lineno">  889</span>    }</div>
-<div class="line"><span class="lineno">  890</span> </div>
-<div class="line"><span class="lineno">  891</span>    x_i = <a class="code hl_function" href="#a548a79f47d86ae86dba7fcb9508ea587">backward_substitution</a>(LU_matrix-&gt;<a class="code hl_variable" href="structLU.html#ac8d2009f85e2aee2a595864bc5a2bf82">U</a>, d, b_i);</div>
-<div class="line"><span class="lineno">  892</span> </div>
-<div class="line"><span class="lineno">  893</span>    <span class="keywordflow">if</span> (!x_i) {</div>
-<div class="line"><span class="lineno">  894</span>        fprintf(stderr, <span class="stringliteral">&quot;Error: Backward substitution failed in matrix_inverse.\n&quot;</span>);</div>
-<div class="line"><span class="lineno">  895</span>        free(I);</div>
-<div class="line"><span class="lineno">  896</span>        free(C);</div>
-<div class="line"><span class="lineno">  897</span>        free(inverse);</div>
-<div class="line"><span class="lineno">  898</span>        free(b_i);</div>
-<div class="line"><span class="lineno">  899</span>        <a class="code hl_function" href="#a4578cd04c124fd535888b31da4b4fb30">LU_free</a>(LU_matrix);</div>
-<div class="line"><span class="lineno">  900</span>        <span class="keywordflow">return</span> NULL;</div>
-<div class="line"><span class="lineno">  901</span> </div>
-<div class="line"><span class="lineno">  902</span>    }</div>
-<div class="line"><span class="lineno">  903</span>    <span class="keywordflow">for</span> (<span class="keywordtype">int</span> j = 0; j &lt; d; j++) {</div>
-<div class="line"><span class="lineno">  904</span>        inverse[(size_t)j * d + i] = x_i[j];</div>
-<div class="line"><span class="lineno">  905</span>    }</div>
+<div class="line"><span class="lineno">  886</span>    <span class="keywordflow">if</span> (!c_i) {</div>
+<div class="line"><span class="lineno">  887</span>            fprintf(stderr, <span class="stringliteral">&quot;Error: Forward substitution failed in matrix_inverse.\n&quot;</span>);</div>
+<div class="line"><span class="lineno">  888</span>            free(I);</div>
+<div class="line"><span class="lineno">  889</span>            free(C);</div>
+<div class="line"><span class="lineno">  890</span>            free(inverse);</div>
+<div class="line"><span class="lineno">  891</span>            free(b_i);</div>
+<div class="line"><span class="lineno">  892</span>            <a class="code hl_function" href="#a4578cd04c124fd535888b31da4b4fb30">LU_free</a>(LU_matrix);</div>
+<div class="line"><span class="lineno">  893</span>            <span class="keywordflow">return</span> NULL;</div>
+<div class="line"><span class="lineno">  894</span> </div>
+<div class="line"><span class="lineno">  895</span>    }</div>
+<div class="line"><span class="lineno">  896</span>    </div>
+<div class="line"><span class="lineno">  897</span>    <span class="keywordflow">for</span> (<span class="keywordtype">int</span> j = 0; j &lt; d; j++) {</div>
+<div class="line"><span class="lineno">  898</span>        C[(size_t)j * d + i] = c_i[j];</div>
+<div class="line"><span class="lineno">  899</span>    }</div>
+<div class="line"><span class="lineno">  900</span>    </div>
+<div class="line"><span class="lineno">  901</span>    free(c_i);</div>
+<div class="line"><span class="lineno">  902</span>    </div>
+<div class="line"><span class="lineno">  903</span>    }</div>
+<div class="line"><span class="lineno">  904</span> </div>
+<div class="line"><span class="lineno">  905</span>    <span class="keywordflow">for</span> (<span class="keywordtype">int</span> i = 0; i &lt; d; i++) {</div>
 <div class="line"><span class="lineno">  906</span> </div>
-<div class="line"><span class="lineno">  907</span>    free(x_i);</div>
-<div class="line"><span class="lineno">  908</span> </div>
-<div class="line"><span class="lineno">  909</span>    }</div>
-<div class="line"><span class="lineno">  910</span> </div>
-<div class="line"><span class="lineno">  911</span>    free(I);</div>
-<div class="line"><span class="lineno">  912</span>    free(C);</div>
-<div class="line"><span class="lineno">  913</span>    free(b_i);</div>
-<div class="line"><span class="lineno">  914</span> </div>
-<div class="line"><span class="lineno">  915</span>    <a class="code hl_function" href="#a4578cd04c124fd535888b31da4b4fb30">LU_free</a>(LU_matrix);</div>
-<div class="line"><span class="lineno">  916</span>    </div>
-<div class="line"><span class="lineno">  917</span>    <span class="keywordflow">return</span> inverse;</div>
-<div class="line"><span class="lineno">  918</span>    </div>
-<div class="line"><span class="lineno">  919</span>}</div>
+<div class="line"><span class="lineno">  907</span>    <span class="keywordflow">for</span> (<span class="keywordtype">int</span> j = 0; j &lt; d; j++) {</div>
+<div class="line"><span class="lineno">  908</span>        b_i[j] = C[(size_t)j * d + i];</div>
+<div class="line"><span class="lineno">  909</span> </div>
+<div class="line"><span class="lineno">  910</span>    }</div>
+<div class="line"><span class="lineno">  911</span> </div>
+<div class="line"><span class="lineno">  912</span>    x_i = <a class="code hl_function" href="#a548a79f47d86ae86dba7fcb9508ea587">backward_substitution</a>(LU_matrix-&gt;<a class="code hl_variable" href="structLU.html#ac8d2009f85e2aee2a595864bc5a2bf82">U</a>, d, b_i);</div>
+<div class="line"><span class="lineno">  913</span> </div>
+<div class="line"><span class="lineno">  914</span>    <span class="keywordflow">if</span> (!x_i) {</div>
+<div class="line"><span class="lineno">  915</span>        fprintf(stderr, <span class="stringliteral">&quot;Error: Backward substitution failed in matrix_inverse.\n&quot;</span>);</div>
+<div class="line"><span class="lineno">  916</span>        free(I);</div>
+<div class="line"><span class="lineno">  917</span>        free(C);</div>
+<div class="line"><span class="lineno">  918</span>        free(inverse);</div>
+<div class="line"><span class="lineno">  919</span>        free(b_i);</div>
+<div class="line"><span class="lineno">  920</span>        <a class="code hl_function" href="#a4578cd04c124fd535888b31da4b4fb30">LU_free</a>(LU_matrix);</div>
+<div class="line"><span class="lineno">  921</span>        <span class="keywordflow">return</span> NULL;</div>
+<div class="line"><span class="lineno">  922</span> </div>
+<div class="line"><span class="lineno">  923</span>    }</div>
+<div class="line"><span class="lineno">  924</span>    <span class="keywordflow">for</span> (<span class="keywordtype">int</span> j = 0; j &lt; d; j++) {</div>
+<div class="line"><span class="lineno">  925</span>        inverse[(size_t)j * d + i] = x_i[j];</div>
+<div class="line"><span class="lineno">  926</span>    }</div>
+<div class="line"><span class="lineno">  927</span> </div>
+<div class="line"><span class="lineno">  928</span>    free(x_i);</div>
+<div class="line"><span class="lineno">  929</span> </div>
+<div class="line"><span class="lineno">  930</span>    }</div>
+<div class="line"><span class="lineno">  931</span> </div>
+<div class="line"><span class="lineno">  932</span>    free(I);</div>
+<div class="line"><span class="lineno">  933</span>    free(C);</div>
+<div class="line"><span class="lineno">  934</span>    free(b_i);</div>
+<div class="line"><span class="lineno">  935</span> </div>
+<div class="line"><span class="lineno">  936</span>    <a class="code hl_function" href="#a4578cd04c124fd535888b31da4b4fb30">LU_free</a>(LU_matrix);</div>
+<div class="line"><span class="lineno">  937</span> </div>
+<div class="line"><span class="lineno">  938</span>    <span class="keywordflow">if</span> (!lab_no_overflow(inverse, (<span class="keywordtype">size_t</span>)d * d, __func__)) {</div>
+<div class="line"><span class="lineno">  939</span>        free(inverse);</div>
+<div class="line"><span class="lineno">  940</span>        <span class="keywordflow">return</span> NULL;</div>
+<div class="line"><span class="lineno">  941</span>    }</div>
+<div class="line"><span class="lineno">  942</span> </div>
+<div class="line"><span class="lineno">  943</span>    <span class="keywordflow">return</span> inverse;</div>
+<div class="line"><span class="lineno">  944</span>    </div>
+<div class="line"><span class="lineno">  945</span>}</div>
 <div class="ttc" id="agenerate__matrix_8c_html_a83f8e5e3bd6682c07fa62217cf56f35c"><div class="ttname"><a href="generate__matrix_8c.html#a83f8e5e3bd6682c07fa62217cf56f35c">generate_identity_matrix</a></div><div class="ttdeci">double * generate_identity_matrix(int dimension)</div><div class="ttdoc">Generates an identity matrix of given dimension.</div><div class="ttdef"><b>Definition</b> <a href="generate__matrix_8c_source.html#l00093">generate_matrix.c:93</a></div></div>
 </div><!-- fragment -->
 </div>
@@ -2856,7 +2874,7 @@ Functions</h2></td></tr>
   </table>
   </dd>
 </dl>
-<dl class="section return"><dt>Returns</dt><dd>The 1-norm of the matrix on success, or -1.0 on failure due to invalid dimensions or null pointers. </dd></dl>
+<dl class="section return"><dt>Returns</dt><dd>The 1-norm of the matrix on success (NaN if A has a NaN entry), or -1.0 on failure due to invalid dimensions or null pointers. </dd></dl>
 
 <p class="definition">Definition at line <a class="el" href="matrix__operations_8c_source.html#l00218">218</a> of file <a class="el" href="matrix__operations_8c_source.html">matrix_operations.c</a>.</p>
 <div class="fragment"><div class="line"><span class="lineno">  218</span>                                                           {</div>
@@ -2880,12 +2898,13 @@ Functions</h2></td></tr>
 <div class="line"><span class="lineno">  236</span>    <span class="keywordflow">for</span> (<span class="keywordtype">int</span> i = 0; i &lt; rows; i++) {</div>
 <div class="line"><span class="lineno">  237</span>        sum += fabs(A[(<span class="keywordtype">size_t</span>)i * columns + j]);</div>
 <div class="line"><span class="lineno">  238</span>    }</div>
-<div class="line"><span class="lineno">  239</span>    <span class="keywordflow">if</span> (sum &gt; max) max = sum;</div>
-<div class="line"><span class="lineno">  240</span>    }</div>
-<div class="line"><span class="lineno">  241</span> </div>
-<div class="line"><span class="lineno">  242</span>    <span class="keywordflow">return</span> max;</div>
-<div class="line"><span class="lineno">  243</span>    </div>
-<div class="line"><span class="lineno">  244</span>}</div>
+<div class="line"><span class="lineno">  239</span>    <span class="comment">/* sum &gt; max is false for a NaN: without isnan, its column would be ignored. */</span></div>
+<div class="line"><span class="lineno">  240</span>    <span class="keywordflow">if</span> (sum &gt; max || isnan(sum)) max = sum;</div>
+<div class="line"><span class="lineno">  241</span>    }</div>
+<div class="line"><span class="lineno">  242</span> </div>
+<div class="line"><span class="lineno">  243</span>    <span class="keywordflow">return</span> max;</div>
+<div class="line"><span class="lineno">  244</span>    </div>
+<div class="line"><span class="lineno">  245</span>}</div>
 </div><!-- fragment -->
 </div>
 </div>
@@ -3942,42 +3961,42 @@ Functions</h2></td></tr>
   </table>
   </dd>
 </dl>
-<dl class="section return"><dt>Returns</dt><dd>Pointer to the solution vector x on success, or NULL on failure due to invalid dimensions, null pointers, a NaN or infinite entry in A or b, <a class="el" href="structLU.html" title="Represents the LU decomposition with partial pivoting of a matrix: P * A = L * U.">LU</a> decomposition failure, a singular matrix, or memory allocation errors. </dd></dl>
+<dl class="section return"><dt>Returns</dt><dd>Pointer to the solution vector x on success, or NULL on failure due to invalid dimensions, null pointers, a NaN or infinite entry in A or b, <a class="el" href="structLU.html" title="Represents the LU decomposition with partial pivoting of a matrix: P * A = L * U.">LU</a> decomposition failure, a singular matrix (see LU_solve for a rare false alarm), a result too large for a double, or memory allocation errors. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="matrix__operations_8c_source.html#l00766">766</a> of file <a class="el" href="matrix__operations_8c_source.html">matrix_operations.c</a>.</p>
-<div class="fragment"><div class="line"><span class="lineno">  766</span>                                                                 {</div>
-<div class="line"><span class="lineno">  767</span> </div>
-<div class="line"><span class="lineno">  768</span>    <span class="keywordflow">if</span> (d &lt;= 0) {</div>
-<div class="line"><span class="lineno">  769</span>        fprintf(stderr, <span class="stringliteral">&quot;Error: Invalid dimension (%d). Must be strictly positive.\n&quot;</span>, d);</div>
-<div class="line"><span class="lineno">  770</span>        <span class="keywordflow">return</span> NULL;</div>
-<div class="line"><span class="lineno">  771</span>    }</div>
-<div class="line"><span class="lineno">  772</span> </div>
-<div class="line"><span class="lineno">  773</span>    <span class="keywordflow">if</span> (!A || !b) {</div>
-<div class="line"><span class="lineno">  774</span>        fprintf(stderr, <span class="stringliteral">&quot;Error: Null pointer detected in solve_LU_system.\n&quot;</span>);</div>
-<div class="line"><span class="lineno">  775</span>        <span class="keywordflow">return</span> NULL;</div>
-<div class="line"><span class="lineno">  776</span>    }</div>
-<div class="line"><span class="lineno">  777</span> </div>
-<div class="line"><span class="lineno">  778</span>    <span class="keywordflow">if</span> (!lab_finite_b(b, d, __func__))</div>
-<div class="line"><span class="lineno">  779</span>        <span class="keywordflow">return</span> NULL;</div>
-<div class="line"><span class="lineno">  780</span> </div>
-<div class="line"><span class="lineno">  781</span>    <a class="code hl_struct" href="structLU.html">LU</a> *LU_matrix = <a class="code hl_function" href="#a35dd190b5a3702dcecde32aa9ee121f1">LU_decomposition</a>(A, d, d);</div>
-<div class="line"><span class="lineno">  782</span> </div>
-<div class="line"><span class="lineno">  783</span>    <span class="keywordflow">if</span> (!LU_matrix) {</div>
-<div class="line"><span class="lineno">  784</span>        fprintf(stderr, <span class="stringliteral">&quot;Error: LU decomposition failed in solve_LU_system.\n&quot;</span>);</div>
-<div class="line"><span class="lineno">  785</span>        <span class="keywordflow">return</span> NULL;</div>
-<div class="line"><span class="lineno">  786</span>    }</div>
+<p class="definition">Definition at line <a class="el" href="matrix__operations_8c_source.html#l00786">786</a> of file <a class="el" href="matrix__operations_8c_source.html">matrix_operations.c</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">  786</span>                                                                 {</div>
 <div class="line"><span class="lineno">  787</span> </div>
-<div class="line"><span class="lineno">  788</span>    <span class="keywordtype">double</span> *x = <a class="code hl_function" href="#a7e992498ecbd6ae58d11d9d0815a43c7">LU_solve</a>(LU_matrix, b);</div>
-<div class="line"><span class="lineno">  789</span> </div>
-<div class="line"><span class="lineno">  790</span>    <span class="keywordflow">if</span> (!x)</div>
-<div class="line"><span class="lineno">  791</span>        fprintf(stderr, <span class="stringliteral">&quot;Error: LU_solve failed in solve_LU_system.\n&quot;</span>);</div>
+<div class="line"><span class="lineno">  788</span>    <span class="keywordflow">if</span> (d &lt;= 0) {</div>
+<div class="line"><span class="lineno">  789</span>        fprintf(stderr, <span class="stringliteral">&quot;Error: Invalid dimension (%d). Must be strictly positive.\n&quot;</span>, d);</div>
+<div class="line"><span class="lineno">  790</span>        <span class="keywordflow">return</span> NULL;</div>
+<div class="line"><span class="lineno">  791</span>    }</div>
 <div class="line"><span class="lineno">  792</span> </div>
-<div class="line"><span class="lineno">  793</span>    <a class="code hl_function" href="#a4578cd04c124fd535888b31da4b4fb30">LU_free</a>(LU_matrix);</div>
-<div class="line"><span class="lineno">  794</span> </div>
-<div class="line"><span class="lineno">  795</span>    <span class="keywordflow">return</span> x;</div>
-<div class="line"><span class="lineno">  796</span> </div>
-<div class="line"><span class="lineno">  797</span>}</div>
-<div class="ttc" id="aLinearAlgebraBasics_8h_html_a7e992498ecbd6ae58d11d9d0815a43c7"><div class="ttname"><a href="#a7e992498ecbd6ae58d11d9d0815a43c7">LU_solve</a></div><div class="ttdeci">double * LU_solve(const LU *factors, const double *b)</div><div class="ttdoc">Solves A * x = b with an LU decomposition already computed: P * A = L * U.</div><div class="ttdef"><b>Definition</b> <a href="LU__decomposition_8c_source.html#l00249">LU_decomposition.c:249</a></div></div>
+<div class="line"><span class="lineno">  793</span>    <span class="keywordflow">if</span> (!A || !b) {</div>
+<div class="line"><span class="lineno">  794</span>        fprintf(stderr, <span class="stringliteral">&quot;Error: Null pointer detected in solve_LU_system.\n&quot;</span>);</div>
+<div class="line"><span class="lineno">  795</span>        <span class="keywordflow">return</span> NULL;</div>
+<div class="line"><span class="lineno">  796</span>    }</div>
+<div class="line"><span class="lineno">  797</span> </div>
+<div class="line"><span class="lineno">  798</span>    <span class="keywordflow">if</span> (!lab_finite_b(b, d, __func__))</div>
+<div class="line"><span class="lineno">  799</span>        <span class="keywordflow">return</span> NULL;</div>
+<div class="line"><span class="lineno">  800</span> </div>
+<div class="line"><span class="lineno">  801</span>    <a class="code hl_struct" href="structLU.html">LU</a> *LU_matrix = <a class="code hl_function" href="#a35dd190b5a3702dcecde32aa9ee121f1">LU_decomposition</a>(A, d, d);</div>
+<div class="line"><span class="lineno">  802</span> </div>
+<div class="line"><span class="lineno">  803</span>    <span class="keywordflow">if</span> (!LU_matrix) {</div>
+<div class="line"><span class="lineno">  804</span>        fprintf(stderr, <span class="stringliteral">&quot;Error: LU decomposition failed in solve_LU_system.\n&quot;</span>);</div>
+<div class="line"><span class="lineno">  805</span>        <span class="keywordflow">return</span> NULL;</div>
+<div class="line"><span class="lineno">  806</span>    }</div>
+<div class="line"><span class="lineno">  807</span> </div>
+<div class="line"><span class="lineno">  808</span>    <span class="keywordtype">double</span> *x = <a class="code hl_function" href="#a7e992498ecbd6ae58d11d9d0815a43c7">LU_solve</a>(LU_matrix, b);</div>
+<div class="line"><span class="lineno">  809</span> </div>
+<div class="line"><span class="lineno">  810</span>    <span class="keywordflow">if</span> (!x)</div>
+<div class="line"><span class="lineno">  811</span>        fprintf(stderr, <span class="stringliteral">&quot;Error: LU_solve failed in solve_LU_system.\n&quot;</span>);</div>
+<div class="line"><span class="lineno">  812</span> </div>
+<div class="line"><span class="lineno">  813</span>    <a class="code hl_function" href="#a4578cd04c124fd535888b31da4b4fb30">LU_free</a>(LU_matrix);</div>
+<div class="line"><span class="lineno">  814</span> </div>
+<div class="line"><span class="lineno">  815</span>    <span class="keywordflow">return</span> x;</div>
+<div class="line"><span class="lineno">  816</span> </div>
+<div class="line"><span class="lineno">  817</span>}</div>
+<div class="ttc" id="aLinearAlgebraBasics_8h_html_a7e992498ecbd6ae58d11d9d0815a43c7"><div class="ttname"><a href="#a7e992498ecbd6ae58d11d9d0815a43c7">LU_solve</a></div><div class="ttdeci">double * LU_solve(const LU *factors, const double *b)</div><div class="ttdoc">Solves A * x = b with an LU decomposition already computed: P * A = L * U.</div><div class="ttdef"><b>Definition</b> <a href="LU__decomposition_8c_source.html#l00255">LU_decomposition.c:255</a></div></div>
 </div><!-- fragment -->
 </div>
 </div>

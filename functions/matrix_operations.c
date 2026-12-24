@@ -211,8 +211,8 @@ double matrix_trace(const double *A, int dimension) {
  * @param rows Number of rows in the input matrix (must be positive).
  * @param columns Number of columns in the input matrix (must be positive).
  *
- * @return The 1-norm of the matrix on success, or -1.0 on failure due to invalid dimensions
- *         or null pointers.
+ * @return The 1-norm of the matrix on success (NaN if A has a NaN entry), or -1.0 on failure
+ *         due to invalid dimensions or null pointers.
  */
 
 double matrix_norm(const double *A, int rows, int columns) {
@@ -236,7 +236,8 @@ double matrix_norm(const double *A, int rows, int columns) {
 	for (int i = 0; i < rows; i++) {
 	    sum += fabs(A[(size_t)i * columns + j]);
 	}
-	if (sum > max) max = sum;
+	/* sum > max is false for a NaN: without isnan, its column would be ignored. */
+	if (sum > max || isnan(sum)) max = sum;
     }
 
     return max;
@@ -253,8 +254,8 @@ double matrix_norm(const double *A, int rows, int columns) {
  * @param rows Number of rows in the input matrix (must be positive).
  * @param columns Number of columns in the input matrix (must be positive).
  *
- * @return The Frobenius norm of the matrix on success, or -1.0 on failure due to invalid dimensions
- *         or null pointers.
+ * @return The Frobenius norm of the matrix on success (NaN if A has a NaN entry), or -1.0 on
+ *         failure due to invalid dimensions or null pointers.
  */
 
 double frobenius_norm(const double *A, int rows, int columns) {
@@ -284,14 +285,19 @@ double frobenius_norm(const double *A, int rows, int columns) {
  *
  * This function calculates the determinant by performing LU decomposition (P * A = L * U)
  * and multiplying the diagonal elements of U (the diagonal of L is all ones) by the
- * sign of the permutation P.
+ * sign of the permutation P. The product cannot overflow or underflow on the way: only the
+ * determinant itself can be out of the range of a double, which is common for large
+ * matrices (0.1 * I has a determinant of 1e-400 in dimension 400). It is then +-INFINITY
+ * if it is too large, and 0.0 if it is too small. So 0.0 does not prove that a large
+ * matrix is singular: use matrix_rank or matrix_condition_number for that.
  *
  * @param A Pointer to the input square matrix (size: rows x rows).
  * @param rows Number of rows in the square matrix (must equal columns and be positive).
  * @param columns Number of columns in the square matrix (must equal rows and be positive).
  *
- * @return The determinant of the matrix on success, 0.0 for a singular matrix (LU_decomposition
- *         sets a pivot to exactly 0 when it is at most LAB_EPSILON times the largest |A[i][j]|),
+ * @return The determinant of the matrix on success (+-INFINITY or 0.0 if it is out of the range
+ *         of a double), 0.0 for a singular matrix (LU_decomposition sets a pivot to exactly 0
+ *         when it is at most LAB_EPSILON times the largest |A[i][j]|),
  *         or NAN on failure due to invalid dimensions, null pointers, or LU decomposition failure
  *         (e.g. a NaN or infinite entry). Test with isnan().
  */
@@ -315,8 +321,13 @@ double matrix_determinant(const double *A, int rows, int columns) {
         return NAN;
     }
 
-    double determinant = LU_matrices->sign;
-    
+    /* The determinant is kept as mantissa * 2^exponent: the direct product of the pivots
+       could overflow or underflow on the way even when the determinant is a normal number
+       (100^200 * 0.01^200 = 1). frexp cuts a double into a mantissa in [0.5, 1) and a power
+       of 2, without rounding. */
+    double mantissa = LU_matrices->sign;
+    long long exponent = 0;
+
     /* No threshold here: LU_decomposition has already set every negligible pivot
        (relative to the scale of A) to exactly 0. */
     for (int i = 0; i < rows; i++) {
@@ -328,13 +339,20 @@ double matrix_determinant(const double *A, int rows, int columns) {
             return 0.0;
         }
 
-        determinant *= pivot;
-	
+        int shift, shift_product;
+
+        mantissa = frexp(mantissa * frexp(pivot, &shift), &shift_product);
+        exponent += (long long)shift + shift_product;
+
     }
-    
+
     LU_free(LU_matrices);
-    
-    return determinant;
+
+    /* ldexp takes an int. Beyond +-2000 the result is infinite or zero anyway. */
+    if (exponent > 2000) exponent = 2000;
+    if (exponent < -2000) exponent = -2000;
+
+    return ldexp(mantissa, (int)exponent);
 
 }
 
@@ -344,6 +362,7 @@ double matrix_determinant(const double *A, int rows, int columns) {
  * This function verifies whether all elements below the main diagonal are at most
  * tol in absolute value. It assumes H is a square matrix. Unlike the rest of the
  * library, tol is absolute here: scale it by the size of the entries of H if needed.
+ * A NaN below the diagonal counts as not converged.
  * (matrix_eigenvalues does not use this function.)
  *
  * @param H Pointer to the square matrix (size: n x n).
@@ -351,7 +370,7 @@ double matrix_determinant(const double *A, int rows, int columns) {
  * @param tol Absolute tolerance for the convergence check (must be positive).
  *
  * @return 1 if converged, 0 if not converged, or -1 on failure due to invalid dimensions,
- *         null pointers, or invalid tolerance values.
+ *         null pointers, or an invalid tolerance (zero, negative or NaN).
  */
 
 int has_converged(const double *H, int n, double tol) {
@@ -361,8 +380,8 @@ int has_converged(const double *H, int n, double tol) {
         return -1; 
     }
 
-    if (tol <= 0) {
-        fprintf(stderr, "Error: Invalid tolerance (%f). Must be strictly positive.\n", tol);
+    if (!(tol > 0)) {           /* written this way to refuse a NaN too */
+        fprintf(stderr, "Error: Invalid tolerance in has_converged. Must be strictly positive.\n");
         return -1; 
     }
 
@@ -375,7 +394,7 @@ int has_converged(const double *H, int n, double tol) {
 
     for (int i = 1; i < n; i++) {
         for (int j = 0; j < i; j++) {
-            if (fabs(H[(size_t)i * n + j]) > tol) {
+            if (!(fabs(H[(size_t)i * n + j]) <= tol)) {      /* true for a NaN too */
                 return 0;
             }
         }
@@ -760,7 +779,8 @@ double *backward_substitution(const double *U, int d, const double *c) {
  *
  * @return Pointer to the solution vector x on success, or NULL on failure due to invalid dimensions,
  *         null pointers, a NaN or infinite entry in A or b, LU decomposition failure, a singular
- *         matrix, or memory allocation errors.
+ *         matrix (see LU_solve for a rare false alarm), a result too large for a double, or
+ *         memory allocation errors.
  */
 
 double *solve_LU_system(const double *A, const double *b, int d) {
@@ -806,7 +826,8 @@ double *solve_LU_system(const double *A, const double *b, int d) {
  * @param d Dimension of the square matrix A (must be positive).
  *
  * @return Pointer to the inverse matrix on success, or NULL on failure due to invalid dimensions,
- *         null pointers, LU decomposition failure, a singular matrix, or memory allocation errors.
+ *         null pointers, LU decomposition failure, a singular matrix (see LU_solve for a rare
+ *         false alarm), a result too large for a double, or memory allocation errors.
  */
 
 double *matrix_inverse(const double *A, int d) {
@@ -913,7 +934,12 @@ double *matrix_inverse(const double *A, int d) {
     free(b_i);
 
     LU_free(LU_matrix);
-    
+
+    if (!lab_no_overflow(inverse, (size_t)d * d, __func__)) {
+        free(inverse);
+        return NULL;
+    }
+
     return inverse;
     
 }

@@ -40,6 +40,10 @@ int main(void) {
     check(isnan(matrix_trace(A, 0)), "matrix_trace: zero dimension -> NAN");
     check(matrix_norm(NULL, 2, 2) == -1.0, "matrix_norm: NULL matrix -> -1");
     check(frobenius_norm(A, 0, 2) == -1.0, "frobenius_norm: zero rows -> -1");
+    check(isnan(matrix_norm(with_nan, 2, 2)), "matrix_norm: NaN entry in the last column -> NaN");
+    double nan_first[] = {NAN, 1.0, 2.0, 3.0};
+    check(isnan(matrix_norm(nan_first, 2, 2)), "matrix_norm: NaN entry in the first column -> NaN");
+    check(isnan(frobenius_norm(with_nan, 2, 2)), "frobenius_norm: NaN entry -> NaN");
     check(isnan(matrix_determinant(A, 2, 3)), "matrix_determinant: non-square -> NAN");
     check(isnan(matrix_determinant(NULL, 2, 2)), "matrix_determinant: NULL matrix -> NAN");
     check(matrix_determinant(singular, 2, 2) == 0.0, "matrix_determinant: singular matrix -> 0");
@@ -50,6 +54,9 @@ int main(void) {
     double upper[] = {1.0, 2.0, 0.0, 3.0};
     check(has_converged(NULL, 2, 1e-9) == -1, "has_converged: NULL matrix -> -1");
     check(has_converged(upper, 2, 0.0) == -1, "has_converged: zero tolerance -> -1");
+    check(has_converged(upper, 2, NAN) == -1, "has_converged: NaN tolerance -> -1");
+    double nan_below[] = {1.0, 2.0, NAN, 3.0};
+    check(has_converged(nan_below, 2, 1e-9) == 0, "has_converged: NaN below the diagonal -> 0");
     check(has_converged(upper, 2, 1e-9) == 1, "has_converged: upper triangular -> 1");
     check(has_converged(A, 2, 1e-9) == 0, "has_converged: full matrix -> 0");
     check(matrix_eigenvalues(A, 2, 3, 100, 1e-9) == NULL, "matrix_eigenvalues: non-square -> NULL");
@@ -73,6 +80,8 @@ int main(void) {
     check(solve_LU_system(A, b_infinite, 2) == NULL, "solve_LU_system: infinity in the right-hand side -> NULL");
     check(solve_LU_system(singular, b, 2) == NULL, "solve_LU_system: singular matrix -> NULL");
     check(matrix_inverse(singular, 2) == NULL, "matrix_inverse: singular matrix -> NULL");
+    double tiny_entry[] = {1e-309};
+    check(matrix_inverse(tiny_entry, 1) == NULL, "matrix_inverse: 1 / 1e-309 is too large for a double -> NULL");
     check(matrix_inverse(NULL, 2) == NULL, "matrix_inverse: NULL matrix -> NULL");
 
     printf("##################################### PRODUCTS AND VECTORS #####################################\n");

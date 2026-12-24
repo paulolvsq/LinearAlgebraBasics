@@ -258,6 +258,29 @@ int main(void) {
           "all-zero 3 x 3 matrix: decomposed (no division by zero), determinant = 0");
     LU_free(zero_factors);
 
+    printf("##################################### DETERMINANTS OUT OF THE RANGE OF A DOUBLE #####################################\n");
+
+    /* The product of the pivots overflows (or underflows) on the way, the determinant does not. */
+    int d = 400;
+    double *diagonal = calloc((size_t)d * d, sizeof(double));
+    if (diagonal) {
+        for (int i = 0; i < d; i++) diagonal[(size_t)i * d + i] = i < d / 2 ? 100.0 : 0.01;
+        check(fabs(matrix_determinant(diagonal, d, d) - 1.0) < TOLERANCE, "100 (200 times) then 0.01 (200 times): determinant = 1");
+        for (int i = 0; i < d; i++) diagonal[(size_t)i * d + i] = i < d / 2 ? 0.01 : 100.0;
+        diagonal[0] = -0.01;
+        check(fabs(matrix_determinant(diagonal, d, d) + 1.0) < TOLERANCE, "0.01 (200 times) then 100 (200 times), one sign changed: determinant = -1");
+        for (int i = 0; i < d; i++) diagonal[(size_t)i * d + i] = 100.0;
+        check(matrix_determinant(diagonal, d, d) == INFINITY, "100 * I, 400 x 400: 1e800 is too large -> INFINITY");
+        diagonal[0] = -100.0;
+        check(matrix_determinant(diagonal, d, d) == -INFINITY, "same matrix, one sign changed: -INFINITY");
+        for (int i = 0; i < d; i++) diagonal[(size_t)i * d + i] = 0.1;
+        check(matrix_determinant(diagonal, d, d) == 0.0 && matrix_rank(diagonal, d, d) == d,
+              "0.1 * I, 400 x 400: 1e-400 is too small -> 0, but the rank is 400");
+    } else {
+        check(0, "allocation of the 400 x 400 matrix");
+    }
+    free(diagonal);
+
     printf("%d check(s) failed.\n", failures);
 
     free(A);

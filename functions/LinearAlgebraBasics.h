@@ -47,7 +47,8 @@ extern "C" {
  * beyond about 1e308 or below about 1e-308: it becomes infinite or zero. Out of
  * this range these functions may return wrong values (NaN, infinity, a zero
  * norm, the diagonal instead of the eigenvalues) without an error message.
- * LU, Cholesky and the solvers are not affected. The SVD
+ * LU, Cholesky, LU_solve, Cholesky_solve and solve_LU_system are not affected, but
+ * QR_solve and LDLT_solve are, since they use the factors of QR and LDLT. The SVD
  * divides the matrix by its largest entry first, so the scale of the whole matrix
  * does not matter, but the ratio between its entries does: with nonzero entries
  * more than about 1e150 times smaller than the largest one, the columns of U (or
@@ -754,8 +755,8 @@ double matrix_trace(const double *A, int dimension);
  * @param rows Number of rows in the input matrix (must be positive).
  * @param columns Number of columns in the input matrix (must be positive).
  *
- * @return The 1-norm of the matrix on success, or -1.0 on failure due to invalid dimensions
- *         or null pointers.
+ * @return The 1-norm of the matrix on success (NaN if A has a NaN entry), or -1.0 on failure
+ *         due to invalid dimensions or null pointers.
  */
 
 double matrix_norm(const double *A, int rows, int columns);
@@ -770,8 +771,8 @@ double matrix_norm(const double *A, int rows, int columns);
  * @param rows Number of rows in the input matrix (must be positive).
  * @param columns Number of columns in the input matrix (must be positive).
  *
- * @return The Frobenius norm of the matrix on success, or -1.0 on failure due to invalid dimensions
- *         or null pointers.
+ * @return The Frobenius norm of the matrix on success (NaN if A has a NaN entry), or -1.0 on
+ *         failure due to invalid dimensions or null pointers.
  */
 
 double frobenius_norm(const double *A, int rows, int columns);
@@ -781,14 +782,19 @@ double frobenius_norm(const double *A, int rows, int columns);
  *
  * This function calculates the determinant by performing LU decomposition (P * A = L * U)
  * and multiplying the diagonal elements of U (the diagonal of L is all ones) by the
- * sign of the permutation P.
+ * sign of the permutation P. The product cannot overflow or underflow on the way: only the
+ * determinant itself can be out of the range of a double, which is common for large
+ * matrices (0.1 * I has a determinant of 1e-400 in dimension 400). It is then +-INFINITY
+ * if it is too large, and 0.0 if it is too small. So 0.0 does not prove that a large
+ * matrix is singular: use matrix_rank or matrix_condition_number for that.
  *
  * @param A Pointer to the input square matrix (size: rows x rows).
  * @param rows Number of rows in the square matrix (must equal columns and be positive).
  * @param columns Number of columns in the square matrix (must equal rows and be positive).
  *
- * @return The determinant of the matrix on success, 0.0 for a singular matrix (LU_decomposition
- *         sets a pivot to exactly 0 when it is at most LAB_EPSILON times the largest |A[i][j]|),
+ * @return The determinant of the matrix on success (+-INFINITY or 0.0 if it is out of the range
+ *         of a double), 0.0 for a singular matrix (LU_decomposition sets a pivot to exactly 0
+ *         when it is at most LAB_EPSILON times the largest |A[i][j]|),
  *         or NAN on failure due to invalid dimensions, null pointers, or LU decomposition failure
  *         (e.g. a NaN or infinite entry). Test with isnan().
  */
@@ -878,7 +884,8 @@ double *backward_substitution(const double *U, int d, const double *c);
  *
  * @return Pointer to the solution vector x on success, or NULL on failure due to invalid dimensions,
  *         null pointers, a NaN or infinite entry in A or b, LU decomposition failure, a singular
- *         matrix, or memory allocation errors.
+ *         matrix (see LU_solve for a rare false alarm), a result too large for a double, or
+ *         memory allocation errors.
  */
 
 double *solve_LU_system(const double *A, const double *b, int d);
@@ -893,7 +900,8 @@ double *solve_LU_system(const double *A, const double *b, int d);
  * @param d Dimension of the square matrix A (must be positive).
  *
  * @return Pointer to the inverse matrix on success, or NULL on failure due to invalid dimensions,
- *         null pointers, LU decomposition failure, a singular matrix, or memory allocation errors.
+ *         null pointers, LU decomposition failure, a singular matrix (see LU_solve for a rare
+ *         false alarm), a result too large for a double, or memory allocation errors.
  */
 
 double *matrix_inverse(const double *A, int d);
@@ -904,6 +912,7 @@ double *matrix_inverse(const double *A, int d);
  * This function verifies whether all elements below the main diagonal are at most
  * tol in absolute value. It assumes H is a square matrix. Unlike the rest of the
  * library, tol is absolute here: scale it by the size of the entries of H if needed.
+ * A NaN below the diagonal counts as not converged.
  * (matrix_eigenvalues does not use this function.)
  *
  * @param H Pointer to the square matrix (size: n x n).
@@ -911,7 +920,7 @@ double *matrix_inverse(const double *A, int d);
  * @param tol Absolute tolerance for the convergence check (must be positive).
  *
  * @return 1 if converged, 0 if not converged, or -1 on failure due to invalid dimensions,
- *         null pointers, or invalid tolerance values.
+ *         null pointers, or an invalid tolerance (zero, negative or NaN).
  */
 
 int has_converged(const double *H, int n, double tol);
@@ -984,6 +993,12 @@ LU *LU_decomposition_parallel(const double *A, int rows, int columns);
  * It costs O(n^2) operations, against O(n^3) for the decomposition.
  *
  * A * x = b becomes L * (U * x) = P * b: solve L * y = P * b, then U * x = y.
+ *
+ * Known limit: U counts as singular when a diagonal entry is at most LAB_EPSILON times the
+ * largest |U[i][j]|. In very rare matrices, the entries of U double at every step of the
+ * elimination, so an invertible matrix is refused from about 35 x 35. The classic example
+ * (Wilkinson) has ones on the diagonal and in the last column, and -1 below the diagonal.
+ * QR_solve has no such growth and solves these systems.
  *
  * @param factors Pointer to a structure returned by LU_decomposition or LU_decomposition_parallel
  *                (not by create_LU, which does not compute the factors).

@@ -19,6 +19,7 @@ ok   - 4 x 4 symmetric, several swaps: LU_solve
 ok   - 4 x 4 symmetric, several swaps: QR_solve
 ok   - 4 x 4 symmetric, several swaps: LDLT_solve
 ok   - 3 x 3 with a large entry in L: LDLT_solve
+ok   - 40 x 40 with an exponential growth of U in LU: QR_solve
 ##################################### RANDOM SYSTEMS #####################################
 ok   - random 3 x 3: LU_solve
 ok   - random 3 x 3: QR_solve
