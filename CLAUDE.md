@@ -27,7 +27,6 @@ make clean
 - Compiler and flags are set once in the root `config.mk`, which each sub-Makefile includes. On macOS it picks the newest Homebrew `gcc-N` from `/opt/homebrew/bin` (Apple clang has no `-fopenmp`) and passes `-isysroot $(xcrun --show-sdk-path)`. The top-level make passes `-j` to sub-makes; use `make JOBS=` to build serially.
 - No optimisation flag on purpose (the user wants the benchmarks to measure unoptimised code): don't add `-O2`.
 - `make DEBUG=1` / `make debug`: `functions/Makefile` keeps a `.build-normal` or `.build-debug` stamp, so switching modes rebuilds the library. `make -C functions LAB_EPSILON=1e-12` changes the tolerance and is part of the stamp. Never document `make CFLAGS+=...`: on the command line it replaces all the flags, `-fopenmp` included. On macOS, `ASAN_OPTIONS=detect_leaks=0` is exported (LeakSanitizer hangs at exit).
-- `.github/workflows/tests.yml` runs `make` on Linux, macOS and Windows (MSYS2 UCRT64), and `make debug` on Linux and macOS, at every push.
 - Docs: `make docs` regenerates `docs/html/` from `functions/` (Doxygen must report no warnings). The generated HTML is committed.
 
 ## Architecture and conventions
