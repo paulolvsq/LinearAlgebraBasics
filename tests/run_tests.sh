@@ -6,7 +6,7 @@
 #   ./run_tests.sh --update TEST_a TEST_b ...  (re)record the references
 #
 # NO_REFERENCE: list of tests whose output is not reproducible
-# (random values, or a test skipped on some machines); only their exit code is checked.
+# (a test skipped on some machines, for instance); only their exit code is checked.
 # TEST_TIMEOUT: seconds a test may run before it is killed (default 60).
 
 EXPECTED_DIR=expected

@@ -7,6 +7,20 @@
 #define LAB_INTERNAL_H
 
 #include "LinearAlgebraBasics.h"
+#include <stdint.h>
+
+/*
+ * malloc of a rows x columns matrix (both positive), or NULL if its size in bytes does not
+ * fit in a size_t. Without this test, the product wraps around for two dimensions above
+ * about 1.5e9: malloc then succeeds with a block far too small, and filling it crashes.
+ * Needed when the result can be larger than the inputs (generators, matrix products).
+ * A result no larger than an input matrix cannot overflow, and calloc does the test itself.
+ */
+static inline double *lab_malloc_matrix(int rows, int columns) {
+    if ((size_t)columns > SIZE_MAX / sizeof(double) / (size_t)rows)
+        return NULL;
+    return malloc((size_t)rows * columns * sizeof(double));
+}
 
 /*
  * Returns 1 if the n values of M are all finite, 0 otherwise. On the first NaN

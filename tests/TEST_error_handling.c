@@ -2,7 +2,8 @@
 
 /*
  * Checks how the library reports errors: NULL pointers, invalid sizes,
- * singular or non-symmetric matrices, NaN entries, no convergence.
+ * singular or non-symmetric matrices, NaN entries, results too large, no convergence.
+ * Failed allocations are not tested.
  * Each check prints "ok" or "FAIL"; the exit code is the number of failures.
  * The library's own error messages (stderr) are part of the expected output.
  */
@@ -228,6 +229,94 @@ int main(void) {
     LDLT_free(ldlt);
     LDLT_free(ldlt_singular);
     LDLT_free(ldlt_tiny);
+
+    printf("##################################### INVALID INPUTS NOT COVERED ABOVE #####################################\n");
+
+    check(matrices_addition(A, NULL, 2, 2) == NULL, "matrices_addition: NULL second matrix -> NULL");
+    check(matrices_addition(A, B, 2, 0) == NULL, "matrices_addition: zero columns -> NULL");
+    check(matrices_subtraction(A, B, 0, 2) == NULL, "matrices_subtraction: zero rows -> NULL");
+    check(matrix_scalar_multiplication(A, 0, 2, 1.0) == NULL, "matrix_scalar_multiplication: zero rows -> NULL");
+    check(matrix_scalar_multiplication(A, 2, 0, 1.0) == NULL, "matrix_scalar_multiplication: zero columns -> NULL");
+    check(matrix_transpose(NULL, 2, 2) == NULL, "matrix_transpose: NULL matrix -> NULL");
+    check(matrix_transpose(A, 2, 0) == NULL, "matrix_transpose: zero columns -> NULL");
+    check(matrix_norm(A, 0, 2) == -1.0, "matrix_norm: zero rows -> -1");
+    check(matrix_norm(A, 2, 0) == -1.0, "matrix_norm: zero columns -> -1");
+    check(frobenius_norm(NULL, 2, 2) == -1.0, "frobenius_norm: NULL matrix -> -1");
+    check(frobenius_norm(A, 2, 0) == -1.0, "frobenius_norm: zero columns -> -1");
+    check(isnan(matrix_determinant(A, 0, 0)), "matrix_determinant: zero dimension -> NAN");
+    check(has_converged(A, 0, 1e-9) == -1, "has_converged: zero dimension -> -1");
+    check(matrix_eigenvalues(NULL, 2, 2, 100, 1e-9) == NULL, "matrix_eigenvalues: NULL matrix -> NULL");
+    check(matrix_eigenvalues(A, 0, 0, 100, 1e-9) == NULL, "matrix_eigenvalues: zero dimension -> NULL");
+    check(forward_substitution(NULL, 2, b) == NULL, "forward_substitution: NULL matrix -> NULL");
+    check(forward_substitution(A, 2, NULL) == NULL, "forward_substitution: NULL vector -> NULL");
+    check(backward_substitution(NULL, 2, b) == NULL, "backward_substitution: NULL matrix -> NULL");
+    check(backward_substitution(A, 0, b) == NULL, "backward_substitution: zero dimension -> NULL");
+    check(solve_LU_system(A, b, 0) == NULL, "solve_LU_system: zero dimension -> NULL");
+    check(solve_LU_system(NULL, b, 2) == NULL, "solve_LU_system: NULL matrix -> NULL");
+    check(solve_LU_system(A, NULL, 2) == NULL, "solve_LU_system: NULL right-hand side -> NULL");
+    check(matrix_inverse(A, 0) == NULL, "matrix_inverse: zero dimension -> NULL");
+    check(matrix_inverse(NULL, 2) == NULL, "matrix_inverse: NULL matrix -> NULL");
+    check(matrix_inverse(with_nan, 2) == NULL, "matrix_inverse: NaN entry -> NULL");
+    double tiny_last[] = {1e-307, 0.0, 0.0, 1e-309};
+    check(matrix_inverse(tiny_last, 2) == NULL, "matrix_inverse: only the last entry is too large -> NULL");
+    double tiny_column[] = {0.0, 1e-309};
+    check(matrix_pseudo_inverse(tiny_column, 2, 1) == NULL, "matrix_pseudo_inverse: only the last entry is too large -> NULL");
+
+    /* The four products check the same things: every dimension, the mismatch, both pointers. */
+    double *(*matrix_products[])(const double *, int, int, const double *, int, int) = {sequential_matrix_product, parallel_matrix_product};
+    double *(*vector_products[])(const double *, int, int, const double *, int) = {sequential_vector_matrix_product, parallel_vector_matrix_product};
+    const char *versions[] = {"sequential", "parallel"};
+    char description[160];
+    for (int v = 0; v < 2; v++) {
+        double *(*product)(const double *, int, int, const double *, int, int) = matrix_products[v];
+        snprintf(description, sizeof description, "%s_matrix_product: each dimension zero in turn -> NULL", versions[v]);
+        check(product(A, 0, 2, B, 2, 2) == NULL && product(A, 2, 0, B, 2, 2) == NULL
+              && product(A, 2, 2, B, 0, 2) == NULL && product(A, 2, 2, B, 2, 0) == NULL
+              && product(A, 2, 0, B, 0, 2) == NULL, description);
+        snprintf(description, sizeof description, "%s_matrix_product: each matrix NULL in turn -> NULL", versions[v]);
+        check(product(NULL, 2, 2, B, 2, 2) == NULL && product(A, 2, 2, NULL, 2, 2) == NULL, description);
+        /* The dimensions are only read here: the size is refused before A and B are. */
+        snprintf(description, sizeof description, "%s_matrix_product: result of 1.8e19 bytes, more than a size_t holds -> NULL", versions[v]);
+        check(product(A, 1518500250, 1, B, 1, 1518500250) == NULL, description);
+
+        double *(*vector_product_version)(const double *, int, int, const double *, int) = vector_products[v];
+        snprintf(description, sizeof description, "%s_vector_matrix_product: each dimension zero in turn -> NULL", versions[v]);
+        check(vector_product_version(A, 0, 2, b, 2) == NULL && vector_product_version(A, 2, 0, b, 2) == NULL
+              && vector_product_version(A, 2, 2, b, 0) == NULL && vector_product_version(A, 2, 0, b, 0) == NULL, description);
+        snprintf(description, sizeof description, "%s_vector_matrix_product: NULL matrix or vector -> NULL", versions[v]);
+        check(vector_product_version(NULL, 2, 2, b, 2) == NULL && vector_product_version(A, 2, 2, NULL, 2) == NULL, description);
+    }
+    check(generate_matrix_double(1518500250, 1518500250) == NULL, "generate_matrix_double: 1.8e19 bytes, more than a size_t holds -> NULL");
+    check(generate_identity_matrix(1518500250) == NULL, "generate_identity_matrix: 1.8e19 bytes, more than a size_t holds -> NULL");
+    check(generate_matrix_double(3, 0) == NULL, "generate_matrix_double: zero columns -> NULL");
+
+    check(vectors_addition(NULL, B, 2) == NULL, "vectors_addition: NULL first vector -> NULL");
+    check(vectors_addition(A, NULL, 2) == NULL, "vectors_addition: NULL second vector -> NULL");
+    check(vector_scalar_multiplication(A, 0, 2.0) == NULL, "vector_scalar_multiplication: zero dimension -> NULL");
+    check(vectors_hadamard_product(A, B, 0) == NULL, "vectors_hadamard_product: zero dimension -> NULL");
+    check(vector_norm(A, 0) == -1.0, "vector_norm: zero dimension -> -1");
+
+    double overflowing[] = {1e308, 1e308, -1e308, 1e308};      /* 1e308 + 1e308 in the elimination */
+    double tall_nan[] = {1.0, 2.0, 3.0, 4.0, 5.0, NAN};
+    double negative_diagonal[] = {-1.0, 0.0, 0.0, 1.0};
+    check(create_LU(A, 0, 0) == NULL, "create_LU: zero dimension -> NULL");
+    check(create_LU(A, 0, 2) == NULL, "create_LU: zero rows -> NULL");
+    check(LU_decomposition(NULL, 2, 2) == NULL, "LU_decomposition: NULL matrix -> NULL");
+    check(LU_decomposition(overflowing, 2, 2) == NULL, "LU_decomposition: overflow in the elimination -> NULL");
+    check(create_QR(NULL, 2, 2) == NULL, "create_QR: NULL matrix -> NULL");
+    check(QR_decomposition(tall_nan, 3, 2) == NULL, "QR_decomposition: NaN in the last entry of a 3 x 2 matrix -> NULL");
+    check(create_Cholesky(A, 0) == NULL, "create_Cholesky: zero size -> NULL");
+    check(Cholesky_decomposition(NULL, 2) == NULL, "Cholesky_decomposition: NULL matrix -> NULL");
+    check(Cholesky_decomposition(A, 0) == NULL, "Cholesky_decomposition: zero size -> NULL");
+    check(Cholesky_decomposition(negative_diagonal, 2) == NULL, "Cholesky_decomposition: negative diagonal entry -> NULL");
+    check(create_LDLT(NULL, 2) == NULL, "create_LDLT: NULL matrix -> NULL");
+    check(LDLT_decomposition(NULL, 2) == NULL, "LDLT_decomposition: NULL matrix -> NULL");
+    check(LDLT_decomposition(A, 0) == NULL, "LDLT_decomposition: zero size -> NULL");
+
+    /* The factors of a decomposition cannot make this fail, but a structure filled by hand can. */
+    Cholesky *by_hand = create_Cholesky(positive_definite, 2);     /* L = 0 */
+    check(by_hand && Cholesky_solve(by_hand, b) == NULL, "Cholesky_solve: factors never computed (create_Cholesky) -> NULL");
+    Cholesky_free(by_hand);
 
     printf("##################################### FREE FUNCTIONS #####################################\n");
 

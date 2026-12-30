@@ -1,4 +1,4 @@
-#include "LinearAlgebraBasics.h"
+#include "lab_internal.h"
 
 /**
  * @brief Computes the product of two matrices P and Q sequentially.
@@ -38,7 +38,7 @@ double *sequential_matrix_product(const double *P, int P_rows, int P_columns, co
         return NULL;
     }
 
-    double *matrix = malloc((size_t)P_rows * Q_columns * sizeof(double));
+    double *matrix = lab_malloc_matrix(P_rows, Q_columns);
 
     if (!matrix) {
         fprintf(stderr, "Error: Memory allocation failed for result matrix of size %dx%d.\n", 

@@ -1,75 +1,32 @@
-#include "LinearAlgebraBasics.h"
+#include "helpers.h"
 
-int main() {
+/* Compares sequential_matrix_product with results computed by hand. */
 
-    int P_rows = 3;
-    int P_columns = 3;
+int main(void) {
 
-    int Q_rows = 3;
-    int Q_columns = 2;
+    printf("##################################### MATRIX PRODUCT #####################################\n");
 
     double P[] = {1.0, 2.0, 3.0, 4.0, 5.0, 6.0, 7.0, 8.0, 9.0};
     double Q[] = {1.0, 2.0, 3.0, 4.0, 5.0, 6.0};
-    
-    double *matrix = sequential_matrix_product(P, P_rows, P_columns, Q, Q_rows, Q_columns);
-
-    printf("##################################### TEST 1 #####################################\n");
-    
-    for (int i = 0; i < P_rows; i++) {
-	for (int j = 0; j < Q_columns; j++) {
-	    printf("%lf\t", matrix[i * Q_columns + j]);
-	}
-	printf("\n");
-    }
-
-    free(matrix);
-
-    P_rows = 4;
-    P_columns = 5;
-
-    Q_rows = 5;
-    Q_columns = 2;
+    double PQ[] = {22.0, 28.0, 49.0, 64.0, 76.0, 100.0};
+    check_result(sequential_matrix_product(P, 3, 3, Q, 3, 2), PQ, 6, "(3 x 3) * (3 x 2)");
 
     double P2[] = {1.0, 2.0, 3.0, 4.0, 5.0, 6.0, 7.0, 8.0, 9.0, 10.0, 11.0, 12.0, 13.0, 14.0, 15.0, 16.0, 17.0, 18.0, 19.0, 20.0};
     double Q2[] = {1.0, 2.0, 3.0, 4.0, 5.0, 6.0, 7.0, 8.0, 9.0, 10.0};
-    
-    double *matrix2 = sequential_matrix_product(P2, P_rows, P_columns, Q2, Q_rows, Q_columns);
+    double P2Q2[] = {95.0, 110.0, 220.0, 260.0, 345.0, 410.0, 470.0, 560.0};
+    check_result(sequential_matrix_product(P2, 4, 5, Q2, 5, 2), P2Q2, 8, "(4 x 5) * (5 x 2)");
 
-    printf("##################################### TEST 2 #####################################\n");
-    
-    for (int i = 0; i < P_rows; i++) {
-	for (int j = 0; j < Q_columns; j++) {
-	    printf("%lf\t", matrix2[i * Q_columns + j]);
-	}
-	printf("\n");
-    }
+    double row[] = {2.0, -3.0}, column[] = {5.0, 4.0};
+    double inner[] = {-2.0}, outer[] = {10.0, -15.0, 8.0, -12.0};
+    check_result(sequential_matrix_product(row, 1, 2, column, 2, 1), inner, 1, "(1 x 2) * (2 x 1)");
+    check_result(sequential_matrix_product(column, 2, 1, row, 1, 2), outer, 4, "(2 x 1) * (1 x 2)");
 
-    free(matrix2);
-    
-    P_rows = 4;
-    P_columns = 5;
+    double *identity = generate_identity_matrix(5);
+    check_result(identity ? sequential_matrix_product(P2, 4, 5, identity, 5, 5) : NULL, P2, 20, "(4 x 5) * identity: unchanged");
+    free(identity);
 
-    int dimension = 5;
-    
-    double P3[] = {1.0, 2.0, 3.0, 4.0, 5.0, 6.0, 7.0, 8.0, 9.0, 10.0, 11.0, 12.0, 13.0, 14.0, 15.0, 16.0, 17.0, 18.0, 19.0, 20.0};
-    double *Q3 = generate_identity_matrix(dimension);
+    printf("%d check(s) failed.\n", failures);
 
-    printf("##################################### TEST 3 #####################################\n");
-
-    // Matrix of size (4,5) x (5,5) id => matrix of size (4,5)
-    
-    double *matrix3 = sequential_matrix_product(P3, P_rows, P_columns, Q3, dimension, dimension);
-    
-    for (int i = 0; i < P_rows; i++) {
-	for (int j = 0; j < P_columns; j++) {
- 	    printf("%lf\t", matrix3[i * dimension + j]);
-	}
-	printf("\n");
-    }
-
-    free(Q3);
-    free(matrix3);
-    
-    return 0;
+    return failures;
 
 }

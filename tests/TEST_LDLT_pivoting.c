@@ -146,6 +146,25 @@ int main(void) {
           "3 x 3 with A[0][0] = 1e-9: det(D) = det(A)");
     LDLT_free(f);
 
+    printf("##################################### NEGATIVE ENTRIES, LARGEST ENTRY NOT THE FIRST #####################################\n");
+
+    /* The pivots are chosen by absolute value. */
+    double negative_swap[] = {0.0, -1.0, -1.0, 0.0};
+    f = LDLT_decomposition(negative_swap, 2);
+    check(f && f->D[2] == -1.0 && f->D[0] == 0.0 && f->D[3] == 0.0, "[[0, -1], [-1, 0]]: D is one 2 x 2 block");
+    check(valid_factors(f, 2) && reconstruction_error(f, negative_swap, 2) == 0.0, "[[0, -1], [-1, 0]]: L * D * L^T = P * A * P^T exactly");
+    LDLT_free(f);
+    double negative_pivot[] = {0.0, 1.0, 1.0, -5.0};
+    f = LDLT_decomposition(negative_pivot, 2);
+    check(f && f->P[0] == 1 && f->D[0] == -5.0 && f->D[2] == 0.0 && fabs(f->D[3] - 0.2) < TOLERANCE,
+          "[[0, 1], [1, -5]]: -5 is the first pivot, D = diag(-5, 0.2)");
+    LDLT_free(f);
+    /* Asymmetry of 1e-5, negligible compared with 1e6 but not with the first entry. */
+    double large_last[] = {1.0, 0.5, 0.50001, 1e6};
+    f = LDLT_decomposition(large_last, 2);
+    check(f != NULL, "asymmetry of 1e-5 in a matrix whose largest entry is 1e6 (the last one): accepted");
+    LDLT_free(f);
+
     printf("##################################### SINGULAR MATRICES #####################################\n");
 
     double ones[] = {1.0, 1.0, 1.0, 1.0};

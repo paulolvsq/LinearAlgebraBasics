@@ -22,9 +22,11 @@ debug:
 	$(MAKE) DEBUG=1 all
 
 # HTML documentation in docs/html, regenerated from scratch (needs doxygen and graphviz).
+# The files removed at the end are working files of doxygen: no page uses them.
 docs:
 	rm -rf docs/html
 	doxygen Doxyfile
+	rm -f docs/html/*.md5 docs/html/*.map docs/html/*.cmapx
 
 # Kept for compatibility with the former default: library, tests and benchmarks.
 install:

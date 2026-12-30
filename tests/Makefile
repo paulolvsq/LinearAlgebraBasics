@@ -32,8 +32,8 @@ ifneq ($(shell $(CXX) -dumpversion 2>/dev/null),)
     TESTS += TEST_cplusplus
 endif
 
-# Tests whose output is random or depends on the machine: only their exit code is checked.
-NO_REFERENCE := TEST_generate_matrix TEST_large_matrix
+# Tests whose output depends on the machine: only their exit code is checked.
+NO_REFERENCE := TEST_large_matrix
 
 export NO_REFERENCE
 
@@ -48,7 +48,7 @@ all: $(TESTS)
 references: $(TESTS)
 	@./run_tests.sh --update $(TESTS)
 
-TEST_%: TEST_%.c $(LIB) $(HEADER)
+TEST_%: TEST_%.c $(LIB) $(HEADER) helpers.h
 	$(CC) $(CFLAGS) $(EXE_LDFLAGS) -o $@ $< ./$(LIB) $(LDLIBS)
 
 TEST_%: TEST_%.cpp $(LIB) $(HEADER)

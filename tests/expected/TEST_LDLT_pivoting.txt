@@ -9,6 +9,11 @@ ok   - [[1e-9, 1], [1, 1]]: L * D * L^T = P * A * P^T
 ok   - 3 x 3 with A[0][0] = 1e-9: L * D * L^T = P * A * P^T to 1e-13 (1.6e-7 before)
 ok   - 3 x 3 with A[0][0] = 1e-9: max |L| < 2 (2e9 before)
 ok   - 3 x 3 with A[0][0] = 1e-9: det(D) = det(A)
+##################################### NEGATIVE ENTRIES, LARGEST ENTRY NOT THE FIRST #####################################
+ok   - [[0, -1], [-1, 0]]: D is one 2 x 2 block
+ok   - [[0, -1], [-1, 0]]: L * D * L^T = P * A * P^T exactly
+ok   - [[0, 1], [1, -5]]: -5 is the first pivot, D = diag(-5, 0.2)
+ok   - asymmetry of 1e-5 in a matrix whose largest entry is 1e6 (the last one): accepted
 ##################################### SINGULAR MATRICES #####################################
 ok   - [[1, 1], [1, 1]]: decomposed, D = diag(1, 0)
 ok   - u u^T - v v^T (6 x 6, rank 2): L * D * L^T = P * A * P^T

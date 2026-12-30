@@ -33,6 +33,13 @@ else
     EXE_LDFLAGS := -Wl,-rpath,'$$ORIGIN'
 endif
 
+# make LAB_EPSILON=1e-12 changes the tolerance of the zero tests (see LinearAlgebraBasics.h).
+# Do not pass it through CFLAGS on the command line: that would replace every flag set
+# here, -fopenmp included, and the parallel functions would silently run on one thread.
+ifdef LAB_EPSILON
+    CFLAGS += -DLAB_EPSILON=$(LAB_EPSILON)
+endif
+
 # C++ compiler matching CC (gcc-16 -> g++-16), only used to test the header in C++.
 CXX := $(patsubst gcc%,g++%,$(notdir $(CC)))
 ifneq ($(dir $(CC)),./)
@@ -49,5 +56,5 @@ ifdef DEBUG
     endif
 endif
 
-# Switching between a normal and a DEBUG=1 build rebuilds the library (see functions/Makefile).
-BUILD_MODE := $(if $(DEBUG),debug,normal)
+# Changing DEBUG or LAB_EPSILON rebuilds the library (see functions/Makefile).
+BUILD_MODE := $(if $(DEBUG),debug,normal)$(if $(LAB_EPSILON),-epsilon-$(LAB_EPSILON))

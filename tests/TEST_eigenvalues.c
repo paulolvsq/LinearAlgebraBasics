@@ -208,6 +208,16 @@ int main(void) {
     for (int i = 0; d_big && d_big_sorted && i < big; i++) d_big_sorted[i] = d_big[i];
     if (d_big_sorted) qsort(d_big_sorted, big, sizeof(double), compare_doubles);
     check(symmetric_big && d_big_sorted && same_eigenvalues(symmetric_big, big, d_big_sorted), "200 x 200 Q D Q^T: eigenvalues -60 .. 139 recovered");
+
+    /* A wrong Wilkinson shift would still give the right result, only more slowly, so the
+       number of steps is limited too. Measured: 411 steps, and more than 650 with a wrong
+       shift. For a 2 x 2 matrix, the shift is an eigenvalue: one step is enough. */
+    double *few_steps = symmetric_big ? matrix_eigenvalues(symmetric_big, big, big, 500, TOL) : NULL;
+    check(few_steps != NULL, "200 x 200 Q D Q^T: at most 500 QR steps");
+    free(few_steps);
+    few_steps = matrix_eigenvalues(base, 2, 2, 1, TOL);
+    check(few_steps != NULL, "[[4, 1], [2, 3]]: one QR step is enough");
+    free(few_steps);
     free(d_big);
     free(d_big_sorted);
     free(B_big);

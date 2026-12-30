@@ -532,8 +532,12 @@ static double wilkinson_shift(const double *H, int n, int m) {
  * and -1) are handled.
  *
  * Only real eigenvalues can be found: a matrix with complex eigenvalues (e.g. a
- * rotation) does not converge and gives NULL. The eigenvalues are returned in the
- * order they appear on the diagonal, not sorted.
+ * rotation) does not converge and gives NULL. The same can happen to a non-symmetric
+ * matrix whose eigenvalues are real but repeated: rounding errors can turn a repeated
+ * eigenvalue into a pair of complex ones with a tiny imaginary part. When it succeeds,
+ * repeated eigenvalues are also less accurate (about 1e-5 instead of 1e-10 in our trials).
+ * Symmetric matrices do not have this problem. The eigenvalues are returned in the order
+ * they appear on the diagonal, not sorted.
  *
  * The eigenvectors are not computed: for a symmetric matrix, see
  * SymmetricEigen_decomposition.

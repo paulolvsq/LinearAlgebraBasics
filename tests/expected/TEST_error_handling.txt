@@ -276,6 +276,146 @@ Error: Singular matrix detected in LDLT_solve (zero block 1 in D).
 ok   - LDLT_solve: singular matrix -> NULL
 Error: Result too large for a double in LDLT_solve (overflow).
 ok   - LDLT_solve: 1e200 / 1e-200 is too large for a double -> NULL
+##################################### INVALID INPUTS NOT COVERED ABOVE #####################################
+Error: Null pointer detected for input matrices in matrices_addition.
+ok   - matrices_addition: NULL second matrix -> NULL
+Error: Invalid dimensions for matrix addition (rows=2, columns=0). Both must be strictly positive.
+ok   - matrices_addition: zero columns -> NULL
+Error: Invalid dimensions for matrix subtraction (rows=0, columns=2). Both must be strictly positive.
+ok   - matrices_subtraction: zero rows -> NULL
+Error: Invalid dimensions for scalar multiplication (rows=0, columns=2). Both must be strictly positive.
+ok   - matrix_scalar_multiplication: zero rows -> NULL
+Error: Invalid dimensions for scalar multiplication (rows=2, columns=0). Both must be strictly positive.
+ok   - matrix_scalar_multiplication: zero columns -> NULL
+Error: Null pointer detected for input matrix in matrix_transpose.
+ok   - matrix_transpose: NULL matrix -> NULL
+Error: Invalid dimensions for transpose (rows=2, columns=0). Both must be strictly positive.
+ok   - matrix_transpose: zero columns -> NULL
+Error: Invalid dimensions for matrix norm computation (rows=0, columns=2). Both must be strictly positive.
+ok   - matrix_norm: zero rows -> -1
+Error: Invalid dimensions for matrix norm computation (rows=2, columns=0). Both must be strictly positive.
+ok   - matrix_norm: zero columns -> -1
+Error: Null pointer detected for input matrix in Frobenius norm computation.
+ok   - frobenius_norm: NULL matrix -> -1
+Error: Invalid dimensions for Frobenius norm computation (rows=2, columns=0). Both must be strictly positive.
+ok   - frobenius_norm: zero columns -> -1
+Error: Invalid dimensions for determinant computation (rows=0, columns=0). Must be a square matrix.
+ok   - matrix_determinant: zero dimension -> NAN
+Error: Invalid dimension (0). Must be strictly positive.
+ok   - has_converged: zero dimension -> -1
+Error: Null pointer detected for input matrix in matrix_eigenvalues.
+ok   - matrix_eigenvalues: NULL matrix -> NULL
+Error: Invalid dimensions for eigenvalue computation (rows=0, columns=0). Both must be strictly positive.
+ok   - matrix_eigenvalues: zero dimension -> NULL
+Error: Null pointer detected in forward_substitution.
+ok   - forward_substitution: NULL matrix -> NULL
+Error: Null pointer detected in forward_substitution.
+ok   - forward_substitution: NULL vector -> NULL
+Error: Null pointer detected in backward_substitution.
+ok   - backward_substitution: NULL matrix -> NULL
+Error: Invalid dimension (0). Must be strictly positive.
+ok   - backward_substitution: zero dimension -> NULL
+Error: Invalid dimension (0). Must be strictly positive.
+ok   - solve_LU_system: zero dimension -> NULL
+Error: Null pointer detected in solve_LU_system.
+ok   - solve_LU_system: NULL matrix -> NULL
+Error: Null pointer detected in solve_LU_system.
+ok   - solve_LU_system: NULL right-hand side -> NULL
+Error: Invalid dimension (0). Must be strictly positive.
+ok   - matrix_inverse: zero dimension -> NULL
+Error: Null pointer detected for input matrix in matrix_inverse.
+ok   - matrix_inverse: NULL matrix -> NULL
+Error: Non-finite entry A[0][1] in LU_decomposition.
+Error: LU decomposition failed in matrix_inverse.
+ok   - matrix_inverse: NaN entry -> NULL
+Error: Result too large for a double in matrix_inverse (overflow).
+ok   - matrix_inverse: only the last entry is too large -> NULL
+Error: Result too large for a double in matrix_pseudo_inverse (overflow).
+ok   - matrix_pseudo_inverse: only the last entry is too large -> NULL
+Error: Invalid dimensions provided. All dimensions must be strictly positive. (P_rows=0, P_columns=2, Q_rows=2, Q_columns=2)
+Error: Invalid dimensions provided. All dimensions must be strictly positive. (P_rows=2, P_columns=0, Q_rows=2, Q_columns=2)
+Error: Invalid dimensions provided. All dimensions must be strictly positive. (P_rows=2, P_columns=2, Q_rows=0, Q_columns=2)
+Error: Invalid dimensions provided. All dimensions must be strictly positive. (P_rows=2, P_columns=2, Q_rows=2, Q_columns=0)
+Error: Invalid dimensions provided. All dimensions must be strictly positive. (P_rows=2, P_columns=0, Q_rows=0, Q_columns=2)
+ok   - sequential_matrix_product: each dimension zero in turn -> NULL
+Error: Null pointer detected in sequential_matrix_product.
+Error: Null pointer detected in sequential_matrix_product.
+ok   - sequential_matrix_product: each matrix NULL in turn -> NULL
+Error: Memory allocation failed for result matrix of size 1518500250x1518500250.
+ok   - sequential_matrix_product: result of 1.8e19 bytes, more than a size_t holds -> NULL
+Error: Invalid dimensions provided. All dimensions must be strictly positive. (A_rows=0, A_columns=2, dimension=2)
+Error: Invalid dimensions provided. All dimensions must be strictly positive. (A_rows=2, A_columns=0, dimension=2)
+Error: Invalid dimensions provided. All dimensions must be strictly positive. (A_rows=2, A_columns=2, dimension=0)
+Error: Invalid dimensions provided. All dimensions must be strictly positive. (A_rows=2, A_columns=0, dimension=0)
+ok   - sequential_vector_matrix_product: each dimension zero in turn -> NULL
+Error: Null pointer detected in sequential_vector_matrix_product.
+Error: Null pointer detected in sequential_vector_matrix_product.
+ok   - sequential_vector_matrix_product: NULL matrix or vector -> NULL
+Error: Invalid dimensions for parallel matrix product (P_rows=0, P_columns=2, Q_rows=2, Q_columns=2). All dimensions must be strictly positive.
+Error: Invalid dimensions for parallel matrix product (P_rows=2, P_columns=0, Q_rows=2, Q_columns=2). All dimensions must be strictly positive.
+Error: Invalid dimensions for parallel matrix product (P_rows=2, P_columns=2, Q_rows=0, Q_columns=2). All dimensions must be strictly positive.
+Error: Invalid dimensions for parallel matrix product (P_rows=2, P_columns=2, Q_rows=2, Q_columns=0). All dimensions must be strictly positive.
+Error: Invalid dimensions for parallel matrix product (P_rows=2, P_columns=0, Q_rows=0, Q_columns=2). All dimensions must be strictly positive.
+ok   - parallel_matrix_product: each dimension zero in turn -> NULL
+Error: Null pointer detected for input matrices in parallel_matrix_product.
+Error: Null pointer detected for input matrices in parallel_matrix_product.
+ok   - parallel_matrix_product: each matrix NULL in turn -> NULL
+Error: Memory allocation failed for result matrix in parallel_matrix_product.
+ok   - parallel_matrix_product: result of 1.8e19 bytes, more than a size_t holds -> NULL
+Error: Invalid dimensions for parallel vector-matrix product (A_rows=0, A_columns=2, dimension=2). All dimensions must be strictly positive.
+Error: Invalid dimensions for parallel vector-matrix product (A_rows=2, A_columns=0, dimension=2). All dimensions must be strictly positive.
+Error: Invalid dimensions for parallel vector-matrix product (A_rows=2, A_columns=2, dimension=0). All dimensions must be strictly positive.
+Error: Invalid dimensions for parallel vector-matrix product (A_rows=2, A_columns=0, dimension=0). All dimensions must be strictly positive.
+ok   - parallel_vector_matrix_product: each dimension zero in turn -> NULL
+Error: Null pointer detected for input matrix or vector in parallel_vector_matrix_product.
+Error: Null pointer detected for input matrix or vector in parallel_vector_matrix_product.
+ok   - parallel_vector_matrix_product: NULL matrix or vector -> NULL
+Error: Memory allocation failed for a matrix of size 1518500250x1518500250 in generate_matrix_double.
+ok   - generate_matrix_double: 1.8e19 bytes, more than a size_t holds -> NULL
+Error: Memory allocation failed for identity matrix of size 1518500250x1518500250.
+ok   - generate_identity_matrix: 1.8e19 bytes, more than a size_t holds -> NULL
+Error: Invalid dimensions (rows=3, columns=0) in generate_matrix_double. Both must be strictly positive.
+ok   - generate_matrix_double: zero columns -> NULL
+Error: Null pointer detected in vectors_addition.
+ok   - vectors_addition: NULL first vector -> NULL
+Error: Null pointer detected in vectors_addition.
+ok   - vectors_addition: NULL second vector -> NULL
+Error: Invalid dimension (0) in vector_scalar_multiplication. Must be strictly positive.
+ok   - vector_scalar_multiplication: zero dimension -> NULL
+Error: Invalid dimension (0). Must be strictly positive.
+ok   - vectors_hadamard_product: zero dimension -> NULL
+Error: Invalid dimension (0). Must be strictly positive.
+ok   - vector_norm: zero dimension -> -1
+Error: Invalid dimensions for LU decomposition (rows=0, columns=0). Both must be strictly positive.
+ok   - create_LU: zero dimension -> NULL
+Error: Invalid dimensions for LU decomposition (rows=0, columns=2). Both must be strictly positive.
+ok   - create_LU: zero rows -> NULL
+Error: Null pointer detected for input matrix in create_LU.
+Error: Failed to create LU decomposition structure in LU_decomposition.
+ok   - LU_decomposition: NULL matrix -> NULL
+Error: Non-finite value in the factors at [1][1] in LU_decomposition (overflow).
+ok   - LU_decomposition: overflow in the elimination -> NULL
+Error: Null pointer detected for input matrix in create_QR.
+ok   - create_QR: NULL matrix -> NULL
+Error: Non-finite entry A[2][1] in QR_decomposition.
+ok   - QR_decomposition: NaN in the last entry of a 3 x 2 matrix -> NULL
+Error: Invalid size (0). Must be strictly positive.
+ok   - create_Cholesky: zero size -> NULL
+Error: Null input matrix in Cholesky_decomposition.
+ok   - Cholesky_decomposition: NULL matrix -> NULL
+Error: Invalid size (0) in Cholesky_decomposition.
+ok   - Cholesky_decomposition: zero size -> NULL
+Error: Matrix is not positive definite in Cholesky_decomposition (A[0][0]=-1 <= 0).
+ok   - Cholesky_decomposition: negative diagonal entry -> NULL
+Error: Null pointer detected for input matrix A in create_LDLT.
+ok   - create_LDLT: NULL matrix -> NULL
+Error: Null pointer detected for input matrix A in LDLT_decomposition.
+ok   - LDLT_decomposition: NULL matrix -> NULL
+Error: Invalid size (0). Must be strictly positive.
+ok   - LDLT_decomposition: zero size -> NULL
+Error: Singular matrix detected in forward_substitution at row 0.
+Error: Substitution failed in Cholesky_solve.
+ok   - Cholesky_solve: factors never computed (create_Cholesky) -> NULL
 ##################################### FREE FUNCTIONS #####################################
 ok   - LU_free, QR_free, Cholesky_free, LDLT_free, SVD_free, SymmetricEigen_free: NULL is accepted
 ##################################### SUMMARY #####################################

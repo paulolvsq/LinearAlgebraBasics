@@ -31,15 +31,16 @@ all: $(LIB) $(HEADER)
 $(LIB): $(OBJECTS)
 	$(CC) $(CFLAGS) -shared $(LIB_LDFLAGS) $^ -o $@ $(LDLIBS)
 
-# Empty file naming the current build mode: when the mode changes, it is
-# recreated, which makes every object out of date.
+# Empty file naming the current build mode. When the mode changes, every object is deleted,
+# before make looks at them. (Comparing dates is not enough: some versions of make only see
+# whole seconds, and kept the objects of a build made less than a second earlier.)
 MODE_STAMP := .build-$(BUILD_MODE)
 
-$(MODE_STAMP):
-	@rm -f .build-*
-	@touch $@
+ifeq ($(wildcard $(MODE_STAMP)),)
+    $(shell rm -f .build-* *.o $(LIB); touch $(MODE_STAMP))
+endif
 
-%.o: %.c $(HEADER) lab_internal.h $(MODE_STAMP)
+%.o: %.c $(HEADER) lab_internal.h
 	$(CC) $(CFLAGS) -c $< -o $@
 
 clean:

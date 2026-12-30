@@ -54,8 +54,16 @@ extern "C" {
  * more than about 1e150 times smaller than the largest one, the columns of U (or
  * the rows of V_t for a wide matrix) may not be orthonormal.
  *
- * The library must be rebuilt for a new value to take effect, e.g.
- * make CFLAGS+=-DLAB_EPSILON=1e-12
+ * The default value is strict: an invertible matrix whose rows or columns have very
+ * different sizes, or that is very ill-conditioned, is treated as singular. Examples: the
+ * diagonal matrix (1, 1e-11), although it is easy to solve by hand, and the Hilbert
+ * matrix (entries 1 / (i + j + 1)) from 9 x 9. Such systems are refused rather than
+ * solved with an unknown accuracy. Bring the rows to similar sizes, or lower LAB_EPSILON.
+ *
+ * The library must be rebuilt for a new value to take effect:
+ * make -C functions LAB_EPSILON=1e-12
+ * (a later make without LAB_EPSILON goes back to the default). The tests assume the
+ * default value.
  */
 
 #ifndef LAB_EPSILON
@@ -818,8 +826,12 @@ double matrix_determinant(const double *A, int rows, int columns);
  * and -1) are handled.
  *
  * Only real eigenvalues can be found: a matrix with complex eigenvalues (e.g. a
- * rotation) does not converge and gives NULL. The eigenvalues are returned in the
- * order they appear on the diagonal, not sorted.
+ * rotation) does not converge and gives NULL. The same can happen to a non-symmetric
+ * matrix whose eigenvalues are real but repeated: rounding errors can turn a repeated
+ * eigenvalue into a pair of complex ones with a tiny imaginary part. When it succeeds,
+ * repeated eigenvalues are also less accurate (about 1e-5 instead of 1e-10 in our trials).
+ * Symmetric matrices do not have this problem. The eigenvalues are returned in the order
+ * they appear on the diagonal, not sorted.
  *
  * The eigenvectors are not computed: for a symmetric matrix, see
  * SymmetricEigen_decomposition.

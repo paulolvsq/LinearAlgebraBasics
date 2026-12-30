@@ -1,5 +1,4 @@
-#include "LinearAlgebraBasics.h"
-#include <stdint.h>
+#include "lab_internal.h"
 
 /* Upper bound (excluded) of the values drawn by generate_matrix_double. */
 #define LAB_RANDOM_MAX 100.0
@@ -56,7 +55,7 @@ double *generate_matrix_double (int rows, int columns) {
         return NULL;
     }
 
-    double *matrix = malloc((size_t)rows * columns * sizeof(double));
+    double *matrix = lab_malloc_matrix(rows, columns);
 
     if (!matrix) {
         fprintf(stderr, "Error: Memory allocation failed for a matrix of size %dx%d in generate_matrix_double.\n", rows, columns);
@@ -97,7 +96,7 @@ double *generate_identity_matrix (int dimension) {
         return NULL;
     }
 
-    double *matrix = malloc((size_t)dimension * dimension * sizeof(double));
+    double *matrix = lab_malloc_matrix(dimension, dimension);
 
     if (!matrix) {
         fprintf(stderr, "Error: Memory allocation failed for identity matrix of size %dx%d.\n", dimension, dimension);

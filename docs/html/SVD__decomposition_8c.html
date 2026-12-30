@@ -120,15 +120,17 @@ Include dependency graph for SVD_decomposition.c:</div>
 <div class="dyncontent">
 <div class="center"><img src="SVD__decomposition_8c__incl.png" border="0" usemap="#afunctions_2SVD__decomposition_8c" loading="lazy" alt=""/></div>
 <map name="afunctions_2SVD__decomposition_8c" id="afunctions_2SVD__decomposition_8c">
-<area shape="rect" title=" " alt="" coords="159,5,368,31"/>
-<area shape="rect" href="lab__internal_8h.html" title=" " alt="" coords="113,79,211,105"/>
-<area shape="poly" title=" " alt="" coords="244,33,194,72,190,68,248,30"/>
-<area shape="rect" title=" " alt="" coords="235,79,292,105"/>
-<area shape="poly" title=" " alt="" coords="265,29,266,64,261,62,262,34"/>
-<area shape="rect" title=" " alt="" coords="317,79,381,105"/>
-<area shape="poly" title=" " alt="" coords="278,29,326,69,320,69,278,34"/>
+<area shape="rect" title=" " alt="" coords="225,5,433,31"/>
+<area shape="rect" href="lab__internal_8h.html" title=" " alt="" coords="178,79,277,105"/>
+<area shape="poly" title=" " alt="" coords="309,33,259,72,256,67,314,30"/>
+<area shape="rect" title=" " alt="" coords="300,79,358,105"/>
+<area shape="poly" title=" " alt="" coords="330,29,331,64,326,62,327,33"/>
+<area shape="rect" title=" " alt="" coords="382,79,446,105"/>
+<area shape="poly" title=" " alt="" coords="344,29,391,69,386,69,343,34"/>
 <area shape="rect" href="LinearAlgebraBasics_8h.html" title="Public API of the library: matrix and vector operations, products, solvers, least squares,..." alt="" coords="86,153,238,178"/>
-<area shape="poly" title=" " alt="" coords="164,103,165,138,160,136,161,107"/>
+<area shape="poly" title=" " alt="" coords="219,103,185,143,182,139,215,107"/>
+<area shape="rect" title=" " alt="" coords="262,153,326,178"/>
+<area shape="poly" title=" " alt="" coords="239,102,275,141,270,141,238,107"/>
 <area shape="rect" title=" " alt="" coords="5,226,66,252"/>
 <area shape="poly" title=" " alt="" coords="142,181,71,221,69,216,139,177"/>
 <area shape="rect" title=" " alt="" coords="89,226,152,252"/>
@@ -272,14 +274,14 @@ Functions</h2></td></tr>
 <div class="line"><span class="lineno">   60</span>}</div>
 <div class="ttc" id="aLinearAlgebraBasics_8h_html_aa7f807e3fe4852cbe6fff6bcad3b6d1a"><div class="ttname"><a href="LinearAlgebraBasics_8h.html#aa7f807e3fe4852cbe6fff6bcad3b6d1a">SVD_free</a></div><div class="ttdeci">void SVD_free(SVD *SVD_decomposition)</div><div class="ttdoc">Frees all memory associated with an SVD structure.</div><div class="ttdef"><b>Definition</b> <a href="SVD__decomposition_8c_source.html#l00492">SVD_decomposition.c:492</a></div></div>
 <div class="ttc" id="aLinearAlgebraBasics_8h_html_ad1c819b2b00cfe057e65ad69d2bfa45a"><div class="ttname"><a href="LinearAlgebraBasics_8h.html#ad1c819b2b00cfe057e65ad69d2bfa45a">SVD_decomposition</a></div><div class="ttdeci">SVD * SVD_decomposition(const double *A, int rows, int columns)</div><div class="ttdoc">Computes the (thin) singular value decomposition A = U * diag(S) * V_t.</div><div class="ttdef"><b>Definition</b> <a href="SVD__decomposition_8c_source.html#l00454">SVD_decomposition.c:454</a></div></div>
-<div class="ttc" id="astructSVD_html"><div class="ttname"><a href="structSVD.html">SVD</a></div><div class="ttdoc">Represents the (thin) singular value decomposition of a matrix: A = U * diag(S) * V_t.</div><div class="ttdef"><b>Definition</b> <a href="LinearAlgebraBasics_8h_source.html#l00239">LinearAlgebraBasics.h:239</a></div></div>
-<div class="ttc" id="astructSVD_html_a021ba8698fb157c391d3204f56f293ba"><div class="ttname"><a href="structSVD.html#a021ba8698fb157c391d3204f56f293ba">SVD::A</a></div><div class="ttdeci">double * A</div><div class="ttdef"><b>Definition</b> <a href="LinearAlgebraBasics_8h_source.html#l00243">LinearAlgebraBasics.h:243</a></div></div>
-<div class="ttc" id="astructSVD_html_a177a5b8c0b8f6f046da97e510aae31b6"><div class="ttname"><a href="structSVD.html#a177a5b8c0b8f6f046da97e510aae31b6">SVD::size</a></div><div class="ttdeci">int size</div><div class="ttdef"><b>Definition</b> <a href="LinearAlgebraBasics_8h_source.html#l00241">LinearAlgebraBasics.h:241</a></div></div>
-<div class="ttc" id="astructSVD_html_a24d5149122ef9557d0366966cb0d3efc"><div class="ttname"><a href="structSVD.html#a24d5149122ef9557d0366966cb0d3efc">SVD::V_t</a></div><div class="ttdeci">double * V_t</div><div class="ttdef"><b>Definition</b> <a href="LinearAlgebraBasics_8h_source.html#l00246">LinearAlgebraBasics.h:246</a></div></div>
-<div class="ttc" id="astructSVD_html_a2539a15b3649e11110fafc103b4af6d6"><div class="ttname"><a href="structSVD.html#a2539a15b3649e11110fafc103b4af6d6">SVD::columns</a></div><div class="ttdeci">int columns</div><div class="ttdef"><b>Definition</b> <a href="LinearAlgebraBasics_8h_source.html#l00241">LinearAlgebraBasics.h:241</a></div></div>
-<div class="ttc" id="astructSVD_html_a8733ddf05b0b0dceaa6ab52060ea3436"><div class="ttname"><a href="structSVD.html#a8733ddf05b0b0dceaa6ab52060ea3436">SVD::rows</a></div><div class="ttdeci">int rows</div><div class="ttdef"><b>Definition</b> <a href="LinearAlgebraBasics_8h_source.html#l00241">LinearAlgebraBasics.h:241</a></div></div>
-<div class="ttc" id="astructSVD_html_af58e0eb776e63265e8c39e20d1168b48"><div class="ttname"><a href="structSVD.html#af58e0eb776e63265e8c39e20d1168b48">SVD::U</a></div><div class="ttdeci">double * U</div><div class="ttdef"><b>Definition</b> <a href="LinearAlgebraBasics_8h_source.html#l00244">LinearAlgebraBasics.h:244</a></div></div>
-<div class="ttc" id="astructSVD_html_af7e7829e88757a5ef4efeab57c0c8586"><div class="ttname"><a href="structSVD.html#af7e7829e88757a5ef4efeab57c0c8586">SVD::S</a></div><div class="ttdeci">double * S</div><div class="ttdef"><b>Definition</b> <a href="LinearAlgebraBasics_8h_source.html#l00245">LinearAlgebraBasics.h:245</a></div></div>
+<div class="ttc" id="astructSVD_html"><div class="ttname"><a href="structSVD.html">SVD</a></div><div class="ttdoc">Represents the (thin) singular value decomposition of a matrix: A = U * diag(S) * V_t.</div><div class="ttdef"><b>Definition</b> <a href="LinearAlgebraBasics_8h_source.html#l00247">LinearAlgebraBasics.h:247</a></div></div>
+<div class="ttc" id="astructSVD_html_a021ba8698fb157c391d3204f56f293ba"><div class="ttname"><a href="structSVD.html#a021ba8698fb157c391d3204f56f293ba">SVD::A</a></div><div class="ttdeci">double * A</div><div class="ttdef"><b>Definition</b> <a href="LinearAlgebraBasics_8h_source.html#l00251">LinearAlgebraBasics.h:251</a></div></div>
+<div class="ttc" id="astructSVD_html_a177a5b8c0b8f6f046da97e510aae31b6"><div class="ttname"><a href="structSVD.html#a177a5b8c0b8f6f046da97e510aae31b6">SVD::size</a></div><div class="ttdeci">int size</div><div class="ttdef"><b>Definition</b> <a href="LinearAlgebraBasics_8h_source.html#l00249">LinearAlgebraBasics.h:249</a></div></div>
+<div class="ttc" id="astructSVD_html_a24d5149122ef9557d0366966cb0d3efc"><div class="ttname"><a href="structSVD.html#a24d5149122ef9557d0366966cb0d3efc">SVD::V_t</a></div><div class="ttdeci">double * V_t</div><div class="ttdef"><b>Definition</b> <a href="LinearAlgebraBasics_8h_source.html#l00254">LinearAlgebraBasics.h:254</a></div></div>
+<div class="ttc" id="astructSVD_html_a2539a15b3649e11110fafc103b4af6d6"><div class="ttname"><a href="structSVD.html#a2539a15b3649e11110fafc103b4af6d6">SVD::columns</a></div><div class="ttdeci">int columns</div><div class="ttdef"><b>Definition</b> <a href="LinearAlgebraBasics_8h_source.html#l00249">LinearAlgebraBasics.h:249</a></div></div>
+<div class="ttc" id="astructSVD_html_a8733ddf05b0b0dceaa6ab52060ea3436"><div class="ttname"><a href="structSVD.html#a8733ddf05b0b0dceaa6ab52060ea3436">SVD::rows</a></div><div class="ttdeci">int rows</div><div class="ttdef"><b>Definition</b> <a href="LinearAlgebraBasics_8h_source.html#l00249">LinearAlgebraBasics.h:249</a></div></div>
+<div class="ttc" id="astructSVD_html_af58e0eb776e63265e8c39e20d1168b48"><div class="ttname"><a href="structSVD.html#af58e0eb776e63265e8c39e20d1168b48">SVD::U</a></div><div class="ttdeci">double * U</div><div class="ttdef"><b>Definition</b> <a href="LinearAlgebraBasics_8h_source.html#l00252">LinearAlgebraBasics.h:252</a></div></div>
+<div class="ttc" id="astructSVD_html_af7e7829e88757a5ef4efeab57c0c8586"><div class="ttname"><a href="structSVD.html#af7e7829e88757a5ef4efeab57c0c8586">SVD::S</a></div><div class="ttdeci">double * S</div><div class="ttdef"><b>Definition</b> <a href="LinearAlgebraBasics_8h_source.html#l00253">LinearAlgebraBasics.h:253</a></div></div>
 </div><!-- fragment -->
 </div>
 </div>

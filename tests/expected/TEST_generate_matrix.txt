@@ -1,0 +1,6 @@
+##################################### GENERATED MATRICES #####################################
+ok   - generate_identity_matrix (3 x 3)
+ok   - generate_matrix_double: first values of seed 2026
+ok   - generate_matrix_double: the second matrix continues the sequence
+ok   - generate_matrix_double (30 x 40): every value is in [0, 100)
+0 check(s) failed.
