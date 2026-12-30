@@ -36,6 +36,22 @@ int main(void) {
     check(cholesky != NULL, "asymmetry of 1e-5 in a matrix whose largest entry is 1e6: accepted");
     Cholesky_free(cholesky);
 
+    /* Not positive definite. With entries of 1e308, L[3][2] is infinity - infinity = NaN, and so
+       is the last pivot: it must be refused, as it is when the matrix is scaled down. */
+    double overflow[] = {1e300, 0.0, 1e303, 1e308,
+                         0.0, 1e300, 1e303, -1e308,
+                         1e303, 1e303, 1e308, 0.0,
+                         1e308, -1e308, 0.0, 1e308};
+    cholesky = Cholesky_decomposition(overflow, 4);
+    check(cholesky == NULL, "not positive definite, entries of 1e308 (overflow): refused");
+    Cholesky_free(cholesky);
+
+    for (int i = 0; i < 16; i++)
+        overflow[i] *= 1e-300;
+    cholesky = Cholesky_decomposition(overflow, 4);
+    check(cholesky == NULL, "same matrix * 1e-300: refused");
+    Cholesky_free(cholesky);
+
     printf("%d check(s) failed.\n", failures);
 
     return failures;

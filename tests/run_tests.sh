@@ -7,6 +7,7 @@
 #
 # NO_REFERENCE: list of tests whose output is not reproducible
 # (a test skipped on some machines, for instance); only their exit code is checked.
+# The end-of-line characters are not compared: Windows programs end lines with CR LF.
 # TEST_TIMEOUT: seconds a test may run before it is killed (default 60).
 
 EXPECTED_DIR=expected
@@ -92,7 +93,7 @@ for test in "$@"; do
     elif [ ! -f "$expected" ]; then
         status="${RED}FAILED${RESET} (no reference)"
         FAILED_TESTS+=("$test")
-    elif cmp -s "$expected" "$actual"; then
+    elif diff -q --strip-trailing-cr "$expected" "$actual" > /dev/null; then
         status="${GREEN}OK${RESET}"
         PASSED=$((PASSED + 1))
     else
@@ -123,7 +124,7 @@ if [ "$UPDATE" -eq 0 ]; then
         if [ -f "$EXPECTED_DIR/$test.txt" ]; then
             echo
             echo "${BOLD}--- $test: differences (expected / actual) ---${RESET}"
-            diff -u "$EXPECTED_DIR/$test.txt" "$RESULTS_DIR/$test.out" | sed -n '3,22p'
+            diff -u --strip-trailing-cr "$EXPECTED_DIR/$test.txt" "$RESULTS_DIR/$test.out" | sed -n '3,22p'
         fi
     done
     echo

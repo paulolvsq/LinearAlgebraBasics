@@ -118,8 +118,10 @@ Cholesky *Cholesky_decomposition(const double *A, int size) {
 
                 double diag_value = A[(size_t)j * size + j] - sum;
 		
-                /* Zero or negative up to rounding (relative to the scale of A): not positive definite. */
-                if (diag_value <= zero_threshold) {
+                /* Zero or negative up to rounding (relative to the scale of A): not positive definite.
+                   Written with "!" to refuse a NaN too: with entries near 1e308, the sums above can
+                   overflow to infinity - infinity. */
+                if (!(diag_value > zero_threshold)) {
                     fprintf(stderr, "Error: Matrix is not positive definite in Cholesky_decomposition (row %d).\n", j);
                     Cholesky_free(Cholesky_decomp);
                     return NULL;

@@ -15,7 +15,7 @@ The whole API is declared in `functions/LinearAlgebraBasics.h`, which can be inc
 
 ## Requirements
 
-- `make` and a gcc with OpenMP support. On macOS, Apple clang has no `-fopenmp`: install gcc with Homebrew (`brew install gcc`); the newest `gcc-N` in `/opt/homebrew/bin` is picked automatically.
+- `make` and a gcc with OpenMP support. On macOS, Apple clang has no `-fopenmp`: install gcc with Homebrew (`brew install gcc`); the newest `gcc-N` in `/opt/homebrew/bin` is picked automatically. On an Intel Mac, Homebrew installs it in `/usr/local/bin` instead: name it on the command line, with the version you have (`make CC=/usr/local/bin/gcc-15`).
 - For the documentation only: `doxygen` and `graphviz`.
 
 ## Build and test
@@ -46,6 +46,7 @@ Every test checks its own results and fails if a check fails. `make` also compar
 - `TEST_error_handling` checks how every function reports invalid input (failed allocations are not tested), and `TEST_properties` checks mathematical identities (PA = LU, QᵀQ = I, A·A⁻¹ = I, parallel = sequential…) on random matrices with a fixed seed. `TEST_LU_pivoting`, `TEST_LDLT_pivoting`, `TEST_QR_householder` and `TEST_eigenvalues` check LU and LDLᵀ pivoting, QR and eigenvalues on matrices with known results (row swaps, zero or tiny diagonals, singular and rank-deficient matrices, an ill-conditioned matrix, eigenvalues of opposite signs…). `TEST_SVD` checks the definition of the SVD on every matrix it decomposes, and compares the singular values with known values and with the eigenvalues, determinant and norm given by the rest of the library. `TEST_SVD_applications` checks the rank, the condition number, the pseudo-inverse (Penrose conditions) and least squares (the residual is orthogonal to the columns of A, and the solution is the shortest one). `TEST_symmetric_eigen` checks the eigenvectors of symmetric matrices, and that any other matrix is refused. `TEST_solve` solves systems built from a known `x` with each `*_solve` function. `TEST_const_inputs` passes read-only data to every function. `TEST_cplusplus` uses the library from C++ (it is left out if there is no C++ compiler). The other tests compare each function with results computed by hand.
 - `TEST_large_matrix` checks a 50000 x 50000 matrix, of which only the diagonal is used: it needs about 0.8 GB of RAM on macOS (0.2 GB with 4 KB memory pages), not 20 GB. It is skipped on Windows and by `make debug`.
 - After a change that legitimately alters an output, check the new output, then record it with `make -C tests references`.
+- `.github/workflows/tests.yml` runs the tests on GitHub at every push, on Linux, macOS and Windows (MSYS2).
 - A test is stopped after 60 seconds; set `TEST_TIMEOUT` to change this.
 
 ### Benchmarks

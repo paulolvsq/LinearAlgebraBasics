@@ -1,6 +1,10 @@
+Error: Matrix is not positive definite in Cholesky_decomposition (row 3).
+Error: Matrix is not positive definite in Cholesky_decomposition (row 3).
 ##################################### CHOLESKY #####################################
 ok   - 4 x 4: L
 ok   - 4 x 4: L_t is the transpose of L
 ok   - 2 x 2 with negative entries: L
 ok   - asymmetry of 1e-5 in a matrix whose largest entry is 1e6: accepted
+ok   - not positive definite, entries of 1e308 (overflow): refused
+ok   - same matrix * 1e-300: refused
 0 check(s) failed.
